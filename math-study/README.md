@@ -1,5 +1,7 @@
 # Math Study Workspace
 
+> **Part of [Learning/](../README.md)** — Uses shared preferences in [LEARNER_PROFILE.md](../LEARNER_PROFILE.md), universal pillars in [LEARNING_SYSTEM.md](../LEARNING_SYSTEM.md), and cross-domain threads in [CROSS_CONNECTIONS.md](../CROSS_CONNECTIONS.md).
+
 A self-paced, version-controlled personal mathematics learning system designed for **deep structural understanding**, **pattern-to-abstraction translation**, and **long-term progression** from undergraduate foundations through graduate-level mathematics.
 
 Currently active track: **Schröder Analysis** — a completely self-contained curriculum covering the full arc of Bernd Schröder's *Mathematical Analysis: A Concise Introduction* (Foundations $\to$ Real Sequences & Series $\to$ Single-Variable Calculus $\to$ Function Sequences & Power/Fourier Series $\to$ Metric & Topological Spaces $\to$ Multivariable Calculus $\to$ Submanifolds & Differential Forms $\to$ Measure Theory, Lebesgue Integration & Functional Analysis).

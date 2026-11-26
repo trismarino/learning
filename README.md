@@ -1,0 +1,45 @@
+# Personal Learning Workspace
+
+A version-controlled, multi-domain personal learning repository designed to build **forward-compatible mental models**, catalog **how you learn best**, and connect structural insights across disciplines over time.
+
+---
+
+## Repository Map
+
+```text
+Learning/
+├── README.md                          # You are here
+├── LEARNER_PROFILE.md                 # Living catalog of cognitive strengths, preferences & friction patterns
+├── LEARNING_SYSTEM.md                 # Universal meta-learning pillars, rules & new-domain blueprint
+├── CROSS_CONNECTIONS.md               # Genuine cross-domain threads & structural sparks
+├── .agents/rules/
+│   └── learning-workspace.md          # Always-on workspace rule applying preferences across sessions
+├── math-study/                        # Mathematics (active: Schröder Real Analysis track + prerequisite DAG)
+├── language-study/                    # Languages (shared strategies + Japanese [active] + Korean [planned])
+└── cooking-study/                     # Culinary arts & science (foundations + food + baking + drinks)
+```
+
+### Root Meta-Learning Docs
+- [LEARNER_PROFILE.md](LEARNER_PROFILE.md) — Living record of how you think, what formats click, and anti-patterns to avoid.
+- [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md) — Shared pedagogy, clean-context workflow, and blueprint for adding new subjects.
+- [CROSS_CONNECTIONS.md](CROSS_CONNECTIONS.md) — Recurring structural arcs and diagnostic analogies connecting math, languages, cooking, and future domains.
+
+### Active & Planned Subject Domains
+- **[math-study/](math-study/README.md)** — Self-contained Real Analysis curriculum (Bernd Schröder), splittable JSON prerequisite DAG (`scripts/map_check.py`), `PLOT_THREADS.md`, `PROOF_TOOLBOX.md`, and Baseline Diagnostic 0.
+- **[language-study/](language-study/README.md)** — Shared [core strategies](language-study/strategies/CORE_STRATEGIES.md) & [cross-language bridges](language-study/strategies/CROSS_LANGUAGE_BRIDGES.md), plus [Japanese](language-study/japanese/README.md) (active) and [Korean](language-study/korean/README.md) (planned).
+- **[cooking-study/](cooking-study/README.md)** — Shared [flavor & sensory](cooking-study/foundations/FLAVOR_AND_SENSORY.md), [heat & extraction science](cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.md), and [technique toolbox](cooking-study/foundations/TECHNIQUE_TOOLBOX.md) feeding into [food](cooking-study/food/README.md), [baking](cooking-study/baking/README.md) (bread & pastries), and [drinks](cooking-study/drinks/README.md) (coffee & tea).
+
+---
+
+## How to Start a Session
+
+1. Check [LEARNER_PROFILE.md](LEARNER_PROFILE.md) if starting a new topic or adjusting study format.
+2. Open the target domain's `README.md` and `SESSION_LOG.md` (or logs) to pick up where you left off.
+3. Keep chat focused on coaching, questions, and reflection—write longer lessons, notes, recipes, and experiments into files.
+4. End significant sessions with a 1-minute calibration check: log what clicked, what felt clunky, and any new cross-domain insight, then commit at the `Learning/` root.
+
+---
+
+## Adding a New Subject (`<domain>-study/`)
+
+See [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md) for the domain blueprint. In short: create `<domain>-study/` with a `README.md`, `STUDY_PLAN.md`, shared foundations if it has sub-tracks, domain-appropriate templates/logs, and link it from this file.

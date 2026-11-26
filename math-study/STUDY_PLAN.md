@@ -1,5 +1,7 @@
 # Master Study Plan
 
+> **Shared Root Docs**: Universal learning preferences and cross-subject principles live in [LEARNER_PROFILE.md](../LEARNER_PROFILE.md) and [LEARNING_SYSTEM.md](../LEARNING_SYSTEM.md). This plan governs the math-specific implementation (Schröder analysis track, prerequisite DAG, and 6-rung proof ladder).
+
 This document governs how this repository works across sessions, tracks, and years of study. It pairs a structured, Math Academy–inspired dependency and spaced-review engine with deep structural pedagogy designed for **long-term mathematical maturity**.
 
 ---
