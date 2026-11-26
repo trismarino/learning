@@ -1,0 +1,1596 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-11-26",
+  "plot_threads": {
+    "thread-local-linearization": {
+      "title": "Local Linearization",
+      "summary": "Approximating nonlinear phenomena locally by linear maps (1D derivatives -> Fréchet Jacobians -> tangent spaces)."
+    },
+    "thread-neighborhoods-continuity": {
+      "title": "Neighborhoods, Preimages & Continuity",
+      "summary": "Nearness via neighborhoods and open preimages, scaling from epsilon-delta to metric spaces, general topology, and measurability."
+    },
+    "thread-completeness-holes": {
+      "title": "Completeness & Closing Holes",
+      "summary": "Ensuring internally consistent processes (monotone/Cauchy) converge inside the space (R, complete metric spaces, L^p, Banach/Hilbert)."
+    },
+    "thread-compactness-finiteness": {
+      "title": "Compactness as Effective Finiteness",
+      "summary": "Infinite sets behaving like finite sets (Bolzano-Weierstrass -> Heine-Borel -> open covers -> Arzela-Ascoli)."
+    },
+    "thread-approximation-measure": {
+      "title": "Approximation, Limit Interchange & Slicing",
+      "summary": "Building functions/integrals from simple blocks and controlling when lim commutes with integral, derivative, or sum."
+    },
+    "thread-functions-as-vectors": {
+      "title": "Functions as Vectors & Linear Operators",
+      "summary": "Treating functions and sequences as vectors in normed/inner-product spaces acted upon by linear operators."
+    },
+    "thread-duality-structure": {
+      "title": "Algebraic Structure, Duality & Invariants",
+      "summary": "Uniting algebra and geometry via structure-preserving maps, dual spaces, function algebras, and differential forms."
+    },
+    "thread-infinity-cardinality": {
+      "title": "Infinity, Diagonalization & Size",
+      "summary": "Comparing cardinality, topological largeness (Baire category), and measure-theoretic size (null sets)."
+    }
+  },
+  "concepts": [
+    {
+      "id": "PR-01",
+      "title": "Propositional Logic, Implications & Contrapositive",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": [],
+      "connections": [
+        {
+          "target": "PR-03",
+          "type": "foreshadows",
+          "note": "Contrapositive equivalence P => Q <-> ~Q => ~P powers indirect proofs."
+        }
+      ],
+      "plot_threads": ["thread-duality-structure"],
+      "branch_portals": ["Mathematical Logic", "Boolean Algebras"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-02",
+      "title": "Quantifiers (ForAll / Exists) & Negation",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-01"],
+      "connections": [
+        {
+          "target": "AN-2.1",
+          "type": "foreshadows",
+          "note": "Epsilon-N convergence is a 3-layer quantifier game."
+        },
+        {
+          "target": "AN-3.6",
+          "type": "foreshadows",
+          "note": "Quantifier order swaps distinguish pointwise continuity from uniform continuity."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Predicate Logic", "Model Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-03",
+      "title": "Core Proof Structures (Direct, Contrapositive, Contradiction)",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-01", "PR-02"],
+      "connections": [],
+      "plot_threads": ["thread-duality-structure"],
+      "branch_portals": ["Proof Theory", "Constructive Mathematics"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-04",
+      "title": "Mathematical Induction & Well-Ordering",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-03"],
+      "connections": [
+        {
+          "target": "AN-2.3",
+          "type": "foreshadows",
+          "note": "Recursive sequences are bounded and monotone via induction."
+        }
+      ],
+      "plot_threads": ["thread-infinity-cardinality"],
+      "branch_portals": ["Combinatorics", "Order Theory", "Peano Arithmetic"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-05",
+      "title": "Sets, Subsets, Set Operations & Double Inclusion",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-02"],
+      "connections": [
+        {
+          "target": "AN-8.1",
+          "type": "foreshadows",
+          "note": "Countable unions/complements of sets become sigma-algebras."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-infinity-cardinality"],
+      "branch_portals": ["Set Theory", "Order & Lattice Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-06",
+      "title": "Functions, Injectivity, Surjectivity, Images & Preimages",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-03", "PR-05"],
+      "connections": [
+        {
+          "target": "AN-5.3",
+          "type": "foreshadows",
+          "note": "Preimages preserve intersections and complements cleanly, enabling topological continuity."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-duality-structure"],
+      "branch_portals": ["Category Theory (Morphisms)", "Abstract Algebra"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-07",
+      "title": "Real Inequalities, Absolute Value & Triangle Inequality",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-03"],
+      "connections": [
+        {
+          "target": "AN-5.1",
+          "type": "foreshadows",
+          "note": "|x - y| is the prototype of an abstract metric d(x, y)."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-completeness-holes"],
+      "branch_portals": ["Convex Optimization", "Metric Geometry"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-08",
+      "title": "Calc 2 Recall — Limits, Derivatives & Chain Rule",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-07"],
+      "connections": [
+        {
+          "target": "AN-3.7",
+          "type": "reframes",
+          "note": "Shifts derivative from tangent slope formula to linear approximation."
+        }
+      ],
+      "plot_threads": ["thread-local-linearization"],
+      "branch_portals": ["Differential Equations", "Differential Geometry"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-09",
+      "title": "Calc 2 Recall — Definite Integrals & Fundamental Theorem",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-08"],
+      "connections": [
+        {
+          "target": "AN-4.1",
+          "type": "reframes",
+          "note": "Separates integration (accumulation/approximation) from antiderivatives."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure", "thread-duality-structure"],
+      "branch_portals": ["Differential Equations", "Probability"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-10",
+      "title": "Calc 2 Recall — Infinite Series & Taylor Polynomials",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-04", "PR-08", "PR-09"],
+      "connections": [
+        {
+          "target": "AN-2.7",
+          "type": "foreshadows",
+          "note": "Computational series tests gain rigorous proofs via Cauchy completeness."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure", "thread-local-linearization"],
+      "branch_portals": ["Complex Analysis", "Generating Functions / Combinatorics"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-11",
+      "title": "Linear Algebra — Vector Spaces, Span, Basis & Linear Maps",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-03", "PR-06"],
+      "connections": [
+        {
+          "target": "AN-6.2",
+          "type": "foreshadows",
+          "note": "Multivariable derivatives are linear maps."
+        },
+        {
+          "target": "AN-8.7",
+          "type": "foreshadows",
+          "note": "Infinite-dimensional vector spaces become Banach and Hilbert spaces."
+        }
+      ],
+      "plot_threads": ["thread-functions-as-vectors", "thread-local-linearization"],
+      "branch_portals": ["Abstract Algebra (Modules)", "Representation Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "PR-12",
+      "title": "Linear Algebra — Inner Products, Norms, Matrices & Determinants",
+      "domain": "prereq",
+      "phase": "0. Prerequisites",
+      "parent_id": null,
+      "prerequisites": ["PR-07", "PR-11"],
+      "connections": [
+        {
+          "target": "AN-4.8",
+          "type": "foreshadows",
+          "note": "Fourier coefficients are inner-product projections."
+        },
+        {
+          "target": "AN-7.3",
+          "type": "foreshadows",
+          "note": "Jacobian determinant measures local volume scaling."
+        }
+      ],
+      "plot_threads": ["thread-functions-as-vectors", "thread-local-linearization"],
+      "branch_portals": ["Quantum Mechanics", "Numerical Linear Algebra"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.1",
+      "title": "Relations, Equivalence Relations & Partitions",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-05", "PR-06"],
+      "connections": [
+        {
+          "target": "AN-5.4",
+          "type": "foreshadows",
+          "note": "Completions quotient Cauchy sequences by an equivalence relation."
+        },
+        {
+          "target": "AN-8.6",
+          "type": "foreshadows",
+          "note": "L^p elements are equivalence classes of functions equal almost everywhere."
+        }
+      ],
+      "plot_threads": ["thread-duality-structure"],
+      "branch_portals": ["Abstract Algebra (Quotient Structures)", "Point-Set Topology (Quotient Spaces)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.2",
+      "title": "Cardinality, Countability & Cantor's Diagonal Argument",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-04", "PR-06"],
+      "connections": [
+        {
+          "target": "AN-5.8",
+          "type": "analogous_to",
+          "note": "Baire Category gives a topological analogue of uncountability."
+        },
+        {
+          "target": "AN-8.2",
+          "type": "analogous_to",
+          "note": "Cantor set shows uncountable sets can still have Lebesgue measure zero."
+        }
+      ],
+      "plot_threads": ["thread-infinity-cardinality"],
+      "branch_portals": ["Computability & Halting Problem", "Logic & Incompleteness", "Set Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.3",
+      "title": "Ordered Fields & the Axioms of R",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-03", "PR-07"],
+      "connections": [
+        {
+          "target": "AN-1.6",
+          "type": "analogous_to",
+          "note": "C keeps the field axioms but cannot be made an ordered field."
+        }
+      ],
+      "plot_threads": ["thread-duality-structure"],
+      "branch_portals": ["Abstract Algebra (Field Theory)", "Order Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.4",
+      "title": "Bounds, Supremum/Infimum & the Completeness Axiom",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-02", "AN-1.3"],
+      "connections": [
+        {
+          "target": "AN-2.3",
+          "type": "foreshadows",
+          "note": "Monotone bounded sequences converge to their supremum/infimum."
+        },
+        {
+          "target": "AN-3.4",
+          "type": "foreshadows",
+          "note": "Intermediate Value Theorem uses supremum to locate roots."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes"],
+      "branch_portals": ["Order Theory (Complete Lattices)", "p-adic Analysis (Non-Archimedean)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.5",
+      "title": "Archimedean Property, Density of Q & Nested Intervals",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-04", "AN-1.2", "AN-1.4"],
+      "connections": [
+        {
+          "target": "AN-5.2",
+          "type": "special_case_of",
+          "note": "Density of Q in R is the prototype of dense subsets and separability in metric spaces."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-infinity-cardinality"],
+      "branch_portals": ["Number Theory (Diophantine Approximation)", "Nonstandard Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-1.6",
+      "title": "Complex Numbers C & Polar Geometry",
+      "domain": "schroder-analysis",
+      "phase": "1. Foundations, Fields & Completeness",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-1.3"],
+      "connections": [
+        {
+          "target": "AN-4.8",
+          "type": "foreshadows",
+          "note": "Complex exponentials e^(inx) unify sine and cosine Fourier bases."
+        }
+      ],
+      "plot_threads": ["thread-duality-structure"],
+      "branch_portals": ["Complex Analysis", "Galois Theory (Algebraic Closure)", "Quantum Mechanics"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.1",
+      "title": "Sequence Convergence (Epsilon-N) & Uniqueness of Limits",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["PR-02", "PR-07", "AN-1.5"],
+      "connections": [
+        {
+          "target": "AN-3.2",
+          "type": "foreshadows",
+          "note": "Sequential convergence provides an equivalent bridge to function limits."
+        },
+        {
+          "target": "AN-5.1",
+          "type": "special_case_of",
+          "note": "Metric convergence simply replaces |x_n - x| with d(x_n, x)."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-completeness-holes"],
+      "branch_portals": ["Dynamical Systems", "Numerical Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.2",
+      "title": "Limit Laws, Boundedness & Squeeze Theorem",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["AN-2.1"],
+      "connections": [],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Asymptotics"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.3",
+      "title": "Monotone Convergence Theorem & Euler's Number e",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["PR-04", "AN-1.4", "AN-2.2"],
+      "connections": [
+        {
+          "target": "AN-8.4",
+          "type": "analogous_to",
+          "note": "Lebesgue's Monotone Convergence Theorem extends this principle to integrals of functions."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-approximation-measure"],
+      "branch_portals": ["Probability (Borel-Cantelli / Monotone Classes)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.4",
+      "title": "Subsequences & the Bolzano-Weierstrass Theorem",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["AN-1.5", "AN-2.3"],
+      "connections": [
+        {
+          "target": "AN-5.6",
+          "type": "special_case_of",
+          "note": "Bolzano-Weierstrass is sequential compactness inside R."
+        }
+      ],
+      "plot_threads": ["thread-compactness-finiteness"],
+      "branch_portals": ["Topological Dynamics", "Variational Calculus"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.5",
+      "title": "Limit Superior & Limit Inferior (limsup / liminf)",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["AN-1.4", "AN-2.3", "AN-2.4"],
+      "connections": [
+        {
+          "target": "AN-4.7",
+          "type": "foreshadows",
+          "note": "Cauchy-Hadamard formula uses limsup |a_n|^(1/n) for radius of convergence."
+        },
+        {
+          "target": "AN-8.5",
+          "type": "foreshadows",
+          "note": "Fatou's Lemma relates integral of liminf to liminf of integrals."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-approximation-measure"],
+      "branch_portals": ["Probability (Borel-Cantelli Lemmas)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.6",
+      "title": "Cauchy Sequences & Completeness of R",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["AN-2.4", "AN-2.5"],
+      "connections": [
+        {
+          "target": "AN-5.4",
+          "type": "special_case_of",
+          "note": "Cauchy completeness generalizes directly to metric spaces without any order relation."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes"],
+      "branch_portals": ["p-adic Numbers Q_p", "Functional Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.7",
+      "title": "Infinite Series, Convergence Tests & Absolute Convergence",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["PR-10", "AN-2.5", "AN-2.6"],
+      "connections": [
+        {
+          "target": "AN-4.6",
+          "type": "foreshadows",
+          "note": "Weierstrass M-test lifts absolute convergence to uniform convergence of function series."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-approximation-measure"],
+      "branch_portals": ["Analytic Number Theory", "Complex Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-2.8",
+      "title": "Conditional Convergence, Rearrangements & Cauchy Products",
+      "domain": "schroder-analysis",
+      "phase": "2. Sequences, Series & Topology of R",
+      "parent_id": null,
+      "prerequisites": ["AN-2.7"],
+      "connections": [
+        {
+          "target": "AN-8.5",
+          "type": "analogous_to",
+          "note": "Conditional convergence breaks sum-order independence just as non-L^1 functions break Fubini."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Banach Spaces (Unconditional Convergence)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.1",
+      "title": "Topology of R (Open/Closed Sets & Accumulation Points)",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-05", "AN-1.5", "AN-2.4"],
+      "connections": [
+        {
+          "target": "AN-5.2",
+          "type": "special_case_of",
+          "note": "Open/closed topology of R generalizes verbatim to arbitrary metric spaces."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Point-Set Topology"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.2",
+      "title": "Function Limits (Epsilon-Delta) & Sequential Criterion",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-08", "AN-2.1", "AN-3.1"],
+      "connections": [],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Asymptotic Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.3",
+      "title": "Continuity (Epsilon-Delta & Open-Preimage View)",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-06", "AN-3.2"],
+      "connections": [
+        {
+          "target": "AN-5.3",
+          "type": "special_case_of",
+          "note": "Open-set preimage definition generalizes directly to topological spaces."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Point-Set Topology", "Algebraic Topology"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.4",
+      "title": "Intermediate Value Theorem & Connectedness of Intervals",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["AN-1.4", "AN-3.3"],
+      "connections": [
+        {
+          "target": "AN-5.7",
+          "type": "special_case_of",
+          "note": "IVT is preservation of connectedness under continuous maps."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-neighborhoods-continuity"],
+      "branch_portals": ["Algebraic Topology (Brouwer Fixed Point Theorem)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.5",
+      "title": "Extreme Value Theorem & Boundedness on [a, b]",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["AN-2.4", "AN-3.3"],
+      "connections": [
+        {
+          "target": "AN-5.6",
+          "type": "special_case_of",
+          "note": "EVT is the continuous image of a compact set being compact."
+        }
+      ],
+      "plot_threads": ["thread-compactness-finiteness"],
+      "branch_portals": ["Optimization", "Calculus of Variations"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.6",
+      "title": "Uniform Continuity & the Heine-Cantor Theorem",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-02", "AN-3.5"],
+      "connections": [
+        {
+          "target": "AN-4.1",
+          "type": "foreshadows",
+          "note": "Uniform continuity on [a,b] guarantees Riemann integrability of continuous functions."
+        },
+        {
+          "target": "AN-4.4",
+          "type": "analogous_to",
+          "note": "Uniform continuity vs pointwise continuity mirrors uniform vs pointwise convergence."
+        }
+      ],
+      "plot_threads": ["thread-compactness-finiteness", "thread-neighborhoods-continuity"],
+      "branch_portals": ["Uniform Spaces", "Metric Geometry"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.7",
+      "title": "Differentiability as Local Linear Approximation",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-08", "AN-3.3"],
+      "connections": [
+        {
+          "target": "AN-6.2",
+          "type": "special_case_of",
+          "note": "1D linear approximation f(x+h) = f(x) + f'(x)h + o(h) IS the Frechet derivative in dimension 1."
+        }
+      ],
+      "plot_threads": ["thread-local-linearization"],
+      "branch_portals": ["Differential Geometry", "Algebraic Geometry (Dual Numbers)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-3.8",
+      "title": "Mean Value Theorems, L'Hopital's Rule & Taylor's Theorem",
+      "domain": "schroder-analysis",
+      "phase": "3. Continuity & Single-Variable Calculus",
+      "parent_id": null,
+      "prerequisites": ["PR-10", "AN-3.5", "AN-3.7"],
+      "connections": [
+        {
+          "target": "AN-6.3",
+          "type": "foreshadows",
+          "note": "1D MVT turns into the Mean Value Inequality in R^n."
+        },
+        {
+          "target": "AN-6.4",
+          "type": "foreshadows",
+          "note": "Taylor remainder generalizes to multivariable Taylor expansions."
+        }
+      ],
+      "plot_threads": ["thread-local-linearization", "thread-approximation-measure"],
+      "branch_portals": ["Numerical Analysis", "Perturbation Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.1",
+      "title": "Partitions, Darboux Sums & the Riemann Integral",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["PR-09", "AN-1.4", "AN-3.6"],
+      "connections": [
+        {
+          "target": "AN-8.4",
+          "type": "analogous_to",
+          "note": "Riemann slices the domain; Lebesgue slices the range."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Numerical Quadrature", "Measure Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.2",
+      "title": "Riemann Integrability Criteria & Integral Inequalities",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-4.1"],
+      "connections": [
+        {
+          "target": "AN-8.2",
+          "type": "foreshadows",
+          "note": "Lebesgue's criterion characterizes Riemann integrability via measure-zero discontinuities."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure", "thread-infinity-cardinality"],
+      "branch_portals": ["Measure Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.3",
+      "title": "Fundamental Theorem of Calculus & Improper Integrals",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-3.8", "AN-4.2"],
+      "connections": [
+        {
+          "target": "AN-7.5",
+          "type": "special_case_of",
+          "note": "FTC is the 1-dimensional case of Generalized Stokes' Theorem."
+        }
+      ],
+      "plot_threads": ["thread-duality-structure", "thread-approximation-measure"],
+      "branch_portals": ["Differential Forms & Cohomology", "ODEs"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.4",
+      "title": "Sequences of Functions — Pointwise vs. Uniform Convergence",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-2.1", "AN-3.3"],
+      "connections": [
+        {
+          "target": "AN-5.1",
+          "type": "foreshadows",
+          "note": "Uniform convergence is literally convergence in the supremum norm ||f_n - f||_inf -> 0!"
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure", "thread-functions-as-vectors"],
+      "branch_portals": ["Functional Analysis", "Approximation Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.5",
+      "title": "Uniform Convergence & Limit Interchange (Continuity, Integral, Derivative)",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-3.8", "AN-4.3", "AN-4.4"],
+      "connections": [
+        {
+          "target": "AN-8.5",
+          "type": "analogous_to",
+          "note": "Uniform convergence interchanges limits safely for Riemann; Dominated Convergence does it for Lebesgue."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["PDEs", "Probability"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.6",
+      "title": "Series of Functions & the Weierstrass M-Test",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-2.7", "AN-4.5"],
+      "connections": [],
+      "plot_threads": ["thread-approximation-measure", "thread-completeness-holes"],
+      "branch_portals": ["Complex Analysis", "Special Functions"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.7",
+      "title": "Power Series, Radius of Convergence & Real Analyticity",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["AN-2.5", "AN-4.6"],
+      "connections": [],
+      "plot_threads": ["thread-local-linearization", "thread-approximation-measure"],
+      "branch_portals": ["Complex Analysis (Holomorphic Functions)", "Formal Power Series & Algebra"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-4.8",
+      "title": "Fourier Series Introduction & L^2 Orthogonality Intuition",
+      "domain": "schroder-analysis",
+      "phase": "4. Integration, Function Sequences & Series",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-1.6", "AN-4.6"],
+      "connections": [
+        {
+          "target": "AN-8.7",
+          "type": "foreshadows",
+          "note": "Fourier basis is an orthonormal basis in the Hilbert space L^2([-pi, pi])."
+        }
+      ],
+      "plot_threads": ["thread-functions-as-vectors", "thread-approximation-measure"],
+      "branch_portals": ["Harmonic Analysis", "Signal Processing", "PDEs (Heat & Wave Equations)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.1",
+      "title": "Metric Spaces, Normed Vector Spaces & Induced Metrics",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-2.1", "AN-4.4"],
+      "connections": [
+        {
+          "target": "AN-8.6",
+          "type": "foreshadows",
+          "note": "L^p norms turn measurable function spaces into normed metric spaces."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-functions-as-vectors"],
+      "branch_portals": ["Metric Geometry", "Functional Analysis", "Information Geometry"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.2",
+      "title": "Open/Closed Sets, Interior, Closure, Boundary & Density",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-1.5", "AN-3.1", "AN-5.1"],
+      "connections": [],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Point-Set Topology", "Algebraic Geometry (Zariski Topology)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.3",
+      "title": "Continuity via Open Preimages, Lipschitz Maps & Homeomorphisms",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["PR-06", "AN-3.3", "AN-5.2"],
+      "connections": [
+        {
+          "target": "AN-8.3",
+          "type": "analogous_to",
+          "note": "Measurable functions replace open preimages with Borel/sigma-algebra preimages."
+        }
+      ],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-duality-structure"],
+      "branch_portals": ["Point-Set Topology", "Algebraic Topology"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.4",
+      "title": "Complete Metric Spaces & Metric Completions",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-1.1", "AN-2.6", "AN-5.2"],
+      "connections": [
+        {
+          "target": "AN-8.6",
+          "type": "foreshadows",
+          "note": "Completing continuous functions under L^p norm produces L^p spaces."
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes"],
+      "branch_portals": ["p-adic Analysis", "Banach Space Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.5",
+      "title": "Banach Fixed Point Theorem & Applications (Picard ODEs)",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-4.5", "AN-5.4"],
+      "connections": [
+        {
+          "target": "AN-6.6",
+          "type": "foreshadows",
+          "note": "Proves the Inverse Function Theorem via contraction mapping!"
+        }
+      ],
+      "plot_threads": ["thread-completeness-holes", "thread-functions-as-vectors"],
+      "branch_portals": ["Differential Equations (Picard-Lindelof)", "Dynamical Systems", "Reinforcement Learning (Bellman Operator)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.6",
+      "title": "Compactness (Open Covers, Sequential, Total Boundedness & Heine-Borel)",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-2.4", "AN-3.5", "AN-5.3", "AN-5.4"],
+      "connections": [],
+      "plot_threads": ["thread-compactness-finiteness"],
+      "branch_portals": ["General Topology (Tychonoff)", "Compact Lie Groups", "Model Theory (Compactness)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.7",
+      "title": "Connectedness & Path-Connectedness",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-3.4", "AN-5.3"],
+      "connections": [],
+      "plot_threads": ["thread-neighborhoods-continuity"],
+      "branch_portals": ["Algebraic Topology (Fundamental Group pi_1)", "Complex Analysis (Domains)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-5.8",
+      "title": "Baire Category, Arzela-Ascoli & Stone-Weierstrass Theorems",
+      "domain": "schroder-analysis",
+      "phase": "5. Metric & Topological Spaces",
+      "parent_id": null,
+      "prerequisites": ["AN-4.5", "AN-5.4", "AN-5.6"],
+      "connections": [
+        {
+          "target": "AN-8.7",
+          "type": "foreshadows",
+          "note": "Baire Category powers the Uniform Boundedness and Open Mapping Theorems."
+        }
+      ],
+      "plot_threads": ["thread-compactness-finiteness", "thread-duality-structure", "thread-infinity-cardinality", "thread-functions-as-vectors"],
+      "branch_portals": ["Functional Analysis", "Descriptive Set Theory", "C*-Algebras (Gelfand Duality)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.1",
+      "title": "Norms, Equivalence of Norms & Topology in R^n",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-5.1", "AN-5.6"],
+      "connections": [],
+      "plot_threads": ["thread-compactness-finiteness", "thread-functions-as-vectors"],
+      "branch_portals": ["Convex Geometry", "Finite-Dimensional Functional Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.2",
+      "title": "Directional, Partial & Frechet Derivatives as Linear Maps",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["PR-11", "AN-3.7", "AN-6.1"],
+      "connections": [
+        {
+          "target": "AN-7.4",
+          "type": "foreshadows",
+          "note": "Kernel/image of the Frechet derivative define tangent spaces to submanifolds."
+        }
+      ],
+      "plot_threads": ["thread-local-linearization", "thread-functions-as-vectors"],
+      "branch_portals": ["Differential Geometry", "Calculus on Banach Spaces"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.3",
+      "title": "Jacobian Matrix, Multivariable Chain Rule & Mean Value Inequality",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["AN-3.8", "AN-6.2"],
+      "connections": [],
+      "plot_threads": ["thread-local-linearization"],
+      "branch_portals": ["Automatic Differentiation / ML", "Manifold Theory (Pushforwards)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.4",
+      "title": "Higher Derivatives, Clairaut/Schwarz Symmetry & Multivariable Taylor",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["AN-3.8", "AN-6.3"],
+      "connections": [
+        {
+          "target": "AN-7.5",
+          "type": "foreshadows",
+          "note": "Mixed-partial symmetry d_i d_j = d_j d_i is the exact reason d^2 = 0 for differential forms!"
+        }
+      ],
+      "plot_threads": ["thread-local-linearization", "thread-duality-structure"],
+      "branch_portals": ["PDEs", "Differential Geometry (Torsion & Curvature)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.5",
+      "title": "Local Extrema, Hessian Tests & Lagrange Multipliers",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-6.4"],
+      "connections": [],
+      "plot_threads": ["thread-local-linearization"],
+      "branch_portals": ["Convex Optimization & KKT", "Classical Mechanics (Lagrangians)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-6.6",
+      "title": "Inverse Function Theorem & Implicit Function Theorem",
+      "domain": "schroder-analysis",
+      "phase": "6. Multivariable Calculus in R^n",
+      "parent_id": null,
+      "prerequisites": ["AN-5.5", "AN-6.3"],
+      "connections": [
+        {
+          "target": "AN-7.4",
+          "type": "foreshadows",
+          "note": "Implicit Function Theorem turns level sets f(x) = c into smooth submanifolds."
+        }
+      ],
+      "plot_threads": ["thread-local-linearization", "thread-completeness-holes"],
+      "branch_portals": ["Smooth Manifolds", "Differential Topology", "Bifurcation Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-7.1",
+      "title": "Multivariable Riemann Integration & Jordan Content",
+      "domain": "schroder-analysis",
+      "phase": "7. Multivariable Integration & Forms",
+      "parent_id": null,
+      "prerequisites": ["AN-4.2", "AN-6.1"],
+      "connections": [
+        {
+          "target": "AN-8.1",
+          "type": "foreshadows",
+          "note": "Jordan content uses finite covers; Lebesgue measure uses countable covers."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Measure Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-7.2",
+      "title": "Iterated Integrals & Fubini's Theorem (Riemann)",
+      "domain": "schroder-analysis",
+      "phase": "7. Multivariable Integration & Forms",
+      "parent_id": null,
+      "prerequisites": ["AN-7.1"],
+      "connections": [
+        {
+          "target": "AN-8.5",
+          "type": "special_case_of",
+          "note": "Upgrades to full Fubini-Tonelli under Lebesgue integration."
+        }
+      ],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Probability (Joint Distributions)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-7.3",
+      "title": "Change of Variables Formula & Jacobian Determinant",
+      "domain": "schroder-analysis",
+      "phase": "7. Multivariable Integration & Forms",
+      "parent_id": null,
+      "prerequisites": ["PR-12", "AN-6.6", "AN-7.2"],
+      "connections": [],
+      "plot_threads": ["thread-local-linearization", "thread-approximation-measure"],
+      "branch_portals": ["Riemannian Volume Forms", "Probability (Normalizing Flows)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-7.4",
+      "title": "Submanifolds of R^n, Parametrizations & Tangent Spaces",
+      "domain": "schroder-analysis",
+      "phase": "7. Multivariable Integration & Forms",
+      "parent_id": null,
+      "prerequisites": ["AN-6.2", "AN-6.6"],
+      "connections": [],
+      "plot_threads": ["thread-local-linearization"],
+      "branch_portals": ["Smooth Manifolds", "Riemannian Geometry", "General Relativity"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-7.5",
+      "title": "Differential Forms, Exterior Derivative & Generalized Stokes' Theorem",
+      "domain": "schroder-analysis",
+      "phase": "7. Multivariable Integration & Forms",
+      "parent_id": null,
+      "prerequisites": ["AN-4.3", "AN-6.4", "AN-7.3", "AN-7.4"],
+      "connections": [],
+      "plot_threads": ["thread-duality-structure", "thread-local-linearization"],
+      "branch_portals": ["De Rham Cohomology", "Electromagnetism & Gauge Theory", "Symplectic Geometry"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.1",
+      "title": "Sigma-Algebras, Measures & Caratheodory Outer Measure",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["PR-05", "AN-5.2", "AN-7.1"],
+      "connections": [],
+      "plot_threads": ["thread-approximation-measure", "thread-neighborhoods-continuity"],
+      "branch_portals": ["Measure-Theoretic Probability", "Ergodic Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.2",
+      "title": "Lebesgue Measure on R^n, Null Sets & the Cantor Set",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["AN-1.2", "AN-4.2", "AN-8.1"],
+      "connections": [],
+      "plot_threads": ["thread-infinity-cardinality", "thread-approximation-measure"],
+      "branch_portals": ["Fractal Geometry (Hausdorff Dimension)", "Geometric Measure Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.3",
+      "title": "Measurable Functions & Approximation by Simple Functions",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["AN-5.3", "AN-8.2"],
+      "connections": [],
+      "plot_threads": ["thread-neighborhoods-continuity", "thread-approximation-measure"],
+      "branch_portals": ["Probability (Random Variables)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.4",
+      "title": "Lebesgue Integral & Monotone Convergence Theorem",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["AN-2.3", "AN-4.1", "AN-8.3"],
+      "connections": [],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Probability (Expectation)"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.5",
+      "title": "Fatou's Lemma, Dominated Convergence & Fubini-Tonelli",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["AN-2.5", "AN-2.8", "AN-4.5", "AN-7.2", "AN-8.4"],
+      "connections": [],
+      "plot_threads": ["thread-approximation-measure"],
+      "branch_portals": ["Stochastic Calculus", "Harmonic Analysis", "PDEs"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.6",
+      "title": "L^p Spaces, Holder/Minkowski Inequalities & Riesz-Fischer Completeness",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["AN-1.1", "AN-5.1", "AN-5.4", "AN-8.5"],
+      "connections": [],
+      "plot_threads": ["thread-completeness-holes", "thread-functions-as-vectors"],
+      "branch_portals": ["Sobolev Spaces & PDEs", "Harmonic Analysis"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    },
+    {
+      "id": "AN-8.7",
+      "title": "Hilbert & Banach Spaces, Bounded Operators, Duals & Hahn-Banach",
+      "domain": "schroder-analysis",
+      "phase": "8. Measure Theory, Lebesgue & Functional Analysis",
+      "parent_id": null,
+      "prerequisites": ["PR-11", "AN-4.8", "AN-5.8", "AN-8.6"],
+      "connections": [],
+      "plot_threads": ["thread-functions-as-vectors", "thread-duality-structure", "thread-completeness-holes"],
+      "branch_portals": ["Spectral Theory", "Quantum Mechanics", "C*-Algebras", "Distribution Theory"],
+      "status": "unknown",
+      "confidence": 0,
+      "last_reviewed": null,
+      "review_interval_days": null,
+      "next_review": null,
+      "notes": "",
+      "materials": []
+    }
+  ]
+}

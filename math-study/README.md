@@ -1,0 +1,76 @@
+# Math Study Workspace
+
+A self-paced, version-controlled personal mathematics learning system designed for **deep structural understanding**, **pattern-to-abstraction translation**, and **long-term progression** from undergraduate foundations through graduate-level mathematics.
+
+Currently active track: **Schröder Analysis** — a completely self-contained curriculum covering the full arc of Bernd Schröder's *Mathematical Analysis: A Concise Introduction* (Foundations $\to$ Real Sequences & Series $\to$ Single-Variable Calculus $\to$ Function Sequences & Power/Fourier Series $\to$ Metric & Topological Spaces $\to$ Multivariable Calculus $\to$ Submanifolds & Differential Forms $\to$ Measure Theory, Lebesgue Integration & Functional Analysis).
+
+---
+
+## Repository Layout
+
+```text
+math-study/
+├── README.md                          # You are here
+├── STUDY_PLAN.md                      # Master planning doc: pedagogy, study loop, mastery rubric, roadmap
+├── PLOT_THREADS.md                    # Long-game mental models, recurring arcs & portals to other math worlds
+├── PROOF_TOOLBOX.md                   # Living catalog of proof moves ("When you see X -> try move Y")
+├── SESSION_LOG.md                     # Chronological log of sessions, diagnostics, breakthroughs, next actions
+├── knowledge-map/
+│   ├── concepts.json                  # Canonical DAG of prerequisites + Schröder track + lateral connections
+│   └── KNOWLEDGE_MAP.md               # Auto-synced dashboard (Mermaid diagram, status counts, gaps, ready next)
+├── diagnostics/
+│   ├── 00-baseline-diagnostic.md      # Low-pressure ~15-20 min baseline across 5 prerequisite clusters
+│   └── results/                       # Dated diagnostic assessments & gap reports
+├── bridges/                           # Just-in-time refresher mini-lessons for rusty/missing prerequisites
+├── tracks/
+│   └── schroder-analysis/
+│       ├── SYLLABUS.md                # Full 8-phase self-contained syllabus & planned visualizers
+│       ├── lessons/                   # Self-contained lessons (10-part Concrete-to-Abstract Ladder)
+│       ├── exercises/                 # 6-rung scaffolded practice sets & reflection logs
+│       └── visualizers/               # Zero-dependency standalone HTML/CSS/JS interactive visualizers
+└── scripts/
+    └── map_check.py                   # Dependency validator, dashboard syncer, spaced-review & split CLI
+```
+
+---
+
+## Clean-Context Working Rule
+
+To keep interactive study sessions sharp and avoid cluttering chat context:
+- All substantial documents—lessons, bridge notes, diagnostics, problem sets, worked solutions, and reference guides—are written directly to files in this repository.
+- Chat messages stay concise: pointing to the relevant file paths, discussing sticky conceptual points, coaching through proofs step-by-step, and logging updates.
+
+---
+
+## Knowledge Map CLI (`scripts/map_check.py`)
+
+Requires Python 3 (standard library only; zero external dependencies).
+
+```bash
+# 1. Validate schema, check for broken references or cycles, and print progress + active gaps + ready-next topics
+python3 scripts/map_check.py --check
+
+# 2. Regenerate knowledge-map/KNOWLEDGE_MAP.md from knowledge-map/concepts.json
+python3 scripts/map_check.py --sync-md
+
+# 3. Check which concepts are due for spaced deep review (including implicit review notes)
+python3 scripts/map_check.py --review-due
+
+# 4. Split a coarse concept into fine-grained sub-concepts (add --dry-run to preview safely)
+python3 scripts/map_check.py --split PR-02 "PR-02a:Reading Quantifiers" "PR-02b:Negating Nested Quantifiers" --rewire-downstream --dry-run
+```
+
+---
+
+## Opening Interactive Visualizers
+
+Visualizers under `tracks/schroder-analysis/visualizers/` are standalone `.html` files with zero external dependencies or build steps:
+- Open any `.html` file directly in your browser (e.g., `xdg-open tracks/schroder-analysis/visualizers/<name>.html` or drag it into a browser tab).
+
+---
+
+## How to Start a Session
+
+1. Read `SESSION_LOG.md` to see where you left off.
+2. Run `python3 scripts/map_check.py --check` and `--review-due` to see active gaps, unlocked modules, and any concepts ready for deep review.
+3. If starting fresh: work through `diagnostics/00-baseline-diagnostic.md` (15–20 minutes, zero pressure) so we can seed `knowledge-map/concepts.json` accurately and generate only the bridge refreshers you actually need.
