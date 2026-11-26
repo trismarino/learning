@@ -19,8 +19,9 @@ What is this construction *really* doing in Japanese logic? State the core menta
 - **Bad shortcut**: *"..."*
 - **Why it breaks later**: Explain where the English gloss misleads you and what replaces it.
 
-## 4. Nuance & Contrastive Pairs
-Compare closely related forms (e.g., `は` vs. `が`, `たら` vs. `ば` vs. `と` vs. `なら`) using near-identical sentences where only the target piece changes.
+## 4. Nuance, Boundaries & Context Variation
+- **Boundaries (`Inside / Edge / Outside`)**: Compare closely related forms (e.g., `は` vs. `が`, `たら` vs. `ば` vs. `と` vs. `なら`) using near-identical sentences where only the target piece changes, plus one case where it breaks.
+- **Axes of Variation & Composition**: Show how this pattern shifts across contexts/registers (casual $\leftrightarrow$ polite $\leftrightarrow$ written) and combines with other clauses or modifiers as a reusable building block.
 
 ## 5. Common Traps & Friction Split
 If this feels fuzzy, which sub-skill is causing trouble (meaning, conjugation/attachment, register, or clause boundary)?

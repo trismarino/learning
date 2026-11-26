@@ -22,7 +22,11 @@
 - Anchor sound early (pitch/prosody/rhythm, vowel/consonant contrasts) via shadowing and short focused listening loops.
 - Treat output (speaking/writing) as a diagnostic mirror: noticing what you *can't yet say cleanly* points directly to gaps to feed back into input and targeted notes.
 
-### 1.5 Splitting Language Friction Surgically
+### 1.5 Dual Navigation & Embedded Pattern Variation
+- **Bottom-Up + Outward (Anchor-Drop) Study**: Alternate between structured progression and dropping straight into a compelling native sentence, scene, or song—working outwards to unpack only the grammar/vocab neighbors needed to make it click.
+- **Pattern Variation & Early Model Foreshadowing**: Polish one real, complete conversational or reading pattern for confidence, vary it across contexts and registers (*axes of variation*), and foreshadow the deeper grammatical model early so patterns unify naturally rather than feeling like isolated rules.
+
+### 1.6 Splitting Language Friction Surgically
 When a sentence or conversation fails, don't label it "my Japanese is bad." Split which sub-skill broke:
 - **Script / Recognition**: Can't read the kanji or word quickly, even if you'd know it spoken.
 - **Vocabulary**: Unknown word or unfamiliar secondary sense.

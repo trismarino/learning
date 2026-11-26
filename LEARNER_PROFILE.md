@@ -8,6 +8,7 @@ A living manual of how I think, process information, and stay motivated—update
 
 - **Pattern Recognition & Bottom-Up Intuition**: Strongest when starting from concrete examples, sensory cues, or visible patterns and then extracting the underlying rule or abstraction.
 - **Systems & Progression Drive**: Motivated by seeing the big map, unlocking "higher levels," and discovering how current skills open doors to new worlds and advanced domains.
+- **Active Doing & Early Complete Wins**: Learns fastest through active creation/problem-solving and polishing whole, bite-sized examples early for momentum, supported by clear external structure rather than open-ended drifting.
 - **Deep Understanding Over Test-Taking**: Wants to understand *why* something works (the intellectual mystery, mechanism, or physical/structural principle), not just memorize steps to pass drills.
 
 ---
@@ -15,6 +16,7 @@ A living manual of how I think, process information, and stay motivated—update
 ## 2. Growth Targets & Scaffolding Needs
 
 - **Bridging Concrete $\to$ Abstract / Creative Problem Solving**: Abstract leaps feel murky when presented cold or in huge jumps. Works best with **multi-tier scaffolding** (small, deliberate rungs from concrete pattern $\to$ faded/guided practice $\to$ independent synthesis) and explicit *scratchwork / heuristic triggers* explaining how an expert thought to try an approach.
+- **Working-Memory Chunking & Explicit Concept Moves**: Higher-level thinking stalls if lower-level basics aren't fluent enough yet (straining working memory) or if the *moves* for dividing, varying, and combining ideas are left implicit. Make those moves explicit and build fluency on core chunks before stacking heavy abstraction.
 - **Surgical Concept Splitting**: When something feels confusing, it is often *one sub-skill* inside a broader concept (e.g., negating quantifiers vs. reading them; listening speed vs. grammar parsing; grind size vs. water temperature). Splitting concepts cleanly prevents vague frustration.
 - **No Unlearning Later**: Prefers learning the **truthful, forward-compatible mental model** early—even if slightly more nuanced—rather than a simplified rule of thumb that breaks and has to be overwritten later.
 
@@ -22,8 +24,8 @@ A living manual of how I think, process information, and stay motivated—update
 
 ## 3. Preferred Lesson & Study Formats
 
-- **Story Arcs & Connections ("Plot Threads")**: Show where an idea came from, how it connects laterally to other ideas (giving multiple avenues to solve problems), and what future topics it foreshadows.
-- **Contrastive Examples & Counterexamples**: Learning what something is *not* (boundary cases, minimal pairs, over/under-extraction, failed dough) sharpens intuition faster than positive examples alone.
+- **Narrative Motivation & Early Foreshadowing**: Open lessons with a concrete **conflict or task** that makes the new concept necessary right now, plant multi-clue **foreshadowing** of the bigger underlying model upfront, supply just-in-time context, and nest short-term arcs inside long-term arcs.
+- **Variation, Boundaries & Composition**: Prefer seeing how a concept shifts across contexts (**axes of variation** / periodic-table-style charts), where its boundaries sit (**inside / edge cases / outside** via contrastive pairs and counterexamples), and how it **composes** into higher-level building blocks.
 - **Interactive & Concrete Anchors**: Standalone HTML visualizers (for math/parameter spaces), real sentence pairs (for languages), and sensory tasting/cue-based logs (for cooking) over walls of abstract text.
 - **Clean-Context Discipline**: Keep long lessons, diagnostics, templates, and reference notes in repository files; keep chat concise, interactive, and focused on active coaching.
 - **Spaced Deep Review**: Prefer periodic reconstruction (recalling *why*, regenerating a model, spotting traps, connecting ideas) rather than mindless rote repetition.
@@ -37,6 +39,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Framing curriculum as interconnected "plot threads" and portals into advanced worlds | Always open modules with the intellectual mystery + where the idea leads long-term |
 | 2026-11-26 | `math-study` | Separating proof *scratchwork/heuristics* from *polished proofs* and using 6-rung scaffolding | Never jump straight from definition to unassisted creative problems; include faded/guided rungs |
 | 2026-11-26 | `general` | Keeping long docs in files and chat concise | Write full guides/lessons to repo files first, then summarize briefly with file links |
+| 2026-11-26 | `general` | Synthesizing prior notes (`learning.md`): story/conflict framing, early model foreshadowing, axis/composition maps, flexible variation & outward study | Embed conflict $\to$ foreshadowing $\to$ resolution in lessons; pair axis charts & composition levels with flexible boundary/context-variation moves; support both bottom-up and outward entry |
 
 ---
 
@@ -64,3 +67,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 ## 7. Preference Evolution Log
 
 - **2026-11-26**: Initial profile seeded from math-study planning reflections and multi-domain expansion (`math-study`, `language-study`, `cooking-study`).
+- **2026-11-26**: Refined with core principles from `/home/fuzzypumpking/Notes/Education/learning.md`—narrative conflict/foreshadowing, working-memory chunking & explicit manipulation moves, axis/composition views, active early wins, and dual navigation modes.

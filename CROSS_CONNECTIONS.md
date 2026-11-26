@@ -33,6 +33,11 @@ A living notebook of genuine structural parallels, problem-solving habits, and c
 - **Languages**: Japanese word-order intuition, particle logic, and Sino-xenic vocabulary roots create a huge head start when unlocking Korean later.
 - **Culinary**: Maillard chemistry, emulsions, water chemistry, and sensory balance carry directly across savory dishes, pastry custards/lamination, and coffee/tea brewing.
 
+### Thread F: Axes of Variation, Composition Levels & Context Transfer
+- **Periodic-Table / Axis Thinking**: Placing concepts along explicit axes makes new ideas legible as systematic shifts of prior ones (convergence strength $\times$ domain in math; hydration $\times$ fat in baking; oxidation $\times$ roast in tea; register $\times$ nuance in Japanese).
+- **Composition Levels**: Reifying a working structure as a single building block lets you combine it at the next tier (lemmas $\to$ theorems; clauses $\to$ narrative paragraphs; roux/emulsion $\to$ composed dishes).
+- **Context Separation & Reuse**: Extracting what is invariant in a pattern from one setting and re-testing how it varies when moved to a new context is the shared engine behind both mathematical abstraction and creative cooking/language fluency.
+
 ---
 
 ## 2. Observed Cross-Domain Sparks
@@ -42,3 +47,4 @@ Log concrete moments where an insight in one field illuminated another:
 | Date | Domains Connected | Insight / Mechanism | Practical Payoff |
 | :--- | :--- | :--- | :--- |
 | 2026-11-26 | `math` $\leftrightarrow$ `language` $\leftrightarrow$ `cooking` | Seeded baseline cross-domain threads (models vs. recipes, contrastive diagnosis, surgical splitting, parameter trade-offs) | Shared vocabulary for debugging confusion across any subject |
+| 2026-11-26 | `general` (`learning.md` synthesis) | Paired narrative setup/foreshadowing with axis/composition maps and outward arbitrary-entry navigation | Lessons motivate *why* upfront, show how ideas vary/compose, and support jumping into real artifacts anytime |

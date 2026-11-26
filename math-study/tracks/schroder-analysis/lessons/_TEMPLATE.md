@@ -16,8 +16,8 @@
 
 ---
 
-## 2. The Intellectual Mystery (Why This Idea Exists)
-*What paradox, failure of earlier tools, or fascinating question forced mathematicians to invent this concept?*
+## 2. The Intellectual Mystery (Conflict & Early Foreshadowing)
+*What paradox, concrete task/conflict, or failure of earlier tools forces this concept into existence right now—and what clues foreshadow the broader mental model upfront?*
 
 ---
 
@@ -58,8 +58,8 @@
 
 ---
 
-## 7. Counterexample Gallery ("Why Every Hypothesis Matters")
-*Contrast builds intuition: see exactly what breaks when each hypothesis is dropped.*
+## 7. Concept Boundaries, Axes of Variation & Counterexamples
+*Map what lies inside, at the edge, and outside this definition—see what breaks when each hypothesis weakens or shifts along an axis of strength.*
 
 | Dropped Hypothesis | Concrete Counterexample | What Breaks? |
 | :--- | :--- | :--- |
@@ -67,9 +67,10 @@
 
 ---
 
-## 8. Plot Threads, Lateral Connections & Portals Beyond Analysis
+## 8. Plot Threads, Composition & Portals Beyond Analysis
 - **Where this came from**: ...
 - **Lateral connections (alternative problem-solving angles)**: ...
+- **Composition & context reuse** (how this concept acts as a building block for higher-level structures or transfers across contexts): ...
 - **Foreshadowing inside Analysis**: ...
 - **Portals to other mathematical worlds**: ...
 
