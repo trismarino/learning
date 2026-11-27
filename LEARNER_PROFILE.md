@@ -41,6 +41,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Keeping long docs in files and chat concise | Write full guides/lessons to repo files first, then summarize briefly with file links |
 | 2026-11-26 | `general` | Synthesizing prior notes (`learning.md`): story/conflict framing, early model foreshadowing, axis/composition maps, flexible variation & outward study | Embed conflict $\to$ foreshadowing $\to$ resolution in lessons; pair axis charts & composition levels with flexible boundary/context-variation moves; support both bottom-up and outward entry |
 | 2026-11-26 | `math-study` | Question-driven interactive diagnostics instead of self-rating tables | Probe directly with short concrete questions in chat and infer mastery/splits from actual answers |
+| 2026-11-26 | `math-study` | Offline Math Practice Studio (`MathLive`, Parsons blocks, cloze, sorting, spot-the-bug) + pen-and-paper photo uploads | Use interactive formats to bypass raw LaTeX/typing friction while keeping handwritten photos for longer Tier 4–5 proofs |
 
 ---
 
@@ -71,3 +72,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Initial profile seeded from math-study planning reflections and multi-domain expansion (`math-study`, `language-study`, `cooking-study`).
 - **2026-11-26**: Refined with core principles from `/home/fuzzypumpking/Notes/Education/learning.md`—narrative conflict/foreshadowing, working-memory chunking & explicit manipulation moves, axis/composition views, active early wins, and dual navigation modes.
 - **2026-11-26**: Switched diagnostics from self-rating tables to interactive question-driven calibration ("I don't really know what I know" before trying concrete prompts).
+- **2026-11-26**: Adopted local Math Practice Studio (Parsons, cloze, sorting, spot-the-bug, MathLive symbol bar) + handwritten photo uploads to eliminate math input friction.

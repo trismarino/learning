@@ -71,6 +71,25 @@ Visualizers under `tracks/schroder-analysis/visualizers/` are standalone `.html`
 
 ---
 
+## Math Practice Studio (`studio/` & `scripts/studio.py`)
+
+An offline-first local web app for interactive diagnostics and problem sets (KaTeX, MathLive WYSIWYG input + symbol bar, Parsons proof blocks, cloze, sorting, spot-the-bug, MCQ+Why, and paper/whiteboard photo uploads).
+
+```bash
+# One-time setup (already run if node_modules/ exists)
+npm --prefix math-study/studio install
+
+# Lightweight health ping (exits 0 if running, 1 if stopped)
+python3 math-study/scripts/studio.py --check
+
+# Start the local server (idempotent; binds 127.0.0.1:8765)
+python3 math-study/scripts/studio.py
+```
+
+Saved attempts and attached photos are written to [submissions/](submissions/README.md) as clean `.md` + `.json` files for chat review.
+
+---
+
 ## How to Start a Session
 
 1. Read `SESSION_LOG.md` to see where you left off.

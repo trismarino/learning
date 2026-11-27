@@ -16,3 +16,6 @@ Thumbs.db
 # Temporary scratch files
 *.tmp
 scratch/
+
+# Node dependencies (local offline studio assets)
+node_modules/

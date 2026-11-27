@@ -1,0 +1,224 @@
+{
+  "id": "00-diagnostic-clusters-2-5",
+  "title": "Baseline Diagnostic 0 (Clusters 2–5)",
+  "mode": "diagnostic",
+  "description": "Closed-book calibration across Sets/Preimages, Inequalities/Bounds, Calc 2, and Linear Algebra (Cluster 1 is already complete). Use 'Not sure / Blank' freely—no guessing penalty.",
+  "clusters": [
+    {
+      "id": "cluster-2",
+      "title": "Cluster 2: Sets, Functions & Preimages",
+      "subtitle": "Concepts: PR-05, PR-06",
+      "items": [
+        {
+          "id": "q4_set_equality",
+          "title": "Q4. Proving Set Equality ($A = B$)",
+          "concept_ids": ["PR-05"],
+          "type": "parsons",
+          "prompt": "Arrange the **4 valid steps** of a standard double-inclusion proof that $A = B$ in logical order. Leave out the distractor!",
+          "blocks": [
+            {"id": "b1", "text": "First, prove $A \\subseteq B$: let $x \\in A$ be arbitrary.", "indent": 0},
+            {"id": "b2", "text": "Use the defining property of $A$ to deduce $x \\in B$.", "indent": 1},
+            {"id": "b3", "text": "Second, prove $B \\subseteq A$: let $y \\in B$ be arbitrary and deduce $y \\in A$.", "indent": 0},
+            {"id": "b4", "text": "Conclude $A = B$ by mutual subset inclusion ($A \\subseteq B$ and $B \\subseteq A$).", "indent": 0},
+            {"id": "d1", "text": "Distractor: Show that $A$ and $B$ have the same number of elements.", "indent": 0, "distractor": true}
+          ],
+          "solution_order": ["b1", "b2", "b3", "b4"]
+        },
+        {
+          "id": "q5a_inj_surj",
+          "title": "Q5(a). Injective & Surjective Check",
+          "concept_ids": ["PR-06"],
+          "type": "mcq_why",
+          "prompt": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by $f(x) = x^2$. Which statement is true?",
+          "options": [
+            {"id": "both", "label": "Both injective and surjective"},
+            {"id": "inj_only", "label": "Injective only (one-to-one, not onto)"},
+            {"id": "surj_only", "label": "Surjective only (onto, not one-to-one)"},
+            {"id": "neither", "label": "Neither injective nor surjective"}
+          ],
+          "correct_option": "neither",
+          "why_prompt": "Briefly explain why (e.g., give a quick counterexample input/output)."
+        },
+        {
+          "id": "q5b_preimage",
+          "title": "Q5(b). Preimage of an Interval",
+          "concept_ids": ["PR-06"],
+          "type": "math_free",
+          "prompt": "Still using $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$ (note: $f$ is not invertible—that's intentional!), what is the **preimage** $f^{-1}([1, 4])$ as a subset of $\\mathbb{R}$?",
+          "fields": [
+            {"id": "preimage", "label": "$f^{-1}([1, 4]) =$", "placeholder": "\\text{e.g. } [-2,-1] \\cup [1,2]"}
+          ],
+          "text_prompt": "Optional rough notes (or explain in words if notation feels awkward).",
+          "allow_photo": false
+        },
+        {
+          "id": "q6_image_preimage",
+          "title": "Q6. Forward Images vs. Preimages",
+          "concept_ids": ["PR-06"],
+          "type": "bucket_sort",
+          "prompt": "For a general map $g : X \\to Y$ (not necessarily injective or surjective), sort each identity into **Always True** vs. **Can Fail**.",
+          "buckets": ["Always True", "Can Fail"],
+          "items": [
+            {"id": "i1", "label": "$g^{-1}(U \\cap V) = g^{-1}(U) \\cap g^{-1}(V)$", "answer": "Always True"},
+            {"id": "i2", "label": "$g(A \\cap B) = g(A) \\cap g(B)$", "answer": "Can Fail"},
+            {"id": "i3", "label": "$g(A \\cup B) = g(A) \\cup g(B)$", "answer": "Always True"},
+            {"id": "i4", "label": "$g^{-1}(U \\cup V) = g^{-1}(U) \\cup g^{-1}(V)$", "answer": "Always True"}
+          ],
+          "why_prompt": "Optional: why does the failing one break?"
+        }
+      ]
+    },
+    {
+      "id": "cluster-3",
+      "title": "Cluster 3: Inequalities, Absolute Value & Bounds",
+      "subtitle": "Concepts: PR-07 + Preview of AN-1.4",
+      "items": [
+        {
+          "id": "q7_abs_triangle",
+          "title": "Q7. Absolute-Value Neighborhoods & Triangle Inequality",
+          "concept_ids": ["PR-07"],
+          "type": "cloze",
+          "prompt": "Fill in the interval bounds and inequality step:",
+          "segments": [
+            {"kind": "text", "text": "1) Rewriting $|x - 3| < 0.5$ as an open interval gives $x \\in ($"},
+            {"kind": "math", "id": "left_bound", "placeholder": "a"},
+            {"kind": "text", "text": "$,$"},
+            {"kind": "math", "id": "right_bound", "placeholder": "b"},
+            {"kind": "text", "text": "$)$.<br><br>2) If $|x - y| < \\frac{\\epsilon}{2}$ and $|y - z| < \\frac{\\epsilon}{2}$, then $|x - z| <$"},
+            {"kind": "math", "id": "eps_bound", "placeholder": "?"},
+            {"kind": "text", "text": " by the "},
+            {"kind": "select", "id": "ineq_name", "options": ["Triangle Inequality", "Reverse Triangle Inequality", "Cauchy-Schwarz", "Mean Value Theorem", "Not sure"], "answer": "Triangle Inequality"},
+            {"kind": "text", "text": "."}
+          ],
+          "why_prompt": "Optional: briefly show or describe the $+y - y$ step."
+        },
+        {
+          "id": "q8_sup_inf",
+          "title": "Q8. Maximum vs. Supremum & Infimum (Preview of AN-1.4)",
+          "concept_ids": ["AN-1.4"],
+          "type": "cloze",
+          "prompt": "Consider the set $S = \\left\\{ 1 - \\frac{1}{n} : n \\in \\mathbb{N},\\ n \\ge 1 \\right\\} = \\{0,\\ \\tfrac{1}{2},\\ \\tfrac{2}{3},\\ \\tfrac{3}{4},\\ \\dots\\}$.",
+          "segments": [
+            {"kind": "text", "text": "Does $S$ have a maximum element? "},
+            {"kind": "select", "id": "has_max", "options": ["Yes", "No", "Not sure"], "answer": "No"},
+            {"kind": "text", "text": "<br><br>$\\sup S =$ "},
+            {"kind": "math", "id": "sup_val", "placeholder": "?"},
+            {"kind": "text", "text": " &nbsp;&nbsp; $\\inf S =$ "},
+            {"kind": "math", "id": "inf_val", "placeholder": "?"},
+            {"kind": "text", "text": ""}
+          ],
+          "why_prompt": "In a sentence: why is the answer to 'maximum element' Yes or No?"
+        }
+      ]
+    },
+    {
+      "id": "cluster-4",
+      "title": "Cluster 4: Calculus 2 Recall",
+      "subtitle": "Concepts: PR-08, PR-09, PR-10",
+      "items": [
+        {
+          "id": "q9a_chain_rule",
+          "title": "Q9(a). Chain Rule Recall",
+          "concept_ids": ["PR-08"],
+          "type": "math_free",
+          "prompt": "Compute the derivative $\\dfrac{d}{dx} \\sin(x^3)$:",
+          "fields": [
+            {"id": "deriv", "label": "$\\dfrac{d}{dx}\\sin(x^3) =$", "placeholder": "\\text{enter expression}"}
+          ],
+          "allow_photo": false
+        },
+        {
+          "id": "q9b_limit_meaning",
+          "title": "Q9(b). What a Limit Requires at the Point",
+          "concept_ids": ["PR-08"],
+          "type": "mcq_why",
+          "prompt": "If $\\lim_{x \\to 2} f(x) = 5$, what does that guarantee about $f(2)$?",
+          "options": [
+            {"id": "eq5", "label": "$f(2)$ must exist and equal $5$"},
+            {"id": "exists_any", "label": "$f(2)$ must exist, though it might not equal $5$"},
+            {"id": "nothing", "label": "Nothing—$f(2)$ might equal something else or even be undefined"},
+            {"id": "cont", "label": "$f$ must be differentiable at $2$"}
+          ],
+          "correct_option": "nothing",
+          "why_prompt": "Briefly explain why in your own words."
+        },
+        {
+          "id": "q10_ftc",
+          "title": "Q10. Fundamental Theorem of Calculus Intuition",
+          "concept_ids": ["PR-09"],
+          "type": "math_free",
+          "prompt": "What is $\\dfrac{d}{dx} \\int_0^x \\cos(t^2)\\,dt$?",
+          "fields": [
+            {"id": "ftc_val", "label": "$\\dfrac{d}{dx} \\int_0^x \\cos(t^2)\\,dt =$", "placeholder": "\\text{enter expression}"}
+          ],
+          "text_prompt": "In your own words: why doesn't it matter that $\\cos(t^2)$ has no elementary antiderivative?",
+          "allow_photo": false
+        },
+        {
+          "id": "q11_series_taylor",
+          "title": "Q11. Infinite Series & Taylor Polynomials",
+          "concept_ids": ["PR-10"],
+          "type": "bucket_sort",
+          "prompt": "Sort these four infinite series into **Converges** vs. **Diverges**:",
+          "buckets": ["Converges", "Diverges"],
+          "items": [
+            {"id": "s1", "label": "$\\sum_{n=1}^{\\infty} \\frac{1}{n}$ (harmonic series)", "answer": "Diverges"},
+            {"id": "s2", "label": "$\\sum_{n=1}^{\\infty} \\frac{1}{2^n}$ (geometric series)", "answer": "Converges"},
+            {"id": "s3", "label": "$\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ ($p$-series, $p=2$)", "answer": "Converges"},
+            {"id": "s4", "label": "$\\sum_{n=1}^{\\infty} (-1)^n$", "answer": "Diverges"}
+          ],
+          "why_prompt": "1) Why does the harmonic vs. geometric pair behave differently? 2) Roughly, what is a Taylor polynomial trying to do near a point?"
+        }
+      ]
+    },
+    {
+      "id": "cluster-5",
+      "title": "Cluster 5: Linear Algebra Recall",
+      "subtitle": "Concepts: PR-11, PR-12",
+      "items": [
+        {
+          "id": "q12_linear_map_bug",
+          "title": "Q12. Linear Maps, Independence & Basis (Spot the Bug)",
+          "concept_ids": ["PR-11"],
+          "type": "spot_bug",
+          "prompt": "A student claims $T : \\mathbb{R} \\to \\mathbb{R}$ given by $T(x) = x + 1$ is a **linear map** because its graph is a straight line, and writes this proof. **Click the flawed line(s):**",
+          "lines": [
+            {"num": 1, "text": "Let $x, y \\in \\mathbb{R}$ and $c \\in \\mathbb{R}$."},
+            {"num": 2, "text": "Notice $T(x) = 1 \\cdot x + 1$ has constant slope $1$, so it is a straight line in $\\mathbb{R}^2$."},
+            {"num": 3, "text": "Therefore $T(x + y) = T(x) + T(y)$ and $T(cx) = cT(x)$ automatically hold."},
+            {"num": 4, "text": "Hence $T$ is a linear map."}
+          ],
+          "bug_lines": [2, 3],
+          "why_prompt": "1) Why does $T(x) = x + 1$ fail linearity? 2) In your own words, what makes a set of vectors linearly independent / a basis?"
+        },
+        {
+          "id": "q13_dot_norm_det",
+          "title": "Q13. Dot Product, Norm & $2\\times 2$ Determinant",
+          "concept_ids": ["PR-12"],
+          "type": "cloze",
+          "prompt": "For $u = (1, 2)$ and $v = (3, -1)$ in $\\mathbb{R}^2$:",
+          "segments": [
+            {"kind": "text", "text": "$u \\cdot v =$ "},
+            {"kind": "math", "id": "dot_prod", "placeholder": "?"},
+            {"kind": "text", "text": " &nbsp;&nbsp; $\\|u\\| =$ "},
+            {"kind": "math", "id": "norm_u", "placeholder": "?"},
+            {"kind": "text", "text": "<br><br>Geometrically, $\\det(A)$ for a $2 \\times 2$ matrix $A$ tells you how $A$ scales a unit square's "},
+            {"kind": "select", "id": "det_geom", "options": ["area (with orientation sign)", "perimeter", "diagonal length", "angle only", "Not sure"], "answer": "area (with orientation sign)"},
+            {"kind": "text", "text": "."}
+          ],
+          "why_prompt": "Optional notes on dot products, norms, or determinants."
+        },
+        {
+          "id": "q14_optional_photo",
+          "title": "Optional: Scratch Paper / Handwritten Work Upload",
+          "concept_ids": [],
+          "type": "math_free",
+          "prompt": "Totally optional: if you worked any questions out on paper/tablet and want to upload a photo (or test the photo-upload flow), drop an image below.",
+          "fields": [],
+          "text_prompt": "Optional note about how this interactive format felt (what clicked vs. what felt clunky).",
+          "allow_photo": true
+        }
+      ]
+    }
+  ]
+}

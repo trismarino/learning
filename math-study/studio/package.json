@@ -1,0 +1,10 @@
+{
+  "name": "math-practice-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local offline vendor assets (KaTeX + MathLive) for the Math Practice Studio",
+  "dependencies": {
+    "katex": "^0.16.21",
+    "mathlive": "^0.105.0"
+  }
+}
