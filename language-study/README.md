@@ -11,14 +11,32 @@ A structured workspace for acquiring languages with **forward-compatible grammar
 ```text
 language-study/
 ├── README.md                          # You are here
+├── AUTHORING_GUIDE.md                 # Passage JSON schema, song timing & variation rules
+├── TTS_SETUP.md                       # Gemini API TTS setup & edge-tts fallback guide
+├── studio/                            # Interactive Language Studio web UI (http://127.0.0.1:8766)
+│   ├── index.html
+│   ├── styles.css
+│   ├── diagrams.js                    # Inline SVG particle & grammar-pattern diagrams
+│   └── app.js
+├── scripts/                           # Shared tooling across all language tracks
+│   ├── studio.py                      # Local HTTP server + JSON progress API
+│   ├── sync_grammar_outline.py        # Syncs grammar-map.json -> GRAMMAR_OUTLINE.md
+│   ├── tts_gen.py                     # Pre-renders passage audio (gemini / edge-tts)
+│   ├── slice_vocab_grid.py            # Slices 3x3 / 4x3 icon grids & builds manifest.json
+│   └── vocab_import.py                # Imports CSV/TSV/Anki decks into vocab-bank.json
+├── media/concepts/                    # Cross-language concept illustrations + manifest.json
 ├── strategies/                        # Shared language acquisition playbooks & cross-language bridges
 │   ├── README.md
 │   ├── CORE_STRATEGIES.md             # What works best for me (input, SRS, grammar models, output)
 │   └── CROSS_LANGUAGE_BRIDGES.md      # Structural bridges (especially Japanese <-> Korean)
 ├── japanese/                          # Active target language
-│   ├── README.md                      # Overview + Kickoff Checklist
+│   ├── README.md                      # Overview + Quick Launch + Baseline
 │   ├── STUDY_PLAN.md                  # Goals, pillars & milestones
 │   ├── SESSION_LOG.md                 # Chronological Japanese study & reflection log
+│   ├── GRAMMAR_OUTLINE.md             # Auto-synced Tae Kim Ch. 2–6 checklist
+│   ├── data/                          # grammar-map.json, vocab-bank.json, daily-log.json
+│   ├── passages/                      # Crafted stories & song lyrics (+ <id>/audio/ per sentence)
+│   ├── audio/                         # Optional full song tracks (`audio_track`)
 │   ├── notes/                         # Pattern-first grammar, nuance & kanji notes
 │   └── immersion/                     # Reading/listening logs & mined sentence notes
 └── korean/                            # Planned future language
@@ -26,6 +44,16 @@ language-study/
     ├── STUDY_PLAN.md
     └── notes/
 ```
+
+---
+
+## Quick Launch
+
+```bash
+python3 language-study/scripts/studio.py --open
+```
+
+Then open [http://127.0.0.1:8766](http://127.0.0.1:8766). For natural Gemini speech generation setup, see [TTS_SETUP.md](TTS_SETUP.md). For writing new stories or timestamped songs, see [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md).
 
 ---
 

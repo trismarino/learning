@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/diagrams.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">語</span>
+        <div>
+          <h1>Language Studio</h1>
+          <div class="brand-sub">High-volume reading &amp; listening</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Studio views">
+        <button type="button" class="nav-tab active" data-view="reader">Reader</button>
+        <button type="button" class="nav-tab" data-view="grammar">Grammar Map</button>
+        <button type="button" class="nav-tab" data-view="vocab">Vocab Bank</button>
+      </nav>
+
+      <div class="topbar-right">
+        <label for="langSelect" class="sr-only">Language</label>
+        <select id="langSelect" title="Target language"></select>
+        <span id="todayPill" class="stat-pill" title="Sentences practiced today">Today: 0</span>
+        <span id="knownPill" class="stat-pill" title="Known words tracked">Known: 0</span>
+        <button id="themeBtn" type="button" class="ghost icon-btn" title="Toggle theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: READER / LISTENER -->
+    <section id="viewReader" class="view-panel">
+      <div class="passage-bar card">
+        <div class="passage-select-wrap">
+          <label for="passageSelect" class="field-label">Passage</label>
+          <select id="passageSelect"></select>
+        </div>
+        <div id="passageMeta" class="passage-meta"></div>
+      </div>
+
+      <div class="toolbar card">
+        <div class="tool-group">
+          <span class="tool-label">Mode</span>
+          <div class="segmented" role="group" aria-label="Practice mode">
+            <button type="button" class="seg-btn active" data-mode="reading">Reading</button>
+            <button type="button" class="seg-btn" data-mode="listening">Listening-First</button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label">Furigana</span>
+          <div class="segmented" role="group" aria-label="Furigana display">
+            <button type="button" class="seg-btn active" data-furi="all">All</button>
+            <button type="button" class="seg-btn" data-furi="learning">Learning</button>
+            <button type="button" class="seg-btn" data-furi="off">Off</button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <button id="spotlightBtn" type="button" class="toggle-chip active">Grammar Spotlight</button>
+          <button id="translationsBtn" type="button" class="toggle-chip">Translations</button>
+          <button id="revealAllBtn" type="button" class="toggle-chip hidden">Reveal All</button>
+        </div>
+      </div>
+
+      <article id="passageCanvas" class="passage-canvas card">
+        <div class="empty-state">Loading passages...</div>
+      </article>
+
+      <section id="passageFooter" class="passage-footer card hidden">
+        <div class="variation-recap">
+          <h3>Grammar Variations in This Passage</h3>
+          <div id="variationList" class="variation-chips"></div>
+        </div>
+        <div class="finish-row">
+          <div class="finish-note">
+            Logs today's sentences, updates word exposure counts, and records grammar variations seen.
+          </div>
+          <button id="finishBtn" type="button" class="primary big-btn">Finish Passage</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: GRAMMAR MAP -->
+    <section id="viewGrammar" class="view-panel hidden">
+      <div class="card filter-bar">
+        <select id="grammarChapterFilter">
+          <option value="all">All Chapters</option>
+        </select>
+        <select id="grammarBandFilter">
+          <option value="all">All Levels</option>
+          <option value="N5">N5</option>
+          <option value="N4">N4</option>
+          <option value="N3">N3</option>
+          <option value="N2">N2</option>
+          <option value="N1">N1</option>
+        </select>
+        <select id="grammarStatusFilter">
+          <option value="all">All Statuses</option>
+          <option value="learning">Learning</option>
+          <option value="practicing">Practicing</option>
+          <option value="unseen">Unseen</option>
+        </select>
+        <input id="grammarSearch" type="search" placeholder="Filter by pattern, title, or mental model..." />
+      </div>
+      <div id="grammarSummary" class="summary-strip"></div>
+      <div id="grammarList" class="grammar-grid"></div>
+    </section>
+
+    <!-- VIEW 3: VOCAB BANK -->
+    <section id="viewVocab" class="view-panel hidden">
+      <div class="card filter-bar">
+        <select id="vocabStatusFilter">
+          <option value="all">All Statuses</option>
+          <option value="new">New</option>
+          <option value="learning">Learning</option>
+          <option value="familiar">Familiar</option>
+          <option value="known">Known</option>
+        </select>
+        <input id="vocabSearch" type="search" placeholder="Search word, reading, or meaning..." />
+        <div id="vocabSummary" class="vocab-summary-text"></div>
+      </div>
+      <div id="vocabGrid" class="vocab-grid"></div>
+    </section>
+  </main>
+
+  <!-- FLOATING WORD POPOVER -->
+  <div id="wordPopover" class="word-popover hidden" role="dialog" aria-live="polite">
+    <div class="popover-media" id="popMedia"></div>
+    <div class="popover-body">
+      <div class="pop-header">
+        <div>
+          <div class="pop-surface-row">
+            <span id="popSurface" class="pop-surface"></span>
+            <span id="popReading" class="pop-reading"></span>
+          </div>
+          <div class="pop-lemma-row">
+            <span id="popLemma" class="pop-lemma"></span>
+            <span id="popPos" class="pop-pos"></span>
+          </div>
+        </div>
+        <button id="popCloseBtn" type="button" class="pop-close" title="Close (Esc)">✕</button>
+      </div>
+      <div id="popGloss" class="pop-gloss"></div>
+      <div id="popCore" class="pop-core"></div>
+      <div id="popGrammarBox" class="pop-grammar hidden">
+        <div id="popGrammarTitle" class="pop-grammar-title"></div>
+        <div id="popGrammarNote" class="pop-grammar-note"></div>
+      </div>
+      <div class="pop-footer">
+        <span id="popExposure" class="pop-exposure">Seen 0×</span>
+        <div class="status-pills" id="popStatusPills">
+          <button type="button" data-status="new">New</button>
+          <button type="button" data-status="learning">Learning</button>
+          <button type="button" data-status="familiar">Familiar</button>
+          <button type="button" data-status="known">Known</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY AUDIO BAR -->
+  <footer id="audioBar" class="audio-bar">
+    <div class="audio-inner">
+      <div class="audio-controls">
+        <button id="prevBtn" type="button" class="ghost icon-btn" title="Previous sentence (←)">⏮</button>
+        <button id="playBtn" type="button" class="primary play-btn" title="Play / Pause (Space)">▶ Play</button>
+        <button id="replayBtn" type="button" class="ghost icon-btn" title="Replay sentence (R)">↺</button>
+        <button id="loopBtn" type="button" class="ghost icon-btn" title="Loop current sentence">🔁</button>
+        <button id="nextBtn" type="button" class="ghost icon-btn" title="Next sentence (→)">⏭</button>
+      </div>
+      <div class="audio-status">
+        <span id="activeSentLabel">Sentence 1 / 1</span>
+        <span class="shortcut-hint">Space: Play/Reveal · R: Replay · ←/→: Move · F: Furigana · T: Gloss</span>
+      </div>
+      <div class="speed-wrap">
+        <label for="speedSelect" class="sr-only">Playback speed</label>
+        <select id="speedSelect" title="Playback speed">
+          <option value="0.75">0.75×</option>
+          <option value="0.85">0.85×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.15">1.15×</option>
+        </select>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>
