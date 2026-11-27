@@ -130,7 +130,8 @@
       "next_review": "2026-11-27",
       "notes": "Baseline Diagnostic 0 (Q1): solid direct-proof direction; light warm-up on choosing contrapositive vs. contradiction.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "bridges/01-pre-phase-1-bridge.md"
       ]
     },
     {
@@ -262,7 +263,8 @@
       "next_review": "2026-11-27",
       "notes": "Baseline Diagnostic 0 (Q5a): gave valid counterexamples for x^2, flagged Concept fuzzy & Q5a had one-to-one/onto hint; do quick un-hinted recall check.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "bridges/01-pre-phase-1-bridge.md"
       ]
     },
     {
@@ -291,7 +293,8 @@
       "next_review": null,
       "notes": "Baseline Diagnostic 0 (Q5b/Q6): Q5b placeholder leaked answer; Q6 placed g^{-1}(U intersect V) in Can Fail. Priority Phase 1 bridge.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "bridges/01-pre-phase-1-bridge.md"
       ]
     },
     {
@@ -381,7 +384,8 @@
       "next_review": null,
       "notes": "Baseline Diagnostic 0 (Q7): flagged Not sure / Recall on Triangle Inequality and epsilon/2 splitting. Priority Phase 1 bridge.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "bridges/01-pre-phase-1-bridge.md"
       ]
     },
     {

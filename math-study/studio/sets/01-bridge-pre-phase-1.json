@@ -1,0 +1,178 @@
+{
+  "id": "01-bridge-pre-phase-1",
+  "title": "Bridge 01: Pre-Phase 1 Essentials (PR-03, PR-06, PR-07b)",
+  "mode": "practice",
+  "description": "Short, targeted practice after reading bridges/01-pre-phase-1-bridge.md to clear Pre-Phase 1 gates. Use Check and Hint freely!",
+  "clusters": [
+    {
+      "id": "bridge-c1",
+      "title": "Part 1: Maps & Preimages",
+      "subtitle": "Concepts: PR-06a, PR-06b, PR-05",
+      "items": [
+        {
+          "id": "b1_inj_surj_axis",
+          "title": "1. The 2×2 Map Axis",
+          "concept_ids": ["PR-06a"],
+          "type": "bucket_sort",
+          "prompt": "Sort each function $f : \\mathbb{R} \\to \\mathbb{R}$ into its exact category:",
+          "buckets": ["Bijective", "Injective Only", "Surjective Only", "Neither"],
+          "items": [
+            {"id": "m1", "label": "$f(x) = 2x + 3$", "answer": "Bijective"},
+            {"id": "m2", "label": "$f(x) = e^x$", "answer": "Injective Only"},
+            {"id": "m3", "label": "$f(x) = x^3 - x$", "answer": "Surjective Only"},
+            {"id": "m4", "label": "$f(x) = |x|$", "answer": "Neither"}
+          ],
+          "hints": [
+            "Check horizontal lines: does any $y$ get hit more than once (fails injective) or missed completely (fails surjective)?",
+            "Remember $x^3 - x = x(x-1)(x+1)$ hits $0$ three times yet tends to $\\pm\\infty$."
+          ]
+        },
+        {
+          "id": "b2_preimage_compute",
+          "title": "2. Computing Preimages (Including Boundary Cases)",
+          "concept_ids": ["PR-06b"],
+          "type": "math_free",
+          "prompt": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be $f(x) = x^2 - 1$. Find both preimages as subsets of $\\mathbb{R}$:",
+          "fields": [
+            {"id": "pre_pos", "label": "$f^{-1}([0, 3]) =$", "placeholder": "\\text{enter set or interval}"},
+            {"id": "pre_empty", "label": "$f^{-1}((-5, -2)) =$", "placeholder": "\\text{enter set or interval}"}
+          ],
+          "text_prompt": "Optional scratch notes:",
+          "allow_photo": false,
+          "hints": [
+            "Translate $x \\in f^{-1}([0, 3])$ into the inequality $0 \\le x^2 - 1 \\le 3$, then add $1$ across all parts.",
+            "For the second one, ask whether $x^2 - 1$ can ever drop below $-1$ for real $x$."
+          ]
+        },
+        {
+          "id": "b3_preimage_proof",
+          "title": "3. Proving Preimage Preserves Intersection",
+          "concept_ids": ["PR-06b", "PR-05"],
+          "type": "parsons",
+          "prompt": "Arrange the 4 valid steps proving $g^{-1}(U \\cap V) \\subseteq g^{-1}(U) \\cap g^{-1}(V)$ for an arbitrary function $g : X \\to Y$ (leave out any invalid step):",
+          "blocks": [
+            {"id": "p1", "text": "Let $x \\in g^{-1}(U \\cap V)$ be arbitrary.", "indent": 0},
+            {"id": "p2", "text": "By definition of preimage, $g(x) \\in U \\cap V$, so $g(x) \\in U$ and $g(x) \\in V$.", "indent": 1},
+            {"id": "p3", "text": "Therefore $x \\in g^{-1}(U)$ and $x \\in g^{-1}(V)$, meaning $x \\in g^{-1}(U) \\cap g^{-1}(V)$.", "indent": 1},
+            {"id": "p4", "text": "Hence $g^{-1}(U \\cap V) \\subseteq g^{-1}(U) \\cap g^{-1}(V)$.", "indent": 0},
+            {"id": "px", "text": "Since $g$ is invertible, apply $g^{-1}$ to both sides of $U \\cap V$.", "indent": 0}
+          ],
+          "solution_order": ["p1", "p2", "p3", "p4"],
+          "hints": [
+            "An arbitrary map $g : X \\to Y$ does not need to be invertible for preimages to exist.",
+            "Use `MOVE-08`: start with an arbitrary element $x$ of the left-hand side and unpack $x \\in g^{-1}(S) \\iff g(x) \\in S$."
+          ]
+        },
+        {
+          "id": "b4_forward_image_bug",
+          "title": "4. Spot the Bug: Forward Image & Intersection",
+          "concept_ids": ["PR-06b"],
+          "type": "spot_bug",
+          "prompt": "A student tries to prove $g(A) \\cap g(B) \\subseteq g(A \\cap B)$ for an arbitrary function $g : X \\to Y$. Click the flawed line:",
+          "lines": [
+            {"num": 1, "text": "Let $y \\in g(A) \\cap g(B)$, so $y \\in g(A)$ and $y \\in g(B)$."},
+            {"num": 2, "text": "Thus there exist $a \\in A$ with $g(a) = y$ and $b \\in B$ with $g(b) = y$."},
+            {"num": 3, "text": "Since $g(a) = y = g(b)$, we must have $a = b$, so $a \\in A \\cap B$."},
+            {"num": 4, "text": "Hence $y = g(a) \\in g(A \\cap B)$, proving the inclusion."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "Briefly explain why that line fails unless g has an extra property.",
+          "hints": [
+            "Test line 3 with $g(x) = x^2$, $A = \\{-2\\}$, and $B = \\{2\\}$.",
+            "What extra property of $g$ is needed to deduce $a = b$ from $g(a) = g(b)$?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-c2",
+      "title": "Part 2: Triangle Inequality & Epsilon-Splitting",
+      "subtitle": "Concept: PR-07b",
+      "items": [
+        {
+          "id": "b5_triangle_cloze",
+          "title": "5. Three-Term Stepping-Stone Bound",
+          "concept_ids": ["PR-07b"],
+          "type": "cloze",
+          "prompt": "Suppose $|x - y| < \\frac{\\epsilon}{3}$, $|y - w| < \\frac{\\epsilon}{3}$, and $|w - z| < \\frac{\\epsilon}{3}$. Complete the bound on $|x - z|$:",
+          "segments": [
+            {"kind": "text", "text": "$|x - z| = |(x - y) + (y - w) + (w - z)| \\le$ "},
+            {"kind": "math", "id": "expanded_sum", "placeholder": "\\text{enter expression}"},
+            {"kind": "text", "text": " $< \\frac{\\epsilon}{3} + \\frac{\\epsilon}{3} + \\frac{\\epsilon}{3} =$ "},
+            {"kind": "math", "id": "final_eps", "placeholder": "\\text{enter expression}"},
+            {"kind": "text", "text": " by the "},
+            {"kind": "select", "id": "rule_used", "options": ["Triangle Inequality", "Reverse Triangle Inequality", "Mathematical Induction", "Double Inclusion"], "answer": "Triangle Inequality"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Apply $|a + b + c| \\le |a| + |b| + |c|$ to the three parenthesized differences.",
+            "Adding three copies of $\\epsilon/3$ closes the $\\epsilon$-budget cleanly."
+          ]
+        },
+        {
+          "id": "b6_triangle_boundary",
+          "title": "6. Boundary Case of the Triangle Inequality",
+          "concept_ids": ["PR-07b"],
+          "type": "mcq_why",
+          "prompt": "For $a, b \\in \\mathbb{R}$, when does the **strict** inequality $|a + b| < |a| + |b|$ hold?",
+          "options": [
+            {"id": "opp", "label": "Whenever $a$ and $b$ have opposite signs (neither is $0$)"},
+            {"id": "same", "label": "Whenever $a$ and $b$ have the same sign"},
+            {"id": "neq", "label": "Whenever $a \\neq b$"},
+            {"id": "never", "label": "Never; equality always holds"}
+          ],
+          "correct_option": "opp",
+          "why_prompt": "Give a quick number-line picture or numeric example showing why.",
+          "hints": [
+            "Test $a = 3, b = 2$ versus $a = 3, b = -2$.",
+            "Think about walking steps on the number line: when do two steps partially cancel each other?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge-c3",
+      "title": "Part 3: Choosing Proof Strategies",
+      "subtitle": "Concept: PR-03",
+      "items": [
+        {
+          "id": "b7_strategy_sort",
+          "title": "7. Signal-to-Strategy Sorting",
+          "concept_ids": ["PR-03"],
+          "type": "bucket_sort",
+          "prompt": "Match each claim to its cleanest starting proof strategy (`MOVE-03`):",
+          "buckets": ["Direct", "Contrapositive", "Contradiction"],
+          "items": [
+            {"id": "st1", "label": "If $n$ is odd, then $n^2$ is odd.", "answer": "Direct"},
+            {"id": "st2", "label": "If $3n + 2$ is odd, then $n$ is odd.", "answer": "Contrapositive"},
+            {"id": "st3", "label": "There is no smallest positive real number.", "answer": "Contradiction"},
+            {"id": "st4", "label": "If $n^2$ is divisible by $3$, then $n$ is divisible by $3$.", "answer": "Contrapositive"}
+          ],
+          "hints": [
+            "Use Direct when the hypothesis immediately gives a clean formula like $n = 2k+1$; use Contrapositive when negating the conclusion gives that clean formula instead.",
+            "Negative non-existence claims ('There is no...') naturally invite Contradiction."
+          ]
+        },
+        {
+          "id": "b8_contrapositive_parsons",
+          "title": "8. Contrapositive Proof Structure",
+          "concept_ids": ["PR-03"],
+          "type": "parsons",
+          "prompt": "Arrange the 4 valid steps proving *\"If $n^2$ is even, then $n$ is even\"* for $n \\in \\mathbb{Z}$ (leave out any invalid step):",
+          "blocks": [
+            {"id": "c1", "text": "We prove the contrapositive: assume $n$ is odd, so $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.", "indent": 0},
+            {"id": "c2", "text": "Compute $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.", "indent": 1},
+            {"id": "c3", "text": "Since $2k^2 + 2k \\in \\mathbb{Z}$, $n^2$ is odd.", "indent": 1},
+            {"id": "c4", "text": "By contrapositive equivalence, if $n^2$ is even, then $n$ is even.", "indent": 0},
+            {"id": "cx", "text": "Assume $n^2 = 2k$ for some $k \\in \\mathbb{Z}$, and take square roots of both sides.", "indent": 0}
+          ],
+          "solution_order": ["c1", "c2", "c3", "c4"],
+          "hints": [
+            "Flipping the implication avoids $\\sqrt{2k}$ and puts the algebraic structure on $n$ upfront.",
+            "Remember what the student's bug was in Diagnostic Q1—start with the clean odd-integer assumption."
+          ]
+        }
+      ]
+    }
+  ]
+}
