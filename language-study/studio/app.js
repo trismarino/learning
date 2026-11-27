@@ -123,8 +123,8 @@
   function updateHeaderStats(stats) {
     if (!stats) return;
     state.stats = stats;
-    els.todayPill.textContent = `Today: ${stats.today_sentences} sent`;
-    els.knownPill.textContent = `Known: ${stats.known_words} / ${stats.tracked_words}`;
+    els.todayPill.innerHTML = `<span class="stat-label">Today</span><strong class="stat-val">${Number(stats.today_sentences) || 0} sent</strong>`;
+    els.knownPill.innerHTML = `<span class="stat-label">Known</span><strong class="stat-val">${Number(stats.known_words) || 0} / ${Number(stats.tracked_words) || 0}</strong>`;
   }
 
   function getWordState(lemma) {
