@@ -26,6 +26,7 @@
     speed: 1.0,
     pinnedToken: null,
     hoverHideTimer: null,
+    vocabLimit: 120,
     audio: new Audio(),
   };
 
@@ -77,6 +78,7 @@
     grammarSummary: document.getElementById("grammarSummary"),
     grammarList: document.getElementById("grammarList"),
     vocabStatusFilter: document.getElementById("vocabStatusFilter"),
+    vocabSort: document.getElementById("vocabSort"),
     vocabSearch: document.getElementById("vocabSearch"),
     vocabSummary: document.getElementById("vocabSummary"),
     vocabGrid: document.getElementById("vocabGrid"),
@@ -286,7 +288,9 @@
       els.popGrammarBox.classList.add("hidden");
     }
 
-    els.popExposure.textContent = `Seen ${wState.exposure_count || 0}×`;
+    const ankiSuffix =
+      wState.anki_lapses > 0 || wState.struggled ? ` · Anki ${wState.anki_lapses || 0} lapses` : "";
+    els.popExposure.textContent = `Seen ${wState.exposure_count || 0}×${ankiSuffix}`;
     const activeStatus = wState.status || "new";
     for (const btn of els.popStatusPills.querySelectorAll("button")) {
       btn.classList.toggle("active", btn.dataset.status === activeStatus);
@@ -620,18 +624,26 @@
     const statusFilter = els.grammarStatusFilter.value;
     const query = els.grammarSearch.value.trim().toLowerCase();
 
-    const practiced = concepts.filter((c) => (c.exposure_count || 0) > 0).length;
+    const practiced = concepts.filter(
+      (c) => (c.exposure_count || 0) > 0 || (c.status && c.status !== "unseen")
+    ).length;
     const totalVars = concepts.reduce((acc, c) => acc + (c.variations_seen?.length || 0), 0);
+    const highFriction = concepts.filter((c) => c.anki_friction === "high").length;
     els.grammarSummary.innerHTML = `
       <span class="stat-pill">${concepts.length} Tae Kim Concepts</span>
-      <span class="stat-pill">${practiced} Practiced</span>
+      <span class="stat-pill">${practiced} Reached / Practiced</span>
+      <span class="stat-pill">${highFriction} High Friction (Anki)</span>
       <span class="stat-pill">${totalVars} Variation Axes Seen</span>
     `;
 
     const filtered = concepts.filter((c) => {
       if (chFilter !== "all" && String(c.chapter) !== chFilter) return false;
       if (bandFilter !== "all" && !(c.jlpt_band || "").includes(bandFilter)) return false;
-      if (statusFilter !== "all" && (c.status || "unseen") !== statusFilter) return false;
+      if (statusFilter === "friction") {
+        if (c.anki_friction !== "high") return false;
+      } else if (statusFilter !== "all" && (c.status || "unseen") !== statusFilter) {
+        return false;
+      }
       if (query) {
         const hay = [c.id, c.title, c.mental_model, c.core_forms, ...(c.patterns || [])]
           .join(" ")
@@ -646,12 +658,24 @@
       const card = document.createElement("article");
       card.className = "card grammar-card";
       const seenSet = new Set(c.variations_seen || []);
-      const statusCls = c.exposure_count > 0 ? "ok" : "";
+      const statusCls = c.anki_friction === "high" ? "warn" : c.exposure_count > 0 || c.status === "practicing" ? "ok" : "";
+      const ankiCards = Number(c.anki_cards_reviewed || 0);
+      const ankiLapses = Number(c.anki_lapses || 0);
+      const frictionBadge =
+        c.anki_friction === "high" ? `<span class="meta-badge warn">High Friction</span>` : "";
+      const ankiLine =
+        ankiCards > 0
+          ? `<div class="anki-meta">Jlab: ${ankiCards} cards · ${ankiLapses} lapses (${escapeHtml(c.status || "practicing")})</div>`
+          : "";
       card.innerHTML = `
         <div class="grammar-card-head">
           <h3>${escapeHtml(c.title)}</h3>
-          <span class="meta-badge ${statusCls}">§${escapeHtml(c.section)} · ${escapeHtml(c.jlpt_band)} · ${c.exposure_count || 0}×</span>
+          <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
+            ${frictionBadge}
+            <span class="meta-badge ${statusCls}">§${escapeHtml(c.section)} · ${escapeHtml(c.jlpt_band)} · ${c.exposure_count || 0}×</span>
+          </div>
         </div>
+        ${ankiLine}
         <div class="grammar-patterns">
           ${(c.patterns || []).map((pat) => `<span class="pat-chip">${escapeHtml(pat)}</span>`).join("")}
         </div>
@@ -682,20 +706,43 @@
     if (!data) return;
     const words = Object.values(data.words || {});
     const statusFilter = els.vocabStatusFilter.value;
+    const sortMode = els.vocabSort?.value || "struggled";
     const query = els.vocabSearch.value.trim().toLowerCase();
+    const struggledTotal = words.filter((w) => w.struggled).length;
 
     const filtered = words
       .filter((w) => {
-        if (statusFilter !== "all" && (w.status || "new") !== statusFilter) return false;
+        if (statusFilter === "struggled") {
+          if (!w.struggled) return false;
+        } else if (statusFilter !== "all" && (w.status || "new") !== statusFilter) {
+          return false;
+        }
         if (query) {
           const hay = [w.lemma, w.reading, ...(w.meanings || [])].join(" ").toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
       })
-      .sort((a, b) => (b.exposure_count || 0) - (a.exposure_count || 0));
+      .sort((a, b) => {
+        if (sortMode === "struggled") {
+          return (
+            (b.struggled ? 1 : 0) - (a.struggled ? 1 : 0) ||
+            (b.anki_lapses || 0) - (a.anki_lapses || 0) ||
+            (b.anki_difficulty || 0) - (a.anki_difficulty || 0) ||
+            (b.exposure_count || 0) - (a.exposure_count || 0)
+          );
+        }
+        if (sortMode === "ivl") {
+          return (b.anki_ivl || 0) - (a.anki_ivl || 0) || (b.anki_reps || 0) - (a.anki_reps || 0);
+        }
+        if (sortMode === "alpha") {
+          return String(a.reading || a.lemma || "").localeCompare(String(b.reading || b.lemma || ""), "ja");
+        }
+        return (b.exposure_count || 0) - (a.exposure_count || 0) || (b.anki_lapses || 0) - (a.anki_lapses || 0);
+      });
 
-    els.vocabSummary.textContent = `Showing ${filtered.length} of ${words.length} tracked words`;
+    const visible = filtered.slice(0, state.vocabLimit);
+    els.vocabSummary.textContent = `Showing ${visible.length} of ${filtered.length} matching (${words.length} total tracked · ${struggledTotal} struggled)`;
     els.vocabGrid.innerHTML = "";
 
     if (filtered.length === 0) {
@@ -703,7 +750,7 @@
       return;
     }
 
-    for (const w of filtered) {
+    for (const w of visible) {
       const card = document.createElement("div");
       card.className = "card vocab-card";
       const slug = w.concept_slug;
@@ -711,15 +758,24 @@
         slug && state.conceptManifest[slug]
           ? `<img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}" alt="${escapeHtml(w.lemma)}" />`
           : `<span>${w.status === "known" ? "✓" : "語"}</span>`;
+      const struggledBadge = w.struggled ? `<span class="meta-badge warn">Struggled</span>` : "";
+      const ankiBits = [];
+      if (w.anki_lapses > 0 || w.anki_ivl > 0 || w.anki_reps > 0) {
+        ankiBits.push(`Anki: ${w.anki_lapses || 0} lapses · ${w.anki_ivl || 0}d`);
+        if (typeof w.anki_difficulty === "number") ankiBits.push(`D ${w.anki_difficulty.toFixed(1)}`);
+      }
+      const ankiLine = ankiBits.length ? `<div class="anki-meta">${escapeHtml(ankiBits.join(" · "))}</div>` : "";
       card.innerHTML = `
         <div class="vocab-thumb">${thumbHtml}</div>
         <div class="vocab-info">
           <div class="vocab-head">
             <span class="vocab-lemma">${escapeHtml(w.lemma)}</span>
             <span class="vocab-reading">${escapeHtml(w.reading || "")}</span>
+            ${struggledBadge}
             <span class="pop-exposure" style="margin-left:auto">${w.exposure_count || 0}×</span>
           </div>
           <div class="vocab-meaning">${escapeHtml((w.meanings || []).join("; ") || "—")}</div>
+          ${ankiLine}
           <div class="status-pills">
             ${["new", "learning", "familiar", "known"]
               .map(
@@ -736,6 +792,21 @@
         });
       }
       els.vocabGrid.appendChild(card);
+    }
+
+    if (visible.length < filtered.length) {
+      const moreWrap = document.createElement("div");
+      moreWrap.className = "load-more-wrap";
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "ghost";
+      moreBtn.textContent = `Show More (${filtered.length - visible.length} remaining)`;
+      moreBtn.addEventListener("click", () => {
+        state.vocabLimit += 120;
+        renderVocabView();
+      });
+      moreWrap.appendChild(moreBtn);
+      els.vocabGrid.appendChild(moreWrap);
     }
   }
 
@@ -883,8 +954,18 @@
       el.addEventListener("change", renderGrammarView);
     }
     els.grammarSearch.addEventListener("input", renderGrammarView);
-    els.vocabStatusFilter.addEventListener("change", renderVocabView);
-    els.vocabSearch.addEventListener("input", renderVocabView);
+    els.vocabStatusFilter.addEventListener("change", () => {
+      state.vocabLimit = 120;
+      renderVocabView();
+    });
+    els.vocabSort?.addEventListener("change", () => {
+      state.vocabLimit = 120;
+      renderVocabView();
+    });
+    els.vocabSearch.addEventListener("input", () => {
+      state.vocabLimit = 120;
+      renderVocabView();
+    });
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {

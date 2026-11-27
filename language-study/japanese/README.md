@@ -7,6 +7,7 @@
 ## Directory Layout
 
 - [STUDY_PLAN.md](STUDY_PLAN.md) — Current goals, study pillars, and milestones.
+- [ANKI_IMPORT_REPORT.md](ANKI_IMPORT_REPORT.md) — Baseline snapshot imported from Kaishi 1.5k & Jlab `.apkg` decks.
 - [GRAMMAR_OUTLINE.md](GRAMMAR_OUTLINE.md) — Auto-synced Tae Kim Ch. 2–6 grammar & variation checklist (`data/grammar-map.json`).
 - [SESSION_LOG.md](SESSION_LOG.md) — Chronological log of lessons, breakthroughs, and strategy tweaks.
 - [passages/](passages/01-rainy-bakery-cat.json) — Crafted stories & song passages for the interactive Language Studio.

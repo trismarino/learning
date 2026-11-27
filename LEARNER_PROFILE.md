@@ -43,6 +43,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Question-driven interactive diagnostics instead of self-rating tables | Probe directly with short concrete questions in chat and infer mastery/splits from actual answers |
 | 2026-11-26 | `math-study` | Offline Math Practice Studio (`MathLive`, Parsons blocks, cloze, sorting, spot-the-bug) + pen-and-paper photo uploads | Use interactive formats to bypass raw LaTeX/typing friction while keeping handwritten photos for longer Tier 4–5 proofs |
 | 2026-11-26 | `math-study` | Generous, wordy, story-like exposition in lesson files with foreshadowing & plot threads woven smoothly into the prose | Write rich narrative lessons with embedded context and smooth transitions (while keeping chat concise) |
+| 2026-11-27 | `language-study` | Listening-First mode auto-revealing each sentence after audio finishes + direct `.apkg` FSRS/lapse sync (Kaishi + Jlab) | Craft input stories around exact high-lapse Anki words (`覚悟`, `せっかく`, `意外`, `我慢`) and high-friction grammar (`〜ていく/てくる`, `〜ておく`, `〜てみる`, `のに`, `か`-clauses) while building toward Jlab frontier (`Conditionals`) |
 
 ---
 

@@ -4,12 +4,12 @@
 
 ---
 
-## 1. Current Snapshot (Seeded 2026-11-26)
-- **Reading / Script**: Hiragana/Katakana fluent; early kanji recognition via flashcards (moving into full-sentence contextual reading with smart furigana).
-- **Vocabulary / Kanji**: Early N5/N4 core words from flashcards (capped at ~20 words/dozen sentences before; shifting to high-volume repeated context encounters in stories & songs). Importing existing deck optional via `scripts/vocab_import.py`.
-- **Grammar**: N5/N4 bridge — core target cluster: particles (`は・が・も`, `を・に・へ・で`), transitive/intransitive pairs, relative clauses, `て`-form chaining, `ている` (ongoing action vs. resultant state), and clause connectors (`から・ので・のに・けど`). Mapped in full in [GRAMMAR_OUTLINE.md](GRAMMAR_OUTLINE.md).
-- **Listening / Output**: Practicing Listening-First comprehension alongside Reading in Language Studio (`http://127.0.0.1:8766`); prefers slice-of-life, food/cooking/travel, and light fantasy/sci-fi stories plus optional song lyrics.
-- **Active Tools**: Flashcards (prior baseline) + Language Studio (`language-study/scripts/studio.py`), Tae Kim distilled outline (`GRAMMAR_OUTLINE.md`), `edge-tts` spoken Japanese audio.
+## 1. Current Snapshot (Updated 2026-11-27 via Anki `.apkg` Import)
+- **Reading / Script**: Hiragana/Katakana fluent; **986** unique Kaishi 1.5k words reviewed (`678` Known · `124` Familiar · `184` Learning · `33` leeches · **`417` struggled** flagged in [ANKI_IMPORT_REPORT.md](ANKI_IMPORT_REPORT.md)).
+- **Vocabulary / Kanji**: Strong mature core (~678 words >=30d interval), with concentrated friction on abstract adverbs/nouns & verbs (`覚悟`, `我慢`, `意外`, `せっかく`, `どうせ`, `効果`, `恐らく`, `感謝`, `納得`, `無視`).
+- **Grammar**: **1,126 / 2,076** unique Jlab Beginner Course sentences reviewed in both Part 1 (Listening) and Part 2 (Reading), reaching **~54%** (**64 / 88** `InfoNote` grammar checkpoints—right at **Conditionals** `§4.8`). Top Jlab friction points: `〜ていく・〜てくる` (`TK-4.5.5`), question words & embedded `か` (`TK-4.3`), `のに` (`TK-4.4.4`), `〜てみる` (`TK-4.13`), `〜ておく` (`TK-4.5.4`), and `〜し` (`TK-4.4.6`).
+- **Listening / Output**: Practicing Listening-First auto-reveal alongside Reading in Language Studio (`http://127.0.0.1:8766`); prefers slice-of-life, food/cooking/travel, and light fantasy/sci-fi stories plus optional song lyrics.
+- **Active Tools**: Kaishi 1.5k & Jlab Part 1/2 (synced via `vocab_import.py --apkg` and `anki_grammar_sync.py`), Language Studio (`language-study/scripts/studio.py`), Tae Kim distilled outline ([GRAMMAR_OUTLINE.md](GRAMMAR_OUTLINE.md)), `edge-tts` spoken Japanese audio.
 
 ---
 

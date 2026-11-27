@@ -49,7 +49,9 @@ def render_outline_markdown(data: dict[str, Any]) -> str:
     concepts: list[dict[str, Any]] = data.get("concepts", [])
     chapters: list[dict[str, Any]] = data.get("chapters", [])
     total = len(concepts)
-    practiced = sum(1 for c in concepts if int(c.get("exposure_count", 0)) > 0)
+    practiced = sum(
+        1 for c in concepts if int(c.get("exposure_count", 0)) > 0 or c.get("status", "unseen") != "unseen"
+    )
     total_exposures = sum(int(c.get("exposure_count", 0)) for c in concepts)
 
     lines: list[str] = [
@@ -57,7 +59,7 @@ def render_outline_markdown(data: dict[str, Any]) -> str:
         "",
         f"> **Source**: {data.get('source', 'Tae Kim Japanese Grammar Guide')}  ",
         f"> **Auto-synced from**: [data/grammar-map.json](data/grammar-map.json) via [sync_grammar_outline.py](../scripts/sync_grammar_outline.py)  ",
-        f"> **Coverage**: `{total}` concepts · `{practiced}` practiced in Language Studio (`{total_exposures}` total concept exposures)",
+        f"> **Coverage**: `{total}` concepts · `{practiced}` reached/practiced (`{total_exposures}` Studio exposures)",
         "",
         "Use this outline to pick targets for crafted stories, track variation coverage, and spot prerequisite dependencies without reopening the PDF.",
         "",
@@ -83,11 +85,14 @@ def render_outline_markdown(data: dict[str, Any]) -> str:
         lines.append("")
         lines.append(ch["summary"])
         lines.append("")
-        lines.append("| ID | § | Topic | Band | Status | Exposures |")
-        lines.append("| :--- | :--- | :--- | :--- | :--- | ---: |")
+        lines.append("| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | ---: | ---: |")
         for c in ch_concepts:
+            anki_c = int(c.get("anki_cards_reviewed", 0) or 0)
+            anki_l = int(c.get("anki_lapses", 0) or 0)
+            anki_cell = f"{anki_c}c / {anki_l}l" if anki_c > 0 else "—"
             lines.append(
-                f"| `{c['id']}` | {c['section']} | {c['title']} | {c['jlpt_band']} | `{c.get('status', 'unseen')}` | {c.get('exposure_count', 0)} |"
+                f"| `{c['id']}` | {c['section']} | {c['title']} | {c['jlpt_band']} | `{c.get('status', 'unseen')}` | {c.get('exposure_count', 0)} | {anki_cell} |"
             )
         lines.append("")
 

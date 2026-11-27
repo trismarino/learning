@@ -106,6 +106,7 @@
         </select>
         <select id="grammarStatusFilter">
           <option value="all">All Statuses</option>
+          <option value="friction">High Friction (Anki)</option>
           <option value="learning">Learning</option>
           <option value="practicing">Practicing</option>
           <option value="unseen">Unseen</option>
@@ -121,10 +122,17 @@
       <div class="card filter-bar">
         <select id="vocabStatusFilter">
           <option value="all">All Statuses</option>
+          <option value="struggled">Struggled (Anki)</option>
           <option value="new">New</option>
           <option value="learning">Learning</option>
           <option value="familiar">Familiar</option>
           <option value="known">Known</option>
+        </select>
+        <select id="vocabSort" title="Sort vocabulary">
+          <option value="struggled">Most Struggled</option>
+          <option value="exposures">Most Seen (Studio)</option>
+          <option value="ivl">Longest Anki Interval</option>
+          <option value="alpha">A–Z</option>
         </select>
         <input id="vocabSearch" type="search" placeholder="Search word, reading, or meaning..." />
         <div id="vocabSummary" class="vocab-summary-text"></div>

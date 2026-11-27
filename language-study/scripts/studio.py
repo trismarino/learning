@@ -236,7 +236,10 @@ def compute_stats(lang_dir: Path, lang: str) -> dict[str, Any]:
         word_counts[st] = word_counts.get(st, 0) + 1
 
     concepts = grammar.get("concepts", [])
-    grammar_practiced = sum(1 for c in concepts if int(c.get("exposure_count", 0)) > 0)
+    grammar_practiced = sum(
+        1 for c in concepts if int(c.get("exposure_count", 0)) > 0 or c.get("status", "unseen") != "unseen"
+    )
+    struggled_words = sum(1 for w in words.values() if w.get("struggled"))
 
     # Last 7 days history
     history: list[dict[str, Any]] = []
@@ -254,6 +257,7 @@ def compute_stats(lang_dir: Path, lang: str) -> dict[str, Any]:
         "total_passages": int(daily.get("totals", {}).get("passages_completed", 0)),
         "tracked_words": len(words),
         "known_words": word_counts.get("known", 0),
+        "struggled_words": struggled_words,
         "word_counts": word_counts,
         "grammar_total": len(concepts),
         "grammar_practiced": grammar_practiced,

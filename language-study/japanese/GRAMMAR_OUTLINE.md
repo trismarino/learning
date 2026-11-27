@@ -2,7 +2,7 @@
 
 > **Source**: Tae Kim's Japanese Grammar Guide (Nov 21, 2012)  
 > **Auto-synced from**: [data/grammar-map.json](data/grammar-map.json) via [sync_grammar_outline.py](../scripts/sync_grammar_outline.py)  
-> **Coverage**: `71` concepts · `0` practiced in Language Studio (`0` total concept exposures)
+> **Coverage**: `71` concepts · `40` reached/practiced (`0` Studio exposures)
 
 Use this outline to pick targets for crafted stories, track variation coverage, and spot prerequisite dependencies without reopening the PDF.
 
@@ -24,12 +24,12 @@ Use this outline to pick targets for crafted stories, track variation coverage, 
 
 Phonetic scripts (Hiragana, Katakana), pitch accent, and how Kanji disambiguates homophones and word boundaries.
 
-| ID | § | Topic | Band | Status | Exposures |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| `TK-2.1-scripts-intonation` | 2.1–2.2 | Japanese Scripts & Pitch Accent Overview | N5 | `learning` | 0 |
-| `TK-2.3-hiragana` | 2.3 | Hiragana, Voiced Sounds, Glides, Small っ & Long Vowels | N5 | `learning` | 0 |
-| `TK-2.4-katakana` | 2.4 | Katakana, Long Dash ー & Foreign Sound Extensions | N5 | `learning` | 0 |
-| `TK-2.5-kanji` | 2.5 | Kanji Readings (音読み/訓読み), Okurigana & Sound Changes | N5-N1 | `learning` | 0 |
+| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| `TK-2.1-scripts-intonation` | 2.1–2.2 | Japanese Scripts & Pitch Accent Overview | N5 | `learning` | 0 | — |
+| `TK-2.3-hiragana` | 2.3 | Hiragana, Voiced Sounds, Glides, Small っ & Long Vowels | N5 | `learning` | 0 | — |
+| `TK-2.4-katakana` | 2.4 | Katakana, Long Dash ー & Foreign Sound Extensions | N5 | `learning` | 0 | — |
+| `TK-2.5-kanji` | 2.5 | Kanji Readings (音読み/訓読み), Okurigana & Sound Changes | N5-N1 | `learning` | 0 | — |
 
 ### `TK-2.1-scripts-intonation` — Japanese Scripts & Pitch Accent Overview (§2.1–2.2, N5)
 - **Patterns**: `かな (Hiragana/Katakana)` · `漢字 (Kanji)` · `高低アクセント (Pitch Accent)`
@@ -80,23 +80,23 @@ Phonetic scripts (Hiragana, Katakana), pitch accent, and how Kanji disambiguates
 
 Core Japanese sentence logic: state-of-being, topic/identifier particles, adjectives, verb classes, verb particles, transitivity, relative clauses, noun particles, and sentence-ending tone.
 
-| ID | § | Topic | Band | Status | Exposures |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| `TK-3.2-state-of-being` | 3.2 | State-of-Being (だ / じゃない / だった / じゃなかった) | N5 | `learning` | 0 |
-| `TK-3.3-wa-mo-ga` | 3.3 | Topic & Identifier Particles (は, も, が) | N5-N4 | `learning` | 0 |
-| `TK-3.4.2-na-adjectives` | 3.4.2 | Na-Adjectives (な-形容詞) | N5 | `learning` | 0 |
-| `TK-3.4.3-i-adjectives` | 3.4.3–3.4.4 | I-Adjectives & the いい/よい Exception | N5 | `learning` | 0 |
-| `TK-3.5-verb-basics` | 3.5 | Verb Classes (ru-verbs, u-verbs, Exceptions) & Verb-Final Clause | N5 | `learning` | 0 |
-| `TK-3.6-negative-verbs` | 3.6 | Plain Negative Verbs & Existence (ある vs いる) | N5 | `learning` | 0 |
-| `TK-3.7-past-verbs` | 3.7 | Plain Past & Past-Negative Verbs (た / だ / なかった) | N5 | `learning` | 0 |
-| `TK-3.8-verb-particles` | 3.8 | Verb Particles (を, に, へ, で, から/まで) | N5-N4 | `learning` | 0 |
-| `TK-3.9-trans-intrans` | 3.9 | Transitive vs. Intransitive Verb Pairs | N5-N4 | `learning` | 0 |
-| `TK-3.10-relative-clauses` | 3.10 | Relative Clauses & Flexible Japanese Sentence Order | N5-N4 | `learning` | 0 |
-| `TK-3.11.2-noun-listing` | 3.11.1–3.11.3 | Noun Listing & Comitative Particles (と, や, とか) | N5 | `unseen` | 0 |
-| `TK-3.11.4-no-particle` | 3.11.4 | The の Particle: Modification, Omission & Nominalization | N5-N4 | `unseen` | 0 |
-| `TK-3.11.5-explanatory-no` | 3.11.5 | Explanatory Tone (の / のだ / んだ / なんだ) | N4 | `unseen` | 0 |
-| `TK-3.12.1-adverbs` | 3.12.1 | Adverbs from Adjectives & Standalone Adverbs | N5 | `unseen` | 0 |
-| `TK-3.12.2-sentence-ending-ne-yo` | 3.12.2–3.12.5 | Sentence-Ending Particles (ね, よ, よね) | N5 | `unseen` | 0 |
+| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| `TK-3.2-state-of-being` | 3.2 | State-of-Being (だ / じゃない / だった / じゃなかった) | N5 | `learning` | 0 | 15c / 4l |
+| `TK-3.3-wa-mo-ga` | 3.3 | Topic & Identifier Particles (は, も, が) | N5-N4 | `learning` | 0 | 16c / 5l |
+| `TK-3.4.2-na-adjectives` | 3.4.2 | Na-Adjectives (な-形容詞) | N5 | `practicing` | 0 | 12c / 2l |
+| `TK-3.4.3-i-adjectives` | 3.4.3–3.4.4 | I-Adjectives & the いい/よい Exception | N5 | `practicing` | 0 | 10c / 2l |
+| `TK-3.5-verb-basics` | 3.5 | Verb Classes (ru-verbs, u-verbs, Exceptions) & Verb-Final Clause | N5 | `practicing` | 0 | 7c / 3l |
+| `TK-3.6-negative-verbs` | 3.6 | Plain Negative Verbs & Existence (ある vs いる) | N5 | `learning` | 0 | 10c / 4l |
+| `TK-3.7-past-verbs` | 3.7 | Plain Past & Past-Negative Verbs (た / だ / なかった) | N5 | `practicing` | 0 | 6c / 3l |
+| `TK-3.8-verb-particles` | 3.8 | Verb Particles (を, に, へ, で, から/まで) | N5-N4 | `learning` | 0 | 30c / 8l |
+| `TK-3.9-trans-intrans` | 3.9 | Transitive vs. Intransitive Verb Pairs | N5-N4 | `practicing` | 0 | 1c / 0l |
+| `TK-3.10-relative-clauses` | 3.10 | Relative Clauses & Flexible Japanese Sentence Order | N5-N4 | `practicing` | 0 | 2c / 1l |
+| `TK-3.11.2-noun-listing` | 3.11.1–3.11.3 | Noun Listing & Comitative Particles (と, や, とか) | N5 | `practicing` | 0 | 5c / 1l |
+| `TK-3.11.4-no-particle` | 3.11.4 | The の Particle: Modification, Omission & Nominalization | N5-N4 | `learning` | 0 | 11c / 7l |
+| `TK-3.11.5-explanatory-no` | 3.11.5 | Explanatory Tone (の / のだ / んだ / なんだ) | N4 | `learning` | 0 | 14c / 4l |
+| `TK-3.12.1-adverbs` | 3.12.1 | Adverbs from Adjectives & Standalone Adverbs | N5 | `practicing` | 0 | 1c / 0l |
+| `TK-3.12.2-sentence-ending-ne-yo` | 3.12.2–3.12.5 | Sentence-Ending Particles (ね, よ, よね) | N5 | `practicing` | 0 | 3c / 1l |
 
 ### `TK-3.2-state-of-being` — State-of-Being (だ / じゃない / だった / じゃなかった) (§3.2, N5)
 - **Patterns**: `Noun/Na-adj + だ` · `〜じゃない` · `〜だった` · `〜じゃなかった` · `implied state (bare noun)`
@@ -269,35 +269,35 @@ Core Japanese sentence logic: state-of-being, topic/identifier particles, adject
 
 Polite speech, social address, questions, compound clauses, te-form aspect/preparation/trajectory, potential, change (なる/する), conditionals, obligation/permission, desire/volition, quotes, favors, requests, counters, and casual speech.
 
-| ID | § | Topic | Band | Status | Exposures |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| `TK-4.1-polite-stems` | 4.1 | Verb Stems, Polite Form (〜ます / 〜です) & Formal Negatives | N5 | `unseen` | 0 |
-| `TK-4.2-addressing-people` | 4.2 | Addressing Self, Others & Family (Pronouns & Suffixes) | N5 | `unseen` | 0 |
-| `TK-4.3-question-marker` | 4.3 | Questions (か), Embedded Questions (かどうか) & Question Words | N5-N4 | `unseen` | 0 |
-| `TK-4.4.1-chaining-states` | 4.4.1 | Chaining Nouns & Adjectives (で / くて) | N5-N4 | `learning` | 0 |
-| `TK-4.4.2-te-form` | 4.4.2 | Verb Te-Form Sequencing (〜て / 〜で / 〜なくて) | N5-N4 | `learning` | 0 |
-| `TK-4.4.3-kara-node` | 4.4.3 | Reason & Causation (から vs ので / んで) | N5-N4 | `learning` | 0 |
-| `TK-4.4.4-noni` | 4.4.4 | Unexpected Contrast / 'Despite' (のに) | N4 | `learning` | 0 |
-| `TK-4.4.5-ga-kedo` | 4.4.5 | Contradiction & Soft Clause Linking (が / けど) | N5-N4 | `learning` | 0 |
-| `TK-4.4.6-shi` | 4.4.6 | Listing Multiple Reasons (〜し) | N4 | `unseen` | 0 |
-| `TK-4.4.7-tari-suru` | 4.4.7 | Representative Actions & Alternating States (〜たりする) | N4 | `unseen` | 0 |
-| `TK-4.5.1-teiru` | 4.5.1–4.5.2 | Enduring States & Progressive Action (〜ている) | N5-N4 | `learning` | 0 |
-| `TK-4.5.3-tearu` | 4.5.3 | Intentional Resultant State (〜てある) | N4 | `unseen` | 0 |
-| `TK-4.5.4-teoku` | 4.5.4 | Action Done in Advance (〜ておく / 〜とく) | N4 | `unseen` | 0 |
-| `TK-4.5.5-teiku-tekuru` | 4.5.5 | Directional & Temporal Trajectory (〜ていく / 〜てくる) | N4 | `unseen` | 0 |
-| `TK-4.6-potential` | 4.6 | Potential Form, 見える/聞こえる & あり得る | N4 | `unseen` | 0 |
-| `TK-4.7-suru-naru` | 4.7 | Change & Decision (なる / する, ことになる, ようになる) | N4 | `unseen` | 0 |
-| `TK-4.8-conditionals` | 4.8 | Four Conditionals (と, なら, ば, たら) & もし | N4 | `unseen` | 0 |
-| `TK-4.9-must-permission` | 4.9 | Obligation, Prohibition & Permission (〜てはいけない / 〜なければ / 〜てもいい) | N5-N4 | `unseen` | 0 |
-| `TK-4.10-desire-suggestions` | 4.10 | Desire (たい / 欲しい), Volitional (よう / ましょう) & Suggestions | N5-N4 | `unseen` | 0 |
-| `TK-4.11-quoted-clauses` | 4.11 | Quoted Relative Clauses (と, って) | N4 | `unseen` | 0 |
-| `TK-4.12-toiu` | 4.12 | Defining, Describing & Concluding with という | N4-N3 | `unseen` | 0 |
-| `TK-4.13-trying` | 4.13 | Trying Out (〜てみる) vs. Attempting (Volitional + とする) | N4 | `unseen` | 0 |
-| `TK-4.14-giving-receiving` | 4.14 | Giving & Receiving Perspective (あげる, やる, くれる, もらう) | N4 | `unseen` | 0 |
-| `TK-4.15-requests-commands` | 4.15 | Requests & Commands (ください, ちょうだい, なさい, Command Form, 〜な) | N5-N4 | `unseen` | 0 |
-| `TK-4.16-numbers-counters` | 4.16 | Numbers, Dates, Time & Counters | N5-N4 | `unseen` | 0 |
-| `TK-4.17-casual-slang` | 4.17 | Casual Speech Patterns & Slang | N4-N2 | `unseen` | 0 |
-| `TK-4.18-more-ending-particles` | 4.18 | More Sentence-Ending Particles (な, さ, かな, かい/だい, わ/ぞ/ぜ/かしら) | N4-N3 | `unseen` | 0 |
+| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| `TK-4.1-polite-stems` | 4.1 | Verb Stems, Polite Form (〜ます / 〜です) & Formal Negatives | N5 | `learning` | 0 | 34c / 7l |
+| `TK-4.2-addressing-people` | 4.2 | Addressing Self, Others & Family (Pronouns & Suffixes) | N5 | `learning` | 0 | 5c / 2l |
+| `TK-4.3-question-marker` | 4.3 | Questions (か), Embedded Questions (かどうか) & Question Words | N5-N4 | `learning` | 0 | 29c / 10l |
+| `TK-4.4.1-chaining-states` | 4.4.1 | Chaining Nouns & Adjectives (で / くて) | N5-N4 | `learning` | 0 | — |
+| `TK-4.4.2-te-form` | 4.4.2 | Verb Te-Form Sequencing (〜て / 〜で / 〜なくて) | N5-N4 | `learning` | 0 | 6c / 5l |
+| `TK-4.4.3-kara-node` | 4.4.3 | Reason & Causation (から vs ので / んで) | N5-N4 | `learning` | 0 | 8c / 4l |
+| `TK-4.4.4-noni` | 4.4.4 | Unexpected Contrast / 'Despite' (のに) | N4 | `learning` | 0 | 14c / 7l |
+| `TK-4.4.5-ga-kedo` | 4.4.5 | Contradiction & Soft Clause Linking (が / けど) | N5-N4 | `learning` | 0 | 10c / 4l |
+| `TK-4.4.6-shi` | 4.4.6 | Listing Multiple Reasons (〜し) | N4 | `learning` | 0 | 10c / 5l |
+| `TK-4.4.7-tari-suru` | 4.4.7 | Representative Actions & Alternating States (〜たりする) | N4 | `learning` | 0 | 2c / 3l |
+| `TK-4.5.1-teiru` | 4.5.1–4.5.2 | Enduring States & Progressive Action (〜ている) | N5-N4 | `practicing` | 0 | 11c / 2l |
+| `TK-4.5.3-tearu` | 4.5.3 | Intentional Resultant State (〜てある) | N4 | `learning` | 0 | 4c / 0l |
+| `TK-4.5.4-teoku` | 4.5.4 | Action Done in Advance (〜ておく / 〜とく) | N4 | `learning` | 0 | 6c / 6l |
+| `TK-4.5.5-teiku-tekuru` | 4.5.5 | Directional & Temporal Trajectory (〜ていく / 〜てくる) | N4 | `learning` | 0 | 18c / 14l |
+| `TK-4.6-potential` | 4.6 | Potential Form, 見える/聞こえる & あり得る | N4 | `practicing` | 0 | 18c / 0l |
+| `TK-4.7-suru-naru` | 4.7 | Change & Decision (なる / する, ことになる, ようになる) | N4 | `learning` | 0 | 2c / 2l |
+| `TK-4.8-conditionals` | 4.8 | Four Conditionals (と, なら, ば, たら) & もし | N4 | `learning` | 0 | 5c / 0l |
+| `TK-4.9-must-permission` | 4.9 | Obligation, Prohibition & Permission (〜てはいけない / 〜なければ / 〜てもいい) | N5-N4 | `unseen` | 0 | — |
+| `TK-4.10-desire-suggestions` | 4.10 | Desire (たい / 欲しい), Volitional (よう / ましょう) & Suggestions | N5-N4 | `unseen` | 0 | — |
+| `TK-4.11-quoted-clauses` | 4.11 | Quoted Relative Clauses (と, って) | N4 | `unseen` | 0 | — |
+| `TK-4.12-toiu` | 4.12 | Defining, Describing & Concluding with という | N4-N3 | `unseen` | 0 | — |
+| `TK-4.13-trying` | 4.13 | Trying Out (〜てみる) vs. Attempting (Volitional + とする) | N4 | `learning` | 0 | 18c / 8l |
+| `TK-4.14-giving-receiving` | 4.14 | Giving & Receiving Perspective (あげる, やる, くれる, もらう) | N4 | `unseen` | 0 | — |
+| `TK-4.15-requests-commands` | 4.15 | Requests & Commands (ください, ちょうだい, なさい, Command Form, 〜な) | N5-N4 | `unseen` | 0 | — |
+| `TK-4.16-numbers-counters` | 4.16 | Numbers, Dates, Time & Counters | N5-N4 | `unseen` | 0 | — |
+| `TK-4.17-casual-slang` | 4.17 | Casual Speech Patterns & Slang | N4-N2 | `unseen` | 0 | — |
+| `TK-4.18-more-ending-particles` | 4.18 | More Sentence-Ending Particles (な, さ, かな, かい/だい, わ/ぞ/ぜ/かしら) | N4-N3 | `learning` | 0 | 3c / 5l |
 
 ### `TK-4.1-polite-stems` — Verb Stems, Polite Form (〜ます / 〜です) & Formal Negatives (§4.1, N5)
 - **Patterns**: `Verb Stem` · `Stem + に + 行く/来る` · `〜ます/ません/ました/ませんでした` · `〜です/でした` · `〜くありません/じゃありません`
@@ -605,23 +605,23 @@ Polite speech, social address, questions, compound clauses, te-form aspect/prepa
 
 Causative/passive voice, keigo, unintentional actions, generic nouns, certainty, amounts/limits, similarity/hearsay, comparisons, ease/difficulty, additional negatives, deduction/hypotheses, time-anchored actions, and unchanged states.
 
-| ID | § | Topic | Band | Status | Exposures |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| `TK-5.1.1-causative` | 5.1.1 | Causative Verbs ('Make' / 'Let' Do) | N4 | `unseen` | 0 |
-| `TK-5.1.2-passive` | 5.1.2–5.1.3 | Passive Verbs & Passive Politeness | N4 | `unseen` | 0 |
-| `TK-5.1.4-causative-passive` | 5.1.4 | Causative-Passive Verbs ('Made to Do') | N4-N3 | `unseen` | 0 |
-| `TK-5.2-keigo` | 5.2 | Honorific & Humble Language (尊敬語 / 謙譲語) | N4-N3 | `unseen` | 0 |
-| `TK-5.3-teshimau` | 5.3 | Unintentional or Complete Actions (〜てしまう / 〜ちゃう) | N4 | `unseen` | 0 |
-| `TK-5.4-generic-nouns` | 5.4 | Special Expressions with Generic Nouns (こと, ところ, もの) | N4-N3 | `unseen` | 0 |
-| `TK-5.5-certainty` | 5.5 | Levels of Certainty (かもしれない, でしょう, だろう) | N4 | `unseen` | 0 |
-| `TK-5.6-amounts` | 5.6 | Expressing Amounts & Limits (だけ, のみ, しか, ばかり, すぎる, も, ほど, さ) | N4-N3 | `unseen` | 0 |
-| `TK-5.7-similarity-hearsay` | 5.7 | Similarity, Appearance & Hearsay (よう, みたい, そう, そうだ, らしい, っぽい) | N4-N3 | `unseen` | 0 |
-| `TK-5.8-hou-yoru` | 5.8 | Comparisons, Methods & Sources (方, より, によって, によると) | N4-N3 | `unseen` | 0 |
-| `TK-5.9-easy-hard` | 5.9 | Ease & Difficulty of Actions (〜やすい / 〜にくい / 〜がたい / 〜づらい) | N4-N3 | `unseen` | 0 |
-| `TK-5.10-more-negatives` | 5.10 | Additional Negatives ('Without Doing' 〜ないで / 〜ず, 〜ん, 〜ぬ) | N4-N2 | `unseen` | 0 |
-| `TK-5.11-wake-tosuru` | 5.11 | Conclusions (わけ) & Hypotheses / Roles (とする) | N3-N2 | `unseen` | 0 |
-| `TK-5.12-time-actions` | 5.12 | Time-Anchored Actions (〜ばかり, 〜とたん, 〜ながら, 〜まくる) | N4-N3 | `unseen` | 0 |
-| `TK-5.13-unchanged` | 5.13 | Leaving Things Unchanged (まま vs っぱなし) | N4-N3 | `unseen` | 0 |
+| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| `TK-5.1.1-causative` | 5.1.1 | Causative Verbs ('Make' / 'Let' Do) | N4 | `unseen` | 0 | — |
+| `TK-5.1.2-passive` | 5.1.2–5.1.3 | Passive Verbs & Passive Politeness | N4 | `unseen` | 0 | — |
+| `TK-5.1.4-causative-passive` | 5.1.4 | Causative-Passive Verbs ('Made to Do') | N4-N3 | `unseen` | 0 | — |
+| `TK-5.2-keigo` | 5.2 | Honorific & Humble Language (尊敬語 / 謙譲語) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.3-teshimau` | 5.3 | Unintentional or Complete Actions (〜てしまう / 〜ちゃう) | N4 | `learning` | 0 | 19c / 4l |
+| `TK-5.4-generic-nouns` | 5.4 | Special Expressions with Generic Nouns (こと, ところ, もの) | N4-N3 | `learning` | 0 | 2c / 3l |
+| `TK-5.5-certainty` | 5.5 | Levels of Certainty (かもしれない, でしょう, だろう) | N4 | `unseen` | 0 | — |
+| `TK-5.6-amounts` | 5.6 | Expressing Amounts & Limits (だけ, のみ, しか, ばかり, すぎる, も, ほど, さ) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.7-similarity-hearsay` | 5.7 | Similarity, Appearance & Hearsay (よう, みたい, そう, そうだ, らしい, っぽい) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.8-hou-yoru` | 5.8 | Comparisons, Methods & Sources (方, より, によって, によると) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.9-easy-hard` | 5.9 | Ease & Difficulty of Actions (〜やすい / 〜にくい / 〜がたい / 〜づらい) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.10-more-negatives` | 5.10 | Additional Negatives ('Without Doing' 〜ないで / 〜ず, 〜ん, 〜ぬ) | N4-N2 | `unseen` | 0 | — |
+| `TK-5.11-wake-tosuru` | 5.11 | Conclusions (わけ) & Hypotheses / Roles (とする) | N3-N2 | `unseen` | 0 | — |
+| `TK-5.12-time-actions` | 5.12 | Time-Anchored Actions (〜ばかり, 〜とたん, 〜ながら, 〜まくる) | N4-N3 | `unseen` | 0 | — |
+| `TK-5.13-unchanged` | 5.13 | Leaving Things Unchanged (まま vs っぱなし) | N4-N3 | `unseen` | 0 | — |
 
 ### `TK-5.1.1-causative` — Causative Verbs ('Make' / 'Let' Do) (§5.1.1, N4)
 - **Patterns**: `ru-verb 〜させる` · `u-verb a-stem+せる` · `する->させる / 来る->こさせる` · `〜させてあげる/くれる/ください`
@@ -792,18 +792,18 @@ Causative/passive voice, keigo, unintentional actions, generic nouns, certainty,
 
 Formal written register, expectations/duties, minimum bounds, outward signs of emotion/atmosphere, formal non-feasibility, tendencies, advanced volitional, covered-in suffixes, immediate proximity, and literary wrap-up patterns.
 
-| ID | § | Topic | Band | Status | Exposures |
-| :--- | :--- | :--- | :--- | :--- | ---: |
-| `TK-6.1-formal-written` | 6.1 | Formal Written Style (である / ではない & Stem Conjunction) | N3-N2 | `unseen` | 0 |
-| `TK-6.2-expectations-obligations` | 6.2 | Expectations & Duties (はず, べき, べく, べからず) | N3-N1 | `unseen` | 0 |
-| `TK-6.3-minimum-expectation` | 6.3 | Minimum Expectations & Extreme Contrasts ((で)さえ, (で)すら, おろか/どころか) | N3-N1 | `unseen` | 0 |
-| `TK-6.4-showing-signs` | 6.4 | Outward Signs & Atmosphere (〜がる, 〜んばかり, 〜めく) | N3-N1 | `unseen` | 0 |
-| `TK-6.5-formal-non-feasibility` | 6.5 | Formal Non-Feasibility (〜ざるを得ない, やむを得ない, 〜かねる/かねない) | N2-N1 | `unseen` | 0 |
-| `TK-6.6-tendencies` | 6.6 | Tendencies & Ongoing Trends (〜がち, 〜つつ/つつある, きらいがある) | N2-N1 | `unseen` | 0 |
-| `TK-6.7-advanced-volitional` | 6.7 | Advanced Volitional (まい, 〜ようが〜まいが, であろう, かろう) | N2-N1 | `unseen` | 0 |
-| `TK-6.8-covered-by` | 6.8 | Covered By / Riddled With (だらけ, まみれ, ずくめ) | N2-N1 | `unseen` | 0 |
-| `TK-6.9-advanced-proximity` | 6.9 | Immediate Proximity of Actions (が早いか, や否や, そばから) | N1 | `unseen` | 0 |
-| `TK-6.10-advanced-others` | 6.10 | Unexpected Turns, Dual-Purpose Actions & Outcomes (思いきや, 〜がてら, 〜あげく) | N2-N1 | `unseen` | 0 |
+| ID | § | Topic | Band | Status | Studio | Anki (Jlab) |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: |
+| `TK-6.1-formal-written` | 6.1 | Formal Written Style (である / ではない & Stem Conjunction) | N3-N2 | `unseen` | 0 | — |
+| `TK-6.2-expectations-obligations` | 6.2 | Expectations & Duties (はず, べき, べく, べからず) | N3-N1 | `unseen` | 0 | — |
+| `TK-6.3-minimum-expectation` | 6.3 | Minimum Expectations & Extreme Contrasts ((で)さえ, (で)すら, おろか/どころか) | N3-N1 | `unseen` | 0 | — |
+| `TK-6.4-showing-signs` | 6.4 | Outward Signs & Atmosphere (〜がる, 〜んばかり, 〜めく) | N3-N1 | `unseen` | 0 | — |
+| `TK-6.5-formal-non-feasibility` | 6.5 | Formal Non-Feasibility (〜ざるを得ない, やむを得ない, 〜かねる/かねない) | N2-N1 | `unseen` | 0 | — |
+| `TK-6.6-tendencies` | 6.6 | Tendencies & Ongoing Trends (〜がち, 〜つつ/つつある, きらいがある) | N2-N1 | `unseen` | 0 | — |
+| `TK-6.7-advanced-volitional` | 6.7 | Advanced Volitional (まい, 〜ようが〜まいが, であろう, かろう) | N2-N1 | `unseen` | 0 | — |
+| `TK-6.8-covered-by` | 6.8 | Covered By / Riddled With (だらけ, まみれ, ずくめ) | N2-N1 | `unseen` | 0 | — |
+| `TK-6.9-advanced-proximity` | 6.9 | Immediate Proximity of Actions (が早いか, や否や, そばから) | N1 | `unseen` | 0 | — |
+| `TK-6.10-advanced-others` | 6.10 | Unexpected Turns, Dual-Purpose Actions & Outcomes (思いきや, 〜がてら, 〜あげく) | N2-N1 | `unseen` | 0 | — |
 
 ### `TK-6.1-formal-written` — Formal Written Style (である / ではない & Stem Conjunction) (§6.1, N3-N2)
 - **Patterns**: `〜である / 〜であった` · `〜ではない / 〜ではなかった` · `Stem + 、(formal sequence)` · `〜ており`
