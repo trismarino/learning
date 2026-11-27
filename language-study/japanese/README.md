@@ -29,4 +29,4 @@ python3 language-study/scripts/studio.py
 
 Open **http://127.0.0.1:8766** for Reading Mode, Listening-First Mode (blurred text until clicked or `Space`), smart furigana, word hover popovers with shared concept art + inline SVG particle diagrams, and daily sentence/grammar tracking.
 
-See [AUTHORING_GUIDE.md](../AUTHORING_GUIDE.md) to add new crafted stories or timestamped song passages, and [TTS_SETUP.md](../TTS_SETUP.md) for Gemini API TTS setup.
+See [AUTHORING_GUIDE.md](../AUTHORING_GUIDE.md) to add new crafted stories or timestamped song passages.

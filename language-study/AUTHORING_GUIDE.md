@@ -15,7 +15,7 @@ language-study/
 ├── scripts/
 │   ├── studio.py                 # Local HTTP server (default 127.0.0.1:8766)
 │   ├── sync_grammar_outline.py   # Syncs grammar-map.json -> GRAMMAR_OUTLINE.md
-│   ├── tts_gen.py                # Pre-renders passage audio (gemini-cli -> gemini-http -> edge)
+│   ├── tts_gen.py                # Pre-renders passage audio (edge-tts)
 │   ├── slice_vocab_grid.py       # Slices 3x3 / 4x3 icon grids & rebuilds manifest.json
 │   └── vocab_import.py           # Bulk imports CSV/TSV/Anki decks into vocab-bank.json
 └── <lang>/

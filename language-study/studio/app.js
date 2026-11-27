@@ -43,6 +43,7 @@
     spotlightBtn: document.getElementById("spotlightBtn"),
     translationsBtn: document.getElementById("translationsBtn"),
     revealAllBtn: document.getElementById("revealAllBtn"),
+    hideAllBtn: document.getElementById("hideAllBtn"),
     passageCanvas: document.getElementById("passageCanvas"),
     passageFooter: document.getElementById("passageFooter"),
     variationList: document.getElementById("variationList"),
@@ -347,6 +348,7 @@
     }
 
     els.revealAllBtn.classList.toggle("hidden", state.mode !== "listening");
+    els.hideAllBtn.classList.toggle("hidden", state.mode !== "listening");
 
     els.passageCanvas.innerHTML = "";
     const head = document.createElement("div");
@@ -494,6 +496,9 @@
 
     const onSentenceDone = () => {
       if (!state.isPlaying) return;
+      if (state.mode === "listening") {
+        state.revealedSentences.add(idx);
+      }
       if (state.loopSentence) {
         playSentence(idx, continuous);
       } else if (continuous && idx + 1 < sentences.length) {
@@ -800,13 +805,12 @@
 
     els.revealAllBtn.addEventListener("click", () => {
       const total = state.currentPassage?.sentences?.length || 0;
-      if (state.revealedSentences.size >= total) {
-        state.revealedSentences.clear();
-        els.revealAllBtn.textContent = "Reveal All";
-      } else {
-        for (let i = 0; i < total; i++) state.revealedSentences.add(i);
-        els.revealAllBtn.textContent = "Hide All";
-      }
+      for (let i = 0; i < total; i++) state.revealedSentences.add(i);
+      renderPassage();
+    });
+
+    els.hideAllBtn.addEventListener("click", () => {
+      state.revealedSentences.clear();
       renderPassage();
     });
 

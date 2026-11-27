@@ -12,7 +12,6 @@ A structured workspace for acquiring languages with **forward-compatible grammar
 language-study/
 ├── README.md                          # You are here
 ├── AUTHORING_GUIDE.md                 # Passage JSON schema, song timing & variation rules
-├── TTS_SETUP.md                       # Gemini API TTS setup & edge-tts fallback guide
 ├── studio/                            # Interactive Language Studio web UI (http://127.0.0.1:8766)
 │   ├── index.html
 │   ├── styles.css
@@ -21,7 +20,7 @@ language-study/
 ├── scripts/                           # Shared tooling across all language tracks
 │   ├── studio.py                      # Local HTTP server + JSON progress API
 │   ├── sync_grammar_outline.py        # Syncs grammar-map.json -> GRAMMAR_OUTLINE.md
-│   ├── tts_gen.py                     # Pre-renders passage audio (gemini / edge-tts)
+│   ├── tts_gen.py                     # Pre-renders passage audio via edge-tts
 │   ├── slice_vocab_grid.py            # Slices 3x3 / 4x3 icon grids & builds manifest.json
 │   └── vocab_import.py                # Imports CSV/TSV/Anki decks into vocab-bank.json
 ├── media/concepts/                    # Cross-language concept illustrations + manifest.json
@@ -53,7 +52,7 @@ language-study/
 python3 language-study/scripts/studio.py --open
 ```
 
-Then open [http://127.0.0.1:8766](http://127.0.0.1:8766). For natural Gemini speech generation setup, see [TTS_SETUP.md](TTS_SETUP.md). For writing new stories or timestamped songs, see [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md).
+Then open [http://127.0.0.1:8766](http://127.0.0.1:8766). For writing new stories or timestamped songs, see [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md).
 
 ---
 
