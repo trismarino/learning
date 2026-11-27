@@ -8,7 +8,7 @@ Work through these 6 scaffolding rungs at your own pace. You do **not** need to 
 ---
 
 ## Tier 0: Concept & Counterexample Check
-*Verify you hold the right mental model before doing algebra or proofs.*
+*Verify your mental model and concept boundaries (`inside / edge / outside`) before doing algebra or proofs.*
 
 1. ...
 2. ...
@@ -52,7 +52,7 @@ Work through these 6 scaffolding rungs at your own pace. You do **not** need to 
 ---
 
 ## Tier 5: Deep Synthesis, Generalization & Portal Preview
-*Connect the concept to a broader plot thread or preview a higher-level mathematical world.*
+*Connect the concept to a broader plot thread, vary a hypothesis along an axis, reuse the structure in a new context, or preview a higher-level mathematical world.*
 
 ### Problem 5.1
 > **Prompt**: ...
@@ -63,4 +63,5 @@ Work through these 6 scaffolding rungs at your own pace. You do **not** need to 
 
 - **What clicked easily?**
 - **Where did friction appear?** (Consider splitting a concept in `knowledge-map/concepts.json` via `scripts/map_check.py --split` if one sub-skill lagged behind!)
+- **Learner Profile Calibration**: Did any explanation, visual, or exercise format click especially well or feel clunky? (Log in [LEARNER_PROFILE.md](../../../../LEARNER_PROFILE.md) if worth keeping.)
 - **Mastery Status Recommendation**: `learning` / `solid` / `mastered`

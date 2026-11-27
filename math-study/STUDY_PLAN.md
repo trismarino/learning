@@ -2,7 +2,7 @@
 
 > **Shared Root Docs**: Universal learning preferences and cross-subject principles live in [LEARNER_PROFILE.md](../LEARNER_PROFILE.md) and [LEARNING_SYSTEM.md](../LEARNING_SYSTEM.md). This plan governs the math-specific implementation (Schröder analysis track, prerequisite DAG, and 6-rung proof ladder).
 
-This document governs how this repository works across sessions, tracks, and years of study. It pairs a structured, Math Academy–inspired dependency and spaced-review engine with deep structural pedagogy designed for **long-term mathematical maturity**.
+This document governs how `math-study/` works across sessions, tracks, and years of study. It pairs a structured, Math Academy–inspired dependency and spaced-review engine with deep structural pedagogy designed for **long-term mathematical maturity**.
 
 ---
 
@@ -63,7 +63,10 @@ For every module in `tracks/schroder-analysis/SYLLABUS.md` (and future tracks):
    - Update statuses, `confidence`, `last_reviewed`, `review_interval_days`, `next_review`, and `notes` in `knowledge-map/concepts.json`.
    - Run `python3 scripts/map_check.py --check` and `python3 scripts/map_check.py --sync-md`.
    - Append a concise entry to `SESSION_LOG.md`.
-6. **Git Commit**: Record the state transition in git.
+6. **Git Commit**: Record the state transition in git at `/home/fuzzypumpking/Learning/`.
+
+### Outward / Anchor-Drop Mode (Optional)
+Whenever curiosity pulls toward a later theorem or concept (e.g., Banach Fixed Point, Generalized Stokes, or Cantor sets), you don't have to wait for the linear syllabus. We can drop directly onto that target node in `knowledge-map/concepts.json`, inspect its immediate upstream prerequisites, and pull in just the neighboring concepts needed to make sense of it.
 
 ---
 

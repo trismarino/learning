@@ -40,6 +40,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Separating proof *scratchwork/heuristics* from *polished proofs* and using 6-rung scaffolding | Never jump straight from definition to unassisted creative problems; include faded/guided rungs |
 | 2026-11-26 | `general` | Keeping long docs in files and chat concise | Write full guides/lessons to repo files first, then summarize briefly with file links |
 | 2026-11-26 | `general` | Synthesizing prior notes (`learning.md`): story/conflict framing, early model foreshadowing, axis/composition maps, flexible variation & outward study | Embed conflict $\to$ foreshadowing $\to$ resolution in lessons; pair axis charts & composition levels with flexible boundary/context-variation moves; support both bottom-up and outward entry |
+| 2026-11-26 | `math-study` | Question-driven interactive diagnostics instead of self-rating tables | Probe directly with short concrete questions in chat and infer mastery/splits from actual answers |
 
 ---
 
@@ -50,6 +51,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Fragile "dumbed-down" metaphors that break at higher levels | Replace shortcuts with forward-compatible mental models and explicitly flag bad rules of thumb |
 | 2026-11-26 | `general` | Unexplained creative leaps ("clearly, let $\delta = \dots$" or "just feel when it's done") | Always expose the reverse-engineering / diagnostic cue behind the choice |
 | 2026-11-26 | `general` | Treating a multi-part skill as one monolithic pass/fail block | Split the node or skill into sub-parts as soon as partial understanding appears |
+| 2026-11-26 | `math-study` | Asking for upfront self-ratings (`Confident` / `Fuzzy` / `Blank`) before trying prompts ("I don't really know what I know") | Lead with direct diagnostic questions and infer knowledge state together |
 
 ---
 
@@ -68,3 +70,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 
 - **2026-11-26**: Initial profile seeded from math-study planning reflections and multi-domain expansion (`math-study`, `language-study`, `cooking-study`).
 - **2026-11-26**: Refined with core principles from `/home/fuzzypumpking/Notes/Education/learning.md`—narrative conflict/foreshadowing, working-memory chunking & explicit manipulation moves, axis/composition views, active early wins, and dual navigation modes.
+- **2026-11-26**: Switched diagnostics from self-rating tables to interactive question-driven calibration ("I don't really know what I know" before trying concrete prompts).
