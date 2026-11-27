@@ -86,7 +86,7 @@ python3 math-study/scripts/studio.py --check
 python3 math-study/scripts/studio.py
 ```
 
-Saved attempts and attached photos are written to [submissions/](submissions/README.md) as clean `.md` + `.json` files for chat review.
+Saved attempts and attached photos are written to [submissions/](submissions/README.md) as clean `.md` + `.json` files for chat review. When authoring new JSON sets in `studio/sets/`, follow **Zero-Spoiler Question Design** (never label distractors, leak definitions of tested terms, or put real answers inside placeholders).
 
 ---
 

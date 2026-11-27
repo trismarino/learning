@@ -302,6 +302,25 @@ math-field {
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 8px;
+  --caret-color: #2f5bea;
+  --contains-highlight-background-color: rgba(47, 91, 234, 0.12);
+  --selection-background-color: #2f5bea;
+  --selection-color: #ffffff;
+  --highlight-text: #1b2232;
+  --box-placeholder-color: #2f5bea;
+  --composition-background-color: rgba(47, 91, 234, 0.16);
+  --composition-text-color: #1b2232;
+}
+
+html[data-theme="dark"] math-field {
+  --caret-color: #7aa2ff;
+  --contains-highlight-background-color: rgba(108, 146, 255, 0.22);
+  --selection-background-color: #4c74e6;
+  --selection-color: #ffffff;
+  --highlight-text: #e6ebf5;
+  --box-placeholder-color: #7aa2ff;
+  --composition-background-color: rgba(108, 146, 255, 0.28);
+  --composition-text-color: #e6ebf5;
 }
 
 math-field:focus-within {

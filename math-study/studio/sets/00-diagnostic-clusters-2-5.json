@@ -20,7 +20,7 @@
             {"id": "b2", "text": "Use the defining property of $A$ to deduce $x \\in B$.", "indent": 1},
             {"id": "b3", "text": "Second, prove $B \\subseteq A$: let $y \\in B$ be arbitrary and deduce $y \\in A$.", "indent": 0},
             {"id": "b4", "text": "Conclude $A = B$ by mutual subset inclusion ($A \\subseteq B$ and $B \\subseteq A$).", "indent": 0},
-            {"id": "d1", "text": "Distractor: Show that $A$ and $B$ have the same number of elements.", "indent": 0, "distractor": true}
+            {"id": "d1", "text": "Show that $A$ and $B$ have the same number of elements.", "indent": 0, "distractor": true}
           ],
           "solution_order": ["b1", "b2", "b3", "b4"]
         },
@@ -32,8 +32,8 @@
           "prompt": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined by $f(x) = x^2$. Which statement is true?",
           "options": [
             {"id": "both", "label": "Both injective and surjective"},
-            {"id": "inj_only", "label": "Injective only (one-to-one, not onto)"},
-            {"id": "surj_only", "label": "Surjective only (onto, not one-to-one)"},
+            {"id": "inj_only", "label": "Injective only"},
+            {"id": "surj_only", "label": "Surjective only"},
             {"id": "neither", "label": "Neither injective nor surjective"}
           ],
           "correct_option": "neither",
@@ -46,7 +46,7 @@
           "type": "math_free",
           "prompt": "Still using $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$ (note: $f$ is not invertible—that's intentional!), what is the **preimage** $f^{-1}([1, 4])$ as a subset of $\\mathbb{R}$?",
           "fields": [
-            {"id": "preimage", "label": "$f^{-1}([1, 4]) =$", "placeholder": "\\text{e.g. } [-2,-1] \\cup [1,2]"}
+            {"id": "preimage", "label": "$f^{-1}([1, 4]) =$", "placeholder": "\\text{enter set or interval}"}
           ],
           "text_prompt": "Optional rough notes (or explain in words if notation feels awkward).",
           "allow_photo": false

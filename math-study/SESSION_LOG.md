@@ -20,3 +20,18 @@ A chronological record of diagnostics, breakthroughs, concept splits, completed 
 ## Relocation Note — 2026-11-26
 
 - **Change**: Moved `math-study/` from `/home/fuzzypumpking/Code/math-study/` to `/home/fuzzypumpking/Learning/math-study/` and consolidated git version control at `/home/fuzzypumpking/Learning/` in preparation for expanding `Learning/` beyond math.
+
+---
+
+## Session 1 — 2026-11-26: Baseline Diagnostic 0 & Math Practice Studio
+
+- **Focus**: Built the offline Math Practice Studio (`scripts/studio.py` + `studio/`), completed Baseline Diagnostic 0 across Clusters 1–5, split 6 half-known prerequisites, and calibrated `knowledge-map/concepts.json`.
+- **Completed**:
+  - Reviewed Cluster 1 (chat) + Clusters 2–5 (`submissions/2026-11-26-201104-00-diagnostic-clusters-2-5.md`) and logged [diagnostics/results/2026-11-26-baseline-diagnostic-0.md](diagnostics/results/2026-11-26-baseline-diagnostic-0.md).
+  - Split `PR-06`, `PR-07`, `PR-08`, `PR-10`, `PR-11`, and `PR-12` into surgical sub-concepts (`80` total nodes) and synced `knowledge-map/KNOWLEDGE_MAP.md`.
+  - Fixed MathLive highlight contrast in `studio/styles.css`, removed 3 question spoilers in `studio/sets/00-diagnostic-clusters-2-5.json`, and logged Zero-Spoiler Question Hygiene in `../LEARNER_PROFILE.md`.
+- **Knowledge Map State**:
+  - `solid`: `PR-01`, `PR-02`, `PR-04`, `PR-05`, `PR-07a`, `PR-08a`, `PR-10a`, `PR-11a` (plus strong `AN-1.4` preview intuition).
+  - `rusty` / `gap` for Phase 1: `PR-06b` (`gap`), `PR-07b` (`gap`), `PR-06a` (`rusty`), `PR-03` (`rusty`).
+  - Deferred until later phases: `PR-08b`, `PR-09`, `PR-10b`, `PR-11b`, `PR-12a`/`PR-12b`.
+- **Next Action**: Write a focused Pre-Phase 1 Bridge Note + zero-spoiler Studio practice check covering `PR-06b`, `PR-07b`, `PR-06a`, and `PR-03` to unlock Phase 1.

@@ -53,6 +53,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Unexplained creative leaps ("clearly, let $\delta = \dots$" or "just feel when it's done") | Always expose the reverse-engineering / diagnostic cue behind the choice |
 | 2026-11-26 | `general` | Treating a multi-part skill as one monolithic pass/fail block | Split the node or skill into sub-parts as soon as partial understanding appears |
 | 2026-11-26 | `math-study` | Asking for upfront self-ratings (`Confident` / `Fuzzy` / `Blank`) before trying prompts ("I don't really know what I know") | Lead with direct diagnostic questions and infer knowledge state together |
+| 2026-11-26 | `math-study` | Leaking answers/clues in questions (e.g., `"Distractor:"` label, defining `injective`/`surjective` inside MCQ options, example-style placeholder showing the answer) | **Zero-Spoiler Question Hygiene**: give only the minimal information needed to test the real intent |
 
 ---
 
@@ -73,3 +74,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Refined with core principles from `/home/fuzzypumpking/Notes/Education/learning.md`—narrative conflict/foreshadowing, working-memory chunking & explicit manipulation moves, axis/composition views, active early wins, and dual navigation modes.
 - **2026-11-26**: Switched diagnostics from self-rating tables to interactive question-driven calibration ("I don't really know what I know" before trying concrete prompts).
 - **2026-11-26**: Adopted local Math Practice Studio (Parsons, cloze, sorting, spot-the-bug, MathLive symbol bar) + handwritten photo uploads to eliminate math input friction.
+- **2026-11-26**: Added Zero-Spoiler Question Hygiene after Diagnostic 0 spotted answer/hint leaks in distractor labels, MCQ glosses, and field placeholders.
