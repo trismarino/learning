@@ -24,10 +24,10 @@ A living manual of how I think, process information, and stay motivated—update
 
 ## 3. Preferred Lesson & Study Formats
 
-- **Narrative Motivation & Early Foreshadowing**: Open lessons with a concrete **conflict or task** that makes the new concept necessary right now, plant multi-clue **foreshadowing** of the bigger underlying model upfront, supply just-in-time context, and nest short-term arcs inside long-term arcs.
+- **Narrative Exposition & Embedded Foreshadowing (File Style)**: Inside lessons, bridges, and guides, prefer **generous, unhurried, story-driven prose** with rich context when building up ideas. Let the narrative—conflict, mental models, foreshadowing, and plot-thread connections—flow naturally inside the exposition itself rather than chopping them into abrupt, separated callout boxes.
+- **Clean-Context Discipline (Chat Style)**: Keep long lessons, diagnostics, templates, and reference notes in repository files; keep **chat replies** concise, interactive, and focused on coaching.
 - **Variation, Boundaries & Composition**: Prefer seeing how a concept shifts across contexts (**axes of variation** / periodic-table-style charts), where its boundaries sit (**inside / edge cases / outside** via contrastive pairs and counterexamples), and how it **composes** into higher-level building blocks.
-- **Interactive & Concrete Anchors**: Standalone HTML visualizers (for math/parameter spaces), real sentence pairs (for languages), and sensory tasting/cue-based logs (for cooking) over walls of abstract text.
-- **Clean-Context Discipline**: Keep long lessons, diagnostics, templates, and reference notes in repository files; keep chat concise, interactive, and focused on active coaching.
+- **Interactive & Concrete Anchors**: Standalone HTML visualizers (for math/parameter spaces), real sentence pairs (for languages), and sensory tasting/cue-based logs (for cooking) over walls of dry formalism.
 - **Spaced Deep Review**: Prefer periodic reconstruction (recalling *why*, regenerating a model, spotting traps, connecting ideas) rather than mindless rote repetition.
 
 ---
@@ -42,6 +42,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Synthesizing prior notes (`learning.md`): story/conflict framing, early model foreshadowing, axis/composition maps, flexible variation & outward study | Embed conflict $\to$ foreshadowing $\to$ resolution in lessons; pair axis charts & composition levels with flexible boundary/context-variation moves; support both bottom-up and outward entry |
 | 2026-11-26 | `math-study` | Question-driven interactive diagnostics instead of self-rating tables | Probe directly with short concrete questions in chat and infer mastery/splits from actual answers |
 | 2026-11-26 | `math-study` | Offline Math Practice Studio (`MathLive`, Parsons blocks, cloze, sorting, spot-the-bug) + pen-and-paper photo uploads | Use interactive formats to bypass raw LaTeX/typing friction while keeping handwritten photos for longer Tier 4–5 proofs |
+| 2026-11-26 | `math-study` | Generous, wordy, story-like exposition in lesson files with foreshadowing & plot threads woven smoothly into the prose | Write rich narrative lessons with embedded context and smooth transitions (while keeping chat concise) |
 
 ---
 
@@ -54,6 +55,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Treating a multi-part skill as one monolithic pass/fail block | Split the node or skill into sub-parts as soon as partial understanding appears |
 | 2026-11-26 | `math-study` | Asking for upfront self-ratings (`Confident` / `Fuzzy` / `Blank`) before trying prompts ("I don't really know what I know") | Lead with direct diagnostic questions and infer knowledge state together |
 | 2026-11-26 | `math-study` | Leaking answers/clues in questions (e.g., `"Distractor:"` label, defining `injective`/`surjective` inside MCQ options, example-style placeholder showing the answer) | **Zero-Spoiler Question Hygiene**: give only the minimal information needed to test the real intent |
+| 2026-11-26 | `math-study` | Terse, bullet-chopped math exposition that isolates foreshadowing and plot threads into jarring separate boxes | Weave foreshadowing, context, and connections naturally into flowing, generous prose |
 
 ---
 
@@ -75,3 +77,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Switched diagnostics from self-rating tables to interactive question-driven calibration ("I don't really know what I know" before trying concrete prompts).
 - **2026-11-26**: Adopted local Math Practice Studio (Parsons, cloze, sorting, spot-the-bug, MathLive symbol bar) + handwritten photo uploads to eliminate math input friction.
 - **2026-11-26**: Added Zero-Spoiler Question Hygiene after Diagnostic 0 spotted answer/hint leaks in distractor labels, MCQ glosses, and field placeholders.
+- **2026-11-26**: Tuned math exposition style toward generous, wordy, story-driven prose with foreshadowing and plot threads woven organically into the narrative rather than separated into jarring boxes.

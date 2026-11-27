@@ -14,6 +14,7 @@ Currently active track: **Schröder Analysis** — a completely self-contained c
 math-study/
 ├── README.md                          # You are here
 ├── STUDY_PLAN.md                      # Master planning doc: pedagogy, study loop, mastery rubric, roadmap
+├── MATH_LANDSCAPE.md                  # Narrative atlas of math altitudes, continents & long-term end goals
 ├── PLOT_THREADS.md                    # Long-game mental models, recurring arcs & portals to other math worlds
 ├── PROOF_TOOLBOX.md                   # Living catalog of proof moves ("When you see X -> try move Y")
 ├── SESSION_LOG.md                     # Chronological log of sessions, diagnostics, breakthroughs, next actions

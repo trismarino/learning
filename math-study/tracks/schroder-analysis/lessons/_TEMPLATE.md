@@ -6,6 +6,8 @@
 - **Visualizer**: `../visualizers/<filename>.html`
 - **Companion Exercises**: `../exercises/<filename>.md`
 
+> **Authoring Style Note**: Treat the section headings below as a loose structural backbone rather than rigid boxes. Write lessons in rich, unhurried, flowing narrative prose with generous context—weaving the motivating conflict, forward-compatible mental models, early foreshadowing, and plot-thread connections organically into the story rather than isolating them into abrupt bulleted callouts.
+
 ---
 
 ## 1. Prerequisite Gate (Quick Pre-Check)
