@@ -171,6 +171,183 @@
         <text x="203" y="44" text-anchor="middle" font-size="10.5" fill="var(--muted)">CONTRAST / BRIDGE</text>
         <text x="203" y="60" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Clause B</text>
       </svg>`,
+
+    to_list: `
+      <svg ${SVG_BASE} aria-label="Inclusive pairing particle to">
+        <rect x="12" y="24" width="76" height="48" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="50" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">A</text>
+        <circle cx="130" cy="48" r="18" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="130" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ok)">と</text>
+        <rect x="172" y="24" width="76" height="48" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="210" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">B</text>
+        <line x1="88" y1="48" x2="112" y2="48" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="148" y1="48" x2="172" y2="48" stroke="var(--accent)" stroke-width="2"/>
+      </svg>`,
+
+    made: `
+      <svg ${SVG_BASE} aria-label="Endpoint or limit particle made">
+        <line x1="20" y1="54" x2="210" y2="54" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="28" cy="54" r="6" fill="var(--muted)"/>
+        <rect x="206" y="30" width="8" height="46" rx="3" fill="var(--warn)"/>
+        <text x="115" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">UP TO LIMIT (まで)</text>
+        <text x="212" y="88" text-anchor="end" font-size="10.5" fill="var(--muted)">endpoint / even</text>
+      </svg>`,
+
+    dake: `
+      <svg ${SVG_BASE} aria-label="Restriction only dake">
+        <rect x="16" y="18" width="228" height="60" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <circle cx="56" cy="48" r="14" fill="var(--border)" opacity="0.45"/>
+        <circle cx="130" cy="48" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <text x="130" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">だけ</text>
+        <circle cx="204" cy="48" r="14" fill="var(--border)" opacity="0.45"/>
+        <text x="130" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">exclusively this, nothing else</text>
+      </svg>`,
+
+    demo_conj: `
+      <svg ${SVG_BASE} aria-label="Contrast conjunction demo">
+        <rect x="12" y="22" width="90" height="50" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="57" y="52" text-anchor="middle" font-size="12.5" fill="var(--text)">Expectation</text>
+        <path d="M106 47 L146 47" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+        <text x="126" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warn)">でも</text>
+        <rect x="152" y="22" width="96" height="50" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+        <text x="200" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">Pivot / But</text>
+      </svg>`,
+
+    dakara: `
+      <svg ${SVG_BASE} aria-label="Result conjunction dakara">
+        <rect x="10" y="22" width="90" height="50" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="55" y="52" text-anchor="middle" font-size="12.5" fill="var(--text)">Cause A</text>
+        <path d="M104 47 L150 47" stroke="var(--ok)" stroke-width="2.4" marker-end="url(#arrowOk)"/>
+        <text x="127" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">だから</text>
+        <rect x="154" y="22" width="96" height="50" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="202" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">So B</text>
+      </svg>`,
+
+    sorekara: `
+      <svg ${SVG_BASE} aria-label="Sequential conjunction sorekara">
+        <rect x="14" y="26" width="66" height="44" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="47" y="52" text-anchor="middle" font-size="12" fill="var(--text)">Step 1</text>
+        <path d="M84 48 L158 48" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+        <text x="121" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">それから</text>
+        <rect x="164" y="26" width="82" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="205" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">Next Step</text>
+      </svg>`,
+
+    nara_cond: `
+      <svg ${SVG_BASE} aria-label="Conditional trigger">
+        <polygon points="60,16 112,48 60,80 8,48" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="60" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">IF と/なら</text>
+        <path d="M116 48 L156 48" stroke="var(--ok)" stroke-width="2.4" marker-end="url(#arrowOk)"/>
+        <rect x="162" y="22" width="88" height="52" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="206" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">Follows B</text>
+      </svg>`,
+
+    noda: `
+      <svg ${SVG_BASE} aria-label="Explanatory context noda">
+        <rect x="14" y="16" width="232" height="64" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="130" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">SHARED CONTEXT (の / んだ)</text>
+        <rect x="34" y="44" width="192" height="28" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="130" y="62" text-anchor="middle" font-size="12" fill="var(--text)">wraps fact as explanation / reason</text>
+      </svg>`,
+
+    desu_pol: `
+      <svg ${SVG_BASE} aria-label="Polite copula frame desu">
+        <rect x="14" y="22" width="144" height="50" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="86" y="52" text-anchor="middle" font-size="13" fill="var(--text)">Statement Core</text>
+        <rect x="166" y="22" width="80" height="50" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="206" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ok)">です</text>
+        <text x="206" y="61" text-anchor="middle" font-size="10.5" fill="var(--muted)">polite finish</text>
+      </svg>`,
+
+    sfp_yo: `
+      <svg ${SVG_BASE} aria-label="Sentence-ending particle yo ne">
+        <circle cx="46" cy="48" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="46" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">Me</text>
+        <path d="M74 44 L178 44" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arrowAccent)"/>
+        <text x="126" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">よ / ね</text>
+        <circle cx="212" cy="48" r="24" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="212" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">You</text>
+        <text x="126" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">shares new info or invites agreement</text>
+      </svg>`,
+
+    mitai_you: `
+      <svg ${SVG_BASE} aria-label="Resemblance mitai or you">
+        <circle cx="62" cy="48" r="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/>
+        <text x="62" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">A</text>
+        <text x="130" y="53" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">≈</text>
+        <text x="130" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">みたい / よう</text>
+        <circle cx="198" cy="48" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="198" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">B</text>
+      </svg>`,
+
+    kosoado_ko: `
+      <svg ${SVG_BASE} aria-label="Proximal demonstratives ko">
+        <circle cx="58" cy="48" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <text x="58" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">こ〜</text>
+        <text x="58" y="61" text-anchor="middle" font-size="10" fill="var(--muted)">here / me</text>
+        <circle cx="196" cy="48" r="20" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="196" y="52" text-anchor="middle" font-size="11" fill="var(--muted)">listener</text>
+      </svg>`,
+
+    kosoado_so: `
+      <svg ${SVG_BASE} aria-label="Medial demonstratives so">
+        <circle cx="58" cy="48" r="20" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="58" y="52" text-anchor="middle" font-size="11" fill="var(--muted)">speaker</text>
+        <circle cx="196" cy="48" r="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <text x="196" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">そ〜</text>
+        <text x="196" y="61" text-anchor="middle" font-size="10" fill="var(--muted)">near you / known</text>
+      </svg>`,
+
+    kosoado_a: `
+      <svg ${SVG_BASE} aria-label="Distal demonstratives a">
+        <circle cx="44" cy="56" r="18" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="44" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted)">me</text>
+        <circle cx="88" cy="56" r="18" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="88" y="60" text-anchor="middle" font-size="10.5" fill="var(--muted)">you</text>
+        <circle cx="206" cy="40" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <text x="206" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">あ〜</text>
+        <text x="206" y="53" text-anchor="middle" font-size="9.5" fill="var(--muted)">over there</text>
+      </svg>`,
+
+    tari_list: `
+      <svg ${SVG_BASE} aria-label="Representative actions tari">
+        <rect x="12" y="20" width="72" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="48" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">V1 たり</text>
+        <rect x="94" y="20" width="72" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="130" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">V2 たり</text>
+        <rect x="176" y="20" width="70" height="44" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <text x="211" y="46" text-anchor="middle" font-size="12" fill="var(--muted)">etc. する</text>
+        <text x="130" y="84" text-anchor="middle" font-size="10.5" fill="var(--muted)">sample activities back &amp; forth</text>
+      </svg>`,
+
+    nagara: `
+      <svg ${SVG_BASE} aria-label="Simultaneous action nagara">
+        <line x1="20" y1="32" x2="236" y2="32" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+        <text x="128" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Action A ながら</text>
+        <line x1="20" y1="62" x2="236" y2="62" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/>
+        <text x="128" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">Simultaneous Main Action B</text>
+      </svg>`,
+
+    tame_youni: `
+      <svg ${SVG_BASE} aria-label="Purpose youni">
+        <rect x="12" y="24" width="84" height="48" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="54" y="52" text-anchor="middle" font-size="12.5" fill="var(--text)">Action</text>
+        <path d="M100 48 L152 48" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+        <text x="126" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">ように</text>
+        <rect x="158" y="22" width="90" height="52" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="203" y="43" text-anchor="middle" font-size="10" fill="var(--muted)">AIM / RESULT</text>
+        <text x="203" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">so that...</text>
+      </svg>`,
+
+    te_aru: `
+      <svg ${SVG_BASE} aria-label="Prepared resultant state te-aru">
+        <circle cx="56" cy="48" r="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="56" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Prepped</text>
+        <path d="M80 48 L118 48" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arrowOk)"/>
+        <rect x="124" y="24" width="122" height="48" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="185" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">〜てある</text>
+        <text x="185" y="61" text-anchor="middle" font-size="10" fill="var(--muted)">done intentionally, ready</text>
+      </svg>`,
   };
 
   function wrapDefs(svgText) {

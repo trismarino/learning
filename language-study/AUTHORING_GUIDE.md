@@ -16,8 +16,10 @@ language-study/
 │   ├── studio.py                 # Local HTTP server (default 127.0.0.1:8766)
 │   ├── sync_grammar_outline.py   # Syncs grammar-map.json -> GRAMMAR_OUTLINE.md
 │   ├── tts_gen.py                # Pre-renders passage audio (edge-tts)
-│   ├── slice_vocab_grid.py       # Slices 3x3 / 4x3 icon grids & rebuilds manifest.json
-│   └── vocab_import.py           # Bulk imports CSV/TSV/Anki decks into vocab-bank.json
+│   ├── generate_concept_svgs.py  # Generates 256x256 concept SVGs & rebuilds manifest.json
+│   ├── sync_concept_links.py     # Links passage tokens & vocab-bank words to concepts
+│   ├── anki_grammar_sync.py      # Syncs Jlab .apkg grammar progress -> grammar-map.json
+│   └── vocab_import.py           # Bulk imports CSV/TSV or Anki .apkg decks into vocab-bank.json
 └── <lang>/
     ├── GRAMMAR_OUTLINE.md        # Auto-synced Markdown checklist from grammar-map.json
     ├── data/
@@ -126,18 +128,12 @@ To build deep comprehension instead of fragile pattern-matching on identical fra
 
 ---
 
-## 4. Shared Concept Visuals Pipeline
+## 4. Shared Concept Visuals Pipeline (SVG-Only)
 
-1. Concrete, visual words link to shared artwork under `language-study/media/concepts/<slug>.svg` or `<slug>.png` via `token.concept_slug`, while particles and grammar constructions link to crisp inline SVG relationship diagrams via `token.diagram` (`wa`, `ga`, `mo`, `wo`, `ni`, `e`, `de`, `no`, `te_chain`, `teiru_ongoing`, `teiru_result`, `relative_clause`, `kara`, `node`, `noni`, `kedo`).
-2. To add raster sprite sheets (`3x3` or `4x3`), run:
+1. Content words link to 256×256 SVG concept illustrations under `language-study/media/concepts/<slug>.svg` (plus existing `.png` assets) via `token.concept_slug`, while particles and grammar patterns link to inline SVG diagrams in `studio/diagrams.js` via `token.diagram` (`wa`, `ga`, `mo`, `wo`, `ni`, `e`, `de`, `no`, `te_chain`, `teiru_ongoing`, `teiru_result`, `te_aru`, `relative_clause`, `kara`, `node`, `noni`, `kedo`, `to_list`, `made`, `dake`, `demo_conj`, `dakara`, `sorekara`, `nara_cond`, `noda`, `desu_pol`, `sfp_yo`, `mitai_you`, `kosoado_ko`, `kosoado_so`, `kosoado_a`, `tari_list`, `nagara`, `tame_youni`).
+2. **SVG-Only Art Generation Convention**: Generate all new vocabulary/concept artwork purely as clean `256×256` standalone `.svg` files (`viewBox="0 0 256 256"`), using our warm stationery palette (`#F8F5EC` rounded canvas, `#EFE9DA` / soft pastel backdrop circle, `#24303C` charcoal strokes, terracotta `#C85A32`, amber `#E09F3E`, teal `#2A7B7B`, sage `#6B8E6E`, slate `#4A6FA5`), with **zero embedded text** inside the illustration.
+3. To generate missing concept SVGs or rebuild `language-study/media/concepts/manifest.json` after adding custom `.svg` files, run:
    ```bash
-   python3 language-study/scripts/slice_vocab_grid.py \
-     --image path/to/grid.png \
-     --rows 3 --cols 3 \
-     --slugs slug1,slug2,slug3,slug4,slug5,slug6,slug7,slug8,slug9 \
-     --preview /tmp/preview.png
-   ```
-3. To add standalone 256×256 `.svg` illustrations, save `<slug>.svg` in `language-study/media/concepts/` and refresh the index:
-   ```bash
-   python3 language-study/scripts/slice_vocab_grid.py --rebuild-manifest
+   python3 language-study/scripts/generate_concept_svgs.py --rebuild-manifest
+   python3 language-study/scripts/sync_concept_links.py --lang japanese
    ```

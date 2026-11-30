@@ -99,14 +99,143 @@
       "translation": "Cold rain has been falling quietly since morning.",
       "literal": "From morning, cold rain quietly is-in-state-of-falling.",
       "tokens": [
-        { "surface": "朝", "reading": "あさ", "ruby": [["朝", "あさ"]], "lemma": "朝", "pos": "noun", "gloss": "morning", "core_meaning": "morning" },
-        { "surface": "から", "reading": "から", "ruby": [["から", ""]], "lemma": "から", "pos": "particle", "gloss": "since / from", "core_meaning": "starting point in time or space (also logical cause)", "diagram": "kara", "grammar_id": "TK-4.4.3-kara-node", "grammar_note": "Attached to a noun of time (朝), から marks the starting point ('since morning')." },
-        { "surface": "冷たい", "reading": "つめたい", "ruby": [["冷", "つめ"], ["たい", ""]], "lemma": "冷たい", "pos": "i-adj", "gloss": "cold (to the touch)", "core_meaning": "cold to physical touch (rain, water, hands, drinks)" },
-        { "surface": "雨", "reading": "あめ", "ruby": [["雨", "あめ"]], "lemma": "雨", "pos": "noun", "gloss": "rain", "core_meaning": "rain", "concept_slug": "rain", "emoji": "🌧️" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(identifies subject)", "core_meaning": "points a spotlight on who/what performs or holds the state", "diagram": "ga", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "静かに", "reading": "しずかに", "ruby": [["静", "しず"], ["かに", ""]], "lemma": "静か", "pos": "na-adj+ni", "gloss": "quietly", "core_meaning": "quiet / calm + に (turning a na-adjective into an adverb)" },
-        { "surface": "降っている", "reading": "ふっている", "ruby": [["降", "ふ"], ["っている", ""]], "lemma": "降る", "pos": "verb", "gloss": "is falling", "core_meaning": "to fall from the sky (rain, snow)", "diagram": "teiru_ongoing", "grammar_id": "TK-4.5.1-teiru", "grammar_note": "降る is an ongoing natural activity, so 降っている means rain is actively in progress." },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "朝",
+          "reading": "あさ",
+          "ruby": [
+            [
+              "朝",
+              "あさ"
+            ]
+          ],
+          "lemma": "朝",
+          "pos": "noun",
+          "gloss": "morning",
+          "core_meaning": "morning",
+          "concept_slug": "morning"
+        },
+        {
+          "surface": "から",
+          "reading": "から",
+          "ruby": [
+            [
+              "から",
+              ""
+            ]
+          ],
+          "lemma": "から",
+          "pos": "particle",
+          "gloss": "since / from",
+          "core_meaning": "starting point in time or space (also logical cause)",
+          "diagram": "kara",
+          "grammar_id": "TK-4.4.3-kara-node",
+          "grammar_note": "Attached to a noun of time (朝), から marks the starting point ('since morning')."
+        },
+        {
+          "surface": "冷たい",
+          "reading": "つめたい",
+          "ruby": [
+            [
+              "冷",
+              "つめ"
+            ],
+            [
+              "たい",
+              ""
+            ]
+          ],
+          "lemma": "冷たい",
+          "pos": "i-adj",
+          "gloss": "cold (to the touch)",
+          "core_meaning": "cold to physical touch (rain, water, hands, drinks)",
+          "concept_slug": "cold_touch"
+        },
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "ruby": [
+            [
+              "雨",
+              "あめ"
+            ]
+          ],
+          "lemma": "雨",
+          "pos": "noun",
+          "gloss": "rain",
+          "core_meaning": "rain",
+          "concept_slug": "rain",
+          "emoji": "🌧️"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(identifies subject)",
+          "core_meaning": "points a spotlight on who/what performs or holds the state",
+          "diagram": "ga",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "静かに",
+          "reading": "しずかに",
+          "ruby": [
+            [
+              "静",
+              "しず"
+            ],
+            [
+              "かに",
+              ""
+            ]
+          ],
+          "lemma": "静か",
+          "pos": "na-adj+ni",
+          "gloss": "quietly",
+          "core_meaning": "quiet / calm + に (turning a na-adjective into an adverb)",
+          "concept_slug": "quiet"
+        },
+        {
+          "surface": "降っている",
+          "reading": "ふっている",
+          "ruby": [
+            [
+              "降",
+              "ふ"
+            ],
+            [
+              "っている",
+              ""
+            ]
+          ],
+          "lemma": "降る",
+          "pos": "verb",
+          "gloss": "is falling",
+          "core_meaning": "to fall from the sky (rain, snow)",
+          "diagram": "teiru_ongoing",
+          "grammar_id": "TK-4.5.1-teiru",
+          "grammar_note": "降る is an ongoing natural activity, so 降っている means rain is actively in progress."
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -118,21 +247,256 @@
       "translation": "I opened my yellow umbrella and walked down the small road leading toward the station.",
       "literal": "As-for-me, holding-open a yellow umbrella, [toward-station-continuing] small road I walked.",
       "tokens": [
-        { "surface": "私", "reading": "わたし", "ruby": [["私", "わたし"]], "lemma": "私", "pos": "noun", "gloss": "I / me", "core_meaning": "I, me (neutral)" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic stage)", "core_meaning": "sets the stage / topic for the statement that follows", "diagram": "wa", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "黄色い", "reading": "きいろい", "ruby": [["黄色", "きいろ"], ["い", ""]], "lemma": "黄色い", "pos": "i-adj", "gloss": "yellow", "core_meaning": "yellow" },
-        { "surface": "傘", "reading": "かさ", "ruby": [["傘", "かさ"]], "lemma": "傘", "pos": "noun", "gloss": "umbrella", "core_meaning": "umbrella", "concept_slug": "umbrella", "emoji": "☂️" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(direct target / path)", "core_meaning": "marks the direct target acted on, or the path/space traversed", "diagram": "wo", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "さして", "reading": "さして", "ruby": [["さして", ""]], "lemma": "さす", "pos": "verb-te", "gloss": "holding up (an umbrella)", "core_meaning": "to hold open an umbrella overhead", "diagram": "te_chain", "grammar_id": "TK-4.4.2-te-form", "grammar_note": "て-form chains holding the umbrella smoothly into the action of walking." },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "clause pause" },
-        { "surface": "駅", "reading": "えき", "ruby": [["駅", "えき"]], "lemma": "駅", "pos": "noun", "gloss": "station", "core_meaning": "train station", "concept_slug": "station", "emoji": "🚉" },
-        { "surface": "へ", "reading": "へ", "ruby": [["へ", ""]], "lemma": "へ", "pos": "particle", "gloss": "toward", "core_meaning": "direction faced or headed toward", "diagram": "e", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "続く", "reading": "つづく", "ruby": [["続", "つづ"], ["く", ""]], "lemma": "続く", "pos": "verb", "gloss": "leading / continuing", "core_meaning": "to continue / stretch toward", "diagram": "relative_clause", "grammar_id": "TK-3.10-relative-clauses", "grammar_note": "Plain verb 続く sits directly in front of 小さい道 to modify it: 'a small road that continues toward the station'." },
-        { "surface": "小さい", "reading": "ちいさい", "ruby": [["小", "ちい"], ["さい", ""]], "lemma": "小さい", "pos": "i-adj", "gloss": "small", "core_meaning": "small / narrow" },
-        { "surface": "道", "reading": "みち", "ruby": [["道", "みち"]], "lemma": "道", "pos": "noun", "gloss": "road / path", "core_meaning": "road, street, way" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(traversed path)", "core_meaning": "with motion verbs like 歩く, を marks the path you move through", "diagram": "wo", "grammar_id": "TK-3.8-verb-particles", "grammar_note": "道を歩いた treats the road as the path traversed by walking." },
-        { "surface": "歩いた", "reading": "あるいた", "ruby": [["歩", "ある"], ["いた", ""]], "lemma": "歩く", "pos": "verb-past", "gloss": "walked", "core_meaning": "to walk" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "ruby": [
+            [
+              "私",
+              "わたし"
+            ]
+          ],
+          "lemma": "私",
+          "pos": "noun",
+          "gloss": "I / me",
+          "core_meaning": "I, me (neutral)",
+          "concept_slug": "person"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic stage)",
+          "core_meaning": "sets the stage / topic for the statement that follows",
+          "diagram": "wa",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "黄色い",
+          "reading": "きいろい",
+          "ruby": [
+            [
+              "黄色",
+              "きいろ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "黄色い",
+          "pos": "i-adj",
+          "gloss": "yellow",
+          "core_meaning": "yellow",
+          "concept_slug": "color_yellow"
+        },
+        {
+          "surface": "傘",
+          "reading": "かさ",
+          "ruby": [
+            [
+              "傘",
+              "かさ"
+            ]
+          ],
+          "lemma": "傘",
+          "pos": "noun",
+          "gloss": "umbrella",
+          "core_meaning": "umbrella",
+          "concept_slug": "umbrella",
+          "emoji": "☂️"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(direct target / path)",
+          "core_meaning": "marks the direct target acted on, or the path/space traversed",
+          "diagram": "wo",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "さして",
+          "reading": "さして",
+          "ruby": [
+            [
+              "さして",
+              ""
+            ]
+          ],
+          "lemma": "さす",
+          "pos": "verb-te",
+          "gloss": "holding up (an umbrella)",
+          "core_meaning": "to hold open an umbrella overhead",
+          "diagram": "te_chain",
+          "grammar_id": "TK-4.4.2-te-form",
+          "grammar_note": "て-form chains holding the umbrella smoothly into the action of walking."
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "clause pause"
+        },
+        {
+          "surface": "駅",
+          "reading": "えき",
+          "ruby": [
+            [
+              "駅",
+              "えき"
+            ]
+          ],
+          "lemma": "駅",
+          "pos": "noun",
+          "gloss": "station",
+          "core_meaning": "train station",
+          "concept_slug": "station",
+          "emoji": "🚉"
+        },
+        {
+          "surface": "へ",
+          "reading": "へ",
+          "ruby": [
+            [
+              "へ",
+              ""
+            ]
+          ],
+          "lemma": "へ",
+          "pos": "particle",
+          "gloss": "toward",
+          "core_meaning": "direction faced or headed toward",
+          "diagram": "e",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "続く",
+          "reading": "つづく",
+          "ruby": [
+            [
+              "続",
+              "つづ"
+            ],
+            [
+              "く",
+              ""
+            ]
+          ],
+          "lemma": "続く",
+          "pos": "verb",
+          "gloss": "leading / continuing",
+          "core_meaning": "to continue / stretch toward",
+          "diagram": "relative_clause",
+          "grammar_id": "TK-3.10-relative-clauses",
+          "grammar_note": "Plain verb 続く sits directly in front of 小さい道 to modify it: 'a small road that continues toward the station'."
+        },
+        {
+          "surface": "小さい",
+          "reading": "ちいさい",
+          "ruby": [
+            [
+              "小",
+              "ちい"
+            ],
+            [
+              "さい",
+              ""
+            ]
+          ],
+          "lemma": "小さい",
+          "pos": "i-adj",
+          "gloss": "small",
+          "core_meaning": "small / narrow",
+          "concept_slug": "small"
+        },
+        {
+          "surface": "道",
+          "reading": "みち",
+          "ruby": [
+            [
+              "道",
+              "みち"
+            ]
+          ],
+          "lemma": "道",
+          "pos": "noun",
+          "gloss": "road / path",
+          "core_meaning": "road, street, way",
+          "concept_slug": "road"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(traversed path)",
+          "core_meaning": "with motion verbs like 歩く, を marks the path you move through",
+          "diagram": "wo",
+          "grammar_id": "TK-3.8-verb-particles",
+          "grammar_note": "道を歩いた treats the road as the path traversed by walking."
+        },
+        {
+          "surface": "歩いた",
+          "reading": "あるいた",
+          "ruby": [
+            [
+              "歩",
+              "ある"
+            ],
+            [
+              "いた",
+              ""
+            ]
+          ],
+          "lemma": "歩く",
+          "pos": "verb-past",
+          "gloss": "walked",
+          "core_meaning": "to walk",
+          "concept_slug": "walk"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -144,24 +508,302 @@
       "translation": "When I checked my watch, it was still 7:30, yet the corner bakery already had a warm light on.",
       "literal": "Upon looking at clock, still 7:30 despite, at corner's bakery already warm light has come-to-be-on.",
       "tokens": [
-        { "surface": "時計", "reading": "とけい", "ruby": [["時計", "とけい"]], "lemma": "時計", "pos": "noun", "gloss": "watch / clock", "core_meaning": "clock or wristwatch", "concept_slug": "clock", "emoji": "🕰️" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(direct target)", "core_meaning": "direct target of seeing/checking", "diagram": "wo" },
-        { "surface": "見たら", "reading": "みたら", "ruby": [["見", "み"], ["たら", ""]], "lemma": "見る", "pos": "verb-cond", "gloss": "when I looked", "core_meaning": "seeing/looking + たら ('upon doing X, I noticed Y')" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "まだ", "reading": "まだ", "ruby": [["まだ", ""]], "lemma": "まだ", "pos": "adv", "gloss": "still", "core_meaning": "still, not yet" },
-        { "surface": "七時半", "reading": "しちじはん", "ruby": [["七時", "しちじ"], ["半", "はん"]], "lemma": "七時半", "pos": "noun", "gloss": "7:30", "core_meaning": "half past seven" },
-        { "surface": "なのに", "reading": "なのに", "ruby": [["なのに", ""]], "lemma": "のに", "pos": "particle", "gloss": "even though / yet", "core_meaning": "frustrated expectation: given X, Y surprises the speaker", "diagram": "noni", "grammar_id": "TK-4.4.4-noni", "grammar_note": "Nouns and na-adjectives keep な before のに: 七時半なのに ('even though it's still 7:30!')." },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "角", "reading": "かど", "ruby": [["角", "かど"]], "lemma": "角", "pos": "noun", "gloss": "corner", "core_meaning": "street corner" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s / at", "core_meaning": "narrows the next noun using the preceding noun", "diagram": "no", "grammar_id": "TK-3.11.4-no-particle" },
-        { "surface": "パン屋", "reading": "パンや", "ruby": [["パン", ""], ["屋", "や"]], "lemma": "パン屋", "pos": "noun", "gloss": "bakery", "core_meaning": "bread shop / bakery", "concept_slug": "bakery", "emoji": "🥐" },
-        { "surface": "には", "reading": "には", "ruby": [["には", ""]], "lemma": "には", "pos": "particle", "gloss": "at (contrastive topic)", "core_meaning": "に (location of existence) + は (highlighting this place specifically)", "diagram": "ni", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "もう", "reading": "もう", "ruby": [["もう", ""]], "lemma": "もう", "pos": "adv", "gloss": "already", "core_meaning": "already (change has happened)" },
-        { "surface": "暖かい", "reading": "あたたかい", "ruby": [["暖", "あたた"], ["かい", ""]], "lemma": "暖かい", "pos": "i-adj", "gloss": "warm", "core_meaning": "pleasantly warm (weather, light, feeling)" },
-        { "surface": "灯り", "reading": "あかり", "ruby": [["灯", "あか"], ["り", ""]], "lemma": "灯り", "pos": "noun", "gloss": "light / lamp glow", "core_meaning": "warm lamp light", "concept_slug": "lamp", "emoji": "💡" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "highlights the light that is on", "diagram": "ga" },
-        { "surface": "ついている", "reading": "ついている", "ruby": [["ついている", ""]], "lemma": "つく", "pos": "verb", "gloss": "is on / lit", "core_meaning": "intransitive 'to switch on / light up'; ついている = resultant lit state", "diagram": "teiru_result", "grammar_id": "TK-4.5.1-teiru", "grammar_note": "つく (come on) is a punctual change, so ついている describes the resulting state: the light IS ON now." },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "時計",
+          "reading": "とけい",
+          "ruby": [
+            [
+              "時計",
+              "とけい"
+            ]
+          ],
+          "lemma": "時計",
+          "pos": "noun",
+          "gloss": "watch / clock",
+          "core_meaning": "clock or wristwatch",
+          "concept_slug": "clock",
+          "emoji": "🕰️"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(direct target)",
+          "core_meaning": "direct target of seeing/checking",
+          "diagram": "wo"
+        },
+        {
+          "surface": "見たら",
+          "reading": "みたら",
+          "ruby": [
+            [
+              "見",
+              "み"
+            ],
+            [
+              "たら",
+              ""
+            ]
+          ],
+          "lemma": "見る",
+          "pos": "verb-cond",
+          "gloss": "when I looked",
+          "core_meaning": "seeing/looking + たら ('upon doing X, I noticed Y')",
+          "concept_slug": "eye"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "まだ",
+          "reading": "まだ",
+          "ruby": [
+            [
+              "まだ",
+              ""
+            ]
+          ],
+          "lemma": "まだ",
+          "pos": "adv",
+          "gloss": "still",
+          "core_meaning": "still, not yet",
+          "concept_slug": "interval"
+        },
+        {
+          "surface": "七時半",
+          "reading": "しちじはん",
+          "ruby": [
+            [
+              "七時",
+              "しちじ"
+            ],
+            [
+              "半",
+              "はん"
+            ]
+          ],
+          "lemma": "七時半",
+          "pos": "noun",
+          "gloss": "7:30",
+          "core_meaning": "half past seven",
+          "concept_slug": "clock"
+        },
+        {
+          "surface": "なのに",
+          "reading": "なのに",
+          "ruby": [
+            [
+              "なのに",
+              ""
+            ]
+          ],
+          "lemma": "のに",
+          "pos": "particle",
+          "gloss": "even though / yet",
+          "core_meaning": "frustrated expectation: given X, Y surprises the speaker",
+          "diagram": "noni",
+          "grammar_id": "TK-4.4.4-noni",
+          "grammar_note": "Nouns and na-adjectives keep な before のに: 七時半なのに ('even though it's still 7:30!')."
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "角",
+          "reading": "かど",
+          "ruby": [
+            [
+              "角",
+              "かど"
+            ]
+          ],
+          "lemma": "角",
+          "pos": "noun",
+          "gloss": "corner",
+          "core_meaning": "street corner",
+          "concept_slug": "corner"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s / at",
+          "core_meaning": "narrows the next noun using the preceding noun",
+          "diagram": "no",
+          "grammar_id": "TK-3.11.4-no-particle"
+        },
+        {
+          "surface": "パン屋",
+          "reading": "パンや",
+          "ruby": [
+            [
+              "パン",
+              ""
+            ],
+            [
+              "屋",
+              "や"
+            ]
+          ],
+          "lemma": "パン屋",
+          "pos": "noun",
+          "gloss": "bakery",
+          "core_meaning": "bread shop / bakery",
+          "concept_slug": "bakery",
+          "emoji": "🥐"
+        },
+        {
+          "surface": "には",
+          "reading": "には",
+          "ruby": [
+            [
+              "には",
+              ""
+            ]
+          ],
+          "lemma": "には",
+          "pos": "particle",
+          "gloss": "at (contrastive topic)",
+          "core_meaning": "に (location of existence) + は (highlighting this place specifically)",
+          "diagram": "ni",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "もう",
+          "reading": "もう",
+          "ruby": [
+            [
+              "もう",
+              ""
+            ]
+          ],
+          "lemma": "もう",
+          "pos": "adv",
+          "gloss": "already",
+          "core_meaning": "already (change has happened)",
+          "concept_slug": "early"
+        },
+        {
+          "surface": "暖かい",
+          "reading": "あたたかい",
+          "ruby": [
+            [
+              "暖",
+              "あたた"
+            ],
+            [
+              "かい",
+              ""
+            ]
+          ],
+          "lemma": "暖かい",
+          "pos": "i-adj",
+          "gloss": "warm",
+          "core_meaning": "pleasantly warm (weather, light, feeling)",
+          "concept_slug": "warm"
+        },
+        {
+          "surface": "灯り",
+          "reading": "あかり",
+          "ruby": [
+            [
+              "灯",
+              "あか"
+            ],
+            [
+              "り",
+              ""
+            ]
+          ],
+          "lemma": "灯り",
+          "pos": "noun",
+          "gloss": "light / lamp glow",
+          "core_meaning": "warm lamp light",
+          "concept_slug": "lamp",
+          "emoji": "💡"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "highlights the light that is on",
+          "diagram": "ga"
+        },
+        {
+          "surface": "ついている",
+          "reading": "ついている",
+          "ruby": [
+            [
+              "ついている",
+              ""
+            ]
+          ],
+          "lemma": "つく",
+          "pos": "verb",
+          "gloss": "is on / lit",
+          "core_meaning": "intransitive 'to switch on / light up'; ついている = resultant lit state",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-4.5.1-teiru",
+          "grammar_note": "つく (come on) is a punctual change, so ついている describes the resulting state: the light IS ON now."
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -173,21 +815,242 @@
       "translation": "The glass door is already open, though the inside of the shop is still very quiet.",
       "literal": "As-for-glass-door, it-is-open-and-staying-so, though, shop's inside still very quiet is.",
       "tokens": [
-        { "surface": "ガラス", "reading": "ガラス", "ruby": [["ガラス", ""]], "lemma": "ガラス", "pos": "noun", "gloss": "glass", "core_meaning": "glass (pane/material)" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "of / made of", "core_meaning": "modifies ドア with ガラス", "diagram": "no" },
-        { "surface": "ドア", "reading": "ドア", "ruby": [["ドア", ""]], "lemma": "ドア", "pos": "noun", "gloss": "door", "core_meaning": "door", "concept_slug": "door", "emoji": "🚪" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "frames 'the glass door' as the first half of a contrast with 店の中", "diagram": "wa", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "開いている", "reading": "あいている", "ruby": [["開", "あ"], ["いている", ""]], "lemma": "開く", "pos": "verb", "gloss": "is open", "core_meaning": "intransitive 'to open' -> 開いている = standing open", "diagram": "teiru_result", "grammar_id": "TK-3.9-trans-intrans", "grammar_note": "Compare intransitive 開く (door stands open -> 開いている) with transitive 開ける (someone opens the door -> s17)." },
-        { "surface": "けれど", "reading": "けれど", "ruby": [["けれど", ""]], "lemma": "けれど", "pos": "particle", "gloss": "though / yet", "core_meaning": "gentle contrast connecting two facts without strong surprise", "diagram": "kedo", "grammar_id": "TK-4.4.5-ga-kedo" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "店", "reading": "みせ", "ruby": [["店", "みせ"]], "lemma": "店", "pos": "noun", "gloss": "shop", "core_meaning": "shop / store" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "links 店 to 中", "diagram": "no" },
-        { "surface": "中", "reading": "なか", "ruby": [["中", "なか"]], "lemma": "中", "pos": "noun", "gloss": "inside", "core_meaning": "interior / inside" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(contrasting topic)", "core_meaning": "pivots contrast from ドア to 店の中", "diagram": "wa" },
-        { "surface": "まだ", "reading": "まだ", "ruby": [["まだ", ""]], "lemma": "まだ", "pos": "adv", "gloss": "still", "core_meaning": "still" },
-        { "surface": "とても", "reading": "とても", "ruby": [["とても", ""]], "lemma": "とても", "pos": "adv", "gloss": "very", "core_meaning": "very" },
-        { "surface": "静かだ", "reading": "しずかだ", "ruby": [["静", "しず"], ["かだ", ""]], "lemma": "静か", "pos": "na-adj", "gloss": "is quiet", "core_meaning": "quiet / peaceful (with declarative だ)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "ガラス",
+          "reading": "ガラス",
+          "ruby": [
+            [
+              "ガラス",
+              ""
+            ]
+          ],
+          "lemma": "ガラス",
+          "pos": "noun",
+          "gloss": "glass",
+          "core_meaning": "glass (pane/material)",
+          "concept_slug": "glass"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "of / made of",
+          "core_meaning": "modifies ドア with ガラス",
+          "diagram": "no"
+        },
+        {
+          "surface": "ドア",
+          "reading": "ドア",
+          "ruby": [
+            [
+              "ドア",
+              ""
+            ]
+          ],
+          "lemma": "ドア",
+          "pos": "noun",
+          "gloss": "door",
+          "core_meaning": "door",
+          "concept_slug": "door",
+          "emoji": "🚪"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "frames 'the glass door' as the first half of a contrast with 店の中",
+          "diagram": "wa",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "開いている",
+          "reading": "あいている",
+          "ruby": [
+            [
+              "開",
+              "あ"
+            ],
+            [
+              "いている",
+              ""
+            ]
+          ],
+          "lemma": "開く",
+          "pos": "verb",
+          "gloss": "is open",
+          "core_meaning": "intransitive 'to open' -> 開いている = standing open",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-3.9-trans-intrans",
+          "grammar_note": "Compare intransitive 開く (door stands open -> 開いている) with transitive 開ける (someone opens the door -> s17)."
+        },
+        {
+          "surface": "けれど",
+          "reading": "けれど",
+          "ruby": [
+            [
+              "けれど",
+              ""
+            ]
+          ],
+          "lemma": "けれど",
+          "pos": "particle",
+          "gloss": "though / yet",
+          "core_meaning": "gentle contrast connecting two facts without strong surprise",
+          "diagram": "kedo",
+          "grammar_id": "TK-4.4.5-ga-kedo"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "店",
+          "reading": "みせ",
+          "ruby": [
+            [
+              "店",
+              "みせ"
+            ]
+          ],
+          "lemma": "店",
+          "pos": "noun",
+          "gloss": "shop",
+          "core_meaning": "shop / store",
+          "concept_slug": "shop"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "links 店 to 中",
+          "diagram": "no"
+        },
+        {
+          "surface": "中",
+          "reading": "なか",
+          "ruby": [
+            [
+              "中",
+              "なか"
+            ]
+          ],
+          "lemma": "中",
+          "pos": "noun",
+          "gloss": "inside",
+          "core_meaning": "interior / inside",
+          "concept_slug": "inside"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(contrasting topic)",
+          "core_meaning": "pivots contrast from ドア to 店の中",
+          "diagram": "wa"
+        },
+        {
+          "surface": "まだ",
+          "reading": "まだ",
+          "ruby": [
+            [
+              "まだ",
+              ""
+            ]
+          ],
+          "lemma": "まだ",
+          "pos": "adv",
+          "gloss": "still",
+          "core_meaning": "still",
+          "concept_slug": "interval"
+        },
+        {
+          "surface": "とても",
+          "reading": "とても",
+          "ruby": [
+            [
+              "とても",
+              ""
+            ]
+          ],
+          "lemma": "とても",
+          "pos": "adv",
+          "gloss": "very",
+          "core_meaning": "very",
+          "concept_slug": "big"
+        },
+        {
+          "surface": "静かだ",
+          "reading": "しずかだ",
+          "ruby": [
+            [
+              "静",
+              "しず"
+            ],
+            [
+              "かだ",
+              ""
+            ]
+          ],
+          "lemma": "静か",
+          "pos": "na-adj",
+          "gloss": "is quiet",
+          "core_meaning": "quiet / peaceful (with declarative だ)",
+          "concept_slug": "quiet"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -199,20 +1062,237 @@
       "translation": "I set my bag down beside the table and gave my wet coat a light shake.",
       "literal": "Putting bag at table's side, [having-gotten-wet] coat lightly shook.",
       "tokens": [
-        { "surface": "カバン", "reading": "カバン", "ruby": [["カバン", ""]], "lemma": "カバン", "pos": "noun", "gloss": "bag", "core_meaning": "bag / tote / satchel", "concept_slug": "bag", "emoji": "👜" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "what you place down", "diagram": "wo" },
-        { "surface": "テーブル", "reading": "テーブル", "ruby": [["テーブル", ""]], "lemma": "テーブル", "pos": "noun", "gloss": "table", "core_meaning": "table", "concept_slug": "table", "emoji": "🪵" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "attaches 横 to テーブル", "diagram": "no" },
-        { "surface": "横", "reading": "よこ", "ruby": [["横", "よこ"]], "lemma": "横", "pos": "noun", "gloss": "side / beside", "core_meaning": "beside / next to" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "at / onto", "core_meaning": "resting spot where the placed bag lands", "diagram": "ni", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "置いて", "reading": "おいて", "ruby": [["置", "お"], ["いて", ""]], "lemma": "置く", "pos": "verb-te", "gloss": "set down, and...", "core_meaning": "to place / set something down", "diagram": "te_chain", "grammar_id": "TK-4.4.2-te-form" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "濡れた", "reading": "ぬれた", "ruby": [["濡", "ぬ"], ["れた", ""]], "lemma": "濡れる", "pos": "verb-past", "gloss": "wet (that got wet)", "core_meaning": "to get wet; past form 濡れた acts just like an adjective ('wet')", "diagram": "relative_clause", "grammar_id": "TK-3.10-relative-clauses", "grammar_note": "Japanese often uses past-tense verbs like 濡れた directly before nouns where English uses adjectives ('wet coat')." },
-        { "surface": "コート", "reading": "コート", "ruby": [["コート", ""]], "lemma": "コート", "pos": "noun", "gloss": "coat", "core_meaning": "coat / overcoat", "concept_slug": "coat", "emoji": "🧥" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target of shaking", "diagram": "wo" },
-        { "surface": "軽く", "reading": "かるく", "ruby": [["軽", "かる"], ["く", ""]], "lemma": "軽い", "pos": "i-adj-adv", "gloss": "lightly", "core_meaning": "light -> lightly (い becomes く)" },
-        { "surface": "振った", "reading": "ふった", "ruby": [["振", "ふ"], ["った", ""]], "lemma": "振る", "pos": "verb-past", "gloss": "shook", "core_meaning": "to wave or shake off" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "カバン",
+          "reading": "カバン",
+          "ruby": [
+            [
+              "カバン",
+              ""
+            ]
+          ],
+          "lemma": "カバン",
+          "pos": "noun",
+          "gloss": "bag",
+          "core_meaning": "bag / tote / satchel",
+          "concept_slug": "bag",
+          "emoji": "👜"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "what you place down",
+          "diagram": "wo"
+        },
+        {
+          "surface": "テーブル",
+          "reading": "テーブル",
+          "ruby": [
+            [
+              "テーブル",
+              ""
+            ]
+          ],
+          "lemma": "テーブル",
+          "pos": "noun",
+          "gloss": "table",
+          "core_meaning": "table",
+          "concept_slug": "table",
+          "emoji": "🪵"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "attaches 横 to テーブル",
+          "diagram": "no"
+        },
+        {
+          "surface": "横",
+          "reading": "よこ",
+          "ruby": [
+            [
+              "横",
+              "よこ"
+            ]
+          ],
+          "lemma": "横",
+          "pos": "noun",
+          "gloss": "side / beside",
+          "core_meaning": "beside / next to",
+          "concept_slug": "beside"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "at / onto",
+          "core_meaning": "resting spot where the placed bag lands",
+          "diagram": "ni",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "置いて",
+          "reading": "おいて",
+          "ruby": [
+            [
+              "置",
+              "お"
+            ],
+            [
+              "いて",
+              ""
+            ]
+          ],
+          "lemma": "置く",
+          "pos": "verb-te",
+          "gloss": "set down, and...",
+          "core_meaning": "to place / set something down",
+          "diagram": "te_chain",
+          "grammar_id": "TK-4.4.2-te-form"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "濡れた",
+          "reading": "ぬれた",
+          "ruby": [
+            [
+              "濡",
+              "ぬ"
+            ],
+            [
+              "れた",
+              ""
+            ]
+          ],
+          "lemma": "濡れる",
+          "pos": "verb-past",
+          "gloss": "wet (that got wet)",
+          "core_meaning": "to get wet; past form 濡れた acts just like an adjective ('wet')",
+          "diagram": "relative_clause",
+          "grammar_id": "TK-3.10-relative-clauses",
+          "grammar_note": "Japanese often uses past-tense verbs like 濡れた directly before nouns where English uses adjectives ('wet coat')."
+        },
+        {
+          "surface": "コート",
+          "reading": "コート",
+          "ruby": [
+            [
+              "コート",
+              ""
+            ]
+          ],
+          "lemma": "コート",
+          "pos": "noun",
+          "gloss": "coat",
+          "core_meaning": "coat / overcoat",
+          "concept_slug": "coat",
+          "emoji": "🧥"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target of shaking",
+          "diagram": "wo"
+        },
+        {
+          "surface": "軽く",
+          "reading": "かるく",
+          "ruby": [
+            [
+              "軽",
+              "かる"
+            ],
+            [
+              "く",
+              ""
+            ]
+          ],
+          "lemma": "軽い",
+          "pos": "i-adj-adv",
+          "gloss": "lightly",
+          "core_meaning": "light -> lightly (い becomes く)",
+          "concept_slug": "lightweight"
+        },
+        {
+          "surface": "振った",
+          "reading": "ふった",
+          "ruby": [
+            [
+              "振",
+              "ふ"
+            ],
+            [
+              "った",
+              ""
+            ]
+          ],
+          "lemma": "振る",
+          "pos": "verb-past",
+          "gloss": "shook",
+          "core_meaning": "to wave or shake off",
+          "concept_slug": "shake"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -224,15 +1304,145 @@
       "translation": "Good morning! You're here early on a rainy day, aren't you?",
       "literal": "Good morning. On a day of rain, early it-is-noticeable, isn't it.",
       "tokens": [
-        { "surface": "おはようございます", "reading": "おはようございます", "ruby": [["おはようございます", ""]], "lemma": "おはようございます", "pos": "expr", "gloss": "Good morning", "core_meaning": "polite morning greeting" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" },
-        { "surface": "雨", "reading": "あめ", "ruby": [["雨", "あめ"]], "lemma": "雨", "pos": "noun", "gloss": "rain", "core_meaning": "rain", "concept_slug": "rain", "emoji": "🌧️" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "of", "core_meaning": "connects 雨 to 日", "diagram": "no" },
-        { "surface": "日", "reading": "ひ", "ruby": [["日", "ひ"]], "lemma": "日", "pos": "noun", "gloss": "day", "core_meaning": "day" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "on", "core_meaning": "marks a specific day or point in time", "diagram": "ni" },
-        { "surface": "早い", "reading": "はやい", "ruby": [["早", "はや"], ["い", ""]], "lemma": "早い", "pos": "i-adj", "gloss": "early", "core_meaning": "early in time" },
-        { "surface": "ですね", "reading": "ですね", "ruby": [["ですね", ""]], "lemma": "ですね", "pos": "copula+sfp", "gloss": "isn't it / you are!", "core_meaning": "polite copula です + ね inviting shared warmth/agreement", "grammar_id": "TK-3.12.2-sentence-ending-ne-yo" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "おはようございます",
+          "reading": "おはようございます",
+          "ruby": [
+            [
+              "おはようございます",
+              ""
+            ]
+          ],
+          "lemma": "おはようございます",
+          "pos": "expr",
+          "gloss": "Good morning",
+          "core_meaning": "polite morning greeting",
+          "concept_slug": "greeting_wave"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        },
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "ruby": [
+            [
+              "雨",
+              "あめ"
+            ]
+          ],
+          "lemma": "雨",
+          "pos": "noun",
+          "gloss": "rain",
+          "core_meaning": "rain",
+          "concept_slug": "rain",
+          "emoji": "🌧️"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "of",
+          "core_meaning": "connects 雨 to 日",
+          "diagram": "no"
+        },
+        {
+          "surface": "日",
+          "reading": "ひ",
+          "ruby": [
+            [
+              "日",
+              "ひ"
+            ]
+          ],
+          "lemma": "日",
+          "pos": "noun",
+          "gloss": "day",
+          "core_meaning": "day",
+          "concept_slug": "day"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "on",
+          "core_meaning": "marks a specific day or point in time",
+          "diagram": "ni"
+        },
+        {
+          "surface": "早い",
+          "reading": "はやい",
+          "ruby": [
+            [
+              "早",
+              "はや"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "早い",
+          "pos": "i-adj",
+          "gloss": "early",
+          "core_meaning": "early in time",
+          "concept_slug": "early"
+        },
+        {
+          "surface": "ですね",
+          "reading": "ですね",
+          "ruby": [
+            [
+              "ですね",
+              ""
+            ]
+          ],
+          "lemma": "ですね",
+          "pos": "copula+sfp",
+          "gloss": "isn't it / you are!",
+          "core_meaning": "polite copula です + ね inviting shared warmth/agreement",
+          "grammar_id": "TK-3.12.2-sentence-ending-ne-yo",
+          "diagram": "desu_pol"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -244,18 +1454,203 @@
       "translation": "The baker, who is usually cheerful, looks a little sleepy today.",
       "literal": "Usually gentle shopkeeper [subject], today a bit sleepy-looking face is-doing.",
       "tokens": [
-        { "surface": "いつもは", "reading": "いつもは", "ruby": [["いつもは", ""]], "lemma": "いつも", "pos": "adv+wa", "gloss": "usually (in contrast to today)", "core_meaning": "contrastive は contrasting いつも against 今日", "diagram": "wa", "grammar_id": "TK-3.3-wa-mo-ga", "grammar_note": "いつもは ... 今日は pairs two time expressions with は to sharpen the contrast between normal days and today." },
-        { "surface": "優しい", "reading": "やさしい", "ruby": [["優", "やさ"], ["しい", ""]], "lemma": "優しい", "pos": "i-adj", "gloss": "kind / gentle", "core_meaning": "kind, gentle, cheerful" },
-        { "surface": "店主", "reading": "てんしゅ", "ruby": [["店主", "てんしゅ"]], "lemma": "店主", "pos": "noun", "gloss": "shopkeeper", "core_meaning": "shop owner / baker" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "focuses on the shopkeeper we are observing", "diagram": "ga" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "今日は", "reading": "きょうは", "ruby": [["今日", "きょう"], ["は", ""]], "lemma": "今日", "pos": "noun+wa", "gloss": "today (contrasted)", "core_meaning": "today as the contrasted frame", "diagram": "wa" },
-        { "surface": "少し", "reading": "すこし", "ruby": [["少", "すこ"], ["し", ""]], "lemma": "少し", "pos": "adv", "gloss": "a little", "core_meaning": "a small amount / slightly" },
-        { "surface": "眠そうな", "reading": "ねむそうな", "ruby": [["眠", "ねむ"], ["そうな", ""]], "lemma": "眠そう", "pos": "na-adj", "gloss": "sleepy-looking", "core_meaning": "i-adj stem + そう ('looking sleepy from outward appearance')" },
-        { "surface": "顔", "reading": "かお", "ruby": [["顔", "かお"]], "lemma": "顔", "pos": "noun", "gloss": "face / expression", "core_meaning": "face, facial expression" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "marks the expression worn", "diagram": "wo" },
-        { "surface": "している", "reading": "している", "ruby": [["している", ""]], "lemma": "する", "pos": "verb", "gloss": "is making (has on)", "core_meaning": "〜顔をしている is an idiom meaning 'to wear an expression'", "diagram": "teiru_result", "grammar_id": "TK-4.5.1-teiru" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "いつもは",
+          "reading": "いつもは",
+          "ruby": [
+            [
+              "いつもは",
+              ""
+            ]
+          ],
+          "lemma": "いつも",
+          "pos": "adv+wa",
+          "gloss": "usually (in contrast to today)",
+          "core_meaning": "contrastive は contrasting いつも against 今日",
+          "diagram": "wa",
+          "grammar_id": "TK-3.3-wa-mo-ga",
+          "grammar_note": "いつもは ... 今日は pairs two time expressions with は to sharpen the contrast between normal days and today."
+        },
+        {
+          "surface": "優しい",
+          "reading": "やさしい",
+          "ruby": [
+            [
+              "優",
+              "やさ"
+            ],
+            [
+              "しい",
+              ""
+            ]
+          ],
+          "lemma": "優しい",
+          "pos": "i-adj",
+          "gloss": "kind / gentle",
+          "core_meaning": "kind, gentle, cheerful",
+          "concept_slug": "gentle"
+        },
+        {
+          "surface": "店主",
+          "reading": "てんしゅ",
+          "ruby": [
+            [
+              "店主",
+              "てんしゅ"
+            ]
+          ],
+          "lemma": "店主",
+          "pos": "noun",
+          "gloss": "shopkeeper",
+          "core_meaning": "shop owner / baker",
+          "concept_slug": "shopkeeper"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "focuses on the shopkeeper we are observing",
+          "diagram": "ga"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "今日は",
+          "reading": "きょうは",
+          "ruby": [
+            [
+              "今日",
+              "きょう"
+            ],
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "今日",
+          "pos": "noun+wa",
+          "gloss": "today (contrasted)",
+          "core_meaning": "today as the contrasted frame",
+          "diagram": "wa"
+        },
+        {
+          "surface": "少し",
+          "reading": "すこし",
+          "ruby": [
+            [
+              "少",
+              "すこ"
+            ],
+            [
+              "し",
+              ""
+            ]
+          ],
+          "lemma": "少し",
+          "pos": "adv",
+          "gloss": "a little",
+          "core_meaning": "a small amount / slightly",
+          "concept_slug": "small"
+        },
+        {
+          "surface": "眠そうな",
+          "reading": "ねむそうな",
+          "ruby": [
+            [
+              "眠",
+              "ねむ"
+            ],
+            [
+              "そうな",
+              ""
+            ]
+          ],
+          "lemma": "眠そう",
+          "pos": "na-adj",
+          "gloss": "sleepy-looking",
+          "core_meaning": "i-adj stem + そう ('looking sleepy from outward appearance')",
+          "concept_slug": "sleepy"
+        },
+        {
+          "surface": "顔",
+          "reading": "かお",
+          "ruby": [
+            [
+              "顔",
+              "かお"
+            ]
+          ],
+          "lemma": "顔",
+          "pos": "noun",
+          "gloss": "face / expression",
+          "core_meaning": "face, facial expression",
+          "concept_slug": "face"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "marks the expression worn",
+          "diagram": "wo"
+        },
+        {
+          "surface": "している",
+          "reading": "している",
+          "ruby": [
+            [
+              "している",
+              ""
+            ]
+          ],
+          "lemma": "する",
+          "pos": "verb",
+          "gloss": "is making (has on)",
+          "core_meaning": "〜顔をしている is an idiom meaning 'to wear an expression'",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-4.5.1-teiru"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -267,18 +1662,194 @@
       "translation": "Excuse me—since it's so cold out, may I have one hot coffee?",
       "literal": "Excuse me, because it-is-too-cold (soft circumstance), hot coffee one-cup please-give.",
       "tokens": [
-        { "surface": "すみません", "reading": "すみません", "ruby": [["すみません", ""]], "lemma": "すみません", "pos": "expr", "gloss": "Excuse me", "core_meaning": "polite excuse me / pardon me" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "あまり", "reading": "あまり", "ruby": [["あまり", ""]], "lemma": "あまり", "pos": "adv", "gloss": "so / overly", "core_meaning": "to a high degree (with ので / から here: 'so cold')" },
-        { "surface": "寒い", "reading": "さむい", "ruby": [["寒", "さむ"], ["い", ""]], "lemma": "寒い", "pos": "i-adj", "gloss": "cold (weather)", "core_meaning": "cold air / chilly weather (contrast with 冷たい for objects)" },
-        { "surface": "ので", "reading": "ので", "ruby": [["ので", ""]], "lemma": "ので", "pos": "particle", "gloss": "because / since (soft)", "core_meaning": "frames a natural circumstance gently leading into a polite request", "diagram": "node", "grammar_id": "TK-4.4.3-kara-node", "grammar_note": "ので softens requests politely by presenting the cold weather as an obvious circumstance rather than a blunt excuse." },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "熱い", "reading": "あつい", "ruby": [["熱", "あつ"], ["い", ""]], "lemma": "熱い", "pos": "i-adj", "gloss": "hot (to touch/drink)", "core_meaning": "piping hot (food, drinks, objects)" },
-        { "surface": "コーヒー", "reading": "コーヒー", "ruby": [["コーヒー", ""]], "lemma": "コーヒー", "pos": "noun", "gloss": "coffee", "core_meaning": "coffee", "concept_slug": "coffee", "emoji": "☕" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "what is requested", "diagram": "wo" },
-        { "surface": "一杯", "reading": "いっぱい", "ruby": [["一杯", "いっぱい"]], "lemma": "一杯", "pos": "counter", "gloss": "one cup", "core_meaning": "counter for cups/glasses (1 + 杯 -> いっぱい)" },
-        { "surface": "ください", "reading": "ください", "ruby": [["ください", ""]], "lemma": "くださる", "pos": "verb-req", "gloss": "please give me", "core_meaning": "polite request for a concrete item ('please let me have')" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "すみません",
+          "reading": "すみません",
+          "ruby": [
+            [
+              "すみません",
+              ""
+            ]
+          ],
+          "lemma": "すみません",
+          "pos": "expr",
+          "gloss": "Excuse me",
+          "core_meaning": "polite excuse me / pardon me",
+          "concept_slug": "greeting_wave"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "あまり",
+          "reading": "あまり",
+          "ruby": [
+            [
+              "あまり",
+              ""
+            ]
+          ],
+          "lemma": "あまり",
+          "pos": "adv",
+          "gloss": "so / overly",
+          "core_meaning": "to a high degree (with ので / から here: 'so cold')",
+          "concept_slug": "quantity_bar"
+        },
+        {
+          "surface": "寒い",
+          "reading": "さむい",
+          "ruby": [
+            [
+              "寒",
+              "さむ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "寒い",
+          "pos": "i-adj",
+          "gloss": "cold (weather)",
+          "core_meaning": "cold air / chilly weather (contrast with 冷たい for objects)",
+          "concept_slug": "cold_weather"
+        },
+        {
+          "surface": "ので",
+          "reading": "ので",
+          "ruby": [
+            [
+              "ので",
+              ""
+            ]
+          ],
+          "lemma": "ので",
+          "pos": "particle",
+          "gloss": "because / since (soft)",
+          "core_meaning": "frames a natural circumstance gently leading into a polite request",
+          "diagram": "node",
+          "grammar_id": "TK-4.4.3-kara-node",
+          "grammar_note": "ので softens requests politely by presenting the cold weather as an obvious circumstance rather than a blunt excuse."
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "熱い",
+          "reading": "あつい",
+          "ruby": [
+            [
+              "熱",
+              "あつ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "熱い",
+          "pos": "i-adj",
+          "gloss": "hot (to touch/drink)",
+          "core_meaning": "piping hot (food, drinks, objects)",
+          "concept_slug": "hot_touch"
+        },
+        {
+          "surface": "コーヒー",
+          "reading": "コーヒー",
+          "ruby": [
+            [
+              "コーヒー",
+              ""
+            ]
+          ],
+          "lemma": "コーヒー",
+          "pos": "noun",
+          "gloss": "coffee",
+          "core_meaning": "coffee",
+          "concept_slug": "coffee",
+          "emoji": "☕"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "what is requested",
+          "diagram": "wo"
+        },
+        {
+          "surface": "一杯",
+          "reading": "いっぱい",
+          "ruby": [
+            [
+              "一杯",
+              "いっぱい"
+            ]
+          ],
+          "lemma": "一杯",
+          "pos": "counter",
+          "gloss": "one cup",
+          "core_meaning": "counter for cups/glasses (1 + 杯 -> いっぱい)",
+          "concept_slug": "cup"
+        },
+        {
+          "surface": "ください",
+          "reading": "ください",
+          "ruby": [
+            [
+              "ください",
+              ""
+            ]
+          ],
+          "lemma": "くださる",
+          "pos": "verb-req",
+          "gloss": "please give me",
+          "core_meaning": "polite request for a concrete item ('please let me have')",
+          "concept_slug": "gift_effort"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -290,20 +1861,230 @@
       "translation": "The baker smiled warmly and brought a white cup out for me from the back kitchen.",
       "literal": "Shopkeeper smilingly laughed-and, from back's kitchen white cup held-and-came-and-gave-for-me.",
       "tokens": [
-        { "surface": "店主", "reading": "てんしゅ", "ruby": [["店主", "てんしゅ"]], "lemma": "店主", "pos": "noun", "gloss": "shopkeeper", "core_meaning": "shopkeeper / baker" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "continues with the shopkeeper as topic", "diagram": "wa" },
-        { "surface": "にっこり", "reading": "にっこり", "ruby": [["にっこり", ""]], "lemma": "にっこり", "pos": "adv", "gloss": "warmly / brightly (smile)", "core_meaning": "mimetic adverb for a pleasant, gentle smile" },
-        { "surface": "笑って", "reading": "わらって", "ruby": [["笑", "わら"], ["って", ""]], "lemma": "笑う", "pos": "verb-te", "gloss": "smiled, and...", "core_meaning": "to smile / laugh", "diagram": "te_chain", "grammar_id": "TK-4.4.2-te-form" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "奥", "reading": "おく", "ruby": [["奥", "おく"]], "lemma": "奥", "pos": "noun", "gloss": "back / inner area", "core_meaning": "further inside / back room" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "modifies 台所", "diagram": "no" },
-        { "surface": "台所", "reading": "だいどころ", "ruby": [["台所", "だいどころ"]], "lemma": "台所", "pos": "noun", "gloss": "kitchen", "core_meaning": "kitchen", "concept_slug": "kitchen", "emoji": "🍳" },
-        { "surface": "から", "reading": "から", "ruby": [["から", ""]], "lemma": "から", "pos": "particle", "gloss": "from", "core_meaning": "spatial origin ('from the back kitchen')", "diagram": "kara", "grammar_id": "TK-4.4.3-kara-node" },
-        { "surface": "白い", "reading": "しろい", "ruby": [["白", "しろ"], ["い", ""]], "lemma": "白い", "pos": "i-adj", "gloss": "white", "core_meaning": "white" },
-        { "surface": "カップ", "reading": "カップ", "ruby": [["カップ", ""]], "lemma": "カップ", "pos": "noun", "gloss": "cup", "core_meaning": "cup / mug", "concept_slug": "cup", "emoji": "🍵" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target carried", "diagram": "wo" },
-        { "surface": "持ってきてくれた", "reading": "もってきてくれた", "ruby": [["持", "も"], ["ってきてくれた", ""]], "lemma": "持ってくる", "pos": "verb-comp", "gloss": "brought (for me)", "core_meaning": "持つ (hold) + 来る (come toward speaker) + くれる (kindly for me)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "店主",
+          "reading": "てんしゅ",
+          "ruby": [
+            [
+              "店主",
+              "てんしゅ"
+            ]
+          ],
+          "lemma": "店主",
+          "pos": "noun",
+          "gloss": "shopkeeper",
+          "core_meaning": "shopkeeper / baker",
+          "concept_slug": "shopkeeper"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "continues with the shopkeeper as topic",
+          "diagram": "wa"
+        },
+        {
+          "surface": "にっこり",
+          "reading": "にっこり",
+          "ruby": [
+            [
+              "にっこり",
+              ""
+            ]
+          ],
+          "lemma": "にっこり",
+          "pos": "adv",
+          "gloss": "warmly / brightly (smile)",
+          "core_meaning": "mimetic adverb for a pleasant, gentle smile",
+          "concept_slug": "smile"
+        },
+        {
+          "surface": "笑って",
+          "reading": "わらって",
+          "ruby": [
+            [
+              "笑",
+              "わら"
+            ],
+            [
+              "って",
+              ""
+            ]
+          ],
+          "lemma": "笑う",
+          "pos": "verb-te",
+          "gloss": "smiled, and...",
+          "core_meaning": "to smile / laugh",
+          "diagram": "te_chain",
+          "grammar_id": "TK-4.4.2-te-form"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "奥",
+          "reading": "おく",
+          "ruby": [
+            [
+              "奥",
+              "おく"
+            ]
+          ],
+          "lemma": "奥",
+          "pos": "noun",
+          "gloss": "back / inner area",
+          "core_meaning": "further inside / back room",
+          "concept_slug": "deep_inside"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "modifies 台所",
+          "diagram": "no"
+        },
+        {
+          "surface": "台所",
+          "reading": "だいどころ",
+          "ruby": [
+            [
+              "台所",
+              "だいどころ"
+            ]
+          ],
+          "lemma": "台所",
+          "pos": "noun",
+          "gloss": "kitchen",
+          "core_meaning": "kitchen",
+          "concept_slug": "kitchen",
+          "emoji": "🍳"
+        },
+        {
+          "surface": "から",
+          "reading": "から",
+          "ruby": [
+            [
+              "から",
+              ""
+            ]
+          ],
+          "lemma": "から",
+          "pos": "particle",
+          "gloss": "from",
+          "core_meaning": "spatial origin ('from the back kitchen')",
+          "diagram": "kara",
+          "grammar_id": "TK-4.4.3-kara-node"
+        },
+        {
+          "surface": "白い",
+          "reading": "しろい",
+          "ruby": [
+            [
+              "白",
+              "しろ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "白い",
+          "pos": "i-adj",
+          "gloss": "white",
+          "core_meaning": "white",
+          "concept_slug": "color_white"
+        },
+        {
+          "surface": "カップ",
+          "reading": "カップ",
+          "ruby": [
+            [
+              "カップ",
+              ""
+            ]
+          ],
+          "lemma": "カップ",
+          "pos": "noun",
+          "gloss": "cup",
+          "core_meaning": "cup / mug",
+          "concept_slug": "cup",
+          "emoji": "🍵"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target carried",
+          "diagram": "wo"
+        },
+        {
+          "surface": "持ってきてくれた",
+          "reading": "もってきてくれた",
+          "ruby": [
+            [
+              "持",
+              "も"
+            ],
+            [
+              "ってきてくれた",
+              ""
+            ]
+          ],
+          "lemma": "持ってくる",
+          "pos": "verb-comp",
+          "gloss": "brought (for me)",
+          "core_meaning": "持つ (hold) + 来る (come toward speaker) + くれる (kindly for me)",
+          "concept_slug": "bring"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -315,19 +2096,210 @@
       "translation": "On the wooden shelf, freshly baked croissants are already lined up neatly.",
       "literal": "At wood's shelf [topic], freshly-baked croissants already neatly are-standing-in-a-row.",
       "tokens": [
-        { "surface": "木", "reading": "き", "ruby": [["木", "き"]], "lemma": "木", "pos": "noun", "gloss": "wood / tree", "core_meaning": "wood or tree" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "of / wooden", "core_meaning": "material modifier", "diagram": "no" },
-        { "surface": "棚", "reading": "たな", "ruby": [["棚", "たな"]], "lemma": "棚", "pos": "noun", "gloss": "shelf", "core_meaning": "shelf / rack" },
-        { "surface": "には", "reading": "には", "ruby": [["には", ""]], "lemma": "には", "pos": "particle", "gloss": "on (as topic)", "core_meaning": "marks the shelf as the resting place + topic stage", "diagram": "ni" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "焼きたて", "reading": "やきたて", "ruby": [["焼", "や"], ["きたて", ""]], "lemma": "焼きたて", "pos": "noun", "gloss": "freshly baked", "core_meaning": "verb stem + たて ('just finished doing right now')" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "(modifier)", "core_meaning": "connects 焼きたて to クロワッサン", "diagram": "no" },
-        { "surface": "クロワッサン", "reading": "クロワッサン", "ruby": [["クロワッサン", ""]], "lemma": "クロワッサン", "pos": "noun", "gloss": "croissant", "core_meaning": "croissant", "concept_slug": "bread", "emoji": "🥐" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "spotlights what is lined up there", "diagram": "ga" },
-        { "surface": "もう", "reading": "もう", "ruby": [["もう", ""]], "lemma": "もう", "pos": "adv", "gloss": "already", "core_meaning": "already" },
-        { "surface": "きれいに", "reading": "きれいに", "ruby": [["きれいに", ""]], "lemma": "きれい", "pos": "na-adj+ni", "gloss": "neatly", "core_meaning": "tidy, neat, clean" },
-        { "surface": "並んでいる", "reading": "ならんでいる", "ruby": [["並", "なら"], ["んでいる", ""]], "lemma": "並ぶ", "pos": "verb", "gloss": "are lined up", "core_meaning": "intransitive 'to line up' -> 並んでいる = sitting lined up now", "diagram": "teiru_result", "grammar_id": "TK-4.5.1-teiru", "grammar_note": "並ぶ is intransitive (the croissants themselves sit lined up), whereas 並べる is what the baker does with hands." },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "木",
+          "reading": "き",
+          "ruby": [
+            [
+              "木",
+              "き"
+            ]
+          ],
+          "lemma": "木",
+          "pos": "noun",
+          "gloss": "wood / tree",
+          "core_meaning": "wood or tree",
+          "concept_slug": "tree"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "of / wooden",
+          "core_meaning": "material modifier",
+          "diagram": "no"
+        },
+        {
+          "surface": "棚",
+          "reading": "たな",
+          "ruby": [
+            [
+              "棚",
+              "たな"
+            ]
+          ],
+          "lemma": "棚",
+          "pos": "noun",
+          "gloss": "shelf",
+          "core_meaning": "shelf / rack",
+          "concept_slug": "shelf"
+        },
+        {
+          "surface": "には",
+          "reading": "には",
+          "ruby": [
+            [
+              "には",
+              ""
+            ]
+          ],
+          "lemma": "には",
+          "pos": "particle",
+          "gloss": "on (as topic)",
+          "core_meaning": "marks the shelf as the resting place + topic stage",
+          "diagram": "ni"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "焼きたて",
+          "reading": "やきたて",
+          "ruby": [
+            [
+              "焼",
+              "や"
+            ],
+            [
+              "きたて",
+              ""
+            ]
+          ],
+          "lemma": "焼きたて",
+          "pos": "noun",
+          "gloss": "freshly baked",
+          "core_meaning": "verb stem + たて ('just finished doing right now')",
+          "concept_slug": "bake"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "(modifier)",
+          "core_meaning": "connects 焼きたて to クロワッサン",
+          "diagram": "no"
+        },
+        {
+          "surface": "クロワッサン",
+          "reading": "クロワッサン",
+          "ruby": [
+            [
+              "クロワッサン",
+              ""
+            ]
+          ],
+          "lemma": "クロワッサン",
+          "pos": "noun",
+          "gloss": "croissant",
+          "core_meaning": "croissant",
+          "concept_slug": "bread",
+          "emoji": "🥐"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "spotlights what is lined up there",
+          "diagram": "ga"
+        },
+        {
+          "surface": "もう",
+          "reading": "もう",
+          "ruby": [
+            [
+              "もう",
+              ""
+            ]
+          ],
+          "lemma": "もう",
+          "pos": "adv",
+          "gloss": "already",
+          "core_meaning": "already",
+          "concept_slug": "early"
+        },
+        {
+          "surface": "きれいに",
+          "reading": "きれいに",
+          "ruby": [
+            [
+              "きれいに",
+              ""
+            ]
+          ],
+          "lemma": "きれい",
+          "pos": "na-adj+ni",
+          "gloss": "neatly",
+          "core_meaning": "tidy, neat, clean",
+          "concept_slug": "neat"
+        },
+        {
+          "surface": "並んでいる",
+          "reading": "ならんでいる",
+          "ruby": [
+            [
+              "並",
+              "なら"
+            ],
+            [
+              "んでいる",
+              ""
+            ]
+          ],
+          "lemma": "並ぶ",
+          "pos": "verb",
+          "gloss": "are lined up",
+          "core_meaning": "intransitive 'to line up' -> 並んでいる = sitting lined up now",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-4.5.1-teiru",
+          "grammar_note": "並ぶ is intransitive (the croissants themselves sit lined up), whereas 並べる is what the baker does with hands."
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -339,17 +2311,183 @@
       "translation": "This round loaf? I actually baked it myself this morning!",
       "literal": "As-for this round bread, this morning I [subject] baked-it [explanatory-it-is, you know].",
       "tokens": [
-        { "surface": "この", "reading": "この", "ruby": [["この", ""]], "lemma": "この", "pos": "det", "gloss": "this", "core_meaning": "this (near speaker)" },
-        { "surface": "丸い", "reading": "まるい", "ruby": [["丸", "まる"], ["い", ""]], "lemma": "丸い", "pos": "i-adj", "gloss": "round", "core_meaning": "round / circular" },
-        { "surface": "パン", "reading": "パン", "ruby": [["パン", ""]], "lemma": "パン", "pos": "noun", "gloss": "bread / loaf", "core_meaning": "bread", "concept_slug": "bread", "emoji": "🍞" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "puts this round bread on stage, even though it is the object of baking!", "diagram": "wa", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "今朝", "reading": "けさ", "ruby": [["今朝", "けさ"]], "lemma": "今朝", "pos": "noun", "gloss": "this morning", "core_meaning": "this morning" },
-        { "surface": "私", "reading": "わたし", "ruby": [["私", "わたし"]], "lemma": "私", "pos": "noun", "gloss": "I", "core_meaning": "I" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(focus subject)", "core_meaning": "highlights 私 as the baker inside this comment", "diagram": "ga", "grammar_id": "TK-3.10-relative-clauses" },
-        { "surface": "焼いた", "reading": "やいた", "ruby": [["焼", "や"], ["いた", ""]], "lemma": "焼く", "pos": "verb-past", "gloss": "baked", "core_meaning": "to bake / grill" },
-        { "surface": "んです", "reading": "んです", "ruby": [["んです", ""]], "lemma": "のだ", "pos": "aux", "gloss": "(explanatory nuance)", "core_meaning": "wraps the fact as background context explaining why it tastes special", "grammar_id": "TK-3.11.5-explanatory-no" },
-        { "surface": "よ", "reading": "よ", "ruby": [["よ", ""]], "lemma": "よ", "pos": "sfp", "gloss": "(new info for you)", "core_meaning": "shares something the listener doesn't know yet", "grammar_id": "TK-3.12.2-sentence-ending-ne-yo" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "この",
+          "reading": "この",
+          "ruby": [
+            [
+              "この",
+              ""
+            ]
+          ],
+          "lemma": "この",
+          "pos": "det",
+          "gloss": "this",
+          "core_meaning": "this (near speaker)",
+          "diagram": "kosoado_ko"
+        },
+        {
+          "surface": "丸い",
+          "reading": "まるい",
+          "ruby": [
+            [
+              "丸",
+              "まる"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "丸い",
+          "pos": "i-adj",
+          "gloss": "round",
+          "core_meaning": "round / circular",
+          "concept_slug": "round"
+        },
+        {
+          "surface": "パン",
+          "reading": "パン",
+          "ruby": [
+            [
+              "パン",
+              ""
+            ]
+          ],
+          "lemma": "パン",
+          "pos": "noun",
+          "gloss": "bread / loaf",
+          "core_meaning": "bread",
+          "concept_slug": "bread",
+          "emoji": "🍞"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "puts this round bread on stage, even though it is the object of baking!",
+          "diagram": "wa",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "今朝",
+          "reading": "けさ",
+          "ruby": [
+            [
+              "今朝",
+              "けさ"
+            ]
+          ],
+          "lemma": "今朝",
+          "pos": "noun",
+          "gloss": "this morning",
+          "core_meaning": "this morning",
+          "concept_slug": "morning"
+        },
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "ruby": [
+            [
+              "私",
+              "わたし"
+            ]
+          ],
+          "lemma": "私",
+          "pos": "noun",
+          "gloss": "I",
+          "core_meaning": "I",
+          "concept_slug": "person"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(focus subject)",
+          "core_meaning": "highlights 私 as the baker inside this comment",
+          "diagram": "ga",
+          "grammar_id": "TK-3.10-relative-clauses"
+        },
+        {
+          "surface": "焼いた",
+          "reading": "やいた",
+          "ruby": [
+            [
+              "焼",
+              "や"
+            ],
+            [
+              "いた",
+              ""
+            ]
+          ],
+          "lemma": "焼く",
+          "pos": "verb-past",
+          "gloss": "baked",
+          "core_meaning": "to bake / grill",
+          "concept_slug": "bake"
+        },
+        {
+          "surface": "んです",
+          "reading": "んです",
+          "ruby": [
+            [
+              "んです",
+              ""
+            ]
+          ],
+          "lemma": "のだ",
+          "pos": "aux",
+          "gloss": "(explanatory nuance)",
+          "core_meaning": "wraps the fact as background context explaining why it tastes special",
+          "grammar_id": "TK-3.11.5-explanatory-no",
+          "diagram": "noda"
+        },
+        {
+          "surface": "よ",
+          "reading": "よ",
+          "ruby": [
+            [
+              "よ",
+              ""
+            ]
+          ],
+          "lemma": "よ",
+          "pos": "sfp",
+          "gloss": "(new info for you)",
+          "core_meaning": "shares something the listener doesn't know yet",
+          "grammar_id": "TK-3.12.2-sentence-ending-ne-yo",
+          "diagram": "sfp_yo"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -361,21 +2499,252 @@
       "translation": "From the bread set down on the plate, a sweet aroma of butter drifts out.",
       "literal": "From [on-plate-was-placed] bread, sweet butter's scent comes-spreading toward me.",
       "tokens": [
-        { "surface": "お皿", "reading": "おさら", "ruby": [["お", ""], ["皿", "さら"]], "lemma": "皿", "pos": "noun", "gloss": "plate", "core_meaning": "plate / dish", "concept_slug": "plate", "emoji": "🍽️" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "links お皿 to 上", "diagram": "no" },
-        { "surface": "上", "reading": "うえ", "ruby": [["上", "うえ"]], "lemma": "上", "pos": "noun", "gloss": "top", "core_meaning": "on top of" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "onto", "core_meaning": "destination surface where the bread was placed", "diagram": "ni" },
-        { "surface": "置かれた", "reading": "おかれた", "ruby": [["置", "お"], ["かれた", ""]], "lemma": "置く", "pos": "verb-pass", "gloss": "that was placed", "core_meaning": "passive past of 置く ('placed on the plate')", "diagram": "relative_clause", "grammar_id": "TK-3.10-relative-clauses" },
-        { "surface": "パン", "reading": "パン", "ruby": [["パン", ""]], "lemma": "パン", "pos": "noun", "gloss": "bread", "core_meaning": "bread", "concept_slug": "bread", "emoji": "🍞" },
-        { "surface": "からは", "reading": "からは", "ruby": [["からは", ""]], "lemma": "からは", "pos": "particle", "gloss": "from (topicalized)", "core_meaning": "marks the bread as the source of the scent", "diagram": "kara" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "甘い", "reading": "あまい", "ruby": [["甘", "あま"], ["い", ""]], "lemma": "甘い", "pos": "i-adj", "gloss": "sweet", "core_meaning": "sweet" },
-        { "surface": "バター", "reading": "バター", "ruby": [["バター", ""]], "lemma": "バター", "pos": "noun", "gloss": "butter", "core_meaning": "butter" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "of", "core_meaning": "modifies 香り", "diagram": "no" },
-        { "surface": "香り", "reading": "かおり", "ruby": [["香", "かお"], ["り", ""]], "lemma": "香り", "pos": "noun", "gloss": "aroma / scent", "core_meaning": "pleasant scent or fragrance" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "identifies what is spreading", "diagram": "ga" },
-        { "surface": "広がってくる", "reading": "ひろがってくる", "ruby": [["広", "ひろ"], ["がってくる", ""]], "lemma": "広がる", "pos": "verb-comp", "gloss": "drifts / spreads toward me", "core_meaning": "広がる (spread) + てくる (comes drifting into the speaker's awareness)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "お皿",
+          "reading": "おさら",
+          "ruby": [
+            [
+              "お",
+              ""
+            ],
+            [
+              "皿",
+              "さら"
+            ]
+          ],
+          "lemma": "皿",
+          "pos": "noun",
+          "gloss": "plate",
+          "core_meaning": "plate / dish",
+          "concept_slug": "plate",
+          "emoji": "🍽️"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "links お皿 to 上",
+          "diagram": "no"
+        },
+        {
+          "surface": "上",
+          "reading": "うえ",
+          "ruby": [
+            [
+              "上",
+              "うえ"
+            ]
+          ],
+          "lemma": "上",
+          "pos": "noun",
+          "gloss": "top",
+          "core_meaning": "on top of",
+          "concept_slug": "top"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "onto",
+          "core_meaning": "destination surface where the bread was placed",
+          "diagram": "ni"
+        },
+        {
+          "surface": "置かれた",
+          "reading": "おかれた",
+          "ruby": [
+            [
+              "置",
+              "お"
+            ],
+            [
+              "かれた",
+              ""
+            ]
+          ],
+          "lemma": "置く",
+          "pos": "verb-pass",
+          "gloss": "that was placed",
+          "core_meaning": "passive past of 置く ('placed on the plate')",
+          "diagram": "relative_clause",
+          "grammar_id": "TK-3.10-relative-clauses"
+        },
+        {
+          "surface": "パン",
+          "reading": "パン",
+          "ruby": [
+            [
+              "パン",
+              ""
+            ]
+          ],
+          "lemma": "パン",
+          "pos": "noun",
+          "gloss": "bread",
+          "core_meaning": "bread",
+          "concept_slug": "bread",
+          "emoji": "🍞"
+        },
+        {
+          "surface": "からは",
+          "reading": "からは",
+          "ruby": [
+            [
+              "からは",
+              ""
+            ]
+          ],
+          "lemma": "からは",
+          "pos": "particle",
+          "gloss": "from (topicalized)",
+          "core_meaning": "marks the bread as the source of the scent",
+          "diagram": "kara"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "甘い",
+          "reading": "あまい",
+          "ruby": [
+            [
+              "甘",
+              "あま"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "甘い",
+          "pos": "i-adj",
+          "gloss": "sweet",
+          "core_meaning": "sweet",
+          "concept_slug": "sweet"
+        },
+        {
+          "surface": "バター",
+          "reading": "バター",
+          "ruby": [
+            [
+              "バター",
+              ""
+            ]
+          ],
+          "lemma": "バター",
+          "pos": "noun",
+          "gloss": "butter",
+          "core_meaning": "butter",
+          "concept_slug": "butter"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "of",
+          "core_meaning": "modifies 香り",
+          "diagram": "no"
+        },
+        {
+          "surface": "香り",
+          "reading": "かおり",
+          "ruby": [
+            [
+              "香",
+              "かお"
+            ],
+            [
+              "り",
+              ""
+            ]
+          ],
+          "lemma": "香り",
+          "pos": "noun",
+          "gloss": "aroma / scent",
+          "core_meaning": "pleasant scent or fragrance",
+          "concept_slug": "aroma"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "identifies what is spreading",
+          "diagram": "ga"
+        },
+        {
+          "surface": "広がってくる",
+          "reading": "ひろがってくる",
+          "ruby": [
+            [
+              "広",
+              "ひろ"
+            ],
+            [
+              "がってくる",
+              ""
+            ]
+          ],
+          "lemma": "広がる",
+          "pos": "verb-comp",
+          "gloss": "drifts / spreads toward me",
+          "core_meaning": "広がる (spread) + てくる (comes drifting into the speaker's awareness)",
+          "concept_slug": "spread"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -387,22 +2756,264 @@
       "translation": "Glancing outside the window, I spotted a black cat sitting there sheltering from the rain.",
       "literal": "Suddenly window's outside when-looking, [sheltering-from-rain] black cat one-animal was-sitting.",
       "tokens": [
-        { "surface": "ふと", "reading": "ふと", "ruby": [["ふと", ""]], "lemma": "ふと", "pos": "adv", "gloss": "suddenly / casually", "core_meaning": "happening to glance / by chance" },
-        { "surface": "窓", "reading": "まど", "ruby": [["窓", "まど"]], "lemma": "窓", "pos": "noun", "gloss": "window", "core_meaning": "window", "concept_slug": "window", "emoji": "🪟" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "links 窓 to 外", "diagram": "no" },
-        { "surface": "外", "reading": "そと", "ruby": [["外", "そと"]], "lemma": "外", "pos": "noun", "gloss": "outside", "core_meaning": "outside" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(target)", "core_meaning": "what you look toward", "diagram": "wo" },
-        { "surface": "見ると", "reading": "みると", "ruby": [["見", "み"], ["ると", ""]], "lemma": "見る", "pos": "verb-cond", "gloss": "when I looked", "core_meaning": "discovery と: doing X led straight to discovering Y" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "雨宿り", "reading": "あまやどり", "ruby": [["雨宿", "あまやど"], ["り", ""]], "lemma": "雨宿り", "pos": "noun", "gloss": "sheltering from rain", "core_meaning": "taking shelter from rain" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "object of している", "diagram": "wo" },
-        { "surface": "している", "reading": "している", "ruby": [["している", ""]], "lemma": "する", "pos": "verb", "gloss": "who is doing", "core_meaning": "modifies 黒い猫 directly with no 'who/which' word needed", "diagram": "relative_clause", "grammar_id": "TK-3.10-relative-clauses" },
-        { "surface": "黒い", "reading": "くろい", "ruby": [["黒", "くろ"], ["い", ""]], "lemma": "黒い", "pos": "i-adj", "gloss": "black", "core_meaning": "black" },
-        { "surface": "猫", "reading": "ねこ", "ruby": [["猫", "ねこ"]], "lemma": "猫", "pos": "noun", "gloss": "cat", "core_meaning": "cat", "concept_slug": "black_cat", "emoji": "🐈‍⬛" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "introduces the cat as new visual information", "diagram": "ga" },
-        { "surface": "一匹", "reading": "いっぴき", "ruby": [["一匹", "いっぴき"]], "lemma": "一匹", "pos": "counter", "gloss": "one (small animal)", "core_meaning": "counter for small animals (猫, 犬)" },
-        { "surface": "座っていた", "reading": "すわっていた", "ruby": [["座", "すわ"], ["っていた", ""]], "lemma": "座る", "pos": "verb-past", "gloss": "was sitting", "core_meaning": "座る (sit down) -> 座っていた = was in a seated posture", "diagram": "teiru_result", "grammar_id": "TK-4.5.1-teiru" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "ふと",
+          "reading": "ふと",
+          "ruby": [
+            [
+              "ふと",
+              ""
+            ]
+          ],
+          "lemma": "ふと",
+          "pos": "adv",
+          "gloss": "suddenly / casually",
+          "core_meaning": "happening to glance / by chance",
+          "concept_slug": "surprise"
+        },
+        {
+          "surface": "窓",
+          "reading": "まど",
+          "ruby": [
+            [
+              "窓",
+              "まど"
+            ]
+          ],
+          "lemma": "窓",
+          "pos": "noun",
+          "gloss": "window",
+          "core_meaning": "window",
+          "concept_slug": "window",
+          "emoji": "🪟"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "links 窓 to 外",
+          "diagram": "no"
+        },
+        {
+          "surface": "外",
+          "reading": "そと",
+          "ruby": [
+            [
+              "外",
+              "そと"
+            ]
+          ],
+          "lemma": "外",
+          "pos": "noun",
+          "gloss": "outside",
+          "core_meaning": "outside",
+          "concept_slug": "outside"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(target)",
+          "core_meaning": "what you look toward",
+          "diagram": "wo"
+        },
+        {
+          "surface": "見ると",
+          "reading": "みると",
+          "ruby": [
+            [
+              "見",
+              "み"
+            ],
+            [
+              "ると",
+              ""
+            ]
+          ],
+          "lemma": "見る",
+          "pos": "verb-cond",
+          "gloss": "when I looked",
+          "core_meaning": "discovery と: doing X led straight to discovering Y",
+          "concept_slug": "eye"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "雨宿り",
+          "reading": "あまやどり",
+          "ruby": [
+            [
+              "雨宿",
+              "あまやど"
+            ],
+            [
+              "り",
+              ""
+            ]
+          ],
+          "lemma": "雨宿り",
+          "pos": "noun",
+          "gloss": "sheltering from rain",
+          "core_meaning": "taking shelter from rain",
+          "concept_slug": "shelter_rain"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "object of している",
+          "diagram": "wo"
+        },
+        {
+          "surface": "している",
+          "reading": "している",
+          "ruby": [
+            [
+              "している",
+              ""
+            ]
+          ],
+          "lemma": "する",
+          "pos": "verb",
+          "gloss": "who is doing",
+          "core_meaning": "modifies 黒い猫 directly with no 'who/which' word needed",
+          "diagram": "relative_clause",
+          "grammar_id": "TK-3.10-relative-clauses"
+        },
+        {
+          "surface": "黒い",
+          "reading": "くろい",
+          "ruby": [
+            [
+              "黒",
+              "くろ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "黒い",
+          "pos": "i-adj",
+          "gloss": "black",
+          "core_meaning": "black",
+          "concept_slug": "color_black"
+        },
+        {
+          "surface": "猫",
+          "reading": "ねこ",
+          "ruby": [
+            [
+              "猫",
+              "ねこ"
+            ]
+          ],
+          "lemma": "猫",
+          "pos": "noun",
+          "gloss": "cat",
+          "core_meaning": "cat",
+          "concept_slug": "black_cat",
+          "emoji": "🐈‍⬛"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "introduces the cat as new visual information",
+          "diagram": "ga"
+        },
+        {
+          "surface": "一匹",
+          "reading": "いっぴき",
+          "ruby": [
+            [
+              "一匹",
+              "いっぴき"
+            ]
+          ],
+          "lemma": "一匹",
+          "pos": "counter",
+          "gloss": "one (small animal)",
+          "core_meaning": "counter for small animals (猫, 犬)",
+          "concept_slug": "cat_count"
+        },
+        {
+          "surface": "座っていた",
+          "reading": "すわっていた",
+          "ruby": [
+            [
+              "座",
+              "すわ"
+            ],
+            [
+              "っていた",
+              ""
+            ]
+          ],
+          "lemma": "座る",
+          "pos": "verb-past",
+          "gloss": "was sitting",
+          "core_meaning": "座る (sit down) -> 座っていた = was in a seated posture",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-4.5.1-teiru"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -414,23 +3025,279 @@
       "translation": "While we were eating our bread, that cat kept gazing steadily from the other side of the window.",
       "literal": "As-for-that-cat, [we bread are-eating] interval, steadily window's other-side was-watching.",
       "tokens": [
-        { "surface": "その", "reading": "その", "ruby": [["その", ""]], "lemma": "その", "pos": "det", "gloss": "that", "core_meaning": "that (just mentioned)" },
-        { "surface": "猫", "reading": "ねこ", "ruby": [["猫", "ねこ"]], "lemma": "猫", "pos": "noun", "gloss": "cat", "core_meaning": "cat", "concept_slug": "black_cat", "emoji": "🐈‍⬛" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "sets the cat as our topic now", "diagram": "wa" },
-        { "surface": "私たち", "reading": "わたしたち", "ruby": [["私", "わたし"], ["たち", ""]], "lemma": "私たち", "pos": "noun", "gloss": "we", "core_meaning": "we (I and others around)" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(sub-clause subject)", "core_meaning": "marks the subject inside the time clause 食べている間", "diagram": "ga" },
-        { "surface": "パン", "reading": "パン", "ruby": [["パン", ""]], "lemma": "パン", "pos": "noun", "gloss": "bread", "core_meaning": "bread", "concept_slug": "bread", "emoji": "🍞" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "object of 食べる", "diagram": "wo" },
-        { "surface": "食べている", "reading": "たべている", "ruby": [["食", "た"], ["べている", ""]], "lemma": "食べる", "pos": "verb", "gloss": "were eating", "core_meaning": "ongoing activity spanning an interval (note non-past form before 間)", "diagram": "teiru_ongoing", "grammar_id": "TK-4.5.1-teiru" },
-        { "surface": "間", "reading": "あいだ", "ruby": [["間", "あいだ"]], "lemma": "間", "pos": "noun", "gloss": "while / during", "core_meaning": "interval of time" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "じっと", "reading": "じっと", "ruby": [["じっと", ""]], "lemma": "じっと", "pos": "adv", "gloss": "motionlessly / intently", "core_meaning": "holding still and staring" },
-        { "surface": "窓", "reading": "まど", "ruby": [["窓", "まど"]], "lemma": "窓", "pos": "noun", "gloss": "window", "core_meaning": "window", "concept_slug": "window", "emoji": "🪟" },
-        { "surface": "の", "reading": "の", "ruby": [["の", ""]], "lemma": "の", "pos": "particle", "gloss": "'s", "core_meaning": "links 窓 to 向こう", "diagram": "no" },
-        { "surface": "向こう", "reading": "むこう", "ruby": [["向", "む"], ["こう", ""]], "lemma": "向こう", "pos": "noun", "gloss": "other side", "core_meaning": "across / other side" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "what it watched", "diagram": "wo" },
-        { "surface": "見ていた", "reading": "みていた", "ruby": [["見", "み"], ["ていた", ""]], "lemma": "見る", "pos": "verb-past", "gloss": "was watching", "core_meaning": "past ongoing watching", "diagram": "teiru_ongoing" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "その",
+          "reading": "その",
+          "ruby": [
+            [
+              "その",
+              ""
+            ]
+          ],
+          "lemma": "その",
+          "pos": "det",
+          "gloss": "that",
+          "core_meaning": "that (just mentioned)",
+          "diagram": "kosoado_so"
+        },
+        {
+          "surface": "猫",
+          "reading": "ねこ",
+          "ruby": [
+            [
+              "猫",
+              "ねこ"
+            ]
+          ],
+          "lemma": "猫",
+          "pos": "noun",
+          "gloss": "cat",
+          "core_meaning": "cat",
+          "concept_slug": "black_cat",
+          "emoji": "🐈‍⬛"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "sets the cat as our topic now",
+          "diagram": "wa"
+        },
+        {
+          "surface": "私たち",
+          "reading": "わたしたち",
+          "ruby": [
+            [
+              "私",
+              "わたし"
+            ],
+            [
+              "たち",
+              ""
+            ]
+          ],
+          "lemma": "私たち",
+          "pos": "noun",
+          "gloss": "we",
+          "core_meaning": "we (I and others around)",
+          "concept_slug": "we"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(sub-clause subject)",
+          "core_meaning": "marks the subject inside the time clause 食べている間",
+          "diagram": "ga"
+        },
+        {
+          "surface": "パン",
+          "reading": "パン",
+          "ruby": [
+            [
+              "パン",
+              ""
+            ]
+          ],
+          "lemma": "パン",
+          "pos": "noun",
+          "gloss": "bread",
+          "core_meaning": "bread",
+          "concept_slug": "bread",
+          "emoji": "🍞"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "object of 食べる",
+          "diagram": "wo"
+        },
+        {
+          "surface": "食べている",
+          "reading": "たべている",
+          "ruby": [
+            [
+              "食",
+              "た"
+            ],
+            [
+              "べている",
+              ""
+            ]
+          ],
+          "lemma": "食べる",
+          "pos": "verb",
+          "gloss": "were eating",
+          "core_meaning": "ongoing activity spanning an interval (note non-past form before 間)",
+          "diagram": "teiru_ongoing",
+          "grammar_id": "TK-4.5.1-teiru"
+        },
+        {
+          "surface": "間",
+          "reading": "あいだ",
+          "ruby": [
+            [
+              "間",
+              "あいだ"
+            ]
+          ],
+          "lemma": "間",
+          "pos": "noun",
+          "gloss": "while / during",
+          "core_meaning": "interval of time",
+          "concept_slug": "interval"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "じっと",
+          "reading": "じっと",
+          "ruby": [
+            [
+              "じっと",
+              ""
+            ]
+          ],
+          "lemma": "じっと",
+          "pos": "adv",
+          "gloss": "motionlessly / intently",
+          "core_meaning": "holding still and staring",
+          "concept_slug": "gaze"
+        },
+        {
+          "surface": "窓",
+          "reading": "まど",
+          "ruby": [
+            [
+              "窓",
+              "まど"
+            ]
+          ],
+          "lemma": "窓",
+          "pos": "noun",
+          "gloss": "window",
+          "core_meaning": "window",
+          "concept_slug": "window",
+          "emoji": "🪟"
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "ruby": [
+            [
+              "の",
+              ""
+            ]
+          ],
+          "lemma": "の",
+          "pos": "particle",
+          "gloss": "'s",
+          "core_meaning": "links 窓 to 向こう",
+          "diagram": "no"
+        },
+        {
+          "surface": "向こう",
+          "reading": "むこう",
+          "ruby": [
+            [
+              "向",
+              "む"
+            ],
+            [
+              "こう",
+              ""
+            ]
+          ],
+          "lemma": "向こう",
+          "pos": "noun",
+          "gloss": "other side",
+          "core_meaning": "across / other side",
+          "concept_slug": "other_side"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "what it watched",
+          "diagram": "wo"
+        },
+        {
+          "surface": "見ていた",
+          "reading": "みていた",
+          "ruby": [
+            [
+              "見",
+              "み"
+            ],
+            [
+              "ていた",
+              ""
+            ]
+          ],
+          "lemma": "見る",
+          "pos": "verb-past",
+          "gloss": "was watching",
+          "core_meaning": "past ongoing watching",
+          "diagram": "teiru_ongoing"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -442,20 +3309,224 @@
       "translation": "That cat has been outside for a whole hour now. I wonder if it isn't cold?",
       "literal": "That cat, already even-one-hour outside exists [for you]. Isn't-it-cold, I wonder?",
       "tokens": [
-        { "surface": "あの", "reading": "あの", "ruby": [["あの", ""]], "lemma": "あの", "pos": "det", "gloss": "that (over there)", "core_meaning": "that (shared visible thing over there)" },
-        { "surface": "猫", "reading": "ねこ", "ruby": [["猫", "ねこ"]], "lemma": "猫", "pos": "noun", "gloss": "cat", "core_meaning": "cat", "concept_slug": "black_cat", "emoji": "🐈‍⬛" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause (spoken topic drop)" },
-        { "surface": "もう", "reading": "もう", "ruby": [["もう", ""]], "lemma": "もう", "pos": "adv", "gloss": "already", "core_meaning": "already" },
-        { "surface": "一時間", "reading": "いちじかん", "ruby": [["一時間", "いちじかん"]], "lemma": "一時間", "pos": "noun", "gloss": "one hour", "core_meaning": "duration of one hour" },
-        { "surface": "も", "reading": "も", "ruby": [["も", ""]], "lemma": "も", "pos": "particle", "gloss": "as long as / a whole", "core_meaning": "も after a quantity emphasizes how surprisingly much/long it feels", "diagram": "mo", "grammar_id": "TK-3.3-wa-mo-ga", "grammar_note": "一時間も means 'a whole hour!'—showing surprise at the length of time." },
-        { "surface": "外", "reading": "そと", "ruby": [["外", "そと"]], "lemma": "外", "pos": "noun", "gloss": "outside", "core_meaning": "outside" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "at / in", "core_meaning": "location where an animate being exists (いる)", "diagram": "ni", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "います", "reading": "います", "ruby": [["います", ""]], "lemma": "いる", "pos": "verb-pol", "gloss": "is (animate)", "core_meaning": "to exist / be present (living things)", "grammar_id": "TK-4.1-polite-stems" },
-        { "surface": "よ", "reading": "よ", "ruby": [["よ", ""]], "lemma": "よ", "pos": "sfp", "gloss": "(heads-up)", "core_meaning": "alerts the listener to a fact", "grammar_id": "TK-3.12.2-sentence-ending-ne-yo" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" },
-        { "surface": "寒くない", "reading": "さむくない", "ruby": [["寒", "さむ"], ["くない", ""]], "lemma": "寒い", "pos": "i-adj-neg", "gloss": "isn't cold", "core_meaning": "negative of 寒い" },
-        { "surface": "んでしょうか", "reading": "んでしょうか", "ruby": [["んでしょうか", ""]], "lemma": "のでしょうか", "pos": "aux", "gloss": "do you suppose / I wonder", "core_meaning": "explanatory の + polite conjecture でしょう + か ('I wonder if...')", "grammar_id": "TK-3.11.5-explanatory-no" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "あの",
+          "reading": "あの",
+          "ruby": [
+            [
+              "あの",
+              ""
+            ]
+          ],
+          "lemma": "あの",
+          "pos": "det",
+          "gloss": "that (over there)",
+          "core_meaning": "that (shared visible thing over there)",
+          "diagram": "kosoado_a"
+        },
+        {
+          "surface": "猫",
+          "reading": "ねこ",
+          "ruby": [
+            [
+              "猫",
+              "ねこ"
+            ]
+          ],
+          "lemma": "猫",
+          "pos": "noun",
+          "gloss": "cat",
+          "core_meaning": "cat",
+          "concept_slug": "black_cat",
+          "emoji": "🐈‍⬛"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause (spoken topic drop)"
+        },
+        {
+          "surface": "もう",
+          "reading": "もう",
+          "ruby": [
+            [
+              "もう",
+              ""
+            ]
+          ],
+          "lemma": "もう",
+          "pos": "adv",
+          "gloss": "already",
+          "core_meaning": "already",
+          "concept_slug": "early"
+        },
+        {
+          "surface": "一時間",
+          "reading": "いちじかん",
+          "ruby": [
+            [
+              "一時間",
+              "いちじかん"
+            ]
+          ],
+          "lemma": "一時間",
+          "pos": "noun",
+          "gloss": "one hour",
+          "core_meaning": "duration of one hour",
+          "concept_slug": "time"
+        },
+        {
+          "surface": "も",
+          "reading": "も",
+          "ruby": [
+            [
+              "も",
+              ""
+            ]
+          ],
+          "lemma": "も",
+          "pos": "particle",
+          "gloss": "as long as / a whole",
+          "core_meaning": "も after a quantity emphasizes how surprisingly much/long it feels",
+          "diagram": "mo",
+          "grammar_id": "TK-3.3-wa-mo-ga",
+          "grammar_note": "一時間も means 'a whole hour!'—showing surprise at the length of time."
+        },
+        {
+          "surface": "外",
+          "reading": "そと",
+          "ruby": [
+            [
+              "外",
+              "そと"
+            ]
+          ],
+          "lemma": "外",
+          "pos": "noun",
+          "gloss": "outside",
+          "core_meaning": "outside",
+          "concept_slug": "outside"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "at / in",
+          "core_meaning": "location where an animate being exists (いる)",
+          "diagram": "ni",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "います",
+          "reading": "います",
+          "ruby": [
+            [
+              "います",
+              ""
+            ]
+          ],
+          "lemma": "いる",
+          "pos": "verb-pol",
+          "gloss": "is (animate)",
+          "core_meaning": "to exist / be present (living things)",
+          "grammar_id": "TK-4.1-polite-stems",
+          "concept_slug": "exist"
+        },
+        {
+          "surface": "よ",
+          "reading": "よ",
+          "ruby": [
+            [
+              "よ",
+              ""
+            ]
+          ],
+          "lemma": "よ",
+          "pos": "sfp",
+          "gloss": "(heads-up)",
+          "core_meaning": "alerts the listener to a fact",
+          "grammar_id": "TK-3.12.2-sentence-ending-ne-yo",
+          "diagram": "sfp_yo"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        },
+        {
+          "surface": "寒くない",
+          "reading": "さむくない",
+          "ruby": [
+            [
+              "寒",
+              "さむ"
+            ],
+            [
+              "くない",
+              ""
+            ]
+          ],
+          "lemma": "寒い",
+          "pos": "i-adj-neg",
+          "gloss": "isn't cold",
+          "core_meaning": "negative of 寒い",
+          "concept_slug": "cold_weather"
+        },
+        {
+          "surface": "んでしょうか",
+          "reading": "んでしょうか",
+          "ruby": [
+            [
+              "んでしょうか",
+              ""
+            ]
+          ],
+          "lemma": "のでしょうか",
+          "pos": "aux",
+          "gloss": "do you suppose / I wonder",
+          "core_meaning": "explanatory の + polite conjecture でしょう + か ('I wonder if...')",
+          "grammar_id": "TK-3.11.5-explanatory-no",
+          "diagram": "noda"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -467,22 +3538,257 @@
       "translation": "Yes, on days when it's raining, it's always over there. I don't know its name, though...",
       "literal": "Yes, [rain is-falling] days always at-that-spot exists [that's how it is]. Name I-don't-know, though...",
       "tokens": [
-        { "surface": "ええ", "reading": "ええ", "ruby": [["ええ", ""]], "lemma": "ええ", "pos": "interj", "gloss": "yes", "core_meaning": "soft conversational yes" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "雨", "reading": "あめ", "ruby": [["雨", "あめ"]], "lemma": "雨", "pos": "noun", "gloss": "rain", "core_meaning": "rain", "concept_slug": "rain", "emoji": "🌧️" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "subject inside relative clause modifying 日", "diagram": "ga" },
-        { "surface": "降っている", "reading": "ふっている", "ruby": [["降", "ふ"], ["っている", ""]], "lemma": "降る", "pos": "verb", "gloss": "is falling", "core_meaning": "modifies 日 -> 'days when rain is falling'", "diagram": "relative_clause", "grammar_id": "TK-3.10-relative-clauses" },
-        { "surface": "日", "reading": "ひ", "ruby": [["日", "ひ"]], "lemma": "日", "pos": "noun", "gloss": "day", "core_meaning": "day" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "sets 'rainy days' as the general rule/frame", "diagram": "wa" },
-        { "surface": "いつも", "reading": "いつも", "ruby": [["いつも", ""]], "lemma": "いつも", "pos": "adv", "gloss": "always", "core_meaning": "always" },
-        { "surface": "あそこに", "reading": "あそこに", "ruby": [["あそこに", ""]], "lemma": "あそこ", "pos": "pron+ni", "gloss": "over there", "core_meaning": "location away from both speakers + に", "diagram": "ni" },
-        { "surface": "いるんです", "reading": "いるんです", "ruby": [["いるんです", ""]], "lemma": "いる", "pos": "verb+n", "gloss": "it stays / is there (explaining)", "core_meaning": "いる + んです explaining why it's sitting there", "grammar_id": "TK-3.11.5-explanatory-no" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" },
-        { "surface": "名前", "reading": "なまえ", "ruby": [["名前", "なまえ"]], "lemma": "名前", "pos": "noun", "gloss": "name", "core_meaning": "name" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(contrastive)", "core_meaning": "contrasts knowing its habit with NOT knowing its name", "diagram": "wa" },
-        { "surface": "知らない", "reading": "しらない", "ruby": [["知", "し"], ["らない", ""]], "lemma": "知る", "pos": "verb-neg", "gloss": "don't know", "core_meaning": "note: negative of 知っている is plain 知らない (not 知っていない)!", "grammar_id": "TK-4.5.1-teiru", "grammar_note": "Crucial pattern: affirmative knowledge is 知っている ('hold knowledge'), while its negative drops ている and uses 知らない." },
-        { "surface": "んですけど", "reading": "んですけど", "ruby": [["んですけど", ""]], "lemma": "けど", "pos": "aux+sfp", "gloss": "...though", "core_meaning": "trailing けど softens a statement gently", "diagram": "kedo", "grammar_id": "TK-4.4.5-ga-kedo" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "ええ",
+          "reading": "ええ",
+          "ruby": [
+            [
+              "ええ",
+              ""
+            ]
+          ],
+          "lemma": "ええ",
+          "pos": "interj",
+          "gloss": "yes",
+          "core_meaning": "soft conversational yes",
+          "concept_slug": "consent"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "ruby": [
+            [
+              "雨",
+              "あめ"
+            ]
+          ],
+          "lemma": "雨",
+          "pos": "noun",
+          "gloss": "rain",
+          "core_meaning": "rain",
+          "concept_slug": "rain",
+          "emoji": "🌧️"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "subject inside relative clause modifying 日",
+          "diagram": "ga"
+        },
+        {
+          "surface": "降っている",
+          "reading": "ふっている",
+          "ruby": [
+            [
+              "降",
+              "ふ"
+            ],
+            [
+              "っている",
+              ""
+            ]
+          ],
+          "lemma": "降る",
+          "pos": "verb",
+          "gloss": "is falling",
+          "core_meaning": "modifies 日 -> 'days when rain is falling'",
+          "diagram": "relative_clause",
+          "grammar_id": "TK-3.10-relative-clauses"
+        },
+        {
+          "surface": "日",
+          "reading": "ひ",
+          "ruby": [
+            [
+              "日",
+              "ひ"
+            ]
+          ],
+          "lemma": "日",
+          "pos": "noun",
+          "gloss": "day",
+          "core_meaning": "day",
+          "concept_slug": "day"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "sets 'rainy days' as the general rule/frame",
+          "diagram": "wa"
+        },
+        {
+          "surface": "いつも",
+          "reading": "いつも",
+          "ruby": [
+            [
+              "いつも",
+              ""
+            ]
+          ],
+          "lemma": "いつも",
+          "pos": "adv",
+          "gloss": "always",
+          "core_meaning": "always",
+          "concept_slug": "repeat"
+        },
+        {
+          "surface": "あそこに",
+          "reading": "あそこに",
+          "ruby": [
+            [
+              "あそこに",
+              ""
+            ]
+          ],
+          "lemma": "あそこ",
+          "pos": "pron+ni",
+          "gloss": "over there",
+          "core_meaning": "location away from both speakers + に",
+          "diagram": "ni"
+        },
+        {
+          "surface": "いるんです",
+          "reading": "いるんです",
+          "ruby": [
+            [
+              "いるんです",
+              ""
+            ]
+          ],
+          "lemma": "いる",
+          "pos": "verb+n",
+          "gloss": "it stays / is there (explaining)",
+          "core_meaning": "いる + んです explaining why it's sitting there",
+          "grammar_id": "TK-3.11.5-explanatory-no",
+          "concept_slug": "exist"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        },
+        {
+          "surface": "名前",
+          "reading": "なまえ",
+          "ruby": [
+            [
+              "名前",
+              "なまえ"
+            ]
+          ],
+          "lemma": "名前",
+          "pos": "noun",
+          "gloss": "name",
+          "core_meaning": "name",
+          "concept_slug": "name_tag"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(contrastive)",
+          "core_meaning": "contrasts knowing its habit with NOT knowing its name",
+          "diagram": "wa"
+        },
+        {
+          "surface": "知らない",
+          "reading": "しらない",
+          "ruby": [
+            [
+              "知",
+              "し"
+            ],
+            [
+              "らない",
+              ""
+            ]
+          ],
+          "lemma": "知る",
+          "pos": "verb-neg",
+          "gloss": "don't know",
+          "core_meaning": "note: negative of 知っている is plain 知らない (not 知っていない)!",
+          "grammar_id": "TK-4.5.1-teiru",
+          "grammar_note": "Crucial pattern: affirmative knowledge is 知っている ('hold knowledge'), while its negative drops ている and uses 知らない.",
+          "concept_slug": "know"
+        },
+        {
+          "surface": "んですけど",
+          "reading": "んですけど",
+          "ruby": [
+            [
+              "んですけど",
+              ""
+            ]
+          ],
+          "lemma": "けど",
+          "pos": "aux+sfp",
+          "gloss": "...though",
+          "core_meaning": "trailing けど softens a statement gently",
+          "diagram": "kedo",
+          "grammar_id": "TK-4.4.5-ga-kedo"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -494,24 +3800,304 @@
       "translation": "When I gently pushed the door open, the black cat didn't run away at all, and gave a short meow.",
       "literal": "When I gently opened door, black cat not-even-a-little running-away-without, in a short voice meowed.",
       "tokens": [
-        { "surface": "私", "reading": "わたし", "ruby": [["私", "わたし"]], "lemma": "私", "pos": "noun", "gloss": "I", "core_meaning": "I" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "agent acting on the door", "diagram": "ga" },
-        { "surface": "そっと", "reading": "そっと", "ruby": [["そっと", ""]], "lemma": "そっと", "pos": "adv", "gloss": "softly / gently", "core_meaning": "quietly without startling" },
-        { "surface": "ドア", "reading": "ドア", "ruby": [["ドア", ""]], "lemma": "ドア", "pos": "noun", "gloss": "door", "core_meaning": "door", "concept_slug": "door", "emoji": "🚪" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(direct object)", "core_meaning": "transitive 開ける ALWAYS pairs with を + object", "diagram": "wo", "grammar_id": "TK-3.9-trans-intrans" },
-        { "surface": "開けると", "reading": "あけると", "ruby": [["開", "あ"], ["けると", ""]], "lemma": "開ける", "pos": "verb-cond", "gloss": "when I opened", "core_meaning": "transitive 開ける (someone opens X) vs s04 intransitive 開く", "grammar_id": "TK-3.9-trans-intrans" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "黒い", "reading": "くろい", "ruby": [["黒", "くろ"], ["い", ""]], "lemma": "黒い", "pos": "i-adj", "gloss": "black", "core_meaning": "black" },
-        { "surface": "猫", "reading": "ねこ", "ruby": [["猫", "ねこ"]], "lemma": "猫", "pos": "noun", "gloss": "cat", "core_meaning": "cat", "concept_slug": "black_cat", "emoji": "🐈‍⬛" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "topic", "diagram": "wa" },
-        { "surface": "少しも", "reading": "すこしも", "ruby": [["少", "すこ"], ["しも", ""]], "lemma": "少しも", "pos": "adv", "gloss": "not even a bit", "core_meaning": "minimum amount + も + negative = complete zero", "diagram": "mo", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "逃げないで", "reading": "にげないで", "ruby": [["逃", "に"], ["げないで", ""]], "lemma": "逃げる", "pos": "verb-neg-te", "gloss": "without running away", "core_meaning": "negative て-form ないで ('without doing X, instead did Y')", "grammar_id": "TK-4.4.2-te-form" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "短い", "reading": "みじかい", "ruby": [["短", "みじか"], ["い", ""]], "lemma": "短い", "pos": "i-adj", "gloss": "short", "core_meaning": "short / brief" },
-        { "surface": "声", "reading": "こえ", "ruby": [["声", "こえ"]], "lemma": "声", "pos": "noun", "gloss": "voice / cry", "core_meaning": "voice or animal cry" },
-        { "surface": "で", "reading": "で", "ruby": [["で", ""]], "lemma": "で", "pos": "particle", "gloss": "with / in", "core_meaning": "means or manner ('in a short voice')", "diagram": "de", "grammar_id": "TK-3.8-verb-particles" },
-        { "surface": "鳴いた", "reading": "ないた", "ruby": [["鳴", "な"], ["いた", ""]], "lemma": "鳴く", "pos": "verb-past", "gloss": "meowed / chirped", "core_meaning": "to make an animal sound (cat meow, bird chirp)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "ruby": [
+            [
+              "私",
+              "わたし"
+            ]
+          ],
+          "lemma": "私",
+          "pos": "noun",
+          "gloss": "I",
+          "core_meaning": "I",
+          "concept_slug": "person"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "agent acting on the door",
+          "diagram": "ga"
+        },
+        {
+          "surface": "そっと",
+          "reading": "そっと",
+          "ruby": [
+            [
+              "そっと",
+              ""
+            ]
+          ],
+          "lemma": "そっと",
+          "pos": "adv",
+          "gloss": "softly / gently",
+          "core_meaning": "quietly without startling",
+          "concept_slug": "quiet"
+        },
+        {
+          "surface": "ドア",
+          "reading": "ドア",
+          "ruby": [
+            [
+              "ドア",
+              ""
+            ]
+          ],
+          "lemma": "ドア",
+          "pos": "noun",
+          "gloss": "door",
+          "core_meaning": "door",
+          "concept_slug": "door",
+          "emoji": "🚪"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(direct object)",
+          "core_meaning": "transitive 開ける ALWAYS pairs with を + object",
+          "diagram": "wo",
+          "grammar_id": "TK-3.9-trans-intrans"
+        },
+        {
+          "surface": "開けると",
+          "reading": "あけると",
+          "ruby": [
+            [
+              "開",
+              "あ"
+            ],
+            [
+              "けると",
+              ""
+            ]
+          ],
+          "lemma": "開ける",
+          "pos": "verb-cond",
+          "gloss": "when I opened",
+          "core_meaning": "transitive 開ける (someone opens X) vs s04 intransitive 開く",
+          "grammar_id": "TK-3.9-trans-intrans",
+          "concept_slug": "open_door"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "黒い",
+          "reading": "くろい",
+          "ruby": [
+            [
+              "黒",
+              "くろ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "黒い",
+          "pos": "i-adj",
+          "gloss": "black",
+          "core_meaning": "black",
+          "concept_slug": "color_black"
+        },
+        {
+          "surface": "猫",
+          "reading": "ねこ",
+          "ruby": [
+            [
+              "猫",
+              "ねこ"
+            ]
+          ],
+          "lemma": "猫",
+          "pos": "noun",
+          "gloss": "cat",
+          "core_meaning": "cat",
+          "concept_slug": "black_cat",
+          "emoji": "🐈‍⬛"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "topic",
+          "diagram": "wa"
+        },
+        {
+          "surface": "少しも",
+          "reading": "すこしも",
+          "ruby": [
+            [
+              "少",
+              "すこ"
+            ],
+            [
+              "しも",
+              ""
+            ]
+          ],
+          "lemma": "少しも",
+          "pos": "adv",
+          "gloss": "not even a bit",
+          "core_meaning": "minimum amount + も + negative = complete zero",
+          "diagram": "mo",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "逃げないで",
+          "reading": "にげないで",
+          "ruby": [
+            [
+              "逃",
+              "に"
+            ],
+            [
+              "げないで",
+              ""
+            ]
+          ],
+          "lemma": "逃げる",
+          "pos": "verb-neg-te",
+          "gloss": "without running away",
+          "core_meaning": "negative て-form ないで ('without doing X, instead did Y')",
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "run_away"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "短い",
+          "reading": "みじかい",
+          "ruby": [
+            [
+              "短",
+              "みじか"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "短い",
+          "pos": "i-adj",
+          "gloss": "short",
+          "core_meaning": "short / brief",
+          "concept_slug": "short"
+        },
+        {
+          "surface": "声",
+          "reading": "こえ",
+          "ruby": [
+            [
+              "声",
+              "こえ"
+            ]
+          ],
+          "lemma": "声",
+          "pos": "noun",
+          "gloss": "voice / cry",
+          "core_meaning": "voice or animal cry",
+          "concept_slug": "voice"
+        },
+        {
+          "surface": "で",
+          "reading": "で",
+          "ruby": [
+            [
+              "で",
+              ""
+            ]
+          ],
+          "lemma": "で",
+          "pos": "particle",
+          "gloss": "with / in",
+          "core_meaning": "means or manner ('in a short voice')",
+          "diagram": "de",
+          "grammar_id": "TK-3.8-verb-particles"
+        },
+        {
+          "surface": "鳴いた",
+          "reading": "ないた",
+          "ruby": [
+            [
+              "鳴",
+              "な"
+            ],
+            [
+              "いた",
+              ""
+            ]
+          ],
+          "lemma": "鳴く",
+          "pos": "verb-past",
+          "gloss": "meowed / chirped",
+          "core_meaning": "to make an animal sound (cat meow, bird chirp)",
+          "concept_slug": "meow"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -523,20 +4109,228 @@
       "translation": "The baker poured lukewarm milk into a small saucer and set it out under the eaves.",
       "literal": "Shopkeeper into small dish lukewarm milk put-and, toward eaves-under put-out.",
       "tokens": [
-        { "surface": "店主", "reading": "てんしゅ", "ruby": [["店主", "てんしゅ"]], "lemma": "店主", "pos": "noun", "gloss": "shopkeeper", "core_meaning": "baker / shopkeeper" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "agent performing the kind gesture", "diagram": "ga" },
-        { "surface": "小さな", "reading": "ちいさな", "ruby": [["小", "ちい"], ["さな", ""]], "lemma": "小さな", "pos": "det", "gloss": "small", "core_meaning": "soft attributive 'little' (used directly before nouns)" },
-        { "surface": "皿", "reading": "さら", "ruby": [["皿", "さら"]], "lemma": "皿", "pos": "noun", "gloss": "saucer / dish", "core_meaning": "dish, plate, saucer", "concept_slug": "plate", "emoji": "🍽️" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "into", "core_meaning": "container destination for 入れる", "diagram": "ni" },
-        { "surface": "ぬるい", "reading": "ぬるい", "ruby": [["ぬるい", ""]], "lemma": "ぬるい", "pos": "i-adj", "gloss": "lukewarm", "core_meaning": "lukewarm / tepid (just right for a cat)" },
-        { "surface": "ミルク", "reading": "ミルク", "ruby": [["ミルク", ""]], "lemma": "ミルク", "pos": "noun", "gloss": "milk", "core_meaning": "milk" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target poured", "diagram": "wo" },
-        { "surface": "入れて", "reading": "いれて", "ruby": [["入", "い"], ["れて", ""]], "lemma": "入れる", "pos": "verb-te", "gloss": "poured in, and...", "core_meaning": "transitive 入れる (put in) vs intransitive 入る (go in)", "diagram": "te_chain", "grammar_id": "TK-3.9-trans-intrans" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "軒下", "reading": "のきした", "ruby": [["軒下", "のきした"]], "lemma": "軒下", "pos": "noun", "gloss": "under the eaves", "core_meaning": "sheltered strip just beneath the roof eaves" },
-        { "surface": "へ", "reading": "へ", "ruby": [["へ", ""]], "lemma": "へ", "pos": "particle", "gloss": "out toward", "core_meaning": "directional movement outward", "diagram": "e" },
-        { "surface": "出した", "reading": "だした", "ruby": [["出", "だ"], ["した", ""]], "lemma": "出す", "pos": "verb-past", "gloss": "set out / put out", "core_meaning": "transitive 出す (take/put out) vs intransitive 出る (come out)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "店主",
+          "reading": "てんしゅ",
+          "ruby": [
+            [
+              "店主",
+              "てんしゅ"
+            ]
+          ],
+          "lemma": "店主",
+          "pos": "noun",
+          "gloss": "shopkeeper",
+          "core_meaning": "baker / shopkeeper",
+          "concept_slug": "shopkeeper"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "agent performing the kind gesture",
+          "diagram": "ga"
+        },
+        {
+          "surface": "小さな",
+          "reading": "ちいさな",
+          "ruby": [
+            [
+              "小",
+              "ちい"
+            ],
+            [
+              "さな",
+              ""
+            ]
+          ],
+          "lemma": "小さな",
+          "pos": "det",
+          "gloss": "small",
+          "core_meaning": "soft attributive 'little' (used directly before nouns)",
+          "concept_slug": "small"
+        },
+        {
+          "surface": "皿",
+          "reading": "さら",
+          "ruby": [
+            [
+              "皿",
+              "さら"
+            ]
+          ],
+          "lemma": "皿",
+          "pos": "noun",
+          "gloss": "saucer / dish",
+          "core_meaning": "dish, plate, saucer",
+          "concept_slug": "plate",
+          "emoji": "🍽️"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "into",
+          "core_meaning": "container destination for 入れる",
+          "diagram": "ni"
+        },
+        {
+          "surface": "ぬるい",
+          "reading": "ぬるい",
+          "ruby": [
+            [
+              "ぬるい",
+              ""
+            ]
+          ],
+          "lemma": "ぬるい",
+          "pos": "i-adj",
+          "gloss": "lukewarm",
+          "core_meaning": "lukewarm / tepid (just right for a cat)",
+          "concept_slug": "lukewarm"
+        },
+        {
+          "surface": "ミルク",
+          "reading": "ミルク",
+          "ruby": [
+            [
+              "ミルク",
+              ""
+            ]
+          ],
+          "lemma": "ミルク",
+          "pos": "noun",
+          "gloss": "milk",
+          "core_meaning": "milk",
+          "concept_slug": "milk"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target poured",
+          "diagram": "wo"
+        },
+        {
+          "surface": "入れて",
+          "reading": "いれて",
+          "ruby": [
+            [
+              "入",
+              "い"
+            ],
+            [
+              "れて",
+              ""
+            ]
+          ],
+          "lemma": "入れる",
+          "pos": "verb-te",
+          "gloss": "poured in, and...",
+          "core_meaning": "transitive 入れる (put in) vs intransitive 入る (go in)",
+          "diagram": "te_chain",
+          "grammar_id": "TK-3.9-trans-intrans"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "軒下",
+          "reading": "のきした",
+          "ruby": [
+            [
+              "軒下",
+              "のきした"
+            ]
+          ],
+          "lemma": "軒下",
+          "pos": "noun",
+          "gloss": "under the eaves",
+          "core_meaning": "sheltered strip just beneath the roof eaves",
+          "concept_slug": "eaves"
+        },
+        {
+          "surface": "へ",
+          "reading": "へ",
+          "ruby": [
+            [
+              "へ",
+              ""
+            ]
+          ],
+          "lemma": "へ",
+          "pos": "particle",
+          "gloss": "out toward",
+          "core_meaning": "directional movement outward",
+          "diagram": "e"
+        },
+        {
+          "surface": "出した",
+          "reading": "だした",
+          "ruby": [
+            [
+              "出",
+              "だ"
+            ],
+            [
+              "した",
+              ""
+            ]
+          ],
+          "lemma": "出す",
+          "pos": "verb-past",
+          "gloss": "set out / put out",
+          "core_meaning": "transitive 出す (take/put out) vs intransitive 出る (come out)",
+          "concept_slug": "take_out"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -548,25 +4342,311 @@
       "translation": "Since a bit of rain still lingered, I tucked the warm bread into my bag and opened my umbrella.",
       "literal": "Because rain still a-bit remains, as-for-me, hot bread into bag put-away-and, umbrella opened.",
       "tokens": [
-        { "surface": "雨", "reading": "あめ", "ruby": [["雨", "あめ"]], "lemma": "雨", "pos": "noun", "gloss": "rain", "core_meaning": "rain", "concept_slug": "rain", "emoji": "🌧️" },
-        { "surface": "が", "reading": "が", "ruby": [["が", ""]], "lemma": "が", "pos": "particle", "gloss": "(subject)", "core_meaning": "subject of 残っている", "diagram": "ga" },
-        { "surface": "まだ", "reading": "まだ", "ruby": [["まだ", ""]], "lemma": "まだ", "pos": "adv", "gloss": "still", "core_meaning": "still" },
-        { "surface": "少し", "reading": "すこし", "ruby": [["少", "すこ"], ["し", ""]], "lemma": "少し", "pos": "adv", "gloss": "a little", "core_meaning": "a little" },
-        { "surface": "残っている", "reading": "のこっている", "ruby": [["残", "のこ"], ["っている", ""]], "lemma": "残る", "pos": "verb", "gloss": "still remains / lingers", "core_meaning": "resultant state of 残る ('left behind / still lingering')", "diagram": "teiru_result", "grammar_id": "TK-4.5.1-teiru" },
-        { "surface": "から", "reading": "から", "ruby": [["から", ""]], "lemma": "から", "pos": "particle", "gloss": "so / because", "core_meaning": "explicit personal reason for deciding the action that follows", "diagram": "kara", "grammar_id": "TK-4.4.3-kara-node" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "私", "reading": "わたし", "ruby": [["私", "わたし"]], "lemma": "私", "pos": "noun", "gloss": "I", "core_meaning": "I" },
-        { "surface": "は", "reading": "は", "ruby": [["は", ""]], "lemma": "は", "pos": "particle", "gloss": "(topic)", "core_meaning": "topic", "diagram": "wa" },
-        { "surface": "熱い", "reading": "あつい", "ruby": [["熱", "あつ"], ["い", ""]], "lemma": "熱い", "pos": "i-adj", "gloss": "hot / warm", "core_meaning": "hot to touch" },
-        { "surface": "パン", "reading": "パン", "ruby": [["パン", ""]], "lemma": "パン", "pos": "noun", "gloss": "bread", "core_meaning": "bread", "concept_slug": "bread", "emoji": "🍞" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target stored away", "diagram": "wo" },
-        { "surface": "カバン", "reading": "カバン", "ruby": [["カバン", ""]], "lemma": "カバン", "pos": "noun", "gloss": "bag", "core_meaning": "bag", "concept_slug": "bag", "emoji": "👜" },
-        { "surface": "に", "reading": "に", "ruby": [["に", ""]], "lemma": "に", "pos": "particle", "gloss": "into", "core_meaning": "storage destination", "diagram": "ni" },
-        { "surface": "しまって", "reading": "しまって", "ruby": [["しまって", ""]], "lemma": "しまう", "pos": "verb-te", "gloss": "put away, and...", "core_meaning": "to tuck/put away inside", "diagram": "te_chain" },
-        { "surface": "傘", "reading": "かさ", "ruby": [["傘", "かさ"]], "lemma": "傘", "pos": "noun", "gloss": "umbrella", "core_meaning": "umbrella", "concept_slug": "umbrella", "emoji": "☂️" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target opened", "diagram": "wo" },
-        { "surface": "開いた", "reading": "ひらいた", "ruby": [["開", "ひら"], ["いた", ""]], "lemma": "開く", "pos": "verb-past", "gloss": "opened (unfolded)", "core_meaning": "開く (ひらく) means spreading/unfolding open (umbrellas, books, hands)" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "ruby": [
+            [
+              "雨",
+              "あめ"
+            ]
+          ],
+          "lemma": "雨",
+          "pos": "noun",
+          "gloss": "rain",
+          "core_meaning": "rain",
+          "concept_slug": "rain",
+          "emoji": "🌧️"
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "ruby": [
+            [
+              "が",
+              ""
+            ]
+          ],
+          "lemma": "が",
+          "pos": "particle",
+          "gloss": "(subject)",
+          "core_meaning": "subject of 残っている",
+          "diagram": "ga"
+        },
+        {
+          "surface": "まだ",
+          "reading": "まだ",
+          "ruby": [
+            [
+              "まだ",
+              ""
+            ]
+          ],
+          "lemma": "まだ",
+          "pos": "adv",
+          "gloss": "still",
+          "core_meaning": "still",
+          "concept_slug": "interval"
+        },
+        {
+          "surface": "少し",
+          "reading": "すこし",
+          "ruby": [
+            [
+              "少",
+              "すこ"
+            ],
+            [
+              "し",
+              ""
+            ]
+          ],
+          "lemma": "少し",
+          "pos": "adv",
+          "gloss": "a little",
+          "core_meaning": "a little",
+          "concept_slug": "small"
+        },
+        {
+          "surface": "残っている",
+          "reading": "のこっている",
+          "ruby": [
+            [
+              "残",
+              "のこ"
+            ],
+            [
+              "っている",
+              ""
+            ]
+          ],
+          "lemma": "残る",
+          "pos": "verb",
+          "gloss": "still remains / lingers",
+          "core_meaning": "resultant state of 残る ('left behind / still lingering')",
+          "diagram": "teiru_result",
+          "grammar_id": "TK-4.5.1-teiru"
+        },
+        {
+          "surface": "から",
+          "reading": "から",
+          "ruby": [
+            [
+              "から",
+              ""
+            ]
+          ],
+          "lemma": "から",
+          "pos": "particle",
+          "gloss": "so / because",
+          "core_meaning": "explicit personal reason for deciding the action that follows",
+          "diagram": "kara",
+          "grammar_id": "TK-4.4.3-kara-node"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "ruby": [
+            [
+              "私",
+              "わたし"
+            ]
+          ],
+          "lemma": "私",
+          "pos": "noun",
+          "gloss": "I",
+          "core_meaning": "I",
+          "concept_slug": "person"
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "ruby": [
+            [
+              "は",
+              ""
+            ]
+          ],
+          "lemma": "は",
+          "pos": "particle",
+          "gloss": "(topic)",
+          "core_meaning": "topic",
+          "diagram": "wa"
+        },
+        {
+          "surface": "熱い",
+          "reading": "あつい",
+          "ruby": [
+            [
+              "熱",
+              "あつ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "熱い",
+          "pos": "i-adj",
+          "gloss": "hot / warm",
+          "core_meaning": "hot to touch",
+          "concept_slug": "hot_touch"
+        },
+        {
+          "surface": "パン",
+          "reading": "パン",
+          "ruby": [
+            [
+              "パン",
+              ""
+            ]
+          ],
+          "lemma": "パン",
+          "pos": "noun",
+          "gloss": "bread",
+          "core_meaning": "bread",
+          "concept_slug": "bread",
+          "emoji": "🍞"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target stored away",
+          "diagram": "wo"
+        },
+        {
+          "surface": "カバン",
+          "reading": "カバン",
+          "ruby": [
+            [
+              "カバン",
+              ""
+            ]
+          ],
+          "lemma": "カバン",
+          "pos": "noun",
+          "gloss": "bag",
+          "core_meaning": "bag",
+          "concept_slug": "bag",
+          "emoji": "👜"
+        },
+        {
+          "surface": "に",
+          "reading": "に",
+          "ruby": [
+            [
+              "に",
+              ""
+            ]
+          ],
+          "lemma": "に",
+          "pos": "particle",
+          "gloss": "into",
+          "core_meaning": "storage destination",
+          "diagram": "ni"
+        },
+        {
+          "surface": "しまって",
+          "reading": "しまって",
+          "ruby": [
+            [
+              "しまって",
+              ""
+            ]
+          ],
+          "lemma": "しまう",
+          "pos": "verb-te",
+          "gloss": "put away, and...",
+          "core_meaning": "to tuck/put away inside",
+          "diagram": "te_chain"
+        },
+        {
+          "surface": "傘",
+          "reading": "かさ",
+          "ruby": [
+            [
+              "傘",
+              "かさ"
+            ]
+          ],
+          "lemma": "傘",
+          "pos": "noun",
+          "gloss": "umbrella",
+          "core_meaning": "umbrella",
+          "concept_slug": "umbrella",
+          "emoji": "☂️"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target opened",
+          "diagram": "wo"
+        },
+        {
+          "surface": "開いた",
+          "reading": "ひらいた",
+          "ruby": [
+            [
+              "開",
+              "ひら"
+            ],
+            [
+              "いた",
+              ""
+            ]
+          ],
+          "lemma": "開く",
+          "pos": "verb-past",
+          "gloss": "opened (unfolded)",
+          "core_meaning": "開く (ひらく) means spreading/unfolding open (umbrellas, books, hands)",
+          "concept_slug": "open_door"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     },
     {
@@ -578,19 +4658,229 @@
       "translation": "The black cat, too, finished drinking the warm milk and narrowed its eyes as if relieved.",
       "literal": "Black cat also warm milk finished-drinking-and, as-if-relieved eyes was-narrowing.",
       "tokens": [
-        { "surface": "黒い", "reading": "くろい", "ruby": [["黒", "くろ"], ["い", ""]], "lemma": "黒い", "pos": "i-adj", "gloss": "black", "core_meaning": "black" },
-        { "surface": "猫", "reading": "ねこ", "ruby": [["猫", "ねこ"]], "lemma": "猫", "pos": "noun", "gloss": "cat", "core_meaning": "cat", "concept_slug": "black_cat", "emoji": "🐈‍⬛" },
-        { "surface": "も", "reading": "も", "ruby": [["も", ""]], "lemma": "も", "pos": "particle", "gloss": "also / too", "core_meaning": "joins the cat alongside the narrator leaving satisfied", "diagram": "mo", "grammar_id": "TK-3.3-wa-mo-ga" },
-        { "surface": "温かい", "reading": "あたたかい", "ruby": [["温", "あたた"], ["かい", ""]], "lemma": "温かい", "pos": "i-adj", "gloss": "warm", "core_meaning": "pleasantly warm food/drink (written with 温)" },
-        { "surface": "ミルク", "reading": "ミルク", "ruby": [["ミルク", ""]], "lemma": "ミルク", "pos": "noun", "gloss": "milk", "core_meaning": "milk" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target drunk", "diagram": "wo" },
-        { "surface": "飲み終えて", "reading": "のみおえて", "ruby": [["飲", "の"], ["み", ""], ["終", "お"], ["えて", ""]], "lemma": "飲み終える", "pos": "verb-te", "gloss": "finished drinking, and...", "core_meaning": "飲む stem + 終える ('finish doing verb')", "diagram": "te_chain" },
-        { "surface": "、", "reading": "、", "ruby": [["、", ""]], "lemma": "、", "pos": "punct", "gloss": "", "core_meaning": "pause" },
-        { "surface": "安心したように", "reading": "あんしんしたように", "ruby": [["安心", "あんしん"], ["したように", ""]], "lemma": "安心する", "pos": "expr", "gloss": "as if relieved", "core_meaning": "安心した (felt relieved) + ように ('as though')" },
-        { "surface": "目", "reading": "め", "ruby": [["目", "め"]], "lemma": "目", "pos": "noun", "gloss": "eyes", "core_meaning": "eye / eyes" },
-        { "surface": "を", "reading": "を", "ruby": [["を", ""]], "lemma": "を", "pos": "particle", "gloss": "(object)", "core_meaning": "target narrowed", "diagram": "wo" },
-        { "surface": "細めていた", "reading": "ほそめていた", "ruby": [["細", "ほそ"], ["めていた", ""]], "lemma": "細める", "pos": "verb-past", "gloss": "kept narrowed / squinted contentedly", "core_meaning": "holding its eyes half-closed in comfort", "diagram": "teiru_result" },
-        { "surface": "。", "reading": "。", "ruby": [["。", ""]], "lemma": "。", "pos": "punct", "gloss": "", "core_meaning": "sentence period" }
+        {
+          "surface": "黒い",
+          "reading": "くろい",
+          "ruby": [
+            [
+              "黒",
+              "くろ"
+            ],
+            [
+              "い",
+              ""
+            ]
+          ],
+          "lemma": "黒い",
+          "pos": "i-adj",
+          "gloss": "black",
+          "core_meaning": "black",
+          "concept_slug": "color_black"
+        },
+        {
+          "surface": "猫",
+          "reading": "ねこ",
+          "ruby": [
+            [
+              "猫",
+              "ねこ"
+            ]
+          ],
+          "lemma": "猫",
+          "pos": "noun",
+          "gloss": "cat",
+          "core_meaning": "cat",
+          "concept_slug": "black_cat",
+          "emoji": "🐈‍⬛"
+        },
+        {
+          "surface": "も",
+          "reading": "も",
+          "ruby": [
+            [
+              "も",
+              ""
+            ]
+          ],
+          "lemma": "も",
+          "pos": "particle",
+          "gloss": "also / too",
+          "core_meaning": "joins the cat alongside the narrator leaving satisfied",
+          "diagram": "mo",
+          "grammar_id": "TK-3.3-wa-mo-ga"
+        },
+        {
+          "surface": "温かい",
+          "reading": "あたたかい",
+          "ruby": [
+            [
+              "温",
+              "あたた"
+            ],
+            [
+              "かい",
+              ""
+            ]
+          ],
+          "lemma": "温かい",
+          "pos": "i-adj",
+          "gloss": "warm",
+          "core_meaning": "pleasantly warm food/drink (written with 温)",
+          "concept_slug": "warm"
+        },
+        {
+          "surface": "ミルク",
+          "reading": "ミルク",
+          "ruby": [
+            [
+              "ミルク",
+              ""
+            ]
+          ],
+          "lemma": "ミルク",
+          "pos": "noun",
+          "gloss": "milk",
+          "core_meaning": "milk",
+          "concept_slug": "milk"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target drunk",
+          "diagram": "wo"
+        },
+        {
+          "surface": "飲み終えて",
+          "reading": "のみおえて",
+          "ruby": [
+            [
+              "飲",
+              "の"
+            ],
+            [
+              "み",
+              ""
+            ],
+            [
+              "終",
+              "お"
+            ],
+            [
+              "えて",
+              ""
+            ]
+          ],
+          "lemma": "飲み終える",
+          "pos": "verb-te",
+          "gloss": "finished drinking, and...",
+          "core_meaning": "飲む stem + 終える ('finish doing verb')",
+          "diagram": "te_chain"
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "ruby": [
+            [
+              "、",
+              ""
+            ]
+          ],
+          "lemma": "、",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "pause"
+        },
+        {
+          "surface": "安心したように",
+          "reading": "あんしんしたように",
+          "ruby": [
+            [
+              "安心",
+              "あんしん"
+            ],
+            [
+              "したように",
+              ""
+            ]
+          ],
+          "lemma": "安心する",
+          "pos": "expr",
+          "gloss": "as if relieved",
+          "core_meaning": "安心した (felt relieved) + ように ('as though')",
+          "concept_slug": "safe_ok"
+        },
+        {
+          "surface": "目",
+          "reading": "め",
+          "ruby": [
+            [
+              "目",
+              "め"
+            ]
+          ],
+          "lemma": "目",
+          "pos": "noun",
+          "gloss": "eyes",
+          "core_meaning": "eye / eyes",
+          "concept_slug": "eye"
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "ruby": [
+            [
+              "を",
+              ""
+            ]
+          ],
+          "lemma": "を",
+          "pos": "particle",
+          "gloss": "(object)",
+          "core_meaning": "target narrowed",
+          "diagram": "wo"
+        },
+        {
+          "surface": "細めていた",
+          "reading": "ほそめていた",
+          "ruby": [
+            [
+              "細",
+              "ほそ"
+            ],
+            [
+              "めていた",
+              ""
+            ]
+          ],
+          "lemma": "細める",
+          "pos": "verb-past",
+          "gloss": "kept narrowed / squinted contentedly",
+          "core_meaning": "holding its eyes half-closed in comfort",
+          "diagram": "teiru_result"
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "ruby": [
+            [
+              "。",
+              ""
+            ]
+          ],
+          "lemma": "。",
+          "pos": "punct",
+          "gloss": "",
+          "core_meaning": "sentence period"
+        }
       ]
     }
   ]

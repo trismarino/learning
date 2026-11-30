@@ -754,10 +754,10 @@
       const card = document.createElement("div");
       card.className = "card vocab-card";
       const slug = w.concept_slug;
-      const thumbHtml =
+      const thumbBlock =
         slug && state.conceptManifest[slug]
-          ? `<img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}" alt="${escapeHtml(w.lemma)}" />`
-          : `<span>${w.status === "known" ? "✓" : "語"}</span>`;
+          ? `<div class="vocab-thumb"><img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}" alt="${escapeHtml(w.lemma)}" loading="lazy" /></div>`
+          : "";
       const struggledBadge = w.struggled ? `<span class="meta-badge warn">Struggled</span>` : "";
       const ankiBits = [];
       if (w.anki_lapses > 0 || w.anki_ivl > 0 || w.anki_reps > 0) {
@@ -766,7 +766,7 @@
       }
       const ankiLine = ankiBits.length ? `<div class="anki-meta">${escapeHtml(ankiBits.join(" · "))}</div>` : "";
       card.innerHTML = `
-        <div class="vocab-thumb">${thumbHtml}</div>
+        ${thumbBlock}
         <div class="vocab-info">
           <div class="vocab-head">
             <span class="vocab-lemma">${escapeHtml(w.lemma)}</span>
