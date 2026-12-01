@@ -14,6 +14,12 @@ This document governs how `math-study/` works across sessions, tracks, and years
   - Translating informal patterns into clean, rigorous symbolic statements (especially nested quantifiers $\forall, \exists$).
   - Removing the "mystery" from problem solving and proof discovery—turning creative leaps into recognizable, cataloged strategies (`PROOF_TOOLBOX.md`) and lateral connections (`PLOT_THREADS.md`).
   - Building progressively toward graduate-level analysis and expanding into adjacent fields of mathematics (topology, abstract algebra, complex analysis, differential geometry, probability, functional analysis, category theory).
+- **North Star Compass (Locked 2026-12-01)**:
+  - **Target Altitude**: Reach **Altitude 4** across core mathematical fields (fluent enough to read advanced graduate books across disciplines), with deeper specialization across **Quests A, B, and D** from [MATH_LANDSCAPE.md](MATH_LANDSCAPE.md).
+  - **Guiding Themes**:
+    1. *Simple Building Blocks $\to$ Universal Abstractions* (**Quest A**): How simple rules generate rich structures and how Topology, Geometry, Algebra, and Category Theory bind mathematics together.
+    2. *Taming Infinity & High-Dimensional Approximation* (**Quest B**): How calculus grows into infinite-dimensional function spaces, operators, Harmonic Analysis, PDEs, and Dynamical Systems.
+    3. *Emergence, Randomness & Complex Systems* (**Quest D**): How interacting systems, uncertainty, and high-dimensional approximation govern intelligent machines, physical/biological systems, and financial markets (Measure-Theoretic Probability, Stochastic Processes, Optimization, Information & Learning Theory).
 
 ---
 
@@ -98,12 +104,19 @@ An 8-phase self-contained journey:
 7. **Multivariable Integration, Submanifolds & Differential Forms** (`AN-7.*`)
 8. **Measure Theory, Lebesgue Integration & Functional Analysis Foundations** (`AN-8.*`)
 
-### Future Mathematical Worlds (Unlockable Next Tracks)
-As Schröder's phases complete, their **Branch Portals** in `PLOT_THREADS.md` open direct paths into:
-- **Point-Set & Algebraic Topology** (unlocked after Phase 5: general topological spaces, quotient spaces, fundamental group, homology)
-- **Abstract Algebra & Galois Theory** (unlocked anytime after Phase 1: groups, rings, fields, modules, representation theory)
-- **Complex Analysis** (unlocked after Phases 3–4: holomorphic functions, Cauchy's theorem, residues, Riemann surfaces)
-- **Differential Geometry & Smooth Manifolds** (unlocked after Phases 6–7: abstract manifolds, tangent bundles, Riemannian metrics, general Stokes)
-- **Measure-Theoretic Probability & Stochastic Processes** (unlocked after Phase 8: probability spaces, conditional expectation, martingales, Brownian motion)
-- **Functional Analysis, Spectral Theory & PDEs** (unlocked after Phase 8: unbounded operators, distributions, Sobolev spaces)
-- **Category Theory** (unlocked progressively once you have multiple concrete structures—sets, vector spaces, metric/topological spaces, rings—to unify)
+### Future Mathematical Worlds (Aligned with Quests A, B & D)
+As Schröder's phases complete, their **Branch Portals** in `PLOT_THREADS.md` open directly toward your three specialty arcs—while keeping supporting bridges open for broad Altitude 4 literacy:
+
+- **Quest A — Structure, Shape & Universal Abstractions**:
+  - *Point-Set & Algebraic Topology* (unlocked after Phase 5: open sets, quotient gluing, fundamental group, homology/cohomology)
+  - *Differential Geometry & Smooth Manifolds* (unlocked after Phases 6–7: tangent bundles, Riemannian metrics, general Stokes)
+  - *Category Theory & Structural Unification* (grown progressively once multiple concrete structures—sets, vector spaces, topological spaces, rings—are in hand)
+- **Quest B — Taming Infinity, Dynamics & Approximation**:
+  - *Functional Analysis, Spectral Theory & PDEs* (unlocked after Phase 8: Banach/Hilbert geometry, unbounded operators, distributions, Sobolev spaces)
+  - *Dynamical Systems, Bifurcations & Ergodic Theory* (how simple deterministic rules generate emergent complexity)
+- **Quest D — Uncertainty, Optimization & Complex Systems**:
+  - *Measure-Theoretic Probability & Stochastic Processes* (unlocked after Phase 8: probability spaces, conditional expectation, martingales, Brownian motion, stochastic calculus)
+  - *Optimization, Information & Statistical Learning Theory* (high-dimensional geometry, convex/variational optimization, generalization & complexity)
+- **Supporting Altitude-4 Bridges**:
+  - *Abstract Algebra & Galois Theory* (groups, rings, fields, modules, representation theory—feeds both Quest A and Quest B/symmetry)
+  - *Complex Analysis & Harmonic Analysis* (holomorphic rigidity, residues, Fourier transforms—feeds both Quest B and Probability/Number Theory)

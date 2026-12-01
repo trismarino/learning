@@ -44,6 +44,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Offline Math Practice Studio (`MathLive`, Parsons blocks, cloze, sorting, spot-the-bug) + pen-and-paper photo uploads | Use interactive formats to bypass raw LaTeX/typing friction while keeping handwritten photos for longer Tier 4–5 proofs |
 | 2026-11-26 | `math-study` | Generous, wordy, story-like exposition in lesson files with foreshadowing & plot threads woven smoothly into the prose | Write rich narrative lessons with embedded context and smooth transitions (while keeping chat concise) |
 | 2026-11-27 | `language-study` | Listening-First mode auto-revealing each sentence after audio finishes + direct `.apkg` FSRS/lapse sync (Kaishi + Jlab) | Craft input stories around exact high-lapse Anki words (`覚悟`, `せっかく`, `意外`, `我慢`) and high-friction grammar (`〜ていく/てくる`, `〜ておく`, `〜てみる`, `のに`, `か`-clauses) while building toward Jlab frontier (`Conditionals`) |
+| 2026-12-01 | `math-study` | Locked Math North Star: Altitude 4 broad graduate literacy + Quests A, B, D (universal abstractions, taming infinity/approximation, emergence & complex systems) | Tilt early mental models & embedded foreshadowing toward structure-preserving maps/morphisms (A), infinite-dimensional spaces/operators (B), and measure/probability/dynamics (D) |
 
 ---
 
@@ -79,3 +80,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Adopted local Math Practice Studio (Parsons, cloze, sorting, spot-the-bug, MathLive symbol bar) + handwritten photo uploads to eliminate math input friction.
 - **2026-11-26**: Added Zero-Spoiler Question Hygiene after Diagnostic 0 spotted answer/hint leaks in distractor labels, MCQ glosses, and field placeholders.
 - **2026-11-26**: Tuned math exposition style toward generous, wordy, story-driven prose with foreshadowing and plot threads woven organically into the narrative rather than separated into jarring boxes.
+- **2026-12-01**: Locked Math North Star in `math-study/STUDY_PLAN.md` and `PLOT_THREADS.md`: Altitude 4 broad literacy specializing in Quests A (Structure & Category Theory), B (Infinite-Dimensional Analysis & Dynamics), and D (Probability, Optimization & Complex Systems).

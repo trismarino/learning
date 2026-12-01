@@ -35,3 +35,14 @@ A chronological record of diagnostics, breakthroughs, concept splits, completed 
   - `rusty` / `gap` for Phase 1: `PR-06b` (`gap`), `PR-07b` (`gap`), `PR-06a` (`rusty`), `PR-03` (`rusty`).
   - Deferred until later phases: `PR-08b`, `PR-09`, `PR-10b`, `PR-11b`, `PR-12a`/`PR-12b`.
 - **Next Action**: Write a focused Pre-Phase 1 Bridge Note + zero-spoiler Studio practice check covering `PR-06b`, `PR-07b`, `PR-06a`, and `PR-03` to unlock Phase 1.
+
+---
+
+## Session 2 — 2026-12-01: North Star Calibration (Quests A, B, D) & Narrative Bridge
+
+- **Focus**: Locked long-term mathematical goals (Altitude 4 broad literacy with specialties across Quests A, B, and D) and aligned plot threads and Bridge 01 to the flowing narrative exposition style.
+- **Completed**:
+  - Updated [STUDY_PLAN.md](STUDY_PLAN.md) and [../LEARNER_PROFILE.md](../LEARNER_PROFILE.md) with the locked North Star Compass (Altitude 4 across fields + Quests A, B, and D: universal abstractions/Category Theory & Topology, infinite-dimensional Functional Analysis & Dynamics, and Measure-Theoretic Probability, Optimization & Complex Systems).
+  - Recalibrated [PLOT_THREADS.md](PLOT_THREADS.md) and `knowledge-map/concepts.json` thread summaries in narrative prose around Quests A, B, and D.
+  - Rewrote [bridges/01-pre-phase-1-bridge.md](bridges/01-pre-phase-1-bridge.md) in generous, story-driven prose with embedded foreshadowing and worked scratchwork/proofs.
+- **Next Action**: Read [bridges/01-pre-phase-1-bridge.md](bridges/01-pre-phase-1-bridge.md), restart the Studio when ready, and complete `01-bridge-pre-phase-1` to clear Pre-Phase 1 gates.

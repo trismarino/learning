@@ -1,6 +1,6 @@
 # Knowledge Map Dashboard
 
-> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-11-26`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
+> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-01`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
 
 ## Phase Architecture Overview
 
@@ -53,20 +53,24 @@ Total concepts tracked: **80**
 
 ## Spaced Deep Review Due
 
-No spaced deep reviews are currently due.
+| ID | Concept | Due Date | Implicit Pulses (Solid/Mastered Dependents) |
+| :--- | :--- | :--- | :--- |
+| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `2026-11-27` | `PR-04`, `PR-07a`, `PR-11a` |
+| `PR-06a` | Injectivity & Surjectivity | `2026-11-27` | `PR-11a` |
+| `PR-12a` | Dot Product & Euclidean Norm | `2026-11-27` | None |
 
 ## Master Plot Threads
 
 | Thread ID | Arc | Summary |
 | :--- | :--- | :--- |
-| `thread-local-linearization` | **Local Linearization** | Approximating nonlinear phenomena locally by linear maps (1D derivatives -> Fréchet Jacobians -> tangent spaces). |
-| `thread-neighborhoods-continuity` | **Neighborhoods, Preimages & Continuity** | Nearness via neighborhoods and open preimages, scaling from epsilon-delta to metric spaces, general topology, and measurability. |
-| `thread-completeness-holes` | **Completeness & Closing Holes** | Ensuring internally consistent processes (monotone/Cauchy) converge inside the space (R, complete metric spaces, L^p, Banach/Hilbert). |
-| `thread-compactness-finiteness` | **Compactness as Effective Finiteness** | Infinite sets behaving like finite sets (Bolzano-Weierstrass -> Heine-Borel -> open covers -> Arzela-Ascoli). |
-| `thread-approximation-measure` | **Approximation, Limit Interchange & Slicing** | Building functions/integrals from simple blocks and controlling when lim commutes with integral, derivative, or sum. |
-| `thread-functions-as-vectors` | **Functions as Vectors & Linear Operators** | Treating functions and sequences as vectors in normed/inner-product spaces acted upon by linear operators. |
-| `thread-duality-structure` | **Algebraic Structure, Duality & Invariants** | Uniting algebra and geometry via structure-preserving maps, dual spaces, function algebras, and differential forms. |
-| `thread-infinity-cardinality` | **Infinity, Diagonalization & Size** | Comparing cardinality, topological largeness (Baire category), and measure-theoretic size (null sets). |
+| `thread-local-linearization` | **Local Linearization** | Zooming in until curved, dynamical, or high-dimensional nonlinear systems look linear (1D derivatives -> Frechet Jacobians -> manifolds, stability & optimization). |
+| `thread-neighborhoods-continuity` | **Neighborhoods, Preimages & Continuity** | Preserving nearness via preimages of neighborhoods, scaling from epsilon-delta to topology/sheaves (Quest A), function-space topologies (Quest B), and measurable random variables (Quest D). |
+| `thread-completeness-holes` | **Completeness & Closing Holes** | Guaranteeing internally consistent processes converge inside the space (R, Cauchy completions, Banach Fixed Point equilibria, Hilbert/Banach & Sobolev spaces). |
+| `thread-compactness-finiteness` | **Compactness as Effective Finiteness** | Taming infinite sets and spaces so processes cannot escape (Bolzano-Weierstrass -> Heine-Borel -> open covers -> Arzela-Ascoli, weak-* & Prokhorov tightness). |
+| `thread-approximation-measure` | **Approximation, Limit Interchange & Slicing** | Building infinite/complex objects from simple blocks and controlling when limits commute—powering Fourier/PDEs (Quest B) and Lebesgue probability, expectation & learning theory (Quest D). |
+| `thread-functions-as-vectors` | **Functions as Vectors & Linear Operators** | Treating functions, signals, and distributions as geometric vectors acted on by linear, spectral, transfer, and kernel operators. |
+| `thread-duality-structure` | **Universal Structure, Duality & Invariants** | Watching simple rules and structure-preserving maps compose into quotients, duals, Generalized Stokes, cohomology, and Category Theory (Quest A). |
+| `thread-infinity-cardinality` | **From Finite Calculus to Layered Infinities** | Distinguishing cardinality, topological category, and Lebesgue measure zero—connecting Cantor/Godel/Turing (Quest A) to fractals and probability-1 laws (Quests B & D). |
 
 ## Full Concept Map by Phase
 

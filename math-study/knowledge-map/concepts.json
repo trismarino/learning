@@ -1,38 +1,38 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-01",
   "plot_threads": {
     "thread-local-linearization": {
       "title": "Local Linearization",
-      "summary": "Approximating nonlinear phenomena locally by linear maps (1D derivatives -> Fréchet Jacobians -> tangent spaces)."
+      "summary": "Zooming in until curved, dynamical, or high-dimensional nonlinear systems look linear (1D derivatives -> Frechet Jacobians -> manifolds, stability & optimization)."
     },
     "thread-neighborhoods-continuity": {
       "title": "Neighborhoods, Preimages & Continuity",
-      "summary": "Nearness via neighborhoods and open preimages, scaling from epsilon-delta to metric spaces, general topology, and measurability."
+      "summary": "Preserving nearness via preimages of neighborhoods, scaling from epsilon-delta to topology/sheaves (Quest A), function-space topologies (Quest B), and measurable random variables (Quest D)."
     },
     "thread-completeness-holes": {
       "title": "Completeness & Closing Holes",
-      "summary": "Ensuring internally consistent processes (monotone/Cauchy) converge inside the space (R, complete metric spaces, L^p, Banach/Hilbert)."
+      "summary": "Guaranteeing internally consistent processes converge inside the space (R, Cauchy completions, Banach Fixed Point equilibria, Hilbert/Banach & Sobolev spaces)."
     },
     "thread-compactness-finiteness": {
       "title": "Compactness as Effective Finiteness",
-      "summary": "Infinite sets behaving like finite sets (Bolzano-Weierstrass -> Heine-Borel -> open covers -> Arzela-Ascoli)."
+      "summary": "Taming infinite sets and spaces so processes cannot escape (Bolzano-Weierstrass -> Heine-Borel -> open covers -> Arzela-Ascoli, weak-* & Prokhorov tightness)."
     },
     "thread-approximation-measure": {
       "title": "Approximation, Limit Interchange & Slicing",
-      "summary": "Building functions/integrals from simple blocks and controlling when lim commutes with integral, derivative, or sum."
+      "summary": "Building infinite/complex objects from simple blocks and controlling when limits commute—powering Fourier/PDEs (Quest B) and Lebesgue probability, expectation & learning theory (Quest D)."
     },
     "thread-functions-as-vectors": {
       "title": "Functions as Vectors & Linear Operators",
-      "summary": "Treating functions and sequences as vectors in normed/inner-product spaces acted upon by linear operators."
+      "summary": "Treating functions, signals, and distributions as geometric vectors acted on by linear, spectral, transfer, and kernel operators."
     },
     "thread-duality-structure": {
-      "title": "Algebraic Structure, Duality & Invariants",
-      "summary": "Uniting algebra and geometry via structure-preserving maps, dual spaces, function algebras, and differential forms."
+      "title": "Universal Structure, Duality & Invariants",
+      "summary": "Watching simple rules and structure-preserving maps compose into quotients, duals, Generalized Stokes, cohomology, and Category Theory (Quest A)."
     },
     "thread-infinity-cardinality": {
-      "title": "Infinity, Diagonalization & Size",
-      "summary": "Comparing cardinality, topological largeness (Baire category), and measure-theoretic size (null sets)."
+      "title": "From Finite Calculus to Layered Infinities",
+      "summary": "Distinguishing cardinality, topological category, and Lebesgue measure zero—connecting Cantor/Godel/Turing (Quest A) to fractals and probability-1 laws (Quests B & D)."
     }
   },
   "concepts": [
