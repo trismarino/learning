@@ -1,5 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <path d="M74 106 H178 M154 84 L178 106 L154 128" fill="none" stroke="#2A7B7B" stroke-width="7" stroke-linecap="round"/><path d="M182 154 H78 M102 132 L78 154 L102 176" fill="none" stroke="#E09F3E" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
+
+  <!-- Ground line -->
+  <line x1="48" y1="202" x2="208" y2="202" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Symmetrical curved mutual arrows top & bottom -->
+  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top arrow left -> right -->
+    <path d="M96 68 Q128 48 160 68" stroke="#E09F3E"/>
+    <polyline points="151,58 162,69 148,72" stroke="#E09F3E"/>
+    <!-- Bottom arrow right -> left -->
+    <path d="M160 184 Q128 198 96 184" stroke="#4A6FA5"/>
+    <polyline points="106,178 94,183 104,193" stroke="#4A6FA5"/>
+  </g>
+
+  <!-- Two small hearts between them -->
+  <path d="M128 88 C128 82 119 80 119 87 C119 92 128 98 128 98 C128 98 137 92 137 87 C137 80 128 82 128 88 Z"
+        fill="#C85A32" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M128 162 C128 157 121 156 121 161 C121 165 128 170 128 170 C128 170 135 165 135 161 C135 156 128 157 128 162 Z"
+        fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Left figure (Teal) leaning inward -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 166 L68 201" fill="none"/>
+    <path d="M88 166 L93 201" fill="none"/>
+    <path d="M64 128 Q78 122 92 128 L94 166 L68 166 Z" fill="#2A7B7B"/>
+    <circle cx="84" cy="105" r="14" fill="#F4D6B8"/>
+    <path d="M70 104 Q71 89 85 90 Q98 91 97 100 Q87 96 76 102 Z" fill="#24303C"/>
+    <circle cx="90" cy="105" r="1.8" fill="#24303C" stroke="none"/>
+    <path d="M88 112 Q92 114 95 111" fill="none" stroke-width="3"/>
+    <!-- Extended arm -->
+    <path d="M91 136 L124 139" fill="none" stroke="#F4D6B8" stroke-width="8"/>
+    <path d="M91 136 L124 139" fill="none" stroke="#24303C" stroke-width="4.5"/>
+  </g>
+
+  <!-- Right figure (Terracotta) leaning inward -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M182 166 L188 201" fill="none"/>
+    <path d="M168 166 L163 201" fill="none"/>
+    <path d="M192 128 Q178 122 164 128 L162 166 L188 166 Z" fill="#C85A32"/>
+    <circle cx="172" cy="105" r="14" fill="#F4D6B8"/>
+    <path d="M186 104 Q185 89 171 90 Q158 91 159 100 Q169 96 180 102 Z" fill="#24303C"/>
+    <circle cx="166" cy="105" r="1.8" fill="#24303C" stroke="none"/>
+    <path d="M161 111 Q164 114 168 112" fill="none" stroke-width="3"/>
+    <!-- Extended arm -->
+    <path d="M165 136 L132 139" fill="none" stroke="#F4D6B8" stroke-width="8"/>
+    <path d="M165 136 L132 139" fill="none" stroke="#24303C" stroke-width="4.5"/>
+  </g>
+
+  <!-- Clasped handshake at center -->
+  <ellipse cx="128" cy="139" rx="9" ry="7" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <path d="M124 136 L132 142" stroke="#24303C" stroke-width="3" stroke-linecap="round"/>
 </svg>

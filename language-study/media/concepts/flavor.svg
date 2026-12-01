@@ -1,5 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
-  <path d="M128 192 C88 180 80 136 106 106 C128 82 154 78 164 62 C176 92 178 148 128 192 Z" fill="#E09F3E" stroke="#24303C" stroke-width="6" stroke-linejoin="round"/><circle cx="92" cy="86" r="8" fill="#C85A32"/><circle cx="174" cy="156" r="8" fill="#2A7B7B"/>
+
+  <!-- Radiant flavor aura behind spoon bowl -->
+  <circle cx="144" cy="116" r="46" fill="#F4C44E" opacity="0.26"/>
+
+  <!-- Wooden tasting spoon -->
+  <g transform="rotate(-34 128 134)">
+    <!-- Handle -->
+    <path d="M38 130 L124 132 L124 142 L38 144 C30 144 26 140 26 137 C26 134 30 130 38 130 Z" fill="#9E6240" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Spoon bowl -->
+    <ellipse cx="158" cy="137" rx="40" ry="26" fill="#D59B68" stroke="#24303C" stroke-width="5"/>
+    <!-- Rich golden curry/broth inside spoon bowl -->
+    <ellipse cx="159" cy="137" rx="32" ry="19" fill="#E09F3E" stroke="#24303C" stroke-width="3.5"/>
+    <!-- Broth glossy highlight & savory herb specks -->
+    <path d="M142 128 C152 124 166 124 176 128" fill="none" stroke="#F4C44E" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="152" cy="138" r="3" fill="#C85A32"/>
+    <circle cx="168" cy="135" r="2.8" fill="#6B8E6E"/>
+    <circle cx="162" cy="145" r="2.5" fill="#C85A32"/>
+  </g>
+
+  <!-- Radiant flavor sparkles & taste-burst rays around spoon bowl -->
+  <path d="M150 66 L154 54 L158 66 L170 70 L158 74 L154 86 L150 74 L138 70 Z" fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M196 108 L199 100 L202 108 L210 111 L202 114 L199 122 L196 114 L188 111 Z" fill="#C85A32" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M100 84 L103 77 L106 84 L113 87 L106 90 L103 97 L100 90 L93 87 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M180 156 L183 148 L186 156 L194 159 L186 162 L183 170 L180 162 L172 159 Z" fill="#F4C44E" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Radiating flavor motion lines -->
+  <path d="M126 62 L122 50" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M182 78 L192 68" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M204 136 L216 138" stroke="#2A7B7B" stroke-width="4" stroke-linecap="round"/>
 </svg>

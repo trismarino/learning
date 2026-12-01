@@ -1,5 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <polygon points="128,62 144,106 190,106 154,134 168,180 128,152 88,180 102,134 66,106 112,106" fill="#C85A32" stroke="#24303C" stroke-width="6"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
+
+  <!-- Puzzle base shadow -->
+  <rect x="64" y="96" width="116" height="114" rx="14" fill="#D5E2E0" opacity="0.7"/>
+
+  <!-- Empty top-right puzzle slot outline (the missing need) -->
+  <path d="M120 90 L170 90 Q176 90 176 96 L176 146 L156 146 C156 136 140 136 140 146 L120 146 L120 126 C130 126 130 110 120 110 Z"
+        fill="#F8F5EC" stroke="#4A6FA5" stroke-width="3.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+
+  <!-- Top-left puzzle piece (Teal) -->
+  <path d="M64 96 Q64 90 70 90 L120 90 L120 110 C130 110 130 126 120 126 L120 146 L100 146 C100 156 84 156 84 146 L64 146 Z"
+        fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Bottom-left puzzle piece (Warm Amber/Wood) -->
+  <path d="M64 146 L84 146 C84 156 100 156 100 146 L120 146 L120 166 C110 166 110 182 120 182 L120 202 L70 202 Q64 202 64 196 Z"
+        fill="#E09F3E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Bottom-right puzzle piece (Teal) -->
+  <path d="M120 146 L140 146 C140 136 156 136 156 146 L176 146 L176 196 Q176 202 170 202 L120 202 L120 182 C110 182 110 166 120 166 Z"
+        fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Subtle highlight lines on joined pieces -->
+  <path d="M74 100 L106 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M74 156 L74 188" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Glowing aura around hovering golden missing piece -->
+  <g stroke="#F4C44E" stroke-width="4" stroke-linecap="round">
+    <line x1="176" y1="38" x2="176" y2="30"/>
+    <line x1="205" y1="50" x2="213" y2="43"/>
+    <line x1="214" y1="76" x2="223" y2="76"/>
+    <line x1="147" y1="50" x2="139" y2="43"/>
+  </g>
+
+  <!-- Hovering golden missing corner piece -->
+  <g transform="translate(24, -40) rotate(7 148 118)">
+    <path d="M120 90 L170 90 Q176 90 176 96 L176 146 L156 146 C156 136 140 136 140 146 L120 146 L120 126 C130 126 130 110 120 110 Z"
+          fill="#F4C44E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M130 100 L164 100" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Gentle dotted arrow showing piece fitting into the essential empty slot -->
+  <path d="M168 106 Q160 118 150 120" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="156,112 148,120 158,125" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

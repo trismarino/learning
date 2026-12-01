@@ -1,5 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <path d="M88 186 C70 156 108 134 90 104 C78 82 104 66 104 66" fill="none" stroke="#2A7B7B" stroke-width="7" stroke-linecap="round"/><path d="M128 190 C110 154 148 130 130 98 C118 76 144 58 144 58" fill="none" stroke="#E09F3E" stroke-width="7" stroke-linecap="round"/><path d="M168 184 C150 154 186 132 168 104 C158 84 180 68 180 68" fill="none" stroke="#6B8E6E" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Softly sniffing side-profile face in upper left -->
+  <path d="M52 132 L52 108 C46 100 44 86 48 74 C54 54 74 44 96 48 C112 52 120 66 118 82 L124 94 C126 98 122 102 117 103 L114 114 C112 122 102 126 90 124 L84 134 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Hair -->
+  <path d="M46 92 C42 66 60 44 92 44 C108 44 118 54 118 64 C104 62 94 68 84 78 C78 74 70 78 68 88 C60 92 52 96 46 92 Z" fill="#24303C"/>
+  <!-- Blissful closed eye & gentle smile -->
+  <path d="M94 82 C99 78 105 78 108 82" fill="none" stroke="#24303C" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M104 110 C108 112 112 110 114 108" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="94" cy="96" rx="6.5" ry="4" fill="#C85A32" opacity="0.35"/>
+
+  <!-- Warm aromatic bowl in lower right -->
+  <g transform="translate(154 164)">
+    <ellipse cx="0" cy="26" rx="44" ry="8" fill="#24303C" opacity="0.14"/>
+    <path d="M-44 -10 C-44 16 -24 26 0 26 C24 26 44 16 44 -10 Z" fill="#C85A32" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="-18" y="22" width="36" height="6" rx="3" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+    <ellipse cx="0" cy="-10" rx="44" ry="12" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5"/>
+    <ellipse cx="0" cy="-9" rx="36" ry="8" fill="#E09F3E"/>
+  </g>
+
+  <!-- Delicate fragrant swirling aroma ribbons rising from bowl toward nose -->
+  <path d="M140 142 C132 126 154 116 144 102 C136 90 126 96 130 88" fill="none" stroke="#2A7B7B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M158 144 C156 124 176 112 164 94 C154 80 138 86 132 80" fill="none" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M174 144 C180 126 196 114 186 96 C178 82 166 82 164 70" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Floating fragrant blossom carried in aroma curls -->
+  <g transform="translate(184 76)">
+    <circle cx="0" cy="-8" r="5.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+    <circle cx="8" cy="-2" r="5.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+    <circle cx="5" cy="7" r="5.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+    <circle cx="-5" cy="7" r="5.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+    <circle cx="-8" cy="-2" r="5.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+    <circle cx="0" cy="0" r="4.5" fill="#F4C44E" stroke="#24303C" stroke-width="2.5"/>
+  </g>
 </svg>

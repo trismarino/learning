@@ -1,5 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <rect x="64" y="76" width="128" height="104" rx="14" fill="#EBF3F2" stroke="#24303C" stroke-width="6"/><circle cx="128" cy="128" r="22" fill="#C85A32" stroke="#24303C" stroke-width="5"/>
+  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
+
+  <!-- Dark stage backdrop inside circle -->
+  <path d="M54 64 L202 64 L202 188 L54 188 Z" fill="#24303C" opacity="0.88"/>
+
+  <!-- Open circular wooden stage floor -->
+  <ellipse cx="128" cy="184" rx="74" ry="18" fill="#9E6240" stroke="#24303C" stroke-width="4.5"/>
+  <ellipse cx="128" cy="182" rx="58" ry="13" fill="#D59B68" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Warm amber spotlight cone shining down -->
+  <polygon points="122,56 134,56 168,182 88,182" fill="#F4C44E" opacity="0.42"/>
+  <ellipse cx="128" cy="182" rx="40" ry="9" fill="#F4C44E" opacity="0.78"/>
+
+  <!-- Left & Right parted terracotta velvet curtains -->
+  <g stroke="#24303C" stroke-width="4" stroke-linejoin="round">
+    <!-- Left curtain -->
+    <path d="M48 60 L102 60 Q94 114 72 134 Q82 162 84 190 L48 190 Z" fill="#C85A32"/>
+    <path d="M64 60 Q62 108 58 134" fill="none" stroke="#8F381A" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Left tie-back -->
+    <path d="M48 134 Q64 138 74 132" fill="none" stroke="#F4C44E" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Right curtain -->
+    <path d="M208 60 L154 60 Q162 114 184 134 Q174 162 172 190 L208 190 Z" fill="#C85A32"/>
+    <path d="M192 60 Q194 108 198 134" fill="none" stroke="#8F381A" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Right tie-back -->
+    <path d="M208 134 Q192 138 182 132" fill="none" stroke="#F4C44E" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Top valance pelmet -->
+    <path d="M44 54 L212 54 L212 70 Q184 80 156 68 Q128 80 100 68 Q72 80 44 70 Z" fill="#C85A32"/>
+  </g>
+
+  <!-- Overhead spotlight fixture -->
+  <g stroke="#24303C" stroke-width="4" stroke-linejoin="round">
+    <rect x="118" y="42" width="20" height="14" rx="4" fill="#4A6FA5"/>
+    <ellipse cx="128" cy="57" rx="8" ry="3.5" fill="#F4C44E"/>
+  </g>
 </svg>

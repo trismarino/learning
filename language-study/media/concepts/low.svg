@@ -1,5 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
-  <line x1="64" y1="176" x2="192" y2="176" stroke="#24303C" stroke-width="7" stroke-linecap="round"/><path d="M128 74 V154 M104 130 L128 156 L152 130" fill="none" stroke="#4A6FA5" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Ground line -->
+  <line x1="42" y1="202" x2="214" y2="202" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Tall slate column on the left -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base -->
+    <rect x="58" y="188" width="52" height="14" rx="4" fill="#4A6FA5"/>
+    <!-- Shaft -->
+    <rect x="65" y="64" width="38" height="124" fill="#4A6FA5"/>
+    <!-- Fluting lines -->
+    <line x1="76" y1="74" x2="76" y2="178" stroke="#DCE3EE" stroke-width="3"/>
+    <line x1="92" y1="74" x2="92" y2="178" stroke="#DCE3EE" stroke-width="3"/>
+    <!-- Capital -->
+    <rect x="58" y="50" width="52" height="14" rx="4" fill="#4A6FA5"/>
+  </g>
+
+  <!-- Subtle dotted height comparison line from top of column -->
+  <line x1="116" y1="54" x2="170" y2="54" stroke="#4A6FA5" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+  <!-- Soft downward slate chevron above the low footstool -->
+  <g fill="none" stroke="#4A6FA5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="172" y1="100" x2="172" y2="146"/>
+    <polyline points="156,130 172,148 188,130"/>
+  </g>
+
+  <!-- Tiny low wooden footstool hugging the ground on the right -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Legs -->
+    <line x1="150" y1="184" x2="146" y2="201" stroke-width="6"/>
+    <line x1="194" y1="184" x2="198" y2="201" stroke-width="6"/>
+    <!-- Top wooden plank -->
+    <rect x="140" y="172" width="64" height="13" rx="5" fill="#D59B68"/>
+    <line x1="150" y1="178" x2="192" y2="178" stroke="#FFFFFF" stroke-width="2.5" opacity="0.55"/>
+  </g>
 </svg>

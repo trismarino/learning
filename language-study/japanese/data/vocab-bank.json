@@ -245,7 +245,7 @@
         "you (usually when one doesn't know the person)"
       ],
       "pos": "",
-      "concept_slug": "know",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1443,7 +1443,7 @@
         "in such manner, that way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1614,7 +1614,7 @@
         "often"
       ],
       "pos": "",
-      "concept_slug": "confirm",
+      "concept_slug": "often_calendar",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1635,7 +1635,7 @@
         "think, consider"
       ],
       "pos": "",
-      "concept_slug": "think",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1782,7 +1782,7 @@
         "wait"
       ],
       "pos": "",
-      "concept_slug": "clock_hand",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1931,7 +1931,7 @@
         "(speaker's) father"
       ],
       "pos": "",
-      "concept_slug": "speak",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1973,7 +1973,7 @@
         "(speaker's) mother"
       ],
       "pos": "",
-      "concept_slug": "speak",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -1994,7 +1994,7 @@
         "give (receiver is not in the speaker's group)"
       ],
       "pos": "",
-      "concept_slug": "speak",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -2015,7 +2015,7 @@
         "give (receiver is in the speaker's group)"
       ],
       "pos": "",
-      "concept_slug": "speak",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -2960,7 +2960,7 @@
         "to believe, to trust"
       ],
       "pos": "",
-      "concept_slug": "think",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -3002,7 +3002,7 @@
         "look up, search"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -3275,7 +3275,7 @@
         "one's household"
       ],
       "pos": "",
-      "concept_slug": "house",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -4201,7 +4201,7 @@
         "drink"
       ],
       "pos": "",
-      "concept_slug": "cup",
+      "concept_slug": "drink_sip",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -5464,7 +5464,7 @@
         "here, this way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -7421,7 +7421,7 @@
         "to look for, to search"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -8031,7 +8031,7 @@
         "(seems) likely, seems like"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -8536,7 +8536,7 @@
         "in any case, anyway"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "familiar",
       "exposure_count": 0,
       "passages_seen": [],
@@ -9797,7 +9797,7 @@
         "to carry across, to hand over"
       ],
       "pos": "",
-      "concept_slug": "car",
+      "concept_slug": "hand",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -9965,7 +9965,7 @@
         "to seek, to wish for"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -10259,7 +10259,7 @@
         "to look similar to, to resemble"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -10448,7 +10448,7 @@
         "let's eat!, thank you for the meal"
       ],
       "pos": "",
-      "concept_slug": "eat",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -10469,7 +10469,7 @@
         "to be flustered, to hurry"
       ],
       "pos": "",
-      "concept_slug": "arrow_fast",
+      "concept_slug": "",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -10679,7 +10679,7 @@
         "somehow, for some reason"
       ],
       "pos": "",
-      "concept_slug": "think",
+      "concept_slug": "somehow",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -10952,7 +10952,7 @@
         "rather"
       ],
       "pos": "",
-      "concept_slug": "change",
+      "concept_slug": "rather",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -11036,7 +11036,7 @@
         "method, way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -11688,7 +11688,7 @@
         "with (much) trouble, specially"
       ],
       "pos": "",
-      "concept_slug": "gift_effort",
+      "concept_slug": "hard_won_effort",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -11751,7 +11751,7 @@
         "to cut"
       ],
       "pos": "",
-      "concept_slug": "spoon",
+      "concept_slug": "cut_knife",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -11982,7 +11982,7 @@
         "to mind, to care for"
       ],
       "pos": "",
-      "concept_slug": "car",
+      "concept_slug": "",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -12570,7 +12570,7 @@
         "to love, to care for"
       ],
       "pos": "",
-      "concept_slug": "car",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -12591,7 +12591,7 @@
         "to throw away"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "familiar",
       "exposure_count": 0,
       "passages_seen": [],
@@ -12759,7 +12759,7 @@
         "to receive, to take (someone's words or behavior)"
       ],
       "pos": "",
-      "concept_slug": "language_word",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -12843,7 +12843,7 @@
         "to eat, to live on"
       ],
       "pos": "",
-      "concept_slug": "eat",
+      "concept_slug": "",
       "status": "familiar",
       "exposure_count": 0,
       "passages_seen": [],
@@ -13893,7 +13893,7 @@
         "by any means, really"
       ],
       "pos": "",
-      "concept_slug": "resolve",
+      "concept_slug": "no_matter_what",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -14145,7 +14145,7 @@
         "go out of one's way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "familiar",
       "exposure_count": 0,
       "passages_seen": [],
@@ -14250,7 +14250,7 @@
         "inadvertently, carelessly"
       ],
       "pos": "",
-      "concept_slug": "car",
+      "concept_slug": "",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -15489,7 +15489,7 @@
         "to socialize with, to see someone"
       ],
       "pos": "",
-      "concept_slug": "eye",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -15762,7 +15762,7 @@
         "wound, cut"
       ],
       "pos": "",
-      "concept_slug": "",
+      "concept_slug": "cut_knife",
       "status": "learning",
       "exposure_count": 0,
       "passages_seen": [],
@@ -15804,7 +15804,7 @@
         "how, in what way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -16959,7 +16959,7 @@
         "tasty"
       ],
       "pos": "",
-      "concept_slug": "",
+      "concept_slug": "delicious",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -17274,7 +17274,7 @@
         "hallway"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -19312,7 +19312,7 @@
         "to go away, to pass"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -19690,7 +19690,7 @@
         "to shake, to sway"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],
@@ -20152,7 +20152,7 @@
         "there, that way"
       ],
       "pos": "",
-      "concept_slug": "road",
+      "concept_slug": "",
       "status": "known",
       "exposure_count": 0,
       "passages_seen": [],

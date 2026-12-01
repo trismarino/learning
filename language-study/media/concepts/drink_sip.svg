@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
+
+  <!-- Shoulders -->
+  <path d="M44 206 C48 178 72 168 96 168 C114 168 128 176 134 206 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Side-profile head & neck facing right -->
+  <path d="M72 170 L72 146 C62 140 54 126 54 106 C54 74 76 58 104 58 C126 58 136 74 134 94 L142 108 C144 111 142 115 136 116 L134 122 C136 126 136 132 130 134 L128 144 C126 150 116 154 104 152 L104 170 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Hair in side profile -->
+  <path d="M52 114 C48 80 68 54 104 54 C122 54 134 64 136 76 C120 76 110 82 100 94 C94 88 86 92 84 102 C78 106 72 114 70 124 C60 124 54 120 52 114 Z" fill="#24303C"/>
+  <!-- Ear -->
+  <path d="M78 108 C72 108 70 118 76 122 C80 124 84 120 84 116" fill="#F4D6B8" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Happy closed sipping eye & smile -->
+  <path d="M112 96 C117 92 123 92 126 96" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="112" cy="112" rx="7" ry="4.5" fill="#C85A32" opacity="0.35"/>
+
+  <!-- Warm terracotta ceramic mug tilted toward lips -->
+  <g transform="translate(166 136) rotate(-26)">
+    <!-- Handle -->
+    <path d="M22 -10 C38 -10 38 14 22 14" fill="none" stroke="#24303C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M22 -10 C38 -10 38 14 22 14" fill="none" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Mug body -->
+    <path d="M-22 -20 L22 -20 L18 22 C17 28 10 32 0 32 C-10 32 -17 28 -18 22 Z" fill="#C85A32" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Rim -->
+    <ellipse cx="0" cy="-20" rx="22" ry="7" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="-19" rx="16" ry="4.5" fill="#9E6240"/>
+    <!-- Highlight -->
+    <line x1="-11" y1="-6" x2="-9" y2="16" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Hand holding mug -->
+  <path d="M174 148 C186 144 196 150 194 162 C192 172 180 174 170 168 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Rising gentle steam curls -->
+  <path d="M150 96 C144 84 158 76 152 64" fill="none" stroke="#4A6FA5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M168 92 C162 80 176 72 170 60" fill="none" stroke="#2A7B7B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 102 C180 92 190 86 186 76" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

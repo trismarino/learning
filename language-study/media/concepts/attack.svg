@@ -1,5 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <path d="M72 172 L176 80 M138 78 H178 V118" fill="none" stroke="#C85A32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Dynamic terracotta motion streaks -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M44 176 L92 144" stroke="#C85A32" stroke-width="6"/>
+    <path d="M54 192 L114 152" stroke="#E09F3E" stroke-width="4.5"/>
+    <path d="M38 154 L76 130" stroke="#C85A32" stroke-width="4"/>
+    <path d="M150 64 L184 44" stroke="#E09F3E" stroke-width="4" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Ground dust puffs at launch spot -->
+  <circle cx="58" cy="192" r="10" fill="#E3D7C1" stroke="#24303C" stroke-width="3"/>
+  <circle cx="72" cy="195" r="7" fill="#E3D7C1" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Sleek dark wolf/panther silhouette leaping diagonally up-right -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Whip-like tail -->
+    <path d="M74 152 Q52 162 42 146" fill="none" stroke="#24303C" stroke-width="7"/>
+    <!-- Back hind leg kicking off -->
+    <path d="M84 148 L66 172 L56 180" fill="none" stroke="#24303C" stroke-width="9"/>
+    <path d="M96 148 L88 170 L78 176" fill="none" stroke="#4A6FA5" stroke-width="7"/>
+
+    <!-- Main sleek body -->
+    <path d="M74 144 Q98 118 134 102 Q158 92 174 86 L184 74 L190 84 L206 86 L202 96 L186 102 Q166 116 144 128 Q114 146 84 152 Z"
+          fill="#24303C"/>
+
+    <!-- Ears -->
+    <polygon points="168,87 174,66 184,82" fill="#24303C"/>
+    <polygon points="178,84 188,67 192,83" fill="#24303C"/>
+
+    <!-- Front reaching forelegs & claws -->
+    <path d="M154 114 L186 116 L200 108" fill="none" stroke="#24303C" stroke-width="8"/>
+    <path d="M146 122 L174 134 L190 130" fill="none" stroke="#24303C" stroke-width="7.5"/>
+    <!-- Sharp terracotta claw slashes -->
+    <path d="M204 104 L214 99" stroke="#C85A32" stroke-width="4"/>
+    <path d="M206 111 L217 109" stroke="#C85A32" stroke-width="4"/>
+    <path d="M194 128 L205 126" stroke="#C85A32" stroke-width="3.5"/>
+
+    <!-- Fierce eye glint & white fangs -->
+    <polygon points="185,84 193,82 189,88" fill="#F4C44E" stroke="none"/>
+    <polygon points="196,95 198,101 201,95" fill="#FFFFFF" stroke="none"/>
+    <polygon points="191,96 193,101 195,96" fill="#FFFFFF" stroke="none"/>
+
+    <!-- Subtle sleek highlight on back -->
+    <path d="M98 128 Q128 108 156 97" fill="none" stroke="#4A6FA5" stroke-width="3.5"/>
+  </g>
 </svg>

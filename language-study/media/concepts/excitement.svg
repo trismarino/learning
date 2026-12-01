@@ -1,5 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <circle cx="128" cy="128" r="46" fill="#C85A32" stroke="#24303C" stroke-width="6"/><path d="M104 134 L120 112 L132 134 L148 106 L158 134" fill="none" stroke="#E09F3E" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+
+  <!-- Joyful terracotta & amber burst rays radiating around -->
+  <path d="M128 34 V50 M62 56 L74 68 M194 56 L182 68 M40 110 H56 M216 110 H200 M52 158 L66 150 M204 158 L190 150" stroke="#E09F3E" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M88 42 L94 54 M168 42 L162 54 M44 82 L58 88 M212 82 L198 88" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Sparkle stars -->
+  <path d="M56 126 L58 132 L64 134 L58 136 L56 142 L54 136 L48 134 L54 132 Z" fill="#F4C44E" stroke="#24303C" stroke-width="2"/>
+  <path d="M200 126 L202 132 L208 134 L202 136 L200 142 L198 136 L192 134 L198 132 Z" fill="#F4C44E" stroke="#24303C" stroke-width="2"/>
+
+  <!-- Jump shadow underneath -->
+  <ellipse cx="128" cy="204" rx="36" ry="7" fill="#E4D5B7"/>
+
+  <!-- Legs slightly bent mid-hop -->
+  <path d="M114 166 L106 192" stroke="#24303C" stroke-width="13" stroke-linecap="round"/>
+  <path d="M114 166 L106 192" stroke="#4A6FA5" stroke-width="7" stroke-linecap="round"/>
+  <path d="M142 166 L150 192" stroke="#24303C" stroke-width="13" stroke-linecap="round"/>
+  <path d="M142 166 L150 192" stroke="#4A6FA5" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Both arms thrown high into the air in joyful V-pose -->
+  <path d="M104 134 L76 92 L68 74" fill="none" stroke="#24303C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 134 L76 92 L68 74" fill="none" stroke="#F4D6B8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="67" cy="72" r="7.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <path d="M152 134 L180 92 L188 74" fill="none" stroke="#24303C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 134 L180 92 L188 74" fill="none" stroke="#F4D6B8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="189" cy="72" r="7.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Festive torso -->
+  <path d="M100 130 L156 130 L148 170 L108 170 Z" fill="#C85A32" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M112 130 L128 144 L144 130" fill="#F4C44E" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Head & happy hair -->
+  <circle cx="128" cy="96" r="28" fill="#F4D6B8" stroke="#24303C" stroke-width="5"/>
+  <path d="M100 92 C100 68 120 60 140 64 C152 68 156 80 156 92 C146 82 132 78 118 80 C108 82 104 88 100 92 Z" fill="#24303C"/>
+
+  <!-- Wide sparkling eyes & rosy cheeks & beaming open grin -->
+  <circle cx="117" cy="94" r="4.5" fill="#24303C"/>
+  <circle cx="115.5" cy="92.5" r="1.8" fill="#FFFFFF"/>
+  <circle cx="139" cy="94" r="4.5" fill="#24303C"/>
+  <circle cx="137.5" cy="92.5" r="1.8" fill="#FFFFFF"/>
+  <ellipse cx="109" cy="103" rx="4.5" ry="2.8" fill="#C85A32" opacity="0.55"/>
+  <ellipse cx="147" cy="103" rx="4.5" ry="2.8" fill="#C85A32" opacity="0.55"/>
+  <path d="M116 105 Q128 122 140 105 Z" fill="#C85A32" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
 </svg>

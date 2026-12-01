@@ -1,5 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
-  <circle cx="128" cy="136" r="52" fill="#4A6FA5" stroke="#24303C" stroke-width="6"/><path d="M104 128 Q112 136 120 128 M136 128 Q144 136 152 128" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M112 158 Q128 148 144 158" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M164 68 H186 L166 90 H188" fill="none" stroke="#E09F3E" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
+
+  <!-- Ground line -->
+  <line x1="46" y1="196" x2="210" y2="196" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wooden stool -->
+  <line x1="74" y1="158" x2="64" y2="196" stroke="#24303C" stroke-width="6" stroke-linecap="round"/>
+  <line x1="118" y1="158" x2="128" y2="196" stroke="#24303C" stroke-width="6" stroke-linecap="round"/>
+  <line x1="71" y1="176" x2="121" y2="176" stroke="#9E6240" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="64" y="148" width="64" height="12" rx="5" fill="#D59B68" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Tired seated figure: legs & shoes -->
+  <path d="M104 146 L132 150 L138 192 L122 194 L116 162 L92 158 Z" fill="#24303C" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 192 L144 192 C148 192 148 196 144 196 L122 196 Z" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+
+  <!-- Hunched torso in muted slate shirt -->
+  <path d="M68 144 C64 116 80 94 106 94 C122 94 134 108 130 132 L120 148 L76 148 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Drooping left arm resting on lap -->
+  <path d="M84 114 L92 146 L114 148" fill="none" stroke="#24303C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 114 L92 146 L114 148" fill="none" stroke="#4A6FA5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Head tilted forward tiredly -->
+  <circle cx="112" cy="84" r="24" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <!-- Hair -->
+  <path d="M88 86 C86 64 104 54 122 58 C134 62 138 72 134 82 C122 72 106 72 88 86 Z" fill="#24303C"/>
+  <!-- Tired droopy eye & sigh mouth -->
+  <path d="M116 86 L128 88" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 98 C121 95 126 96 128 99" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Arm raised wiping forehead -->
+  <path d="M104 112 L134 102 L128 78" fill="none" stroke="#24303C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 112 L134 102 L128 78" fill="none" stroke="#F4D6B8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White handkerchief/cloth at forehead -->
+  <rect x="122" y="66" width="16" height="14" rx="4" fill="#FFFFFF" stroke="#24303C" stroke-width="3.5"/>
+
+  <!-- Forehead sweat drop -->
+  <path d="M142 74 C142 74 148 83 148 87 C148 91 145 93 142 93 C139 93 136 91 136 87 C136 83 142 74 142 74 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Wilting little flower in a terracotta pot on the right -->
+  <g transform="translate(178 168)">
+    <!-- Drooping stem -->
+    <path d="M0 -8 C-2 -34 14 -48 22 -30" fill="none" stroke="#6B8E6E" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Drooping leaves -->
+    <path d="M0 -18 C-12 -22 -14 -12 -2 -10 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Wilted flower head hanging downward -->
+    <circle cx="22" cy="-24" r="6" fill="#E09F3E" stroke="#24303C" stroke-width="3"/>
+    <path d="M16 -26 C12 -18 16 -12 22 -16" fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 -26 C32 -18 28 -12 22 -16" fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Pot -->
+    <polygon points="-14,-8 14,-8 10,26 -10,26" fill="#C85A32" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="-17" y="-14" width="34" height="8" rx="3" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+  </g>
 </svg>

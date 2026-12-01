@@ -1,5 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
-  <circle cx="128" cy="128" r="22" fill="#E09F3E" stroke="#24303C" stroke-width="5"/><circle cx="128" cy="128" r="48" fill="none" stroke="#4A6FA5" stroke-width="5" stroke-dasharray="8 8"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
+
+  <!-- Soft concentric ripple rings on ground / air hinting subtle presence -->
+  <ellipse cx="136" cy="176" rx="58" ry="18" fill="none" stroke="#2A7B7B" stroke-width="3.5" opacity="0.55"/>
+  <ellipse cx="136" cy="176" rx="38" ry="11" fill="none" stroke="#E09F3E" stroke-width="3.5" opacity="0.75"/>
+
+  <!-- Faint glowing footprints fading toward the parted reeds -->
+  <g opacity="0.85">
+    <ellipse cx="102" cy="186" rx="10" ry="5.5" transform="rotate(-16 102 186)" fill="#F4C44E" stroke="#E09F3E" stroke-width="3" stroke-dasharray="4 3"/>
+    <ellipse cx="136" cy="174" rx="10" ry="5.5" transform="rotate(-14 136 174)" fill="#F4C44E" stroke="#E09F3E" stroke-width="3" stroke-dasharray="4 3"/>
+    <ellipse cx="164" cy="160" rx="9" ry="5" transform="rotate(-12 164 160)" fill="#F4C44E" opacity="0.55" stroke="#E09F3E" stroke-width="2.5" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Subtle breeze wisps through parted gap -->
+  <path d="M98 112 C116 102 138 106 154 96" fill="none" stroke="#2A7B7B" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M106 128 C124 122 142 124 156 116" fill="none" stroke="#E09F3E" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Tall swaying sage reeds parted on the left -->
+  <path d="M68 196 Q62 136 46 84" fill="none" stroke="#24303C" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M84 198 Q78 134 68 72" fill="none" stroke="#6B8E6E" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M100 198 Q96 144 86 92" fill="none" stroke="#2A7B7B" stroke-width="5" stroke-linecap="round"/>
+  <!-- Reed blades / seed heads left -->
+  <path d="M68 154 Q52 136 44 126" fill="none" stroke="#6B8E6E" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="68" cy="70" rx="5" ry="12" transform="rotate(-14 68 70)" fill="#9E6240" stroke="#24303C" stroke-width="3"/>
+  <ellipse cx="46" cy="84" rx="4.5" ry="10" transform="rotate(-22 46 84)" fill="#9E6240" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Tall swaying sage reeds parted on the right -->
+  <path d="M158 198 Q166 140 184 82" fill="none" stroke="#2A7B7B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M174 198 Q186 136 202 74" fill="none" stroke="#6B8E6E" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M188 194 Q202 142 214 96" fill="none" stroke="#24303C" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Reed blades / seed heads right -->
+  <path d="M182 152 Q200 134 212 126" fill="none" stroke="#6B8E6E" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="202" cy="74" rx="5" ry="12" transform="rotate(16 202 74)" fill="#9E6240" stroke="#24303C" stroke-width="3"/>
+  <ellipse cx="184" cy="82" rx="4.5" ry="10" transform="rotate(14 184 82)" fill="#9E6240" stroke="#24303C" stroke-width="3"/>
 </svg>

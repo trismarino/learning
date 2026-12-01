@@ -1,5 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
-  <rect x="84" y="84" width="88" height="88" rx="18" fill="#FFFFFF" stroke="#24303C" stroke-width="6"/><circle cx="108" cy="108" r="7" fill="#24303C"/><circle cx="148" cy="108" r="7" fill="#24303C"/><circle cx="128" cy="128" r="7" fill="#C85A32"/><circle cx="108" cy="148" r="7" fill="#24303C"/><circle cx="148" cy="148" r="7" fill="#24303C"/>
+  <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
+  <!-- Approaching dark slate cloud on upper right -->
+  <g>
+    <path d="M126 76 C122 58, 142 46, 158 54 C168 40, 196 44, 200 62 C214 64, 218 84, 202 88 L130 88 C118 88, 118 78, 126 76 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Dark cloud underside shadow -->
+    <path d="M134 80 L198 80" stroke="#24303C" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <!-- Motion lines showing cloud approaching -->
+    <line x1="208" y1="54" x2="218" y2="54" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="212" y1="64" x2="220" y2="64" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- One tiny raindrop about to fall -->
+    <path d="M148 96 C148 96, 154 105, 154 109 C154 113, 151 116, 148 116 C145 116, 142 113, 142 109 C142 105, 148 96, 148 96 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="146" cy="109" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Person wearing coat on lower-left/center -->
+  <path d="M52 204 C54 166, 76 150, 110 150 C144 150, 164 166, 166 204 Z" fill="#9E6240" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Coat lapels / upturned collar -->
+  <path d="M84 152 L106 184 L92 188 L72 160 Z" fill="#D59B68" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M136 152 L114 184 L128 188 L148 160 Z" fill="#D59B68" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Cozy scarf/inner shirt -->
+  <path d="M98 150 L110 176 L122 150 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hand holding coat collar slightly closed -->
+  <path d="M108 178 C108 170, 120 168, 124 176 C126 182, 118 188, 110 186 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="99" y="136" width="22" height="18" rx="6" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <!-- Hair back -->
+  <path d="M74 104 C74 68, 146 68, 146 104 L146 122 L74 122 Z" fill="#24303C"/>
+  <!-- Head tilted slightly, glancing up-right toward cloud -->
+  <path d="M78 102 C78 134, 92 146, 110 146 C128 146, 142 134, 142 102 C142 78, 78 78, 78 102 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Hair top -->
+  <path d="M76 98 C80 72, 140 72, 144 98 C132 86, 120 86, 110 90 C100 86, 88 86, 76 98 Z" fill="#24303C"/>
+  <!-- Worried brows -->
+  <path d="M88 107 C94 102, 102 101, 106 104" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 104 C122 100, 130 98, 135 102" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <!-- Eyes glancing sideways/upward at cloud -->
+  <ellipse cx="99" cy="115" rx="5.5" ry="6.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+  <ellipse cx="126" cy="114" rx="5.5" ry="6.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+  <circle cx="101.5" cy="113" r="2.8" fill="#24303C"/>
+  <circle cx="128.5" cy="112" r="2.8" fill="#24303C"/>
+  <!-- Small uneasy wavy mouth -->
+  <path d="M104 132 C108 129, 114 134, 120 131" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
 </svg>

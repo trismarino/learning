@@ -1,5 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <circle cx="128" cy="86" r="24" fill="#F2D7B6" stroke="#24303C" stroke-width="6"/><path d="M76 186 C76 146 180 146 180 186 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="6"/><rect x="150" y="138" width="38" height="48" rx="6" fill="#E09F3E" stroke="#24303C" stroke-width="5"/>
+
+  <!-- Train interior wall & large rounded train window -->
+  <rect x="108" y="54" width="96" height="104" rx="18" fill="#DCE3EE" stroke="#24303C" stroke-width="5"/>
+  <clipPath id="trainWin">
+    <rect x="116" y="62" width="80" height="88" rx="12"/>
+  </clipPath>
+  <g clip-path="url(#trainWin)">
+    <rect x="116" y="62" width="80" height="88" fill="#E8EFF7"/>
+    <!-- Passing cloud -->
+    <path d="M134 86 C134 80 142 78 146 82 C150 76 162 78 164 86 C168 88 168 94 162 94 L136 94 C132 94 130 88 134 86 Z" fill="#FFFFFF"/>
+    <!-- Rolling sage green hills outside train -->
+    <path d="M114 130 C134 114 156 122 198 110 L198 152 L114 152 Z" fill="#6B8E6E"/>
+    <path d="M114 140 C142 130 168 136 198 128 L198 152 L114 152 Z" fill="#2A7B7B"/>
+  </g>
+  <rect x="116" y="62" width="80" height="88" rx="12" fill="none" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Traveler coat & torso standing beside window -->
+  <path d="M52 204 C54 168 68 148 92 148 C114 148 128 166 132 204 Z" fill="#E09F3E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Coat collar -->
+  <polygon points="78,148 92,164 106,148" fill="#C85A32" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Neck & cheerful traveler face looking happily toward window -->
+  <rect x="82" y="132" width="20" height="20" rx="7" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <circle cx="94" cy="108" r="27" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <!-- Hair -->
+  <path d="M66 106 C64 82 82 72 104 76 C116 78 122 88 120 98 C108 90 94 92 84 102 C78 106 72 114 70 120 C66 116 66 110 66 106 Z" fill="#24303C"/>
+  <!-- Happy eyes & smile looking right -->
+  <circle cx="104" cy="106" r="3.8" fill="#24303C"/>
+  <ellipse cx="100" cy="116" rx="5.5" ry="3.5" fill="#C85A32" opacity="0.35"/>
+  <path d="M104 122 C110 124 114 121 116 118" fill="none" stroke="#24303C" stroke-width="3.8" stroke-linecap="round"/>
+
+  <!-- Shoulder tote strap & teal tote bag -->
+  <path d="M78 150 L114 192" stroke="#24303C" stroke-width="10" stroke-linecap="round"/>
+  <path d="M78 150 L114 192" stroke="#2A7B7B" stroke-width="5" stroke-linecap="round"/>
+  <rect x="104" y="172" width="38" height="34" rx="6" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M114 172 C114 162 132 162 132 172" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <!-- Traveler hand resting near window -->
+  <circle cx="134" cy="166" r="9" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
 </svg>

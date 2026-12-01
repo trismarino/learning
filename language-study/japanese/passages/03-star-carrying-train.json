@@ -291,7 +291,8 @@
           "gloss": "is placed",
           "core_meaning": "entire clause [ベンチが一つだけ置かれている] sits straight before 小さい駅 to modify it!",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "place"
         },
         {
           "surface": "小さい",
@@ -526,7 +527,7 @@
           "pos": "adv",
           "gloss": "clearly",
           "core_meaning": "clearly / well",
-          "concept_slug": "confirm"
+          "concept_slug": "often_calendar"
         },
         {
           "surface": "見える",
@@ -546,7 +547,8 @@
           "gloss": "are visible",
           "core_meaning": "spontaneous visibility ('stars come into view') modifying 夜",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "eye"
         },
         {
           "surface": "夜",
@@ -865,7 +867,8 @@
           "gloss": "took out, and...",
           "core_meaning": "取る + 出す ('pull out from inside')",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "take_out"
         },
         {
           "surface": "、",
@@ -1094,7 +1097,8 @@
           "pos": "verb",
           "gloss": "are pointing at",
           "core_meaning": "held state of pointing at 12",
-          "diagram": "teiru_result"
+          "diagram": "teiru_result",
+          "concept_slug": "direct"
         },
         {
           "surface": "けれど",
@@ -1191,7 +1195,8 @@
           "core_meaning": "来る is an instantaneous arrival verb! 来ている = 'is here now (having arrived)'; 来ていない = 'still hasn't arrived yet'",
           "diagram": "teiru_result",
           "grammar_id": "TK-4.5.1-teiru",
-          "grammar_note": "CRITICAL trap: 電車が来ている NEVER means 'the train is currently approaching down the tracks'—it means 'the train has arrived and is here'! So 来ていない means 'still not here yet'."
+          "grammar_note": "CRITICAL trap: 電車が来ている NEVER means 'the train is currently approaching down the tracks'—it means 'the train has arrived and is here'! So 来ていない means 'still not here yet'.",
+          "concept_slug": "come"
         },
         {
           "surface": "。",
@@ -1284,7 +1289,8 @@
           "pos": "verb-te",
           "gloss": "blew over, and...",
           "core_meaning": "吹く (blow) + てきて (sweeping toward me)",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "breeze"
         },
         {
           "surface": "、",
@@ -1562,7 +1568,7 @@
           "pos": "pron+e",
           "gloss": "toward here",
           "core_meaning": "direction heading to the platform",
-          "diagram": "e",
+          "diagram": "kosoado_ko",
           "grammar_id": "TK-3.8-verb-particles"
         },
         {
@@ -2559,7 +2565,8 @@
           "gloss": "who have / hold",
           "core_meaning": "持っている = state of possessing/having on hand, modifying 方",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "hold_carry"
         },
         {
           "surface": "方",
@@ -2838,7 +2845,8 @@
           "pos": "verb-pass",
           "gloss": "hung / suspended",
           "core_meaning": "modifies ランプ ('lamps suspended from the ceiling')",
-          "diagram": "relative_clause"
+          "diagram": "relative_clause",
+          "concept_slug": "hang"
         },
         {
           "surface": "ランプ",
@@ -3071,7 +3079,8 @@
           "gloss": "who are sitting",
           "core_meaning": "resultant seated posture modifying 乗客たち",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "sit"
         },
         {
           "surface": "乗客たち",
@@ -3292,7 +3301,7 @@
           "pos": "adv",
           "gloss": "closely / carefully",
           "core_meaning": "attentively",
-          "concept_slug": "confirm"
+          "concept_slug": "often_calendar"
         },
         {
           "surface": "見ると",
@@ -3458,7 +3467,8 @@
           "pos": "verb-past",
           "gloss": "hugging / holding",
           "core_meaning": "holding in one's arms/lap, modifying 黒い猫",
-          "diagram": "relative_clause"
+          "diagram": "relative_clause",
+          "concept_slug": "hold_carry"
         },
         {
           "surface": "黒い",
@@ -3528,7 +3538,8 @@
           "gloss": "was riding / aboard",
           "core_meaning": "乗る (board) -> 乗っている (is aboard / riding)",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "ride"
         },
         {
           "surface": "。",
@@ -3937,7 +3948,8 @@
           "pos": "i-adj-te",
           "gloss": "grew small, and...",
           "core_meaning": "i-adj stem + くなる ('become small')",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "small"
         },
         {
           "surface": "、",
@@ -4065,7 +4077,8 @@
           "pos": "verb-past",
           "gloss": "were shining",
           "core_meaning": "ongoing/glowing state of light",
-          "diagram": "teiru_ongoing"
+          "diagram": "teiru_ongoing",
+          "concept_slug": "shine"
         },
         {
           "surface": "。",
@@ -4750,7 +4763,8 @@
           "gloss": "opened, and...",
           "core_meaning": "transitive 開ける (someone opens it)",
           "diagram": "te_chain",
-          "grammar_id": "TK-3.9-trans-intrans"
+          "grammar_id": "TK-3.9-trans-intrans",
+          "concept_slug": "open_door"
         },
         {
           "surface": "一歩",
@@ -4784,7 +4798,8 @@
           "pos": "noun+e",
           "gloss": "outward",
           "core_meaning": "outward direction",
-          "diagram": "e"
+          "diagram": "e",
+          "concept_slug": "outside"
         },
         {
           "surface": "出ると",
@@ -4927,7 +4942,8 @@
           "pos": "verb-past",
           "gloss": "were flowing",
           "core_meaning": "ongoing luminous stream",
-          "diagram": "teiru_ongoing"
+          "diagram": "teiru_ongoing",
+          "concept_slug": "flow"
         },
         {
           "surface": "。",
@@ -4988,7 +5004,8 @@
           "gloss": "that I saw",
           "core_meaning": "relative clause modifying 景色",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "eye"
         },
         {
           "surface": "景色",
@@ -5131,7 +5148,8 @@
           "pos": "verb-past+mod",
           "gloss": "freshly opened / crisp new",
           "core_meaning": "past verb + ばかり ('just recently opened')",
-          "diagram": "relative_clause"
+          "diagram": "relative_clause",
+          "concept_slug": "open_door"
         },
         {
           "surface": "本",
@@ -5181,7 +5199,8 @@
           "pos": "verb-te",
           "gloss": "took out, and...",
           "core_meaning": "transitive 出す ('pull out')",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "take_out"
         },
         {
           "surface": "書き留めた",

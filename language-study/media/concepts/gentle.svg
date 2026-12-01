@@ -1,5 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
-  <path d="M128 184 C128 184 70 144 70 104 C70 82 90 68 108 74 C120 78 128 92 128 92 C128 92 136 78 148 74 C166 68 186 82 186 104 C186 144 128 184 128 184 Z" fill="#C85A32" stroke="#24303C" stroke-width="6"/>
+
+  <!-- Warm heart glow aura -->
+  <circle cx="128" cy="76" r="28" fill="#F4C44E" opacity="0.28"/>
+  <path d="M96 64 C90 70 90 82 96 88" fill="none" stroke="#E09F3E" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M160 64 C166 70 166 82 160 88" fill="none" stroke="#E09F3E" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Tiny warm heart above sprout -->
+  <path d="M128 90 C128 90 110 78 110 66 C110 59 116 55 122 57 C125 58 127 61 128 63 C129 61 131 58 134 57 C140 55 146 59 146 66 C146 78 128 90 128 90 Z" fill="#C85A32" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="118" cy="65" r="2.2" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Delicate tiny green sprout -->
+  <path d="M128 154 C128 136 128 124 128 112" fill="none" stroke="#24303C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 154 C128 136 128 124 128 112" fill="none" stroke="#6B8E6E" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Left tender leaf -->
+  <path d="M128 122 C118 106 98 104 94 114 C90 124 112 132 128 122 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right tender leaf -->
+  <path d="M128 116 C138 98 158 96 162 106 C166 116 144 126 128 116 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M104 115 C112 115 118 118 124 121" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Small mound of rich earth -->
+  <path d="M98 156 C106 144 150 144 158 156 C150 166 106 166 98 156 Z" fill="#9E6240" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Two nurturing cupped hands cradling the sprout & earth -->
+  <path d="M52 150 C50 138 60 134 68 142 L92 162 C102 170 116 172 128 172 L128 192 C98 192 70 182 56 162 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M204 150 C206 138 196 134 188 142 L164 162 C154 170 140 172 128 172 L128 192 C158 192 186 182 200 162 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Gentle finger curves -->
+  <path d="M68 154 C80 162 94 170 110 174" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M188 154 C176 162 162 170 146 174" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

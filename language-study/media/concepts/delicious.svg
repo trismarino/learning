@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+
+  <!-- Shoulders -->
+  <path d="M68 206 C74 176 96 164 128 164 C160 164 182 176 188 206 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="116" y="150" width="24" height="22" rx="8" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Back hair -->
+  <path d="M74 124 C70 84 94 56 128 56 C162 56 186 84 182 124 C180 144 170 156 162 158 L94 158 C86 156 76 144 74 124 Z" fill="#24303C"/>
+
+  <!-- Ears -->
+  <circle cx="80" cy="116" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <circle cx="176" cy="116" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Face -->
+  <path d="M84 108 C84 78 104 66 128 66 C152 66 172 78 172 108 C172 138 152 158 128 158 C104 158 84 138 84 108 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5"/>
+
+  <!-- Bangs -->
+  <path d="M82 104 C84 74 106 60 128 60 C150 60 172 74 174 104 C160 92 146 84 132 90 C118 82 98 90 82 104 Z" fill="#24303C"/>
+
+  <!-- Closed joyful eyes -->
+  <path d="M98 112 C104 103 114 103 118 112" fill="none" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M138 112 C142 103 152 103 158 112" fill="none" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="98" cy="126" rx="10" ry="6" fill="#C85A32" opacity="0.38"/>
+  <ellipse cx="158" cy="126" rx="10" ry="6" fill="#C85A32" opacity="0.38"/>
+
+  <!-- Happy smiling mouth with cute pink tongue licking corner -->
+  <path d="M112 134 C120 143 136 143 144 134" fill="none" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M138 135 C146 130 153 136 149 144 C146 149 138 146 136 139 Z" fill="#E87A70" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Spoon held happily in hand -->
+  <path d="M168 184 L190 144" stroke="#24303C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M168 184 L190 144" stroke="#DCE3EE" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="194" cy="136" rx="9" ry="13" transform="rotate(28 194 136)" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+  <!-- Hand holding spoon -->
+  <circle cx="170" cy="182" r="12" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Joyful flavor sparkles -->
+  <path d="M62 78 L66 68 L70 78 L80 82 L70 86 L66 96 L62 86 L52 82 Z" fill="#F4C44E" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M192 70 L195 62 L198 70 L206 73 L198 76 L195 84 L192 76 L184 73 Z" fill="#C85A32" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

@@ -1,5 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
-  <polygon points="128,58 184,96 172,172 128,198 84,172 72,96" fill="#4A6FA5" stroke="#24303C" stroke-width="6" stroke-linejoin="round"/><path d="M104 130 L122 148 L158 106" fill="none" stroke="#E09F3E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm determined aura rays -->
+  <g stroke="#E09F3E" stroke-width="4" stroke-linecap="round" opacity="0.85">
+    <line x1="128" y1="36" x2="128" y2="50"/>
+    <line x1="72" y1="54" x2="82" y2="66"/>
+    <line x1="184" y1="54" x2="174" y2="66"/>
+    <line x1="48" y1="96" x2="62" y2="102"/>
+    <line x1="208" y1="96" x2="194" y2="102"/>
+  </g>
+  <!-- Fluttering hachimaki tails on right -->
+  <path d="M168 94 C188 86, 206 94, 214 82 C204 102, 188 106, 170 102 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M168 100 C190 106, 206 116, 216 108 C206 122, 186 118, 168 108 Z" fill="#C85A32" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Shoulders & kimono collar -->
+  <path d="M62 206 C64 168, 88 152, 128 152 C168 152, 192 168, 194 206 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 154 L128 190 L152 154" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M104 154 L128 190 L118 198 L94 162 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M152 154 L128 190 L138 198 L162 162 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="115" y="136" width="26" height="24" rx="8" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <!-- Arms raised behind head tying headband -->
+  <path d="M70 176 C54 148, 58 110, 78 96 L90 108 C76 118, 76 144, 88 164 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M186 176 C202 148, 198 110, 178 96 L166 108 C180 118, 180 144, 168 164 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Hair back -->
+  <path d="M84 98 C84 62, 172 62, 172 98 L172 118 L84 118 Z" fill="#24303C"/>
+  <!-- Face -->
+  <path d="M90 96 C90 132, 108 148, 128 148 C148 148, 166 132, 166 96 C166 72, 90 72, 90 96 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <circle cx="88" cy="112" r="7" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <circle cx="168" cy="112" r="7" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <!-- Hair bangs -->
+  <path d="M88 92 C92 64, 164 64, 168 92 C154 78, 142 82, 128 74 C114 82, 102 78, 88 92 Z" fill="#24303C" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Hachimaki headband across forehead -->
+  <path d="M86 90 C106 84, 150 84, 170 90 L170 104 C150 98, 106 98, 86 104 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M114 86 L142 86 L142 100 L114 100 Z" fill="#C85A32" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hands gripping/pulling behind sides of headband -->
+  <circle cx="80" cy="98" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <circle cx="176" cy="98" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <circle cx="168" cy="97" r="6" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+  <!-- Focused angled eyebrows -->
+  <path d="M100 107 L119 113" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M156 107 L137 113" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Intense eyes -->
+  <circle cx="110" cy="119" r="4.5" fill="#24303C"/>
+  <circle cx="146" cy="119" r="4.5" fill="#24303C"/>
+  <circle cx="111.5" cy="117.5" r="1.5" fill="#FFFFFF"/>
+  <circle cx="147.5" cy="117.5" r="1.5" fill="#FFFFFF"/>
+  <!-- Firm set mouth -->
+  <path d="M117 134 L139 134" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Tension pull marks -->
+  <path d="M56 90 L64 94 M55 103 L64 102" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

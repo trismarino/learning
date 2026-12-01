@@ -1,5 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <polygon points="128,58 196,178 60,178" fill="#E09F3E" stroke="#24303C" stroke-width="6" stroke-linejoin="round"/><rect x="122" y="102" width="12" height="40" rx="5" fill="#24303C"/><circle cx="128" cy="158" r="7" fill="#24303C"/>
+  <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
+
+  <!-- Striped amber-and-charcoal barrier tape across upper background -->
+  <g transform="rotate(-11 128 74)">
+    <rect x="44" y="62" width="168" height="18" rx="4" fill="#F4C44E" stroke="#24303C" stroke-width="4"/>
+    <path d="M58 62 L48 80 H60 L70 62 Z M86 62 L76 80 H88 L98 62 Z M114 62 L104 80 H116 L126 62 Z M142 62 L132 80 H144 L154 62 Z M170 62 L160 80 H172 L182 62 Z M198 62 L188 80 H200 L208 66 Z" fill="#24303C"/>
+  </g>
+
+  <!-- Spilled tea puddle -->
+  <path d="M118 188 C134 176 168 176 184 186 C194 192 184 202 162 202 C142 202 120 198 118 188 Z" fill="#D59B68" stroke="#24303C" stroke-width="3.5"/>
+
+  <!-- Tipped-over ceramic teacup -->
+  <path d="M150 154 C144 156 142 174 152 182 C164 190 184 184 188 172 C190 162 176 150 150 154 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="152" cy="168" rx="6" ry="13" transform="rotate(-14 152 168)" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  <path d="M186 162 C196 160 198 172 188 174" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Muddy footprints -->
+  <g fill="#9E6240" stroke="#24303C" stroke-width="3">
+    <ellipse cx="64" cy="186" rx="9" ry="5" transform="rotate(-24 64 186)"/>
+    <ellipse cx="88" cy="168" rx="9" ry="5" transform="rotate(-20 88 168)"/>
+    <ellipse cx="110" cy="150" rx="10" ry="5.5" transform="rotate(-18 110 150)"/>
+  </g>
+
+  <!-- Detective brass magnifying glass hovering over scene -->
+  <!-- Wood handle -->
+  <line x1="142" y1="142" x2="188" y2="188" stroke="#24303C" stroke-width="18" stroke-linecap="round"/>
+  <line x1="142" y1="142" x2="188" y2="188" stroke="#9E6240" stroke-width="10" stroke-linecap="round"/>
+  <!-- Brass collar -->
+  <line x1="138" y1="138" x2="148" y2="148" stroke="#E09F3E" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Lens and brass rim -->
+  <circle cx="110" cy="116" r="36" fill="#E8EFF7" fill-opacity="0.72" stroke="#24303C" stroke-width="10"/>
+  <circle cx="110" cy="116" r="36" fill="none" stroke="#E09F3E" stroke-width="5"/>
+  <!-- Magnified muddy print inside lens -->
+  <ellipse cx="112" cy="122" rx="14" ry="8" transform="rotate(-18 112 122)" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  <!-- Lens glass glint -->
+  <path d="M90 102 C95 94 104 90 112 90" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
 </svg>

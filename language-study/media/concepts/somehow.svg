@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
+
+  <!-- Soft drifting translucent mist clouds -->
+  <g fill="#FFFFFF" opacity="0.72">
+    <ellipse cx="86" cy="90" rx="34" ry="16"/>
+    <ellipse cx="104" cy="82" rx="24" ry="15"/>
+    <ellipse cx="166" cy="76" rx="30" ry="14"/>
+    <ellipse cx="152" cy="114" rx="28" ry="13"/>
+    <ellipse cx="74" cy="144" rx="26" ry="12"/>
+  </g>
+
+  <!-- Gentle dotted float trails drifting upward -->
+  <g fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 8">
+    <path d="M138 106 Q152 88 148 64"/>
+    <path d="M98 112 Q82 94 90 70"/>
+    <path d="M162 128 Q182 110 176 86"/>
+  </g>
+  <circle cx="148" cy="54" r="4" fill="#F4C44E" opacity="0.85"/>
+  <circle cx="92" cy="60" r="3.5" fill="#E09F3E" opacity="0.75"/>
+  <circle cx="176" cy="76" r="3" fill="#4A6FA5" opacity="0.65"/>
+
+  <!-- Ground line -->
+  <line x1="64" y1="202" x2="192" y2="202" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Thoughtful silhouette gazing upward with head tilted slightly -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Legs -->
+    <path d="M116 170 L114 201" fill="none"/>
+    <path d="M134 170 L137 201" fill="none"/>
+    <!-- Coat / body -->
+    <path d="M106 134 Q125 126 144 134 L142 174 L108 174 Z" fill="#4A6FA5"/>
+    <!-- Raised thoughtful hand near chin -->
+    <path d="M138 140 L146 124 L137 116" fill="none" stroke="#F4D6B8" stroke-width="7"/>
+    <path d="M138 140 L146 124 L137 116" fill="none" stroke="#24303C" stroke-width="4"/>
+    <!-- Head tilted slightly to one side, gazing up -->
+    <g transform="translate(125, 108) rotate(-14)">
+      <circle cx="0" cy="0" r="15" fill="#F4D6B8"/>
+      <path d="M-15 -1 Q-14 -16 1 -15 Q15 -14 14 -5 Q4 -9 -8 -4 Z" fill="#24303C"/>
+      <!-- Upward-gazing eyes & small puzzled mouth -->
+      <circle cx="2" cy="-3" r="1.7" fill="#24303C" stroke="none"/>
+      <circle cx="9" cy="-4" r="1.7" fill="#24303C" stroke="none"/>
+      <circle cx="6" cy="5" r="2.2" fill="#C85A32" stroke="none"/>
+    </g>
+  </g>
+</svg>

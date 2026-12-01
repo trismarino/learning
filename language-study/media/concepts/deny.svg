@@ -1,5 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <circle cx="128" cy="128" r="52" fill="#EFE9DA" stroke="#C85A32" stroke-width="8"/><path d="M94 94 L162 162 M162 94 L94 162" stroke="#C85A32" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Subtle head-shake motion arcs on both sides -->
+  <path d="M72 78 C66 88 66 100 72 110" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M62 84 C58 91 58 98 62 104" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M184 78 C190 88 190 100 184 110" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M194 84 C198 91 198 98 194 104" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Shoulders & torso -->
+  <path d="M74 206 C76 164 96 146 128 146 C160 146 180 164 182 206 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="116" y="124" width="24" height="24" rx="8" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="128" cy="94" r="34" fill="#F4D6B8" stroke="#24303C" stroke-width="5"/>
+  <!-- Hair -->
+  <path d="M94 90 C94 64 114 54 134 56 C152 58 162 72 162 90 C152 80 138 74 122 76 C108 78 100 84 94 90 Z" fill="#24303C"/>
+
+  <!-- Firm refusal expression: angled brows, tight eyes, straight frown -->
+  <path d="M107 85 L120 91" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M149 85 L136 91" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 98 L119 95 L108 93" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 98 L137 95 L148 93" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M117 112 Q128 106 139 112" fill="none" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Back forearm (bottom layer of X): from left shoulder up-right -->
+  <path d="M84 192 L152 134" fill="none" stroke="#24303C" stroke-width="26" stroke-linecap="round"/>
+  <path d="M84 192 L152 134" fill="none" stroke="#C85A32" stroke-width="16" stroke-linecap="round"/>
+  <!-- Back hand -->
+  <circle cx="158" cy="129" r="11" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Front forearm (top layer of X): from right shoulder up-left -->
+  <path d="M172 192 L104 134" fill="none" stroke="#24303C" stroke-width="26" stroke-linecap="round"/>
+  <path d="M172 192 L104 134" fill="none" stroke="#E09F3E" stroke-width="16" stroke-linecap="round"/>
+  <!-- Front hand -->
+  <circle cx="98" cy="129" r="11" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Crisp emphasis X-ticks around crossed wrists -->
+  <path d="M122 148 L114 140 M134 148 L142 140" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
 </svg>

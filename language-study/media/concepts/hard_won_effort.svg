@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+  <!-- Glowing golden sunrise on upper right -->
+  <circle cx="182" cy="84" r="26" fill="#F4C44E" stroke="#E09F3E" stroke-width="4"/>
+  <g stroke="#E09F3E" stroke-width="4" stroke-linecap="round">
+    <line x1="182" y1="46" x2="182" y2="53"/>
+    <line x1="152" y1="56" x2="158" y2="62"/>
+    <line x1="212" y1="56" x2="206" y2="62"/>
+    <line x1="144" y1="84" x2="151" y2="84"/>
+    <line x1="213" y1="84" x2="220" y2="84"/>
+  </g>
+  <!-- Distant mountain ridge -->
+  <path d="M48 178 L98 112 L134 152 L168 104 L210 178 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Foreground steep mountain & summit lookout -->
+  <path d="M40 202 C56 174, 72 152, 92 142 C110 132, 126 112, 146 104 L182 104 L216 202 Z" fill="#9E6240" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Scenic summit plateau cap -->
+  <path d="M134 106 L186 106 L192 118 L128 118 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Steep winding switchback mountain path from lower-left to summit -->
+  <path d="M56 196 C78 192, 108 186, 106 174 C104 162, 68 164, 74 150 C80 136, 134 142, 132 128 C130 118, 118 114, 144 106" fill="none" stroke="#F8F5EC" stroke-width="9" stroke-linecap="round"/>
+  <path d="M56 196 C78 192, 108 186, 106 174 C104 162, 68 164, 74 150 C80 136, 134 142, 132 128 C130 118, 118 114, 144 106" fill="none" stroke="#24303C" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Golden crown-like milestone marker on summit right -->
+  <path d="M168 104 L165 88 L173 94 L179 84 L185 94 L193 88 L190 104 Z" fill="#F4C44E" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Hiker with backpack standing on summit looking at sunrise -->
+  <g>
+    <!-- Walking stick -->
+    <line x1="160" y1="78" x2="164" y2="104" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Legs -->
+    <line x1="145" y1="88" x2="142" y2="104" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="152" y1="88" x2="155" y2="104" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Backpack -->
+    <rect x="134" y="70" width="10" height="16" rx="4" fill="#4A6FA5" stroke="#24303C" stroke-width="3.5"/>
+    <!-- Torso -->
+    <rect x="142" y="70" width="12" height="19" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3.5"/>
+    <!-- Arm raised looking/pointing out -->
+    <path d="M153 74 L161 81" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <!-- Head -->
+    <circle cx="149" cy="61" r="7.5" fill="#F4D6B8" stroke="#24303C" stroke-width="3.5"/>
+  </g>
+</svg>

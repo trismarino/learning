@@ -1,5 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
-  <path d="M74 128 C98 92 158 92 182 128" fill="none" stroke="#4A6FA5" stroke-width="7" stroke-linecap="round"/><path d="M64 160 H192" stroke="#24303C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
+  <!-- Small drifting grey cloud above right -->
+  <g>
+    <path d="M144 68 C144 58, 158 54, 165 60 C172 52, 188 56, 188 66 C196 66, 200 78, 190 80 L146 80 C138 80, 138 70, 144 68 Z" fill="#DCE3EE" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="126" y1="68" x2="134" y2="68" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="122" y1="76" x2="132" y2="76" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <!-- Hunched shrugging shoulders & torso -->
+  <path d="M64 202 C68 158, 86 144, 128 144 C170 144, 188 158, 192 202 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Shrug motion arcs near shoulders -->
+  <path d="M74 140 C78 130, 88 128, 94 132" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M182 140 C178 130, 168 128, 162 132" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Hair back -->
+  <path d="M92 108 C92 74, 164 74, 164 108 L164 128 L92 128 Z" fill="#24303C"/>
+  <!-- Head nestled slightly low between hunched shoulders -->
+  <path d="M96 106 C96 138, 110 152, 128 152 C146 152, 160 138, 160 106 C160 84, 96 84, 96 106 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Hair bangs -->
+  <path d="M94 104 C98 78, 158 78, 162 104 C150 92, 138 92, 128 96 C118 92, 106 92, 94 104 Z" fill="#24303C"/>
+  <!-- Resigned half-lidded eyes -->
+  <line x1="106" y1="115" x2="120" y2="115" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M108 115 A5 5 0 0 0 118 115 Z" fill="#24303C"/>
+  <line x1="136" y1="115" x2="150" y2="115" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 115 A5 5 0 0 0 148 115 Z" fill="#24303C"/>
+  <!-- Mild flat/wavy resigned mouth -->
+  <path d="M118 134 C124 136, 132 133, 138 135" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left & right bent arms with open shrugging palms raised helplessly -->
+  <path d="M74 176 L54 174 L58 148" fill="none" stroke="#4A6FA5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 176 L54 174 L58 148" fill="none" stroke="#24303C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 176 L202 174 L198 148" fill="none" stroke="#4A6FA5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 176 L202 174 L198 148" fill="none" stroke="#24303C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left open palm -->
+  <path d="M46 146 C44 136, 52 130, 58 134 C62 128, 70 132, 68 142 L66 154 L48 154 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right open palm -->
+  <path d="M210 146 C212 136, 204 130, 198 134 C194 128, 186 132, 188 142 L190 154 L208 154 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
 </svg>

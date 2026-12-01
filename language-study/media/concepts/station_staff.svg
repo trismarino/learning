@@ -1,5 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
-  <circle cx="128" cy="98" r="24" fill="#F2D7B6" stroke="#24303C" stroke-width="6"/><path d="M96 76 H160 L154 60 H102 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="5"/><rect x="92" y="76" width="72" height="10" rx="4" fill="#24303C"/><path d="M78 190 C78 148 178 148 178 190 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="6"/>
+
+  <!-- Buttoned navy/slate railway uniform jacket -->
+  <path d="M58 202 C64 166 86 154 114 154 C142 154 164 166 170 202 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- White collar & terracotta tie -->
+  <polygon points="100,154 114,174 128,154" fill="#FFFFFF" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="111,164 117,164 119,192 114,200 109,192" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+  <!-- Brass uniform buttons -->
+  <circle cx="128" cy="176" r="3.5" fill="#F4C44E" stroke="#24303C" stroke-width="2"/>
+  <circle cx="128" cy="192" r="3.5" fill="#F4C44E" stroke="#24303C" stroke-width="2"/>
+
+  <!-- Neck -->
+  <rect x="102" y="138" width="24" height="20" rx="8" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Ears -->
+  <circle cx="76" cy="112" r="8.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <circle cx="152" cy="112" r="8.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Cheerful attendant face -->
+  <path d="M80 104 C80 80 96 70 114 70 C132 70 148 80 148 104 C148 128 132 144 114 144 C96 144 80 128 80 104 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Navy peaked railway cap -->
+  <path d="M74 74 L154 74 L148 48 C144 40 84 40 80 48 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Gold cap band & emblem -->
+  <rect x="78" y="68" width="72" height="10" rx="2" fill="#F4C44E" stroke="#24303C" stroke-width="3.5"/>
+  <circle cx="114" cy="57" r="6" fill="#F4C44E" stroke="#24303C" stroke-width="3"/>
+  <!-- Dark cap visor -->
+  <path d="M74 78 C96 86 132 86 154 78 C142 74 86 74 74 78 Z" fill="#24303C"/>
+
+  <!-- Friendly eyes & bright smile -->
+  <circle cx="100" cy="108" r="4" fill="#24303C"/>
+  <circle cx="128" cy="108" r="4" fill="#24303C"/>
+  <ellipse cx="92" cy="118" rx="6" ry="3.5" fill="#C85A32" opacity="0.35"/>
+  <ellipse cx="136" cy="118" rx="6" ry="3.5" fill="#C85A32" opacity="0.35"/>
+  <path d="M104 126 C110 133 118 133 124 126" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Raised right arm holding signal lantern/baton -->
+  <path d="M158 176 L186 150 L186 124" fill="none" stroke="#24303C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 176 L186 150 L186 124" fill="none" stroke="#4A6FA5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- White gloved hand -->
+  <circle cx="186" cy="118" r="10" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Signal baton / lantern -->
+  <rect x="181" y="96" width="10" height="22" rx="3" fill="#24303C"/>
+  <rect x="176" y="64" width="20" height="34" rx="8" fill="#2A7B7B" stroke="#24303C" stroke-width="4"/>
+  <circle cx="186" cy="81" r="6" fill="#F4C44E"/>
+  <!-- Lantern glow rays -->
+  <line x1="164" y1="74" x2="156" y2="70" stroke="#F4C44E" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="208" y1="74" x2="216" y2="70" stroke="#F4C44E" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="186" y1="54" x2="186" y2="46" stroke="#F4C44E" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

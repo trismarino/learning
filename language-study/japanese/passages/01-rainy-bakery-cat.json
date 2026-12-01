@@ -220,7 +220,8 @@
           "core_meaning": "to fall from the sky (rain, snow)",
           "diagram": "teiru_ongoing",
           "grammar_id": "TK-4.5.1-teiru",
-          "grammar_note": "降る is an ongoing natural activity, so 降っている means rain is actively in progress."
+          "grammar_note": "降る is an ongoing natural activity, so 降っている means rain is actively in progress.",
+          "concept_slug": "rain"
         },
         {
           "surface": "。",
@@ -344,7 +345,8 @@
           "core_meaning": "to hold open an umbrella overhead",
           "diagram": "te_chain",
           "grammar_id": "TK-4.4.2-te-form",
-          "grammar_note": "て-form chains holding the umbrella smoothly into the action of walking."
+          "grammar_note": "て-form chains holding the umbrella smoothly into the action of walking.",
+          "concept_slug": "umbrella"
         },
         {
           "surface": "、",
@@ -411,7 +413,8 @@
           "core_meaning": "to continue / stretch toward",
           "diagram": "relative_clause",
           "grammar_id": "TK-3.10-relative-clauses",
-          "grammar_note": "Plain verb 続く sits directly in front of 小さい道 to modify it: 'a small road that continues toward the station'."
+          "grammar_note": "Plain verb 続く sits directly in front of 小さい道 to modify it: 'a small road that continues toward the station'.",
+          "concept_slug": "road"
         },
         {
           "surface": "小さい",
@@ -788,7 +791,8 @@
           "core_meaning": "intransitive 'to switch on / light up'; ついている = resultant lit state",
           "diagram": "teiru_result",
           "grammar_id": "TK-4.5.1-teiru",
-          "grammar_note": "つく (come on) is a punctual change, so ついている describes the resulting state: the light IS ON now."
+          "grammar_note": "つく (come on) is a punctual change, so ついている describes the resulting state: the light IS ON now.",
+          "concept_slug": "turn_on"
         },
         {
           "surface": "。",
@@ -896,7 +900,8 @@
           "core_meaning": "intransitive 'to open' -> 開いている = standing open",
           "diagram": "teiru_result",
           "grammar_id": "TK-3.9-trans-intrans",
-          "grammar_note": "Compare intransitive 開く (door stands open -> 開いている) with transitive 開ける (someone opens the door -> s17)."
+          "grammar_note": "Compare intransitive 開く (door stands open -> 開いている) with transitive 開ける (someone opens the door -> s17).",
+          "concept_slug": "open_door"
         },
         {
           "surface": "けれど",
@@ -1173,7 +1178,8 @@
           "gloss": "set down, and...",
           "core_meaning": "to place / set something down",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "place"
         },
         {
           "surface": "、",
@@ -1208,7 +1214,8 @@
           "core_meaning": "to get wet; past form 濡れた acts just like an adjective ('wet')",
           "diagram": "relative_clause",
           "grammar_id": "TK-3.10-relative-clauses",
-          "grammar_note": "Japanese often uses past-tense verbs like 濡れた directly before nouns where English uses adjectives ('wet coat')."
+          "grammar_note": "Japanese often uses past-tense verbs like 濡れた directly before nouns where English uses adjectives ('wet coat').",
+          "concept_slug": "rain"
         },
         {
           "surface": "コート",
@@ -1469,7 +1476,8 @@
           "core_meaning": "contrastive は contrasting いつも against 今日",
           "diagram": "wa",
           "grammar_id": "TK-3.3-wa-mo-ga",
-          "grammar_note": "いつもは ... 今日は pairs two time expressions with は to sharpen the contrast between normal days and today."
+          "grammar_note": "いつもは ... 今日は pairs two time expressions with は to sharpen the contrast between normal days and today.",
+          "concept_slug": "repeat"
         },
         {
           "surface": "優しい",
@@ -1551,7 +1559,8 @@
           "pos": "noun+wa",
           "gloss": "today (contrasted)",
           "core_meaning": "today as the contrasted frame",
-          "diagram": "wa"
+          "diagram": "wa",
+          "concept_slug": "today"
         },
         {
           "surface": "少し",
@@ -1634,7 +1643,7 @@
           "pos": "verb",
           "gloss": "is making (has on)",
           "core_meaning": "〜顔をしている is an idiom meaning 'to wear an expression'",
-          "diagram": "teiru_result",
+          "diagram": "noda",
           "grammar_id": "TK-4.5.1-teiru"
         },
         {
@@ -1834,7 +1843,7 @@
           "pos": "verb-req",
           "gloss": "please give me",
           "core_meaning": "polite request for a concrete item ('please let me have')",
-          "concept_slug": "gift_effort"
+          "concept_slug": "gratitude"
         },
         {
           "surface": "。",
@@ -1924,7 +1933,8 @@
           "gloss": "smiled, and...",
           "core_meaning": "to smile / laugh",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "smile"
         },
         {
           "surface": "、",
@@ -2582,7 +2592,8 @@
           "gloss": "that was placed",
           "core_meaning": "passive past of 置く ('placed on the plate')",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "place"
         },
         {
           "surface": "パン",
@@ -2912,7 +2923,7 @@
           "pos": "verb",
           "gloss": "who is doing",
           "core_meaning": "modifies 黒い猫 directly with no 'who/which' word needed",
-          "diagram": "relative_clause",
+          "diagram": "noda",
           "grammar_id": "TK-3.10-relative-clauses"
         },
         {
@@ -2998,7 +3009,8 @@
           "gloss": "was sitting",
           "core_meaning": "座る (sit down) -> 座っていた = was in a seated posture",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "sit"
         },
         {
           "surface": "。",
@@ -3154,7 +3166,8 @@
           "gloss": "were eating",
           "core_meaning": "ongoing activity spanning an interval (note non-past form before 間)",
           "diagram": "teiru_ongoing",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "eat"
         },
         {
           "surface": "間",
@@ -3282,7 +3295,8 @@
           "pos": "verb-past",
           "gloss": "was watching",
           "core_meaning": "past ongoing watching",
-          "diagram": "teiru_ongoing"
+          "diagram": "teiru_ongoing",
+          "concept_slug": "eye"
         },
         {
           "surface": "。",
@@ -3616,7 +3630,8 @@
           "gloss": "is falling",
           "core_meaning": "modifies 日 -> 'days when rain is falling'",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "rain"
         },
         {
           "surface": "日",
@@ -3676,7 +3691,7 @@
           "pos": "pron+ni",
           "gloss": "over there",
           "core_meaning": "location away from both speakers + に",
-          "diagram": "ni"
+          "diagram": "kosoado_a"
         },
         {
           "surface": "いるんです",
@@ -4252,7 +4267,8 @@
           "gloss": "poured in, and...",
           "core_meaning": "transitive 入れる (put in) vs intransitive 入る (go in)",
           "diagram": "te_chain",
-          "grammar_id": "TK-3.9-trans-intrans"
+          "grammar_id": "TK-3.9-trans-intrans",
+          "concept_slug": "put_in"
         },
         {
           "surface": "、",
@@ -4425,7 +4441,8 @@
           "gloss": "still remains / lingers",
           "core_meaning": "resultant state of 残る ('left behind / still lingering')",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "exist"
         },
         {
           "surface": "から",
@@ -4581,7 +4598,8 @@
           "pos": "verb-te",
           "gloss": "put away, and...",
           "core_meaning": "to tuck/put away inside",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "put_away"
         },
         {
           "surface": "傘",
@@ -4783,7 +4801,8 @@
           "pos": "verb-te",
           "gloss": "finished drinking, and...",
           "core_meaning": "飲む stem + 終える ('finish doing verb')",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "drink_sip"
         },
         {
           "surface": "、",
@@ -4865,7 +4884,8 @@
           "pos": "verb-past",
           "gloss": "kept narrowed / squinted contentedly",
           "core_meaning": "holding its eyes half-closed in comfort",
-          "diagram": "teiru_result"
+          "diagram": "teiru_result",
+          "concept_slug": "squint"
         },
         {
           "surface": "。",

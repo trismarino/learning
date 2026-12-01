@@ -162,7 +162,7 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "野菜": "vegetables",
     "鍋": "pot",
     "料理": "dish",
-    "食後": "dish",
+    "食後": "post_meal",
     "味": "flavor",
     "香り": "aroma",
     "匂い": "aroma",
@@ -207,7 +207,7 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "ぬるい": "lukewarm",
     "甘い": "sweet",
     "辛い": "spicy",
-    "おいしい": "sweet",
+    "おいしい": "delicious",
     "明るい": "bright",
     "暗い": "dark",
     "淡い": "faint",
@@ -268,14 +268,14 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "登る": "climb",
     "通る": "pass_through",
     "食べる": "eat",
-    "飲む": "cup",
-    "飲み終える": "cup",
+    "飲む": "drink_sip",
+    "飲み終える": "drink_sip",
     "焼く": "bake",
     "焼きたて": "bake",
     "混ぜる": "stir",
     "炒める": "kitchen",
     "加える": "add_spice",
-    "切る": "spoon",
+    "切る": "cut_knife",
     "入れる": "put_in",
     "入る": "inside",
     "出す": "take_out",
@@ -338,7 +338,7 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "急ぐ": "arrow_fast",
     "安心する": "safe_ok",
     "逃げる": "run_away",
-    "くださる": "gift_effort",
+    "くださる": "gratitude",
     "盛る": "dish",
     "運ぶ": "bring",
     # Adverbs, counters, conversational expressions
@@ -387,7 +387,7 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "覚悟": "resolve",
     "我慢": "patience",
     "意外": "surprise",
-    "せっかく": "gift_effort",
+    "せっかく": "hard_won_effort",
     "どうせ": "anyway",
     "効果": "effect",
     "恐らく": "probably",
@@ -404,20 +404,20 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "お互い": "mutual",
     "悩む": "worry",
     "解放": "release",
-    "何だか": "think",
+    "何だか": "somehow",
     "余計": "excess",
     "場": "occasion",
     "低い": "low",
     "必死": "desperate",
     "否定": "deny",
     "途中": "midway",
-    "むしろ": "change",
+    "むしろ": "rather",
     "事件": "incident",
     "諦める": "give_up",
     "勢い": "momentum",
     "邪魔": "obstacle",
     "見つかる": "discover",
-    "どうしても": "resolve",
+    "どうしても": "no_matter_what",
     "気配": "sign_aura",
     "興奮": "excitement",
     "回復": "recovery",
@@ -437,8 +437,8 @@ LEMMA_TO_CONCEPT: dict[str, str] = {
     "怒り": "anger",
     "記憶": "memory",
     "思い出す": "memory",
-    "旅": "map",
-    "よく": "confirm",
+    "旅": "journey_suitcase",
+    "よく": "often_calendar",
     "表情": "expression",
     "隠す": "hide",
     "反応": "reaction",
@@ -502,22 +502,22 @@ MEANING_KEYWORD_TO_CONCEPT: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bapple\b", re.I), "apple"),
     (re.compile(r"\bwater\b", re.I), "water"),
     (re.compile(r"\bfire\b", re.I), "fire"),
-    (re.compile(r"\bmoney|coin|cash\b", re.I), "money"),
+    (re.compile(r"\b(?:money|coin|cash)\b", re.I), "money"),
     (re.compile(r"\bschool\b", re.I), "school"),
-    (re.compile(r"\bwork|job\b", re.I), "work"),
-    (re.compile(r"\bphone|telephone\b", re.I), "phone"),
-    (re.compile(r"\bmusic|song\b", re.I), "music"),
-    (re.compile(r"\bcar|automobile\b", re.I), "car"),
+    (re.compile(r"\b(?:work|job)\b", re.I), "work"),
+    (re.compile(r"\b(?:phone|telephone)\b", re.I), "phone"),
+    (re.compile(r"\b(?:music|song)\b", re.I), "music"),
+    (re.compile(r"\b(?:car|automobile)\b", re.I), "car"),
     (re.compile(r"\btrain\b", re.I), "train"),
-    (re.compile(r"\bstation\b", re.I), "station"),
+    (re.compile(r"\btrain station\b", re.I), "station"),
     (re.compile(r"\bmap\b", re.I), "map"),
     (re.compile(r"\bbook\b", re.I), "book"),
     (re.compile(r"\bdoor\b", re.I), "door"),
     (re.compile(r"\bwindow\b", re.I), "window"),
-    (re.compile(r"\bclock|watch\b", re.I), "clock"),
-    (re.compile(r"\btable|desk\b", re.I), "table"),
-    (re.compile(r"\bcup|mug\b", re.I), "cup"),
-    (re.compile(r"\bplate|dish\b", re.I), "plate"),
+    (re.compile(r"\b(?:clock|wristwatch)\b", re.I), "clock"),
+    (re.compile(r"\b(?:table|desk)\b", re.I), "table"),
+    (re.compile(r"\b(?:cup|mug)\b", re.I), "cup"),
+    (re.compile(r"\b(?:plate|saucer)\b", re.I), "plate"),
     (re.compile(r"\bspoon\b", re.I), "spoon"),
     (re.compile(r"\bkitchen\b", re.I), "kitchen"),
     (re.compile(r"\bticket\b", re.I), "ticket"),
@@ -528,7 +528,7 @@ MEANING_KEYWORD_TO_CONCEPT: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bwinter\b", re.I), "winter"),
     (re.compile(r"\bmountain\b", re.I), "mountain"),
     (re.compile(r"\briver\b", re.I), "river"),
-    (re.compile(r"\bforest|woods\b", re.I), "forest"),
+    (re.compile(r"\b(?:forest|woods)\b", re.I), "forest"),
     (re.compile(r"\btree\b", re.I), "tree"),
     (re.compile(r"\bhand\b", re.I), "hand"),
     (re.compile(r"\beye\b", re.I), "eye"),
@@ -536,36 +536,36 @@ MEANING_KEYWORD_TO_CONCEPT: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bhead\b", re.I), "head"),
     (re.compile(r"\bbody\b", re.I), "body"),
     (re.compile(r"\bvoice\b", re.I), "voice"),
-    (re.compile(r"\bsound|noise\b", re.I), "sound"),
-    (re.compile(r"\bmedicine|drug\b", re.I), "medicine"),
-    (re.compile(r"\bletter|mail\b", re.I), "letter"),
+    (re.compile(r"\b(?:sound|noise)\b", re.I), "sound"),
+    (re.compile(r"\b(?:medicine|drug)\b", re.I), "medicine"),
+    (re.compile(r"\b(?:letter|mail)\b", re.I), "letter"),
     (re.compile(r"\bcamera\b", re.I), "camera"),
-    (re.compile(r"\bclothes|clothing\b", re.I), "clothes"),
+    (re.compile(r"\b(?:clothes|clothing)\b", re.I), "clothes"),
     (re.compile(r"\bshoes?\b", re.I), "shoes"),
     (re.compile(r"\bglasses\b", re.I), "glasses"),
     (re.compile(r"\broom\b", re.I), "room"),
-    (re.compile(r"\bhouse|home\b", re.I), "house"),
+    (re.compile(r"\b(?:house|home)\b", re.I), "house"),
     (re.compile(r"\bpark\b", re.I), "park"),
     (re.compile(r"\bfriend\b", re.I), "friend"),
     (re.compile(r"\bstudent\b", re.I), "student"),
-    (re.compile(r"\bshop|store\b", re.I), "shop"),
-    (re.compile(r"\broad|street|way\b", re.I), "road"),
-    (re.compile(r"\bword|language\b", re.I), "language_word"),
-    (re.compile(r"\bremember|memory\b", re.I), "memory"),
+    (re.compile(r"\b(?:shop|store)\b", re.I), "shop"),
+    (re.compile(r"\b(?:road|street|avenue)\b", re.I), "road"),
+    (re.compile(r"\b(?:word|language)\b", re.I), "language_word"),
+    (re.compile(r"\b(?:remember|memory)\b", re.I), "memory"),
     (re.compile(r"\bforget\b", re.I), "forget"),
-    (re.compile(r"\blaugh|smile\b", re.I), "smile"),
+    (re.compile(r"\b(?:laugh|smile)\b", re.I), "smile"),
     (re.compile(r"\bwalk\b", re.I), "walk"),
     (re.compile(r"\brun\b", re.I), "run"),
-    (re.compile(r"\beat\b", re.I), "eat"),
+    (re.compile(r"\bdrink\b", re.I), "drink_sip"),
+    (re.compile(r"\b(?:delicious|tasty)\b", re.I), "delicious"),
+    (re.compile(r"\b(?:cut|chop|slice)\b", re.I), "cut_knife"),
+    (re.compile(r"\b(?:travel|journey|trip)\b", re.I), "journey_suitcase"),
+    (re.compile(r"\b(?:smell|scent|aroma)\b", re.I), "aroma"),
+    (re.compile(r"\b(?:taste|flavor)\b", re.I), "flavor"),
     (re.compile(r"\bread\b", re.I), "read"),
     (re.compile(r"\bwrite\b", re.I), "write"),
-    (re.compile(r"\bspeak|talk\b", re.I), "speak"),
-    (re.compile(r"\blisten|hear\b", re.I), "hear"),
-    (re.compile(r"\bsee|look|watch\b", re.I), "eye"),
-    (re.compile(r"\bthink|believe\b", re.I), "think"),
-    (re.compile(r"\bknow|understand\b", re.I), "know"),
-    (re.compile(r"\bwait\b", re.I), "clock_hand"),
-    (re.compile(r"\bhurry|rush\b", re.I), "arrow_fast"),
+    (re.compile(r"\b(?:speak|talk)\b", re.I), "speak"),
+    (re.compile(r"\b(?:listen|hear)\b", re.I), "hear"),
     (re.compile(r"\bsleep\b", re.I), "sleepy"),
     (re.compile(r"\bimportant\b", re.I), "important"),
     (re.compile(r"\bwhite\b", re.I), "color_white"),
@@ -573,11 +573,11 @@ MEANING_KEYWORD_TO_CONCEPT: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bblue\b", re.I), "color_blue"),
     (re.compile(r"\byellow\b", re.I), "color_yellow"),
     (re.compile(r"\bbrown\b", re.I), "color_brown"),
-    (re.compile(r"\bwhite|bright\b", re.I), "bright"),
+    (re.compile(r"\bbright\b", re.I), "bright"),
     (re.compile(r"\bdark\b", re.I), "dark"),
     (re.compile(r"\bquiet\b", re.I), "quiet"),
-    (re.compile(r"\bsmall|little\b", re.I), "small"),
-    (re.compile(r"\bbig|large\b", re.I), "big"),
+    (re.compile(r"\b(?:small|little)\b", re.I), "small"),
+    (re.compile(r"\b(?:big|large)\b", re.I), "big"),
 ]
 
 
@@ -585,7 +585,7 @@ def load_manifest() -> dict[str, str]:
     return json.loads(MANIFEST_PATH.read_text(encoding="utf-8")).get("concepts", {})
 
 
-def sync_passages(lang: str, manifest: dict[str, str]) -> dict[str, int]:
+def sync_passages(lang: str, manifest: dict[str, str], refresh: bool = False) -> dict[str, int]:
     passages_dir = LANG_ROOT / lang / "passages"
     stats = {"files": 0, "tokens_linked": 0, "diagrams_linked": 0}
     for path in sorted(passages_dir.glob("*.json")):
@@ -596,25 +596,34 @@ def sync_passages(lang: str, manifest: dict[str, str]) -> dict[str, int]:
                 pos = (tok.get("pos") or "").lower()
                 if pos in {"punct", "punctuation"}:
                     continue
-                if tok.get("concept_slug") or tok.get("diagram"):
+                cur_cs = tok.get("concept_slug", "")
+                cur_dg = tok.get("diagram", "")
+                if (cur_cs and cur_cs in manifest or cur_dg) and not refresh:
                     continue
                 lemma = tok.get("lemma") or tok.get("surface") or ""
                 if lemma in DIAGRAM_LEMMAS and lemma not in LEMMA_TO_CONCEPT:
-                    tok["diagram"] = DIAGRAM_LEMMAS[lemma]
-                    stats["diagrams_linked"] += 1
-                    changed = True
+                    if cur_dg != DIAGRAM_LEMMAS[lemma] or cur_cs:
+                        tok.pop("concept_slug", None)
+                        tok["diagram"] = DIAGRAM_LEMMAS[lemma]
+                        stats["diagrams_linked"] += 1
+                        changed = True
                 elif pos in {"particle", "conj", "aux", "copula+q", "copula+sfp", "sfp", "cond"} and lemma in DIAGRAM_LEMMAS:
-                    tok["diagram"] = DIAGRAM_LEMMAS[lemma]
-                    stats["diagrams_linked"] += 1
-                    changed = True
+                    if cur_dg != DIAGRAM_LEMMAS[lemma] or cur_cs:
+                        tok.pop("concept_slug", None)
+                        tok["diagram"] = DIAGRAM_LEMMAS[lemma]
+                        stats["diagrams_linked"] += 1
+                        changed = True
                 elif lemma in LEMMA_TO_CONCEPT and LEMMA_TO_CONCEPT[lemma] in manifest:
-                    tok["concept_slug"] = LEMMA_TO_CONCEPT[lemma]
-                    stats["tokens_linked"] += 1
-                    changed = True
+                    new_cs = LEMMA_TO_CONCEPT[lemma]
+                    if cur_cs != new_cs:
+                        tok["concept_slug"] = new_cs
+                        stats["tokens_linked"] += 1
+                        changed = True
                 elif lemma in DIAGRAM_LEMMAS:
-                    tok["diagram"] = DIAGRAM_LEMMAS[lemma]
-                    stats["diagrams_linked"] += 1
-                    changed = True
+                    if cur_dg != DIAGRAM_LEMMAS[lemma]:
+                        tok["diagram"] = DIAGRAM_LEMMAS[lemma]
+                        stats["diagrams_linked"] += 1
+                        changed = True
         if changed:
             path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             stats["files"] += 1
@@ -632,7 +641,7 @@ def infer_vocab_concept(word: dict[str, Any], manifest: dict[str, str]) -> str |
     return None
 
 
-def sync_vocab_bank(lang: str, manifest: dict[str, str]) -> dict[str, int]:
+def sync_vocab_bank(lang: str, manifest: dict[str, str], refresh: bool = False) -> dict[str, int]:
     vocab_path = LANG_ROOT / lang / "data" / "vocab-bank.json"
     if not vocab_path.is_file():
         return {"total": 0, "updated": 0, "covered": 0}
@@ -642,10 +651,21 @@ def sync_vocab_bank(lang: str, manifest: dict[str, str]) -> dict[str, int]:
     covered = 0
     for w in words.values():
         cur = w.get("concept_slug", "")
+        inferred = infer_vocab_concept(w, manifest)
+        if refresh:
+            if inferred:
+                if cur != inferred:
+                    w["concept_slug"] = inferred
+                    updated += 1
+                covered += 1
+            elif cur and cur in manifest:
+                # Clear stale over-broad keyword matches when refreshing
+                w["concept_slug"] = ""
+                updated += 1
+            continue
         if cur and cur in manifest:
             covered += 1
             continue
-        inferred = infer_vocab_concept(w, manifest)
         if inferred:
             w["concept_slug"] = inferred
             updated += 1
@@ -661,11 +681,12 @@ def sync_vocab_bank(lang: str, manifest: dict[str, str]) -> dict[str, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Link passage tokens and vocab-bank words to concept art/diagrams.")
     parser.add_argument("--lang", default="japanese")
+    parser.add_argument("--refresh", action="store_true", help="Re-evaluate all existing concept links and clear stale matches.")
     args = parser.parse_args()
 
     manifest = load_manifest()
-    p_stats = sync_passages(args.lang, manifest)
-    v_stats = sync_vocab_bank(args.lang, manifest)
+    p_stats = sync_passages(args.lang, manifest, refresh=args.refresh)
+    v_stats = sync_vocab_bank(args.lang, manifest, refresh=args.refresh)
     print(
         f"Passages updated ({p_stats['files']} files): +{p_stats['tokens_linked']} concept_slugs, "
         f"+{p_stats['diagrams_linked']} diagrams."

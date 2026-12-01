@@ -1,5 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
-  <polygon points="140,56 84,136 124,136 112,200 174,116 132,116" fill="#E09F3E" stroke="#24303C" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
+
+  <!-- Dynamic sweeping wind arcs behind & over the crest -->
+  <path d="M44 106 C64 70 112 52 162 62" fill="none" stroke="#4A6FA5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M56 84 C84 54 134 42 184 58" fill="none" stroke="#2A7B7B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M180 78 C202 88 214 108 214 126" fill="none" stroke="#E09F3E" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Back secondary teal swell -->
+  <path d="M44 176 C60 156 84 148 106 154 L184 178 L44 184 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Main bold curling teal wave surging forward -->
+  <path d="M40 192 C72 192 86 150 96 122 C108 90 142 74 172 86 C194 94 198 118 182 128 C170 134 156 126 158 116 C144 114 134 128 136 146 C138 170 164 186 210 186 L210 198 C164 206 96 206 40 192 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Inner wave ridge highlight -->
+  <path d="M84 178 C98 156 106 122 126 104 C142 90 162 90 174 96" fill="none" stroke="#6BA8A8" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Curling white foam crest and forward spray -->
+  <path d="M160 82 C174 76 194 84 198 100 C202 114 192 128 180 130 C172 132 164 126 168 118 C176 116 180 106 172 100 C166 96 156 96 152 90 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M150 186 C168 180 192 180 212 188 C202 196 176 198 150 194 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Splashing droplets flying forward -->
+  <circle cx="208" cy="108" r="5" fill="#FFFFFF" stroke="#24303C" stroke-width="3.5"/>
+  <circle cx="216" cy="126" r="4" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+  <circle cx="198" cy="144" r="3.5" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+  <circle cx="194" cy="78" r="4" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
 </svg>

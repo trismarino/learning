@@ -21,7 +21,7 @@ language-study/
 │   ├── studio.py                      # Local HTTP server + JSON progress API
 │   ├── sync_grammar_outline.py        # Syncs grammar-map.json -> GRAMMAR_OUTLINE.md
 │   ├── tts_gen.py                     # Pre-renders passage audio via edge-tts
-│   ├── generate_concept_svgs.py       # Generates 256x256 concept SVGs & rebuilds manifest.json
+│   ├── svg_concepts.py                # Validates SVGs, renders Vision-QA contact sheets, builds manifest.json
 │   ├── sync_concept_links.py          # Links passage tokens & vocab-bank words to concepts
 │   ├── anki_grammar_sync.py           # Syncs Jlab .apkg grammar progress into grammar-map.json
 │   └── vocab_import.py                # Imports CSV/TSV or Anki .apkg decks into vocab-bank.json

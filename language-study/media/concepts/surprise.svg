@@ -1,5 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
-  <polygon points="128,54 146,98 194,86 162,126 198,162 148,160 128,202 108,160 58,162 94,126 62,86 110,98" fill="#E09F3E" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
+  <!-- Surprise burst rays behind bird -->
+  <g stroke="#E09F3E" stroke-width="4" stroke-linecap="round">
+    <line x1="128" y1="36" x2="128" y2="48"/>
+    <line x1="88" y1="48" x2="96" y2="58"/>
+    <line x1="168" y1="48" x2="160" y2="58"/>
+    <line x1="68" y1="78" x2="80" y2="82"/>
+    <line x1="188" y1="78" x2="176" y2="82"/>
+  </g>
+  <!-- Confetti -->
+  <rect x="64" y="64" width="10" height="10" rx="2" transform="rotate(20 69 69)" fill="#C85A32" stroke="#24303C" stroke-width="2.5"/>
+  <circle cx="186" cy="58" r="5" fill="#F4C44E" stroke="#24303C" stroke-width="2.5"/>
+  <polygon points="196,94 206,90 202,102" fill="#4A6FA5" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="58" cy="108" r="5" fill="#6B8E6E" stroke="#24303C" stroke-width="2.5"/>
+  <!-- Open hinged lid swung left -->
+  <path d="M88 148 L48 114 L58 104 L98 138 Z" fill="#D59B68" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="58" cy="112" r="4" fill="#F4C44E" stroke="#24303C" stroke-width="2.5"/>
+  <!-- Jack-in-the-box dark interior -->
+  <ellipse cx="132" cy="148" rx="40" ry="12" fill="#24303C"/>
+  <!-- Coiled spring -->
+  <path d="M132 148 C154 144, 154 134, 132 132 C110 130, 110 120, 132 118 C154 116, 154 106, 132 104" fill="none" stroke="#24303C" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M132 148 C154 144, 154 134, 132 132 C110 130, 110 120, 132 118 C154 116, 154 106, 132 104" fill="none" stroke="#DCE3EE" stroke-width="2" stroke-linecap="round"/>
+  <!-- Surprised teal bird popping up -->
+  <g>
+    <!-- Wings spread out in surprise -->
+    <path d="M108 86 C90 74, 80 86, 94 100 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M156 86 C174 74, 184 86, 170 100 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <ellipse cx="132" cy="84" rx="26" ry="28" fill="#2A7B7B" stroke="#24303C" stroke-width="5"/>
+    <!-- Belly highlight -->
+    <ellipse cx="132" cy="92" rx="15" ry="16" fill="#FFFFFF"/>
+    <!-- Head tuft -->
+    <path d="M128 56 C124 44, 134 42, 136 56" fill="#2A7B7B" stroke="#24303C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Wide surprised eyes -->
+    <circle cx="120" cy="76" r="7" fill="#FFFFFF" stroke="#24303C" stroke-width="3.5"/>
+    <circle cx="144" cy="76" r="7" fill="#FFFFFF" stroke="#24303C" stroke-width="3.5"/>
+    <circle cx="120" cy="76" r="2.8" fill="#24303C"/>
+    <circle cx="144" cy="76" r="2.8" fill="#24303C"/>
+    <!-- Open beak -->
+    <polygon points="126,86 138,86 132,79" fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="126,87 138,87 132,96" fill="#C85A32" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- Wooden box front & side -->
+  <rect x="88" y="148" width="88" height="62" rx="8" fill="#D59B68" stroke="#24303C" stroke-width="5"/>
+  <rect x="96" y="156" width="72" height="46" rx="4" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  <!-- Decorative star on box -->
+  <polygon points="132,164 137,174 148,175 140,183 142,194 132,188 122,194 124,183 116,175 127,174" fill="#F4C44E" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
 </svg>

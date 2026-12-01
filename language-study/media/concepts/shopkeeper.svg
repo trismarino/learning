@@ -1,5 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <circle cx="128" cy="94" r="26" fill="#F2D7B6" stroke="#24303C" stroke-width="6"/><path d="M98 78 C98 54 158 54 158 78 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="5"/><path d="M76 190 C76 148 180 148 180 190 Z" fill="#C85A32" stroke="#24303C" stroke-width="6"/><rect x="104" y="148" width="48" height="42" rx="6" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+
+  <!-- White baker shirt shoulders -->
+  <path d="M70 198 C74 166 96 154 128 154 C160 154 182 166 186 198 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Terracotta apron -->
+  <path d="M94 156 L162 156 L168 198 L88 198 Z" fill="#C85A32" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="98" y1="154" x2="98" y2="176" stroke="#24303C" stroke-width="4"/>
+  <line x1="158" y1="154" x2="158" y2="176" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Neck -->
+  <rect x="116" y="138" width="24" height="20" rx="8" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Ears -->
+  <circle cx="88" cy="112" r="8.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <circle cx="168" cy="112" r="8.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Friendly face -->
+  <path d="M92 104 C92 80 108 70 128 70 C148 70 164 80 164 104 C164 128 148 144 128 144 C108 144 92 128 92 104 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+  <!-- Side hair -->
+  <path d="M92 100 C92 88 96 80 102 78 L98 96 Z" fill="#24303C"/>
+  <path d="M164 100 C164 88 160 80 154 78 L158 96 Z" fill="#24303C"/>
+
+  <!-- Crisp white chef/baker cap -->
+  <path d="M90 78 C78 68 82 48 98 46 C106 34 122 32 128 36 C134 32 150 34 158 46 C174 48 178 68 166 78 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="92" y="74" width="72" height="14" rx="4" fill="#FFFFFF" stroke="#24303C" stroke-width="4"/>
+  <line x1="112" y1="54" x2="114" y2="72" stroke="#DCE3EE" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="48" x2="128" y2="72" stroke="#DCE3EE" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="144" y1="54" x2="142" y2="72" stroke="#DCE3EE" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Smiling eyes, rosy cheeks & joyful smile -->
+  <path d="M104 108 C108 102 114 102 118 108" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 108 C142 102 148 102 152 108" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="104" cy="118" rx="7" ry="4" fill="#C85A32" opacity="0.35"/>
+  <ellipse cx="152" cy="118" rx="7" ry="4" fill="#C85A32" opacity="0.35"/>
+  <path d="M116 126 C122 134 134 134 140 126" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Warm baked loaf in loaf pan held in front -->
+  <path d="M88 182 C88 162 104 156 128 156 C152 156 168 162 168 182 Z" fill="#E09F3E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Bread crust score marks -->
+  <path d="M108 166 L116 174 M124 164 L132 174 M140 166 L148 174" stroke="#9E6240" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Loaf pan -->
+  <polygon points="82,182 174,182 168,206 88,206" fill="#4A6FA5" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="78" y="178" width="100" height="8" rx="4" fill="#DCE3EE" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Baker hands holding pan edges -->
+  <circle cx="80" cy="186" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+  <circle cx="176" cy="186" r="10" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
 </svg>

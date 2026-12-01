@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+
+  <!-- Wooden cutting board -->
+  <path d="M40 162 L182 142 C192 140 202 146 208 156 L216 172 C220 180 214 190 204 192 L62 212 C52 214 42 208 38 198 L34 178 C32 170 35 164 40 162 Z" fill="#9E6240" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M40 160 L182 140 C192 138 202 144 206 154 L212 168 C214 174 210 180 202 182 L60 202 C50 204 42 198 38 188 L34 172 C32 165 35 161 40 160 Z" fill="#D59B68" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Board handle hole -->
+  <ellipse cx="56" cy="180" rx="7" ry="4.5" transform="rotate(-8 56 180)" fill="#F6ECD5" stroke="#24303C" stroke-width="3.5"/>
+
+  <!-- Carrot leafy greens (right side) -->
+  <path d="M180 146 C192 132 206 130 212 136 C204 142 196 146 184 150 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M182 152 C198 144 212 146 218 154 C208 158 196 158 184 156 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M180 156 C194 158 204 166 206 174 C196 172 186 166 178 160 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Whole carrot body on right -->
+  <path d="M138 146 L180 142 C188 142 190 162 180 164 L138 172 C132 172 132 146 138 146 Z" fill="#E09F3E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="138" cy="159" rx="6" ry="13" fill="#F4C44E" stroke="#24303C" stroke-width="4"/>
+  <ellipse cx="138" cy="159" rx="2.5" ry="6" fill="#F6ECD5"/>
+  <!-- Carrot texture lines -->
+  <path d="M154 150 L156 156 M168 148 L170 154" stroke="#C85A32" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sliced bright orange carrot rounds on left -->
+  <g transform="translate(86 168)">
+    <ellipse cx="0" cy="4" rx="13" ry="9" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="13" ry="9" fill="#E09F3E" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="5.5" ry="3.5" fill="#F6ECD5"/>
+  </g>
+  <g transform="translate(106 178)">
+    <ellipse cx="0" cy="4" rx="12" ry="8.5" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="12" ry="8.5" fill="#E09F3E" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="5" ry="3" fill="#F6ECD5"/>
+  </g>
+  <g transform="translate(118 158)">
+    <ellipse cx="0" cy="4" rx="11.5" ry="8" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="11.5" ry="8" fill="#F4C44E" stroke="#24303C" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="4.5" ry="2.8" fill="#F6ECD5"/>
+  </g>
+
+  <!-- Crisp silver santoku kitchen knife mid-chop -->
+  <g transform="rotate(-18 128 104)">
+    <!-- Blade -->
+    <path d="M62 84 L152 84 C162 84 166 94 164 114 L74 114 C64 114 58 100 62 84 Z" fill="#DCE3EE" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Blade edge highlight -->
+    <path d="M72 108 L158 108" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <!-- Granton dimples on santoku blade -->
+    <line x1="88" y1="100" x2="94" y2="100" stroke="#4A6FA5" stroke-width="3" stroke-linecap="round"/>
+    <line x1="104" y1="100" x2="110" y2="100" stroke="#4A6FA5" stroke-width="3" stroke-linecap="round"/>
+    <line x1="120" y1="100" x2="126" y2="100" stroke="#4A6FA5" stroke-width="3" stroke-linecap="round"/>
+    <line x1="136" y1="100" x2="142" y2="100" stroke="#4A6FA5" stroke-width="3" stroke-linecap="round"/>
+    <!-- Bolster & Handle -->
+    <path d="M152 84 L208 82 C216 82 220 88 218 96 C216 102 210 104 202 103 L152 98 Z" fill="#24303C" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="176" cy="91" r="3.2" fill="#F4C44E"/>
+    <circle cx="196" cy="91" r="3.2" fill="#F4C44E"/>
+  </g>
+
+  <!-- Chop motion lines -->
+  <path d="M98 62 C98 54 102 48 106 44" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M114 58 C114 50 118 44 122 40" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+</svg>

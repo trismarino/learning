@@ -1,5 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
-  <polygon points="128,58 148,108 200,108 158,138 174,188 128,158 82,188 98,138 56,108 108,108" fill="#C85A32" stroke="#24303C" stroke-width="5"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="136" cy="204" rx="56" ry="9" fill="#E4D5B7"/>
+
+  <!-- Terracotta & amber speed streaks behind runner -->
+  <path d="M40 94 H82 M34 114 H76 M44 134 H88 M38 156 H74" stroke="#C85A32" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 104 H72 M52 145 H82" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Back leg (pushing off hard) -->
+  <path d="M126 146 L94 176 L72 192" fill="none" stroke="#24303C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M126 146 L94 176 L72 192" fill="none" stroke="#4A6FA5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 188 L78 198 L62 200 Z" fill="#C85A32" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Front leg (lunging forward) -->
+  <path d="M140 144 L168 164 L162 194" fill="none" stroke="#24303C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 144 L168 164 L162 194" fill="none" stroke="#4A6FA5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 194 L182 194 C186 194 186 202 180 202 H158 Z" fill="#C85A32" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Back arm pumping back -->
+  <path d="M132 106 L102 126 L88 112" fill="none" stroke="#24303C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 106 L102 126 L88 112" fill="none" stroke="#F4D6B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="110" r="6" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Torso leaning sharply forward -->
+  <path d="M122 146 L138 100 L164 106 L146 150 Z" fill="#C85A32" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Fluttering scarf tail -->
+  <path d="M144 98 C124 88 104 94 86 84 C98 102 118 104 138 106 Z" fill="#F4C44E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Front arm reaching / clawing forward -->
+  <path d="M152 110 L182 124 L204 108" fill="none" stroke="#24303C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152 110 L182 124 L204 108" fill="none" stroke="#F4D6B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M202 108 C206 102 214 104 214 110 C214 116 206 116 202 112 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+
+  <!-- Head tilted forward with fierce straining expression -->
+  <circle cx="164" cy="78" r="24" fill="#F4D6B8" stroke="#24303C" stroke-width="5"/>
+  <!-- Swept hair -->
+  <path d="M140 76 C138 56 156 46 176 52 C184 54 188 62 186 68 C176 62 162 62 150 70 Z" fill="#24303C"/>
+  <path d="M142 68 L130 62 L144 60" fill="#24303C" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Fierce furrowed brows & straining eyes -->
+  <path d="M158 68 L170 73" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 71 L176 74" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="166" cy="77" r="2.8" fill="#24303C"/>
+  <circle cx="180" cy="78" r="2.8" fill="#24303C"/>
+  <!-- Clenched gritted mouth -->
+  <rect x="163" y="86" width="16" height="7" rx="3" fill="#FFFFFF" stroke="#24303C" stroke-width="3"/>
+  <line x1="171" y1="86" x2="171" y2="93" stroke="#24303C" stroke-width="2.5"/>
+
+  <!-- Flying sweat drops -->
+  <path d="M132 50 C126 50 120 56 124 62 C128 66 135 62 132 50 Z" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M114 68 C108 69 104 75 108 80 C112 83 118 78 114 68 Z" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M196 62 C202 58 208 62 206 68 C204 72 197 70 196 62 Z" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="3" stroke-linejoin="round"/>
 </svg>

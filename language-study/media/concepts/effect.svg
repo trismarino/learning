@@ -1,5 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <circle cx="90" cy="128" r="18" fill="#E09F3E" stroke="#24303C" stroke-width="5"/><path d="M116 128 H156 M142 110 L160 128 L142 146" fill="none" stroke="#2A7B7B" stroke-width="7" stroke-linecap="round"/><polygon points="184,96 196,120 218,128 196,136 184,160 172,136 150,128 172,120" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
+  <!-- Earthy soil mounds on left and right -->
+  <path d="M46 190 C54 174, 86 174, 96 190 Z" fill="#9E6240" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M138 190 C148 172, 198 172, 208 190 Z" fill="#9E6240" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Left side: drooping wilted sprout -->
+  <path d="M72 178 C72 156, 68 142, 56 140" fill="none" stroke="#6B8E6E" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M72 178 C72 156, 68 142, 56 140" fill="none" stroke="#24303C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56 140 C44 142, 42 154, 52 156 C58 156, 60 146, 56 140 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M70 156 C82 156, 86 166, 76 170 C70 170, 68 162, 70 156 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Glowing teal drop falling onto left sprout -->
+  <circle cx="72" cy="106" r="18" fill="#EBF3F2" stroke="#2A7B7B" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <path d="M72 90 C72 90, 84 106, 84 114 C84 121, 79 126, 72 126 C65 126, 60 121, 60 114 C60 106, 72 90, 72 90 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="68" cy="113" rx="2.5" ry="4.5" fill="#FFFFFF"/>
+  <!-- Center cause -> result curved arrow -->
+  <path d="M98 132 C112 124, 122 124, 134 132" fill="none" stroke="#C85A32" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="126,122 136,133 124,138" fill="none" stroke="#C85A32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right side: lush upright stem, leaves, and radiant blooming flower -->
+  <path d="M174 176 C174 150, 174 128, 174 102" fill="none" stroke="#2A7B7B" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M174 176 C174 150, 174 128, 174 102" fill="none" stroke="#24303C" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Lush leaves -->
+  <path d="M174 156 C152 148, 146 130, 162 128 C172 128, 176 142, 174 156 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M174 148 C196 140, 204 122, 188 120 C178 120, 174 134, 174 148 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Blooming flower -->
+  <g transform="translate(174, 92)">
+    <circle cx="0" cy="-16" r="11" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <circle cx="15" cy="-5" r="11" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <circle cx="10" cy="13" r="11" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <circle cx="-10" cy="13" r="11" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <circle cx="-15" cy="-5" r="11" fill="#C85A32" stroke="#24303C" stroke-width="4"/>
+    <circle cx="0" cy="0" r="10" fill="#F4C44E" stroke="#24303C" stroke-width="4"/>
+  </g>
+  <!-- Radiant sparkles around bloom -->
+  <g fill="#F4C44E" stroke="#24303C" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="142,66 145,74 153,77 145,80 142,88 139,80 131,77 139,74"/>
+    <polygon points="204,58 206,64 212,66 206,68 204,74 202,68 196,66 202,64"/>
+  </g>
+  <line x1="174" y1="54" x2="174" y2="62" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="208" y1="92" x2="216" y2="92" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
 </svg>

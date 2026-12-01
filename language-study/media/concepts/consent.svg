@@ -1,5 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
-  <circle cx="128" cy="128" r="54" fill="#6B8E6E" stroke="#24303C" stroke-width="6"/><path d="M100 128 L120 148 L158 106" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
+  <!-- Puzzled squiggles on left smoothing into a clean line on right -->
+  <path d="M46 112 C42 96, 62 94, 58 108 C54 120, 74 118, 72 104 C70 92, 86 96, 86 108 L112 108" fill="none" stroke="#4A6FA5" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M158 108 L208 108" fill="none" stroke="#2A7B7B" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="200,101 210,108 200,115" fill="none" stroke="#2A7B7B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bright glowing lightbulb above head -->
+  <g>
+    <!-- Light rays -->
+    <g stroke="#E09F3E" stroke-width="4" stroke-linecap="round">
+      <line x1="136" y1="36" x2="136" y2="45"/>
+      <line x1="108" y1="44" x2="115" y2="51"/>
+      <line x1="164" y1="44" x2="157" y2="51"/>
+      <line x1="98" y1="68" x2="107" y2="68"/>
+      <line x1="174" y1="68" x2="165" y2="68"/>
+    </g>
+    <!-- Bulb glow -->
+    <circle cx="136" cy="68" r="22" fill="#F4C44E" opacity="0.35"/>
+    <!-- Bulb glass -->
+    <path d="M122 82 C116 74, 118 52, 136 52 C154 52, 156 74, 150 82 C146 86, 144 90, 144 92 L128 92 C128 90, 126 86, 122 82 Z" fill="#F4C44E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="129" cy="64" rx="3.5" ry="6" transform="rotate(-20 129 64)" fill="#FFFFFF"/>
+    <!-- Filament -->
+    <path d="M132 82 L132 72 L136 75 L140 72 L140 82" fill="none" stroke="#C85A32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Screw base -->
+    <rect x="128" y="92" width="16" height="9" rx="3" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  </g>
+  <!-- Thoughtful smiling profile nodding warmly -->
+  <g>
+    <!-- Shoulders -->
+    <path d="M76 206 C78 174, 96 164, 126 164 C154 164, 170 176, 174 206 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M114 164 L128 180 L142 164" fill="#FFFFFF" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="112" y="150" width="22" height="20" rx="6" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+    <!-- Profile head facing right -->
+    <path d="M100 132 C98 110, 114 98, 134 100 C150 102, 156 114, 156 122 L164 132 L156 136 C156 146, 150 156, 134 156 C116 156, 102 148, 100 132 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Hair -->
+    <path d="M98 134 C92 114, 106 94, 134 96 C148 97, 156 106, 156 114 C144 108, 124 110, 118 122 C114 130, 112 142, 104 146 Z" fill="#24303C" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Ear -->
+    <circle cx="116" cy="134" r="6" fill="#F4D6B8" stroke="#24303C" stroke-width="3.5"/>
+    <!-- Warm smiling crescent eye -->
+    <path d="M138 124 C142 120, 148 120, 150 124" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Warm smile -->
+    <path d="M144 143 C149 144, 153 142, 155 139" fill="none" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Nodding motion arc near chin -->
+    <path d="M168 144 C172 150, 170 158, 164 162" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+    <polyline points="163,156 163,163 170,162" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

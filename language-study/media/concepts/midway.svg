@@ -1,5 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3F2"/>
-  <path d="M60 128 H196" stroke="#24303C" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="128" r="10" fill="#2A7B7B"/><circle cx="128" cy="128" r="14" fill="#E09F3E" stroke="#24303C" stroke-width="4"/><circle cx="190" cy="128" r="10" fill="#D5CEC0" stroke="#24303C" stroke-width="4"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
+
+  <!-- Distant hilltop for tower -->
+  <path d="M126 112 Q178 80 214 114 L214 132 L126 132 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Hilltop tower at upper-right -->
+  <rect x="172" y="64" width="24" height="38" rx="2" fill="#EFE9DA" stroke="#24303C" stroke-width="4"/>
+  <path d="M167 66 L184 44 L201 66 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="184" y1="44" x2="184" y2="34" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M184 34 L198 38 L184 42 Z" fill="#C85A32" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="180" y="76" width="8" height="12" rx="4" fill="#24303C"/>
+
+  <!-- Winding stone trail connecting cottage (lower-left) to hilltop tower (upper-right) -->
+  <path d="M72 192 C110 198 98 150 128 134 C156 118 142 98 184 98" fill="none" stroke="#24303C" stroke-width="24" stroke-linecap="round"/>
+  <path d="M72 192 C110 198 98 150 128 134 C156 118 142 98 184 98" fill="none" stroke="#EFE9DA" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Stepping stones along the path -->
+  <ellipse cx="94" cy="186" rx="6" ry="3.5" fill="#D59B68" stroke="#24303C" stroke-width="2.5"/>
+  <ellipse cx="107" cy="164" rx="5.5" ry="3.5" fill="#D59B68" stroke="#24303C" stroke-width="2.5"/>
+  <ellipse cx="149" cy="116" rx="5" ry="3" fill="#D59B68" stroke="#24303C" stroke-width="2.5"/>
+  <ellipse cx="164" cy="102" rx="4.5" ry="2.8" fill="#D59B68" stroke="#24303C" stroke-width="2.5"/>
+
+  <!-- Footprints leading from cottage up to halfway marker -->
+  <circle cx="88" cy="191" r="2.2" fill="#24303C"/>
+  <circle cx="96" cy="176" r="2.2" fill="#24303C"/>
+  <circle cx="102" cy="154" r="2.2" fill="#24303C"/>
+  <circle cx="114" cy="144" r="2.2" fill="#24303C"/>
+
+  <!-- Cozy cottage at lower-left -->
+  <rect x="44" y="162" width="42" height="32" rx="3" fill="#F8F5EC" stroke="#24303C" stroke-width="4.5"/>
+  <path d="M38 164 L65 140 L92 164 Z" fill="#C85A32" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="74" y="142" width="8" height="14" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  <rect x="52" y="174" width="12" height="20" rx="2" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+  <rect x="70" y="172" width="10" height="10" rx="2" fill="#F4C44E" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Bright amber traveler marker right halfway along the trail -->
+  <ellipse cx="128" cy="136" rx="14" ry="5.5" fill="#F4C44E" opacity="0.55"/>
+  <path d="M128 136 C128 136 112 114 112 102 C112 92 119 85 128 85 C137 85 144 92 144 102 C144 114 128 136 128 136 Z" fill="#F4C44E" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="128" cy="102" r="7" fill="#C85A32" stroke="#24303C" stroke-width="3.5"/>
 </svg>

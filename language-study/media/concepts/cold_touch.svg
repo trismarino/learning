@@ -1,5 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
-  <rect x="86" y="76" width="84" height="104" rx="16" fill="#CBE6F5" stroke="#24303C" stroke-width="6"/><path d="M104 110 L148 148 M148 110 L104 148" stroke="#4A6FA5" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Ice shadow -->
+  <ellipse cx="128" cy="192" rx="64" ry="12" fill="#4A6FA5" opacity="0.18"/>
+
+  <!-- Bottom-left translucent crystalline ice cube -->
+  <g transform="translate(64 118)">
+    <polygon points="0,16 32,0 64,16 64,52 32,68 0,52" fill="#DCE3EE" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="0,16 32,0 64,16 32,32" fill="#FFFFFF" opacity="0.8"/>
+    <polygon points="0,16 32,32 32,68 0,52" fill="#E8EFF7" opacity="0.85"/>
+    <polyline points="0,16 32,32 64,16" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="32" y1="32" x2="32" y2="68" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="12" y1="28" x2="22" y2="42" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bottom-right crystalline ice cube -->
+  <g transform="translate(128 120)">
+    <polygon points="0,16 32,0 64,16 64,52 32,68 0,52" fill="#DCE3EE" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="0,16 32,0 64,16 32,32" fill="#FFFFFF" opacity="0.8"/>
+    <polygon points="0,16 32,32 32,68 0,52" fill="#E8EFF7" opacity="0.85"/>
+    <polyline points="0,16 32,32 64,16" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="32" y1="32" x2="32" y2="68" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="42" y1="30" x2="54" y2="24" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top stacked crystalline ice cube -->
+  <g transform="translate(96 74)">
+    <polygon points="0,16 32,0 64,16 64,52 32,68 0,52" fill="#DCE3EE" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="0,16 32,0 64,16 32,32" fill="#FFFFFF" opacity="0.9"/>
+    <polygon points="0,16 32,32 32,68 0,52" fill="#E8EFF7" opacity="0.85"/>
+    <polyline points="0,16 32,32 64,16" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="32" y1="32" x2="32" y2="68" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="14" y1="14" x2="26" y2="20" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cold condensation droplet dripping off cube -->
+  <path d="M192 174 C192 174 202 188 202 194 C202 200 197.5 204 192 204 C186.5 204 182 200 182 194 C182 188 192 174 192 174 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="189" cy="193" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Crisp snowflake sparkle (top left) -->
+  <g transform="translate(66 80)" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round">
+    <line x1="0" y1="-16" x2="0" y2="16"/>
+    <line x1="-14" y1="-8" x2="14" y2="8"/>
+    <line x1="-14" y1="8" x2="14" y2="-8"/>
+    <polyline points="-4,-11 0,-7 4,-11" fill="none"/>
+    <polyline points="-4,11 0,7 4,11" fill="none"/>
+  </g>
+
+  <!-- Crisp ice diamond sparkles (top right) -->
+  <path d="M192 78 L196 68 L200 78 L210 82 L200 86 L196 96 L192 86 L182 82 Z" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 192 L63 185 L66 192 L73 195 L66 198 L63 205 L60 198 L53 195 Z" fill="#FFFFFF" stroke="#4A6FA5" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>

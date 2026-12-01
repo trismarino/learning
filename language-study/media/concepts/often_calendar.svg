@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
+  <circle cx="128" cy="128" r="88" fill="#E8EFF7"/>
+
+  <!-- Calendar shadow -->
+  <rect x="52" y="64" width="156" height="146" rx="16" fill="#24303C" opacity="0.14"/>
+
+  <!-- Calendar card body -->
+  <rect x="48" y="58" width="160" height="146" rx="16" fill="#FFFFFF" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Terracotta top header -->
+  <path d="M48 74 C48 65 55 58 64 58 L192 58 C201 58 208 65 208 74 L208 92 L48 92 Z" fill="#C85A32" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Spiral binding rings -->
+  <path d="M78 46 L78 68" stroke="#24303C" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M111 46 L111 68" stroke="#24303C" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M145 46 L145 68" stroke="#24303C" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M178 46 L178 68" stroke="#24303C" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="78" cy="70" r="4.5" fill="#F8F5EC" stroke="#24303C" stroke-width="3"/>
+  <circle cx="111" cy="70" r="4.5" fill="#F8F5EC" stroke="#24303C" stroke-width="3"/>
+  <circle cx="145" cy="70" r="4.5" fill="#F8F5EC" stroke="#24303C" stroke-width="3"/>
+  <circle cx="178" cy="70" r="4.5" fill="#F8F5EC" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Calendar grid (5 cols x 4 rows) with 10 colored frequent days -->
+  <!-- Row 1 -->
+  <rect x="62" y="104" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+  <rect x="90" y="104" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="118" y="104" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+  <rect x="146" y="104" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="174" y="104" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Row 2 -->
+  <rect x="62" y="128" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="90" y="128" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+  <rect x="118" y="128" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+  <rect x="146" y="128" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="174" y="128" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+
+  <!-- Row 3 -->
+  <rect x="62" y="152" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+  <rect x="90" y="152" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="118" y="152" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="146" y="152" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+  <rect x="174" y="152" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+
+  <!-- Row 4 -->
+  <rect x="62" y="176" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+  <rect x="90" y="176" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+  <rect x="118" y="176" width="22" height="18" rx="4" fill="#EFE9DA" stroke="#24303C" stroke-width="2.5"/>
+  <rect x="146" y="176" width="22" height="18" rx="4" fill="#2A7B7B" stroke="#24303C" stroke-width="3"/>
+  <rect x="174" y="176" width="22" height="18" rx="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+
+  <!-- White inner dot accents on colored squares to emphasize marked days -->
+  <circle cx="73" cy="113" r="3" fill="#F8F5EC"/>
+  <circle cx="129" cy="113" r="3" fill="#F8F5EC"/>
+  <circle cx="185" cy="113" r="3" fill="#F8F5EC"/>
+  <circle cx="101" cy="137" r="3" fill="#F8F5EC"/>
+  <circle cx="129" cy="137" r="3" fill="#F8F5EC"/>
+  <circle cx="185" cy="137" r="3" fill="#F8F5EC"/>
+  <circle cx="73" cy="161" r="3" fill="#F8F5EC"/>
+  <circle cx="157" cy="161" r="3" fill="#F8F5EC"/>
+  <circle cx="73" cy="185" r="3" fill="#F8F5EC"/>
+  <circle cx="101" cy="185" r="3" fill="#F8F5EC"/>
+  <circle cx="157" cy="185" r="3" fill="#F8F5EC"/>
+  <circle cx="185" cy="185" r="3" fill="#F8F5EC"/>
+</svg>

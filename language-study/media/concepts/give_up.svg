@@ -1,5 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
   <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
-  <path d="M84 168 L172 168" stroke="#24303C" stroke-width="6" stroke-linecap="round"/><path d="M102 168 V84 H158 V118 H102" fill="#FFFFFF" stroke="#24303C" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Low ground step -->
+  <path d="M46 198 H186" stroke="#24303C" stroke-width="5" stroke-linecap="round"/>
+  <rect x="62" y="180" width="66" height="18" rx="4" fill="#9E6240" stroke="#24303C" stroke-width="4.5"/>
+
+  <!-- Slumped tired sitting character -->
+  <!-- Legs bent sitting on step -->
+  <path d="M96 164 L132 164 L142 194" fill="none" stroke="#24303C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 164 L132 164 L142 194" fill="none" stroke="#24303C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 194 H158 C161 194 161 200 156 200 H138 Z" fill="#9E6240" stroke="#24303C" stroke-width="3.5"/>
+
+  <!-- Slumped torso -->
+  <path d="M74 180 C70 150 82 126 102 126 C116 126 122 142 118 168 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Drooping head looking slightly upward toward drifting balloon -->
+  <circle cx="102" cy="112" r="20" fill="#F4D6B8" stroke="#24303C" stroke-width="5"/>
+  <path d="M84 114 C82 96 98 88 114 94 C120 96 122 104 118 108 C108 102 96 104 84 114 Z" fill="#24303C"/>
+  <!-- Wistful tired eye and small sigh mouth -->
+  <path d="M110 109 L116 108" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="114" cy="120" r="2.2" fill="#24303C"/>
+
+  <!-- Drooping back arm resting on knee -->
+  <path d="M92 140 L106 162 L126 164" fill="none" stroke="#24303C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 140 L106 162 L126 164" fill="none" stroke="#4A6FA5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Extended open empty hand letting go -->
+  <path d="M110 138 L138 144 L152 134" fill="none" stroke="#24303C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 138 L138 144 L152 134" fill="none" stroke="#F4D6B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 135 C154 128 162 128 162 134 C162 138 156 142 150 139" fill="#F4D6B8" stroke="#24303C" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Balloon string drifting up out of reach -->
+  <path d="M168 100 C162 112 174 122 164 134" fill="none" stroke="#24303C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Terracotta balloon drifting upward -->
+  <path d="M168 96 C152 92 146 72 152 58 C158 46 178 46 184 58 C190 72 184 92 168 96 Z" fill="#C85A32" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="168,96 164,102 172,102" fill="#C85A32" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="64" rx="4" ry="8" transform="rotate(-18 160 64)" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Gentle upward drift lines -->
+  <path d="M194 74 C196 66 196 58 194 52" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M142 74 C140 66 140 60 142 54" fill="none" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

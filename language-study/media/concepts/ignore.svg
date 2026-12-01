@@ -1,5 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#DCE3EE"/>
-  <path d="M68 164 L188 92" stroke="#C85A32" stroke-width="9" stroke-linecap="round"/><rect x="92" y="96" width="72" height="64" rx="14" fill="none" stroke="#4A6FA5" stroke-width="6"/>
+  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
+
+  <!-- Ground line -->
+  <line x1="42" y1="200" x2="214" y2="200" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left small figure calling out -->
+  <g stroke="#24303C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Legs -->
+    <path d="M68 170 L64 199" fill="none"/>
+    <path d="M82 170 L86 199" fill="none"/>
+    <!-- Body leaning slightly forward -->
+    <path d="M62 136 Q75 130 88 136 L86 172 L64 172 Z" fill="#4A6FA5"/>
+    <!-- Head facing right -->
+    <circle cx="77" cy="116" r="14" fill="#F4D6B8"/>
+    <!-- Hair -->
+    <path d="M63 115 Q63 100 79 101 Q90 103 90 110 Q79 107 71 113 Z" fill="#24303C"/>
+    <!-- Eye & Open calling mouth -->
+    <circle cx="84" cy="114" r="1.8" fill="#24303C" stroke="none"/>
+    <ellipse cx="89" cy="122" rx="3" ry="3.8" fill="#C85A32" stroke-width="3"/>
+    <!-- Cupped hands raised to mouth -->
+    <path d="M73 142 L91 128 L96 122" fill="none" stroke="#F4D6B8" stroke-width="7"/>
+    <path d="M73 142 L91 128 L96 122" fill="none" stroke="#24303C" stroke-width="4"/>
+    <path d="M93 117 Q99 120 97 127" fill="#F4D6B8" stroke-width="3.5"/>
+  </g>
+
+  <!-- Sound waves toward right -->
+  <path d="M105 114 Q112 121 105 128" fill="none" stroke="#C85A32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M114 108 Q124 121 114 134" fill="none" stroke="#E09F3E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M123 102 Q135 121 123 140" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+
+  <!-- Right larger figure turned completely away (facing right) with arms crossed and eyes closed -->
+  <g stroke="#24303C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Legs -->
+    <path d="M161 154 L158 199" fill="none"/>
+    <path d="M177 154 L181 199" fill="none"/>
+    <!-- Torso facing right -->
+    <path d="M152 110 Q168 104 184 112 L183 156 L154 156 Z" fill="#2A7B7B"/>
+    <!-- Head turned right (facing away from caller) -->
+    <circle cx="171" cy="85" r="17" fill="#F4D6B8"/>
+    <!-- Hair on back/top of head -->
+    <path d="M154 87 Q152 67 171 67 Q185 67 187 78 Q174 74 165 82 Q161 92 155 95 Z" fill="#24303C"/>
+    <!-- Closed eye & dismissive flat mouth on right profile -->
+    <path d="M177 83 Q181 86 184 83" fill="none" stroke-width="3.5"/>
+    <path d="M180 94 L186 93" fill="none" stroke-width="3.5"/>
+    <!-- Crossed arms -->
+    <path d="M156 121 Q167 132 186 127" fill="none" stroke="#EBF3F2" stroke-width="8"/>
+    <path d="M156 121 Q167 132 186 127" fill="none" stroke="#24303C" stroke-width="4.5"/>
+    <path d="M182 118 Q172 135 157 133" fill="none" stroke="#2A7B7B" stroke-width="9"/>
+    <path d="M182 118 Q172 135 157 133" fill="none" stroke="#24303C" stroke-width="4.5"/>
+    <circle cx="187" cy="127" r="4" fill="#F4D6B8" stroke-width="3.5"/>
+  </g>
 </svg>

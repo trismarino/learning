@@ -1,5 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
-  <circle cx="128" cy="128" r="56" fill="#F4D6B8" stroke="#24303C" stroke-width="6"/><path d="M96 122 Q106 112 116 122 M140 122 Q150 112 160 122" fill="none" stroke="#24303C" stroke-width="5" stroke-linecap="round"/><path d="M102 144 Q128 170 154 144" fill="none" stroke="#24303C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EFE9DA"/>
+  <!-- Cozy relaxed person leaning back slightly on left-center -->
+  <g transform="rotate(-5 98 148)">
+    <!-- Torso -->
+    <path d="M54 182 C54 142, 74 128, 102 128 C130 128, 146 142, 148 182 Z" fill="#6B8E6E" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="92" y="114" width="20" height="18" rx="6" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+    <!-- Hair back -->
+    <path d="M70 84 C70 52, 134 52, 134 84 L134 104 L70 104 Z" fill="#24303C"/>
+    <!-- Head -->
+    <path d="M74 84 C74 112, 86 122, 102 122 C118 122, 130 112, 130 84 C130 64, 74 64, 74 84 Z" fill="#F4D6B8" stroke="#24303C" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Hair bangs -->
+    <path d="M72 82 C76 58, 128 58, 132 82 C122 72, 110 72, 102 76 C94 72, 82 72, 72 82 Z" fill="#24303C"/>
+    <!-- Happy closed crescent eyes -->
+    <path d="M84 92 C88 86, 94 86, 98 92" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M108 92 C112 86, 118 86, 122 92" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <!-- Warm rosy cheeks -->
+    <ellipse cx="83" cy="101" rx="6" ry="3.5" fill="#C85A32" opacity="0.45"/>
+    <ellipse cx="121" cy="101" rx="6" ry="3.5" fill="#C85A32" opacity="0.45"/>
+    <!-- Content smile -->
+    <path d="M94 106 C99 112, 106 112, 111 106" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <!-- Hand patting content tummy -->
+    <path d="M62 156 C70 156, 84 156, 96 158" fill="none" stroke="#6B8E6E" stroke-width="14" stroke-linecap="round"/>
+    <path d="M62 156 C70 156, 84 156, 96 158" fill="none" stroke="#24303C" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="104" cy="159" rx="10" ry="7.5" fill="#F4D6B8" stroke="#24303C" stroke-width="4"/>
+    <!-- Gentle patting lines -->
+    <path d="M98 144 C102 141, 108 141, 112 144" fill="none" stroke="#E09F3E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Low wooden table across bottom -->
+  <rect x="44" y="180" width="168" height="14" rx="6" fill="#D59B68" stroke="#24303C" stroke-width="4.5"/>
+  <rect x="58" y="194" width="14" height="14" rx="3" fill="#9E6240" stroke="#24303C" stroke-width="4"/>
+  <rect x="184" y="194" width="14" height="14" rx="3" fill="#9E6240" stroke="#24303C" stroke-width="4"/>
+  <!-- Empty finished ceramic rice bowl -->
+  <path d="M118 156 L162 156 C160 172, 152 178, 140 178 C128 178, 120 172, 118 156 Z" fill="#FFFFFF" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="132" y="176" width="16" height="5" rx="2" fill="#4A6FA5" stroke="#24303C" stroke-width="3"/>
+  <path d="M122 164 L158 164" stroke="#4A6FA5" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Chopsticks resting neatly on bowl -->
+  <line x1="112" y1="152" x2="168" y2="155" stroke="#9E6240" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="112" y1="156" x2="168" y2="152" stroke="#24303C" stroke-width="2" stroke-linecap="round"/>
+  <!-- Warm steaming ceramic teacup -->
+  <path d="M174 156 L198 156 L195 178 C194 180, 178 180, 177 178 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gentle steam curls -->
+  <path d="M182 146 C178 140, 186 134, 182 128" fill="none" stroke="#9E6240" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M191 146 C187 140, 195 134, 191 128" fill="none" stroke="#9E6240" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
 </svg>

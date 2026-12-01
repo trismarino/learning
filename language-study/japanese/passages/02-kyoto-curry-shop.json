@@ -128,7 +128,8 @@
           "gloss": "arrived, and...",
           "core_meaning": "to arrive at",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "arrive"
         },
         {
           "surface": "すぐ",
@@ -238,7 +239,8 @@
           "gloss": "kindly shared / told me",
           "core_meaning": "教える (tell/teach) + くれる (for me), acting as a modifier for 地図",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "teach"
         },
         {
           "surface": "古い",
@@ -427,7 +429,8 @@
           "gloss": "that sits / exists",
           "core_meaning": "relative clause modifying その店",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "exist"
         },
         {
           "surface": "その",
@@ -1062,7 +1065,8 @@
           "gloss": "sat down, and...",
           "core_meaning": "to sit down",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "sit"
         },
         {
           "surface": "メニュー",
@@ -1504,7 +1508,8 @@
           "gloss": "sauté, and...",
           "core_meaning": "to stir-fry / sauté",
           "diagram": "te_chain",
-          "grammar_id": "TK-4.4.2-te-form"
+          "grammar_id": "TK-4.4.2-te-form",
+          "concept_slug": "kitchen"
         },
         {
           "surface": "、",
@@ -2009,7 +2014,8 @@
           "core_meaning": "note: 切る looks like a ru-verb but is a u-verb -> small っ in 切って!",
           "diagram": "te_chain",
           "grammar_id": "TK-4.4.2-te-form",
-          "grammar_note": "切る (to cut) is a u-verb ending in -る, so its て-form is 切って (with small っ), not *きて."
+          "grammar_note": "切る (to cut) is a u-verb ending in -る, so its て-form is 切って (with small っ), not *きて.",
+          "concept_slug": "cut_knife"
         },
         {
           "surface": "、",
@@ -2591,7 +2597,7 @@
           "pos": "adv",
           "gloss": "often",
           "core_meaning": "frequently / often",
-          "concept_slug": "confirm"
+          "concept_slug": "often_calendar"
         },
         {
           "surface": "食べに",
@@ -2611,7 +2617,8 @@
           "gloss": "in order to eat",
           "core_meaning": "verb stem + に + motion verb = purpose of coming ('come to eat')",
           "diagram": "ni",
-          "grammar_id": "TK-3.8-verb-particles"
+          "grammar_id": "TK-3.8-verb-particles",
+          "concept_slug": "eat"
         },
         {
           "surface": "来ます",
@@ -2936,7 +2943,8 @@
           "pos": "verb-pass-te",
           "gloss": "dished up, and...",
           "core_meaning": "passive て-form of 盛る ('to plate/serve up')",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "dish"
         },
         {
           "surface": "運ばれてきた",
@@ -3185,7 +3193,8 @@
           "gloss": "spicy food / spicy ones",
           "core_meaning": "の turns an adjective into a noun-like 'one/thing' (compare 高いの)",
           "diagram": "no",
-          "grammar_id": "TK-3.11.4-no-particle"
+          "grammar_id": "TK-3.11.4-no-particle",
+          "concept_slug": "spicy"
         },
         {
           "surface": "が",
@@ -3264,7 +3273,7 @@
           "pos": "i-adj-adv",
           "gloss": "deliciously",
           "core_meaning": "happily / deliciously",
-          "concept_slug": "sweet"
+          "concept_slug": "delicious"
         },
         {
           "surface": "食べられる",
@@ -3503,7 +3512,8 @@
           "gloss": "who was eating",
           "core_meaning": "past ongoing eating modifying 学生",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "eat"
         },
         {
           "surface": "学生",
@@ -3604,7 +3614,8 @@
           "pos": "verb-past",
           "gloss": "was ordering",
           "core_meaning": "to ask for / order",
-          "diagram": "teiru_ongoing"
+          "diagram": "teiru_ongoing",
+          "concept_slug": "order_food"
         },
         {
           "surface": "。",
@@ -3838,7 +3849,8 @@
           "pos": "verb-te",
           "gloss": "in accordance with",
           "core_meaning": "to align / match to X",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "adjust"
         },
         {
           "surface": "少しずつ",
@@ -4159,7 +4171,7 @@
           "pos": "noun",
           "gloss": "after the meal",
           "core_meaning": "post-meal",
-          "concept_slug": "dish"
+          "concept_slug": "post_meal"
         },
         {
           "surface": "には",
@@ -4244,7 +4256,8 @@
           "gloss": "poured into / held in",
           "core_meaning": "intransitive 入る modifying コーヒー ('coffee sitting in a small cup')",
           "diagram": "relative_clause",
-          "grammar_id": "TK-3.10-relative-clauses"
+          "grammar_id": "TK-3.10-relative-clauses",
+          "concept_slug": "inside"
         },
         {
           "surface": "濃い",
@@ -4313,7 +4326,8 @@
           "pos": "verb-te",
           "gloss": "came out, and...",
           "core_meaning": "intransitive 出る + てくる ('came out to me')",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "outside"
         },
         {
           "surface": "、",
@@ -4342,7 +4356,7 @@
           "pos": "noun",
           "gloss": "journey / trip",
           "core_meaning": "travel / journey",
-          "concept_slug": "map"
+          "concept_slug": "journey_suitcase"
         },
         {
           "surface": "の",
@@ -4582,7 +4596,8 @@
           "pos": "verb-te",
           "gloss": "stopped / cleared up, and...",
           "core_meaning": "雨が上がる = rain lets up / skies clear",
-          "diagram": "te_chain"
+          "diagram": "te_chain",
+          "concept_slug": "sky"
         },
         {
           "surface": "、",
@@ -4666,7 +4681,8 @@
           "gloss": "was stretching out",
           "core_meaning": "resultant expanse of sky",
           "diagram": "teiru_result",
-          "grammar_id": "TK-4.5.1-teiru"
+          "grammar_id": "TK-4.5.1-teiru",
+          "concept_slug": "spread"
         },
         {
           "surface": "。",
@@ -4736,7 +4752,7 @@
           "pos": "noun",
           "gloss": "journey",
           "core_meaning": "trip / journey",
-          "concept_slug": "map"
+          "concept_slug": "journey_suitcase"
         },
         {
           "surface": "でも",
@@ -4751,7 +4767,7 @@
           "pos": "particle",
           "gloss": "on / even on",
           "core_meaning": "で (setting of the trip) + も (too/even)",
-          "diagram": "de"
+          "diagram": "demo_conj"
         },
         {
           "surface": "、",

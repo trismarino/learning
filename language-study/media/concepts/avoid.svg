@@ -1,5 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <rect width="256" height="256" rx="36" fill="#F8F5EC"/>
-  <circle cx="128" cy="128" r="88" fill="#F6ECD5"/>
-  <circle cx="128" cy="138" r="18" fill="#C85A32" stroke="#24303C" stroke-width="5"/><path d="M64 166 Q128 72 192 166" fill="none" stroke="#E09F3E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="88" fill="#EBF3EC"/>
+  <!-- Ground path strip -->
+  <path d="M44 182 C78 164, 178 164, 212 182 L202 204 C170 190, 86 190, 54 204 Z" fill="#EFE9DA" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Big dark muddy puddle & hazard rock in center-left of path -->
+  <path d="M74 176 C68 168, 86 160, 110 162 C132 164, 146 174, 134 184 C122 192, 82 190, 74 176 Z" fill="#4A6FA5" stroke="#24303C" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="102" cy="176" rx="14" ry="4.5" fill="#9E6240" opacity="0.7"/>
+  <!-- Hazard rock -->
+  <polygon points="88,166 98,144 118,148 126,166" fill="#24303C" stroke="#24303C" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="98,144 110,152 104,166 88,166" fill="#4A6FA5"/>
+  <!-- Graceful curving dodge trail arc around the puddle -->
+  <path d="M62 152 C74 114, 128 110, 152 134" fill="none" stroke="#E09F3E" stroke-width="4.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Agile person mid-step gracefully curving/stepping around on right -->
+  <g>
+    <!-- Back trailing leg stepped clear of puddle -->
+    <path d="M150 132 L134 156 L124 156" fill="none" stroke="#24303C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Front agile stepping leg landing safely on clear path -->
+    <path d="M160 132 L176 158 L174 182" fill="none" stroke="#24303C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Shoes -->
+    <ellipse cx="122" cy="158" rx="7" ry="4" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+    <ellipse cx="177" cy="184" rx="8" ry="4.5" fill="#C85A32" stroke="#24303C" stroke-width="3"/>
+    <!-- Dynamic leaning torso -->
+    <path d="M144 134 L154 96 L174 100 L164 136 Z" fill="#2A7B7B" stroke="#24303C" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Arms balanced gracefully -->
+    <path d="M152 104 L128 112" fill="none" stroke="#2A7B7B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M152 104 L128 112" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="126" cy="112" r="5.5" fill="#F4D6B8" stroke="#24303C" stroke-width="3"/>
+    <path d="M172 106 L192 120" fill="none" stroke="#2A7B7B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M172 106 L192 120" fill="none" stroke="#24303C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="194" cy="121" r="5.5" fill="#F4D6B8" stroke="#24303C" stroke-width="3"/>
+    <!-- Head glancing down-back at avoided puddle -->
+    <circle cx="166" cy="80" r="14" fill="#F4D6B8" stroke="#24303C" stroke-width="4.5"/>
+    <path d="M154 74 C158 62, 178 64, 180 78 C172 72, 162 72, 154 74 Z" fill="#24303C"/>
+    <circle cx="159" cy="81" r="2.2" fill="#24303C"/>
+    <path d="M158 88 C161 90, 165 90, 167 88" fill="none" stroke="#24303C" stroke-width="3" stroke-linecap="round"/>
+  </g>
 </svg>
