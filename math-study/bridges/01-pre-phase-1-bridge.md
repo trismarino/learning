@@ -19,7 +19,7 @@ What makes these two properties so instructive is that they vary independently a
 | | Surjective *(Hits all of $\mathbb{R}$)* | Not Surjective *(Misses part of $\mathbb{R}$)* |
 | :--- | :--- | :--- |
 | **Injective** *(No input collisions)* | **$f(x) = 2x + 3$** *(Bijective: every height $y$ has one $x$)* | **$f(x) = e^x$** *(Strictly increasing, so no collisions, yet values $\le 0$ are never reached)* |
-| **Not Injective** *(Inputs collide)* | **$f(x) = x^3 - x$** *(Reaches every height from $-\infty$ to $+\infty$, yet $f(-1)=f(0)=f(1)=0$)* | **$f(x) = \|x\|$** *(Negative targets are missed, and $-2$ collides with $+2$)* |
+| **Not Injective** *(Inputs collide)* | **$f(x) = x^3 - x$** *(Reaches every height from $-\infty$ to $+\infty$, yet $f(-1)=f(0)=f(1)=0$)* | **$f(x) = \lvert x \rvert$** *(Negative targets are missed, and $-2$ collides with $+2$)* |
 
 Now suppose $f$ is *not* bijective—say $f(x) = x^2$ on $\mathbb{R}$, where inputs collide constantly and negative targets are missed entirely. A common beginner trap is thinking that the notation $f^{-1}(B)$ only makes sense when $f$ has an inverse function. That fragile habit has to be thrown out almost immediately in real analysis, topology, and probability.
 
@@ -62,7 +62,9 @@ Now turn to a second recurring problem in analysis. Very often you want to prove
 
 To bridge from $x$ to $z$ through $y$, you rely on one of the simplest yet deepest inequalities in mathematics—the **Triangle Inequality**:
 $$|a + b| \le |a| + |b| \quad \text{for all } a, b \in \mathbb{R}.$$
-Why does it hold? Every real number sits between minus its magnitude and plus its magnitude: $-|a| \le a \le |a|$ and $-|b| \le b \le |b|$. Adding those two inequalities side by side yields $-(|a| + |b|) \le a + b \le |a| + |b|$, which says literally that $|a + b| \le |a| + |b|$.
+Why does it hold? Every real number sits between minus its magnitude and plus its magnitude: $-|a| \le a \le |a|$ and $-|b| \le b \le |b|$. Adding those two inequalities side by side traps the sum $u = a + b$ inside a symmetric sandwich around zero with half-width $M = |a| + |b|$:
+$$-M \le u \le M, \quad \text{i.e.,} \quad -(|a| + |b|) \le a + b \le |a| + |b|.$$
+To see why $-M \le u \le M$ always forces $|u| \le M$, unpack the two sides of the sandwich one at a time. The right side already says $u \le M$. The left side says $-M \le u$, and multiplying both sides by $-1$ (which flips the inequality sign) gives $-u \le M$. Now check whichever sign $u$ happens to have: if $u \ge 0$, then $|u| = u \le M$; if $u < 0$, then $|u| = -u \le M$. Either way, $|u| \le M$—which is $|a + b| \le |a| + |b|$. (That two-sided sandwich rule, $-M \le u \le M \iff |u| \le M$, is one you will reuse constantly whenever an inequality needs to be wrapped into an absolute value.)
 
 If you set $a = x - y$ and $b = y - z$, something magical happens inside the sum: the $-y$ and $+y$ cancel, leaving $a + b = x - z$. The Triangle Inequality immediately turns into its distance form:
 $$|x - z| = |(x - y) + (y - z)| \le |x - y| + |y - z|.$$
@@ -71,8 +73,10 @@ Think geometrically about walking along the real line: going straight from $x$ t
 Just as important as the inequality itself is knowing its **boundary**—when does equality hold, and when is the inequality strict? Walk on the number line to see it immediately. If $a = 3$ and $b = 2$ (both positive), you take $3$ steps right and $2$ more steps right, so $|3 + 2| = 5 = |3| + |2|$. If both are negative, both step left and again add cleanly. Even if one is $0$, nothing cancels. **Equality $|a + b| = |a| + |b|$ holds if and only if $a$ and $b$ have the same sign (or at least one is $0$).** By contrast, if $a = 3$ and $b = -2$, your second step doubles back against the first, partially canceling it: $|3 + (-2)| = 1 < 3 + 2 = 5$. Thus **strict inequality $|a + b| < |a| + |b|$ holds if and only if $a$ and $b$ have opposite signs and neither is $0$.**
 
 Notice also a useful twin that comes straight from the same detour idea—the **Reverse Triangle Inequality**:
-$$||x| - |y|| \le |x - y|.$$
-(You prove it by writing $|x| = |(x - y) + y| \le |x - y| + |y|$, giving $|x| - |y| \le |x - y|$, and swapping $x$ and $y$.) It says the gap between two magnitudes can never exceed the distance between the numbers themselves—which will guarantee later that if $x_n \to L$, then $|x_n| \to |L|$.
+$$\big|\,|x| - |y|\,\big| \le |x - y|.$$
+Why do those outer absolute-value bars show up on the left? Watch the exact same sandwich rule in action. First, write $|x| = |(x - y) + y| \le |x - y| + |y|$ and subtract $|y|$ from both sides to get $|x| - |y| \le |x - y|$. Next, swap the roles of $x$ and $y$ to get $|y| - |x| \le |y - x| = |x - y|$; multiplying both sides by $-1$ flips that to $-|x - y| \le |x| - |y|$. Putting both bounds together sandwiches $|x| - |y|$ between $-|x - y|$ and $+|x - y|$:
+$$-|x - y| \le |x| - |y| \le |x - y|.$$
+By our sandwich equivalence, that becomes $\big|\,|x| - |y|\,\big| \le |x - y|$. Intuitively, it says the gap between two magnitudes can never exceed the distance between the numbers themselves—which will guarantee later that if $x_n \to L$, then $|x_n| \to |L|$.
 
 Now watch how the Triangle Inequality pairs with **$\epsilon$-budget splitting** (`MOVE-05` + `MOVE-06`) in practice. Suppose you know $|x - y| < \frac{\epsilon}{2}$ and $|y - z| < \frac{\epsilon}{2}$, and you want $|x - z| < \epsilon$. On scratch paper, whenever you see two separate distances you *do* control and a gap $|x - z|$ you *want* to control, your signal is to insert $+y - y$ inside the absolute value:
 $$|x - z| = |(x - y) + (y - z)| \le |x - y| + |y - z| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.$$
