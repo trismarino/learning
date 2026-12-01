@@ -496,7 +496,7 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mime)
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(len(data)))
-        if path.suffix.lower() in {".html", ".js", ".css", ".json"}:
+        if path.suffix.lower() in {".html", ".js", ".css", ".json", ".svg"}:
             self.send_header("Cache-Control", "no-cache")
         else:
             self.send_header("Cache-Control", "public, max-age=3600")

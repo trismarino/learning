@@ -27,6 +27,7 @@
     pinnedToken: null,
     hoverHideTimer: null,
     vocabLimit: 120,
+    assetVersion: Date.now(),
     audio: new Audio(),
   };
 
@@ -228,7 +229,7 @@
     const diagramKey = tok.diagram;
     if (slug && state.conceptManifest[slug]) {
       const img = document.createElement("img");
-      img.src = `/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}`;
+      img.src = `/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`;
       img.alt = tok.core_meaning || tok.gloss || slug;
       els.popMedia.appendChild(img);
       return;
@@ -756,7 +757,7 @@
       const slug = w.concept_slug;
       const thumbBlock =
         slug && state.conceptManifest[slug]
-          ? `<div class="vocab-thumb"><img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}" alt="${escapeHtml(w.lemma)}" loading="lazy" /></div>`
+          ? `<div class="vocab-thumb"><img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}" alt="${escapeHtml(w.lemma)}" loading="lazy" /></div>`
           : "";
       const struggledBadge = w.struggled ? `<span class="meta-badge warn">Struggled</span>` : "";
       const ankiBits = [];
