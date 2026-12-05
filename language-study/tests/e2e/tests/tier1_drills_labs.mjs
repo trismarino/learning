@@ -12,14 +12,20 @@ import {
   apiJson,
   getAllDrills,
   launchStudioPage,
+  waitForNetworkResponse,
 } from "../lib/helpers.mjs";
 import {
+  advancePracticeDrill,
   clickGrammarTokenInPassage,
   clickPracticeOption,
+  getParsonsPoolButtons,
+  getParsonsTrayButtons,
   getPracticeOptions,
   openConceptLabFromGrammar,
   openPassageInReader,
+  placeParsonsBlocksByOrder,
   startPracticeViaApiParams,
+  submitPracticeAnswer,
   waitForConceptLabOpen,
   waitForStudyPathReady,
 } from "../lib/ui_helpers.mjs";
@@ -58,9 +64,12 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "contrast");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
+      const isCorrect = await page.eval(() => Boolean(document.querySelector("#drillFeedback.is-correct")));
+      assert.equal(isCorrect, true, "Expected #drillFeedback.is-correct");
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
-        { message: "Explanation did not appear after selecting correct option" },
+        { message: "Explanation did not appear after submitting correct option" },
         target.explanation
       );
       page.assertClean();
@@ -75,9 +84,12 @@ export function registerTier1DrillsLabs(register) {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "contrast");
       const wrongIdx = (target.answer_index + 1) % target.options.length;
       await clickPracticeOption(page, wrongIdx);
+      await submitPracticeAnswer(page);
+      const isWrong = await page.eval(() => Boolean(document.querySelector("#drillFeedback.is-wrong")));
+      assert.equal(isWrong, true, "Expected #drillFeedback.is-wrong");
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
-        { message: "Explanation did not appear after wrong option" },
+        { message: "Explanation did not appear after submitting wrong option" },
         target.explanation
       );
       page.assertClean();
@@ -91,15 +103,17 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "contrast");
       await clickPracticeOption(page, target.answer_index);
-      await page.waitFor(() => {
-        const btns = [...document.querySelectorAll("#viewPractice button")];
-        const audioBtn = btns.find((b) => /listen|audio|play|replay/i.test(b.textContent || ""));
-        return Boolean(audioBtn) || (window.__E2E_AUDIO_PLAYS__ || []).length > 0;
-      }, { message: "Expected feedback audio play or audio replay button" });
-      const plays = await page.eval(() => window.__E2E_AUDIO_PLAYS__);
-      if (plays.length > 0) {
-        assert.ok(plays.some((p) => p.src.includes("/audio/japanese/drills/")));
+      await submitPracticeAnswer(page);
+      await page.waitForSelector("#drillPlayAudioBtn");
+      const playCount = await page.eval(() => (window.__E2E_AUDIO_PLAYS__ || []).length);
+      if (playCount === 0) {
+        await page.click("#drillPlayAudioBtn");
       }
+      await page.waitFor(
+        () => (window.__E2E_AUDIO_PLAYS__ || []).some((p) => p.src.includes("/audio/japanese/drills/")),
+        { message: "Expected /audio/japanese/drills/ audio play after contrast feedback" }
+      );
+      await waitForNetworkResponse(page, "/audio/japanese/drills/");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -111,15 +125,9 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "contrast");
       await clickPracticeOption(page, target.answer_index);
-      const clicked = await page.eval(() => {
-        const btn = [...document.querySelectorAll("#viewPractice button")].find((b) =>
-          /concept lab|open lab/i.test(b.textContent || "")
-        );
-        if (!btn) return false;
-        btn.click();
-        return true;
-      });
-      assert.equal(clicked, true, "Concept Lab link missing in Practice feedback");
+      await submitPracticeAnswer(page);
+      await page.waitForSelector("#drillOpenLabBtn");
+      await page.click("#drillOpenLabBtn");
       await waitForConceptLabOpen(page);
       page.assertClean();
     } finally {
@@ -147,6 +155,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "cloze");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -163,6 +172,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "cloze");
       await clickPracticeOption(page, (target.answer_index + 1) % target.options.length);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -191,6 +201,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "cloze");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -226,55 +237,32 @@ export function registerTier1DrillsLabs(register) {
     const page = await launchStudioPage(browser, studio.url);
     try {
       await startFirstDrillOfMechanic(page, studio.url, "parsons");
-      const firstBlock = await page.eval(() => {
-        const b = document.querySelector("#viewPractice [data-block-idx]");
-        if (!b) return null;
-        const idx = b.dataset.blockIdx;
-        b.click();
-        return idx;
-      });
-      assert.ok(firstBlock !== null, "Expected data-block-idx on parsons block");
-      const placed = await page.eval((idx) => {
-        const tray = document.querySelector("#viewPractice .parsons-tray, #viewPractice [data-parsons-tray]");
-        const el = tray?.querySelector(`[data-block-idx="${idx}"]`) || document.querySelector(`#viewPractice .parsons-placed [data-block-idx="${idx}"]`);
-        if (!el) return false;
-        el.click();
-        return true;
-      }, firstBlock);
-      assert.equal(placed, true, "Placed parsons block did not appear in tray");
+      const poolBefore = await getParsonsPoolButtons(page);
+      assert.ok(poolBefore.length >= 3, "Expected >=3 Parsons pool blocks");
+      const chosenText = poolBefore[0].text;
+      await page.click("#viewPractice #parsonsPool button");
+      await page.waitFor(() => document.querySelectorAll("#viewPractice #parsonsTray button").length === 1);
+      const trayAfterPlace = await getParsonsTrayButtons(page);
+      assert.equal(trayAfterPlace.length, 1);
+      assert.equal(trayAfterPlace[0].text, chosenText);
+      await page.click("#viewPractice #parsonsTray button");
+      await page.waitFor(() => document.querySelectorAll("#viewPractice #parsonsTray button").length === 0);
       page.assertClean();
     } finally {
       await page.dispose();
     }
   });
 
-  async function submitParsonsOrder(page, order) {
-    for (const blockIdx of order) {
-      const ok = await page.eval((bIdx) => {
-        const bank = document.querySelector("#viewPractice .parsons-bank, #viewPractice [data-parsons-bank]") || document.getElementById("viewPractice");
-        const el = bank.querySelector(`[data-block-idx="${bIdx}"]`);
-        if (!el || el.disabled) return false;
-        el.click();
-        return true;
-      }, blockIdx);
-      assert.equal(ok, true, `Failed clicking parsons block ${blockIdx}`);
-    }
-    const submitted = await page.eval(() => {
-      const btn = [...document.querySelectorAll("#viewPractice button")].find((b) =>
-        /check|submit/i.test(b.textContent || "")
-      );
-      if (!btn || btn.disabled) return false;
-      btn.click();
-      return true;
-    });
-    assert.equal(submitted, true, "Could not click Check/Submit button on parsons drill");
+  async function submitParsonsOrder(page, blocks, order) {
+    await placeParsonsBlocksByOrder(page, blocks, order);
+    await submitPracticeAnswer(page, "button");
   }
 
   register("T1-F10-03", "tier1", "F10 parsons primary answer_order grades as Correct", async ({ browser, studio }) => {
     const page = await launchStudioPage(browser, studio.url);
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "parsons");
-      await submitParsonsOrder(page, target.answer_order);
+      await submitParsonsOrder(page, target.blocks, target.answer_order);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -292,11 +280,25 @@ export function registerTier1DrillsLabs(register) {
     const { drills } = await getAllDrills(studio.url, "mechanic=parsons");
     const withAlt = drills.find((d) => Array.isArray(d.alt_orders) && d.alt_orders.length > 0);
     assert.ok(withAlt, "At least one Unit 1 parsons drill must define alt_orders");
+    const group = await getAllDrills(
+      studio.url,
+      `set=${encodeURIComponent(withAlt.set)}&grammar=${encodeURIComponent(withAlt.grammar_id)}&mechanic=parsons`
+    );
+    const targetIdx = group.drills.findIndex((d) => d.id === withAlt.id);
+    assert.ok(targetIdx > -1, "withAlt drill not found in filtered group");
 
     const page = await launchStudioPage(browser, studio.url);
     try {
       await startPracticeViaApiParams(page, { set: withAlt.set, grammar: withAlt.grammar_id, mechanic: "parsons" });
-      await submitParsonsOrder(page, withAlt.alt_orders[0]);
+      for (let i = 0; i < targetIdx; i++) {
+        await submitParsonsOrder(page, group.drills[i].blocks, group.drills[i].answer_order);
+        await advancePracticeDrill(page);
+      }
+      if (withAlt.prompt_en) {
+        const promptEn = await page.eval(() => document.querySelector("#viewPractice .drill-prompt-en")?.textContent || "");
+        assert.equal(promptEn.trim(), withAlt.prompt_en.trim());
+      }
+      await submitParsonsOrder(page, withAlt.blocks, withAlt.alt_orders[0]);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -325,7 +327,7 @@ export function registerTier1DrillsLabs(register) {
         wrongOrder[1] = tmp;
       }
       assert.equal(validSet.has(JSON.stringify(wrongOrder)), false);
-      await submitParsonsOrder(page, wrongOrder);
+      await submitParsonsOrder(page, target.blocks, wrongOrder);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -360,6 +362,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "spot_bug");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (corr, exp) => {
           const txt = document.getElementById("viewPractice")?.textContent || "";
@@ -380,6 +383,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "spot_bug");
       await clickPracticeOption(page, (target.answer_index + 1) % target.options.length);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (corr, exp) => {
           const txt = document.getElementById("viewPractice")?.textContent || "";
@@ -400,13 +404,17 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "spot_bug");
       await clickPracticeOption(page, target.answer_index);
-      const hasAudio = await page.eval(() => {
-        const btn = [...document.querySelectorAll("#viewPractice button")].find((b) =>
-          /audio|play|listen|replay/i.test(b.textContent || "")
-        );
-        return Boolean(btn) || (window.__E2E_AUDIO_PLAYS__ || []).length > 0;
-      });
-      assert.equal(hasAudio, true);
+      await submitPracticeAnswer(page);
+      await page.waitForSelector("#drillPlayAudioBtn");
+      const playCount = await page.eval(() => (window.__E2E_AUDIO_PLAYS__ || []).length);
+      if (playCount === 0) {
+        await page.click("#drillPlayAudioBtn");
+      }
+      await page.waitFor(
+        () => (window.__E2E_AUDIO_PLAYS__ || []).some((p) => p.src.includes("/audio/japanese/drills/")),
+        { message: "spot_bug feedback audio did not play /audio/japanese/drills/" }
+      );
+      await waitForNetworkResponse(page, "/audio/japanese/drills/");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -447,14 +455,16 @@ export function registerTier1DrillsLabs(register) {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "listening_seg");
       await page.eval(() => {
         window.__E2E_AUDIO_PLAYS__ = [];
-        const btn = [...document.querySelectorAll("#viewPractice button")].find((b) =>
-          /play|listen|audio/i.test(b.textContent || "")
-        );
+        const btn = document.getElementById("drillPlayAudioBtn") ||
+          [...document.querySelectorAll("#viewPractice button")].find((b) =>
+            /play|listen|audio/i.test(b.textContent || "")
+          );
         btn?.click();
       });
       await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).length > 0);
       const src = await page.eval(() => window.__E2E_AUDIO_PLAYS__[0]?.src || "");
       assert.ok(src.includes(`/audio/japanese/drills/${encodeURIComponent(target.audio)}`) || src.includes(target.audio));
+      await waitForNetworkResponse(page, "/audio/japanese/drills/");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -466,6 +476,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "listening_seg");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -482,6 +493,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "listening_seg");
       await clickPracticeOption(page, (target.answer_index + 1) % target.options.length);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -498,6 +510,7 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "listening_seg");
       await clickPracticeOption(page, target.answer_index);
+      await submitPracticeAnswer(page);
       await page.waitFor(
         (exp) => (document.getElementById("viewPractice")?.textContent || "").includes(exp.slice(0, 20)),
         {},
@@ -548,15 +561,9 @@ export function registerTier1DrillsLabs(register) {
     try {
       const { target } = await startFirstDrillOfMechanic(page, studio.url, "contrast");
       await clickPracticeOption(page, target.answer_index);
-      const clicked = await page.eval(() => {
-        const btn = [...document.querySelectorAll("#viewPractice button")].find((b) =>
-          /concept lab|open lab/i.test(b.textContent || "")
-        );
-        if (!btn) return false;
-        btn.click();
-        return true;
-      });
-      assert.equal(clicked, true);
+      await submitPracticeAnswer(page);
+      await page.waitForSelector("#drillOpenLabBtn");
+      await page.click("#drillOpenLabBtn");
       await waitForConceptLabOpen(page);
       page.assertClean();
     } finally {
@@ -565,6 +572,8 @@ export function registerTier1DrillsLabs(register) {
   });
 
   register("T1-F13-04", "tier1", "F13 Concept Lab opens from Reader #wordPopover #popOpenLabBtn", async ({ browser, studio }) => {
+    const labApi = await apiJson(studio.url, "/api/japanese/labs/TK-4.4.4-noni");
+    assert.equal(labApi.status, 200);
     const page = await launchStudioPage(browser, studio.url);
     try {
       await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
@@ -574,8 +583,10 @@ export function registerTier1DrillsLabs(register) {
       assert.ok(/Open Concept Lab/i.test(btnText));
       await page.click("#popOpenLabBtn");
       await waitForConceptLabOpen(page);
-      const body = await page.eval(() => document.getElementById("labModalBody").textContent);
-      assert.ok(body.includes("TK-4.4.4-noni") || body.length > 80);
+      const modalTitle = await page.eval(() => document.getElementById("labModalTitle").textContent || "");
+      const body = await page.eval(() => document.getElementById("labModalBody").textContent || "");
+      assert.equal(modalTitle.trim(), labApi.data.concept.title.trim());
+      assert.ok(body.includes((labApi.data.lab.hook_conflict || labApi.data.concept.mental_model).slice(0, 20)));
       page.assertClean();
     } finally {
       await page.dispose();
@@ -597,6 +608,16 @@ export function registerTier1DrillsLabs(register) {
       assert.equal(clicked, true, "Practice This Concept button not found");
       await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
       await page.waitForSelector("#viewPractice:not(.hidden)");
+      await page.waitFor(() => {
+        const v = document.getElementById("viewPractice");
+        return Boolean(v && !/Loading/i.test(v.textContent || "") && v.querySelector(".drill-card"));
+      }, { message: "#viewPractice did not load TK-4.4.4-noni drills" });
+      const info = await page.eval(() => ({
+        grammarVal: document.getElementById("practiceGrammarSelect")?.value || "",
+        cardText: document.querySelector("#viewPractice .drill-card")?.textContent || "",
+      }));
+      assert.equal(info.grammarVal, "TK-4.4.4-noni");
+      assert.ok(info.cardText.includes("TK-4.4.4-noni"));
       page.assertClean();
     } finally {
       await page.dispose();

@@ -22,8 +22,11 @@ import {
   clickPracticeOption,
   openConceptLabFromGrammar,
   openPassageInReader,
+  placeParsonsBlocksByOrder,
   startPracticeViaApiParams,
+  submitPracticeAnswer,
   waitForConceptLabOpen,
+  waitForNextBriefLoaded,
   waitForStudyPathReady,
 } from "../lib/ui_helpers.mjs";
 import { startStudio } from "../lib/studio_harness.mjs";
@@ -77,9 +80,13 @@ export function registerTier4Scenarios(register) {
         await page.click('#passageCanvas .sentence-row[data-idx="0"] .sent-play-btn');
         await page.click("#replayBtn");
         await page.eval(() => {
-          const row = document.querySelector('#passageCanvas .sentence-row[data-idx="0"]');
-          [...row.querySelectorAll("button")].find((b) => b.textContent.trim() === "Reveal")?.click();
-          [...row.querySelectorAll("button")].find((b) => b.textContent.trim() === "Gloss")?.click();
+          const clickRowBtn = (idx, label) => {
+            const row = document.querySelector(`#passageCanvas .sentence-row[data-idx="${idx}"]`);
+            [...(row?.querySelectorAll("button") || [])].find((b) => b.textContent.trim() === label)?.click();
+          };
+          clickRowBtn(0, "Reveal");
+          clickRowBtn(0, "Gloss");
+          clickRowBtn(2, "Reveal");
         });
         await clickGrammarTokenInPassage(page, "なのに");
         await page.click("#popOpenLabBtn");
@@ -88,13 +95,28 @@ export function registerTier4Scenarios(register) {
         await page.click('#passageCanvas .sentence-row[data-idx="5"] .sent-play-btn');
 
         await page.waitFor(async () => {
-          const b = await (await fetch("/api/japanese/next-brief")).json();
-          const t = b.summary.friction_totals || {};
-          return t.speed_slow >= 1 && t.audio_replay >= 1 && t.early_reveal >= 1 && t.translation_peek >= 1 && t.word_lookup >= 1;
-        });
+          const [b, sp] = await Promise.all([
+            fetch("/api/japanese/next-brief").then((r) => r.json()),
+            fetch("/api/japanese/study-path").then((r) => r.json()),
+          ]);
+          const t = b.summary?.telemetry_totals;
+          const c = sp?.study_state?.cursor;
+          return (
+            typeof t === "object" &&
+            t !== null &&
+            t.speed_slow >= 1 &&
+            t.audio_replay >= 1 &&
+            t.early_reveal >= 1 &&
+            t.translation_peek >= 1 &&
+            t.word_lookup >= 1 &&
+            c?.passage_id === "01-rainy-bakery-cat" &&
+            c?.sentence_idx === 5
+          );
+        }, { message: "All 5 telemetry categories or sentence_idx=5 cursor did not persist" });
 
         await page.reload();
         await switchView(page, "reader");
+        await page.waitForSelector("#passageCanvas .sentence-row.active");
         const activeIdx = await page.eval(() => document.querySelector("#passageCanvas .sentence-row.active")?.dataset.idx);
         assert.equal(activeIdx, "5");
         page.assertClean();
@@ -120,15 +142,49 @@ export function registerTier4Scenarios(register) {
           assert.equal(inputs, 0, `${mech} must have zero text inputs`);
         }
 
-        // Verify Parsons alt_orders + miss-to-review loop
-        const parsons = (await getAllDrills(iso.url, "mechanic=parsons")).drills.find((d) => (d.alt_orders || []).length > 0);
+        // Verify Parsons alt_orders in UI + miss-to-review loop + mid-drill reload resume
+        const allParsons = (await getAllDrills(iso.url, "mechanic=parsons")).drills;
+        const parsons = allParsons.find((d) => (d.alt_orders || []).length > 0);
         assert.ok(parsons);
+        const parsonsGroup = (
+          await getAllDrills(
+            iso.url,
+            `set=${encodeURIComponent(parsons.set)}&grammar=${encodeURIComponent(parsons.grammar_id)}&mechanic=parsons`
+          )
+        ).drills;
+        const parsonsIdx = parsonsGroup.findIndex((d) => d.id === parsons.id);
+        assert.ok(parsonsIdx > -1);
+        await startPracticeViaApiParams(page, { set: parsons.set, grammar: parsons.grammar_id, mechanic: "parsons" });
+        for (let i = 0; i < parsonsIdx; i++) {
+          await placeParsonsBlocksByOrder(page, parsonsGroup[i].blocks, parsonsGroup[i].answer_order);
+          await submitPracticeAnswer(page, "button");
+          await page.click("#drillNextBtn");
+          await page.waitFor(() => !document.querySelector("#viewPractice #drillFeedback"));
+        }
+        await placeParsonsBlocksByOrder(page, parsons.blocks, parsons.alt_orders[0]);
+        await submitPracticeAnswer(page, "button");
+        assert.equal(await page.eval(() => Boolean(document.querySelector("#drillFeedback.is-correct"))), true);
+
         await apiJson(iso.url, "/api/japanese/progress/drill", { method: "POST", body: { drill_id: parsons.id, correct: false } });
         const rev = await getAllDrills(iso.url, "mode=review");
         assert.equal(rev.drills[0].id, parsons.id);
+
+        const arcB = await getAllDrills(iso.url, "set=u1-arc-b");
+        assert.ok(arcB.drills.length >= 4, "Expected >=4 drills in u1-arc-b for drill_idx=3 resume");
         await apiJson(iso.url, "/api/japanese/progress/cursor", { method: "POST", body: { drill_set: "u1-arc-b", drill_idx: 3 } });
         await page.reload();
         await switchView(page, "practice");
+        await page.waitFor(() => {
+          const v = document.getElementById("viewPractice");
+          return Boolean(v && !/Loading/i.test(v.textContent || "") && v.querySelector(".drill-card"));
+        }, { message: "Practice did not finish loading after reload" });
+        const resumed = await page.eval(() => ({
+          setVal: document.getElementById("practiceSetSelect")?.value || "",
+          text: document.getElementById("viewPractice")?.textContent || "",
+        }));
+        assert.equal(resumed.setVal, "u1-arc-b");
+        assert.ok(resumed.text.includes("Drill 4 / "), `Expected Drill 4 / in resumed practice, got: ${resumed.text.slice(0, 160)}`);
+        assert.ok(resumed.text.includes(arcB.drills[3].prompt.slice(0, 15)), "Resumed drill prompt mismatch for drill_idx=3");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -153,7 +209,7 @@ export function registerTier4Scenarios(register) {
         await switchView(page, "vocab");
         await page.waitFor(() => document.querySelectorAll("#vocabGrid .vocab-card").length > 0);
         await page.click("#openNextBriefBtn");
-        await page.waitForSelector("#nextBriefModal:not(.hidden)");
+        await waitForNextBriefLoaded(page);
         const md = await page.eval(() => document.getElementById("nextBriefMarkdown").textContent);
         await page.click("#nextBriefCopyBtn");
         await page.waitFor(() => (window.__E2E_CLIPBOARD_WRITES__ || []).length > 0);
@@ -215,7 +271,7 @@ export function registerTier4Scenarios(register) {
           captured.push((await page.screenshot(path.join(screenshotsDir, `t4-${theme}-vocab.png`))).path);
 
           await page.click("#openNextBriefBtn");
-          await page.waitForSelector("#nextBriefModal:not(.hidden)");
+          await waitForNextBriefLoaded(page);
           captured.push((await page.screenshot(path.join(screenshotsDir, `t4-${theme}-next-brief.png`))).path);
           await page.press("Escape");
         }

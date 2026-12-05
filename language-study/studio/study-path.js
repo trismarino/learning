@@ -3,6 +3,8 @@
   const LS = window.LanguageStudio;
   if (!LS) return;
 
+  let studyPathSeq = 0;
+
   function getContainer() {
     return document.getElementById("viewStudyPath");
   }
@@ -167,9 +169,10 @@
 
   async function toggleStepDone(entry, isCurrentlyDone, flatSteps) {
     const state = LS.getState();
+    const reqLang = state.lang;
     const nextCursor = !isCurrentlyDone ? buildNextCursor(flatSteps, entry.step.id) : null;
     try {
-      const resp = await LS.api(`/api/${state.lang}/progress/step`, {
+      const resp = await LS.api(`/api/${reqLang}/progress/step`, {
         method: "POST",
         body: {
           step_id: entry.step.id,
@@ -177,6 +180,7 @@
           next_cursor: nextCursor || undefined,
         },
       });
+      if (reqLang !== LS.getState().lang) return;
       if (resp?.study_state) {
         state.studyState = resp.study_state;
         if (state.studyPathData) state.studyPathData.study_state = resp.study_state;
@@ -192,13 +196,17 @@
     const container = getContainer();
     if (!container) return;
     const state = LS.getState();
+    const mySeq = ++studyPathSeq;
+    const reqLang = state.lang;
     try {
-      const resp = await LS.api(`/api/${state.lang}/study-path`);
+      const resp = await LS.api(`/api/${reqLang}/study-path`);
+      if (mySeq !== studyPathSeq || reqLang !== LS.getState().lang) return;
       state.studyPathData = resp;
       state.studyState = resp?.study_state || null;
       if (resp?.stats) LS.updateHeaderStats(resp.stats);
       render();
     } catch (err) {
+      if (mySeq !== studyPathSeq || reqLang !== LS.getState().lang) return;
       container.innerHTML = `<div class="card empty-state">Could not load study path: ${LS.escapeHtml(err.message)}</div>`;
     }
   }

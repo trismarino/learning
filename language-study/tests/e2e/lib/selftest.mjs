@@ -74,6 +74,10 @@ function startContractTestServer() {
     <button type="button" class="drill-opt primary" data-idx="1">Option 2</button>
   </div>
   <div id="tallSpacer" style="height: 1100px;"></div>
+  <div class="card">
+    <span id="belowFoldStatus">unclicked</span>
+    <button id="belowFoldBtn" type="button" class="primary">Below Fold Target</button>
+  </div>
 </div>
 <div id="testModal" class="modal-backdrop hidden">
   <div class="modal-dialog">
@@ -96,6 +100,11 @@ function startContractTestServer() {
   const audio = new Audio("/silence.mp3");
   document.getElementById("playBtn").onclick = () => { audio.playbackRate = 0.85; audio.play(); };
   document.getElementById("triggerErrBtn").onclick = () => { console.error("deliberate selftest error"); };
+  let belowFoldClicks = 0;
+  document.getElementById("belowFoldBtn").onclick = () => {
+    belowFoldClicks += 1;
+    document.getElementById("belowFoldStatus").textContent = "clicked:" + belowFoldClicks;
+  };
 
   let selectedOpt = null;
   document.querySelectorAll(".drill-opt").forEach((btn) => {
@@ -309,6 +318,15 @@ export async function runSelfTest({ screenshotsDir }) {
           const mocked = await p1.eval(async () => (await fetch("/api/sample")).json());
           assert.equal(mocked.source, "mocked");
           await p1.clearMocks();
+
+          // Space smooth-scroll + immediate click() stabilization check (Challenger 2 regression)
+          await p1.press("Space");
+          await p1.click("#belowFoldBtn");
+          assert.equal(
+            await p1.eval(() => document.getElementById("belowFoldStatus").textContent),
+            "clicked:1",
+            "click() immediately after Space smooth-scroll must hit below-fold target"
+          );
 
           // Viewport + FullPage screenshots
           const lightShot = path.join(screenshotsDir, "selftest-contract-light.png");

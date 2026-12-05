@@ -9,10 +9,12 @@ import hashlib
 import http.client
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
 import threading
+import types
 import unittest
 from unittest import mock
 
@@ -1081,6 +1083,557 @@ class TestStudioAPIAndPersistence(IsolatedStudioTestCase):
                 st, _, _ = self.request("GET", bad_path)
                 self.assertEqual(st, 404)
 
+    def test_corrupt_empty_non_utf8_and_nondict_json_recovery(self) -> None:
+        # 1. Direct read_json unit checks: deepcopy + stderr warning on corrupt/empty/non-UTF-8
+        default_tpl = {"nested": {"items": [1, 2]}}
+        missing = studio.read_json(self.root / "does-not-exist.json", default_tpl)
+        self.assertEqual(missing, default_tpl)
+        self.assertIsNot(missing, default_tpl)
+        missing["nested"]["items"].append(99)
+        self.assertEqual(default_tpl["nested"]["items"], [1, 2])
+
+        for label, raw_bytes in (
+            ("corrupt", b"{corrupt"),
+            ("empty", b""),
+            ("invalid_utf8", b"\xff\xfe{"),
+        ):
+            with self.subTest(read_json=label):
+                bad_file = self.root / f"bad-{label}.json"
+                bad_file.write_bytes(raw_bytes)
+                err_buf = io.StringIO()
+                with contextlib.redirect_stderr(err_buf):
+                    got = studio.read_json(bad_file, default_tpl)
+                self.assertEqual(got, default_tpl)
+                self.assertIsNot(got, default_tpl)
+                got["nested"]["items"].append(42)
+                self.assertEqual(default_tpl["nested"]["items"], [1, 2])
+                self.assertIn("Warning: failed to read JSON", err_buf.getvalue())
+
+        # 2. HTTP GET recovery + subsequent POST atomic repair for state files
+        state_path = self.root / "japanese" / "data" / "study-state.json"
+        flog_path = self.root / "japanese" / "data" / "friction-log.json"
+        for label, raw_bytes in (
+            ("corrupt", b"{corrupt"),
+            ("empty", b""),
+            ("invalid_utf8", b"\xff\xfe{"),
+            ("null", b"null"),
+            ("list", b"[]"),
+        ):
+            with self.subTest(state_recovery=label):
+                state_path.write_bytes(raw_bytes)
+                flog_path.write_bytes(raw_bytes)
+                err_buf = io.StringIO()
+                with contextlib.redirect_stderr(err_buf):
+                    st, sp = self.request_json("GET", "/api/japanese/study-path")
+                    self.assertEqual(st, 200)
+                    self.assertIn("cursor", sp["study_state"])
+                    self.assertEqual(sp["study_state"]["cursor"]["sentence_idx"], 0)
+
+                    st, nb = self.request_json("GET", "/api/japanese/next-brief")
+                    self.assertEqual(st, 200)
+                    self.assertEqual(nb["summary"]["telemetry_event_count"], 0)
+
+                    # POST repairs corrupt files atomically on disk
+                    st, cur_res = self.request_json(
+                        "POST",
+                        "/api/japanese/progress/cursor",
+                        {"passage_id": "01-rainy-bakery-cat", "sentence_idx": 1},
+                    )
+                    self.assertEqual(st, 200)
+                    self.assertEqual(cur_res["study_state"]["cursor"]["sentence_idx"], 1)
+                    repaired_state = json.loads(state_path.read_text(encoding="utf-8"))
+                    self.assertEqual(repaired_state["cursor"]["passage_id"], "01-rainy-bakery-cat")
+
+                    st, tel_res = self.request_json(
+                        "POST",
+                        "/api/japanese/progress/telemetry",
+                        {"category": "word_lookup", "lemma": "雨"},
+                    )
+                    self.assertEqual(st, 200)
+                    self.assertEqual(tel_res["totals"]["word_lookup"], 1)
+                    repaired_flog = json.loads(flog_path.read_text(encoding="utf-8"))
+                    self.assertEqual(repaired_flog["totals"]["word_lookup"], 1)
+
+        # 3. Non-dict / corrupt core data files & passage JSON do not crash GET routes
+        for rel in ("vocab-bank.json", "daily-log.json", "grammar-map.json"):
+            (self.root / "japanese" / "data" / rel).write_text("[]", encoding="utf-8")
+        st, stats = self.request_json("GET", "/api/japanese/stats")
+        self.assertEqual(st, 200)
+        self.assertEqual(stats["total_sentences"], 0)
+
+        st, vocab = self.request_json("GET", "/api/japanese/vocab")
+        self.assertEqual(st, 200)
+        self.assertEqual(vocab["words"], {})
+
+        st, gmap = self.request_json("GET", "/api/japanese/grammar")
+        self.assertEqual(st, 200)
+        self.assertEqual(gmap["concepts"], [])
+
+        (self.root / "japanese" / "passages" / "01-rainy-bakery-cat.json").write_bytes(b"{corrupt")
+        st, p_res = self.request_json("GET", "/api/japanese/passages/01-rainy-bakery-cat")
+        self.assertEqual(st, 404)
+        self.assertFalse(p_res["ok"])
+
+    def test_passage_scanners_and_stats_survive_corrupt_and_null_files(self) -> None:
+        bad_passage = self.root / "japanese" / "passages" / "99-bad.json"
+        daily_path = self.root / "japanese" / "data" / "daily-log.json"
+        _write_json(
+            daily_path,
+            {
+                "schema_version": "1.0",
+                "language": "japanese",
+                "totals": {"sentences": None, "passages_completed": 0},
+                "by_date": {"2026-12-05": {"events": None, "sentences": None}},
+            },
+        )
+        bad_payloads = [
+            b"\xff\xfe{bad",
+            b"[]",
+            b"null",
+            b'{"id":"99-bad","sentences":null,"grammar_spotlights":null,"target_grammar":null}',
+            b'{"id":"99-bad","sentences":["not_a_dict"]}',
+        ]
+        for raw_bytes in bad_payloads:
+            with self.subTest(raw=raw_bytes):
+                bad_passage.write_bytes(raw_bytes)
+                for route in (
+                    "/api/languages",
+                    "/api/japanese/passages",
+                    "/api/japanese/labs/TK-3.8-verb-particles",
+                    "/api/japanese/next-brief",
+                    "/api/japanese/stats",
+                ):
+                    st, data = self.request_json("GET", route)
+                    self.assertEqual(st, 200, f"{route} failed on {raw_bytes!r}: {data}")
+
+    def test_post_rejects_nan_infinity_bad_types_and_missing_content_length(self) -> None:
+        for raw_json in (
+            '{"passage_id": "01-rainy-bakery-cat", "sentences_count": Infinity}',
+            '{"passage_id": "01-rainy-bakery-cat", "sentences_count": NaN}',
+            '{"passage_id": "01-rainy-bakery-cat", "sentences_count": -Infinity}',
+        ):
+            st, data = self.request_json("POST", "/api/japanese/progress/passage", raw_json)
+            self.assertEqual(st, 400)
+            self.assertFalse(data["ok"])
+
+        for bad_body in (
+            {"passage_id": "01-rainy-bakery-cat", "sentences_count": True},
+            {"passage_id": "01-rainy-bakery-cat", "sentences_count": 1.9},
+            {"passage_id": "01-rainy-bakery-cat", "sentences_count": 0},
+            {"passage_id": "01-rainy-bakery-cat", "date": "not-a-date"},
+        ):
+            st, data = self.request_json("POST", "/api/japanese/progress/passage", bad_body)
+            self.assertEqual(st, 400)
+            self.assertFalse(data["ok"])
+
+        for bad_word in (
+            {"lemma": 123, "status": "familiar"},
+            {"lemma": ["a"], "status": "familiar"},
+            {"lemma": True, "status": "familiar"},
+            {"lemma": "x" * 257, "status": "familiar"},
+        ):
+            st, data = self.request_json("POST", "/api/japanese/progress/word", bad_word)
+            self.assertEqual(st, 400)
+            self.assertFalse(data["ok"])
+
+        for raw_tel in (
+            '{"category": "word_lookup", "detail": NaN}',
+            '{"category": "word_lookup", "detail": Infinity}',
+            json.dumps({"category": "word_lookup", "lemma": "L" * 257}),
+            json.dumps({"category": "word_lookup", "grammar_id": "G" * 257}),
+            json.dumps({"category": "word_lookup", "passage_id": "P" * 257}),
+            json.dumps({"category": "word_lookup", "sentence_id": "S" * 257}),
+        ):
+            st, data = self.request_json("POST", "/api/japanese/progress/telemetry", raw_tel)
+            self.assertEqual(st, 400)
+            self.assertFalse(data["ok"])
+
+        for bad_cursor in (
+            '{"sentence_idx": 1.5}',
+            '{"sentence_idx": NaN}',
+            '{"sentence_idx": false}',
+            json.dumps({"passage_id": "p" * 257}),
+        ):
+            st, data = self.request_json("POST", "/api/japanese/progress/cursor", bad_cursor)
+            self.assertEqual(st, 400)
+            self.assertFalse(data["ok"])
+
+        st, data = self.request_json(
+            "POST",
+            "/api/japanese/progress/drill",
+            {"drill_id": "u1-d01", "correct": True, "mechanic": "x" * 257},
+        )
+        self.assertEqual(st, 400)
+        self.assertFalse(data["ok"])
+
+        # Content-Length negative / non-numeric / missing / >2MB
+        for hdrs in (
+            {},
+            {"Content-Length": "abc"},
+            {"Content-Length": "-1"},
+            {"Content-Length": str(2 * 1024 * 1024 + 1)},
+        ):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5.0)
+            try:
+                conn.putrequest("POST", "/api/japanese/progress/word")
+                for k, v in hdrs.items():
+                    conn.putheader(k, v)
+                conn.endheaders()
+                resp = conn.getresponse()
+                resp.read()
+                self.assertEqual(resp.status, 400)
+            finally:
+                conn.close()
+
+    def test_security_symlink_escape_dotfiles_range_boundaries_and_head(self) -> None:
+        outside_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(outside_dir.cleanup)
+        secret_file = Path(outside_dir.name) / "outside_secret.txt"
+        secret_file.write_text("TOP_SECRET", encoding="utf-8")
+
+        for link_path, url in (
+            (self.root / "studio" / "evil_link.txt", "/evil_link.txt"),
+            (self.root / "media" / "concepts" / "evil_link.svg", "/media/concepts/evil_link.svg"),
+            (self.root / "japanese" / "audio" / "labs" / "evil_link.mp3", "/audio/japanese/labs/evil_link.mp3"),
+        ):
+            os.symlink(secret_file, link_path)
+            st, _, _ = self.request("GET", url)
+            self.assertEqual(st, 404, f"Symlink escape should 404 for {url}")
+
+        # Dotfiles must 404 everywhere
+        (self.root / "studio" / ".secret").write_text("SECRET", encoding="utf-8")
+        (self.root / "media" / "concepts" / ".secret").write_text("SECRET", encoding="utf-8")
+        for url in ("/.secret", "/media/concepts/.secret", "/audio/japanese/labs/.audio-cache.json"):
+            st, _, _ = self.request("GET", url)
+            self.assertEqual(st, 404, f"Dotfile should 404 for {url}")
+
+        # Weird language directory must not crash /api/languages
+        weird_lang = self.root / "weird lang!" / "data"
+        weird_lang.mkdir(parents=True, exist_ok=True)
+        st, langs_res = self.request_json("GET", "/api/languages")
+        self.assertEqual(st, 200)
+        self.assertNotIn("weird lang!", [l["language"] for l in langs_res["languages"]])
+
+        # Range boundaries + 0-byte MP3 + missing '-' -> 416 with Content-Length: 0
+        audio_url = "/audio/japanese/drills/u1-d01.mp3"
+        st, hdrs, raw = self.request("GET", audio_url, headers={"Range": "bytes=0-0"})
+        self.assertEqual(st, 206)
+        self.assertEqual(raw, DUMMY_MP3[:1])
+
+        st, hdrs, raw = self.request("GET", audio_url, headers={"Range": "bytes=0-999999"})
+        self.assertEqual(st, 206)
+        self.assertEqual(raw, DUMMY_MP3)
+
+        st, hdrs, raw = self.request("GET", audio_url, headers={"Range": "bytes=10"})
+        self.assertEqual(st, 416)
+        self.assertEqual(hdrs.get("content-length"), "0")
+        self.assertEqual(raw, b"")
+
+        empty_mp3 = self.root / "japanese" / "audio" / "drills" / "empty.mp3"
+        empty_mp3.write_bytes(b"")
+        st, hdrs, raw = self.request("GET", "/audio/japanese/drills/empty.mp3", headers={"Range": "bytes=0-0"})
+        self.assertEqual(st, 416)
+        self.assertEqual(hdrs.get("content-length"), "0")
+
+        # HEAD support on API and audio
+        st, hdrs, raw = self.request("HEAD", "/api/health")
+        self.assertEqual(st, 200)
+        self.assertEqual(raw, b"")
+        self.assertGreater(int(hdrs["content-length"]), 0)
+
+        st, hdrs, raw = self.request("HEAD", audio_url)
+        self.assertEqual(st, 200)
+        self.assertEqual(raw, b"")
+        self.assertEqual(int(hdrs["content-length"]), len(DUMMY_MP3))
+
+    def test_drills_review_boundaries_and_combined_filters(self) -> None:
+        fixed_now = dt.datetime(2026, 12, 5, 8, 0, 0, tzinfo=dt.timezone.utc)
+        state = studio.default_study_state("japanese")
+        state["drill_srs"] = {
+            "u1-d01": {"drill_id": "u1-d01", "streak": 1, "last_result": True, "due_at": "2026-12-05T08:00:00Z"},
+            "u1-d02": {"drill_id": "u1-d02", "streak": 1, "last_result": True, "due_at": "2026-12-05T08:00:01Z"},
+            "u1-d03": {"drill_id": "u1-d03", "streak": 1, "last_result": True, "due_at": "not-an-iso-date"},
+            "u1-d04": {"drill_id": "u1-d04", "streak": 0, "last_result": True, "due_at": "2026-12-10T00:00:00Z"},
+        }
+        studio.write_json_atomic(self.root / "japanese" / "data" / "study-state.json", state)
+        with mock.patch.object(studio, "utc_now", return_value=fixed_now):
+            st, rev = self.request_json("GET", "/api/japanese/drills?mode=review")
+            self.assertEqual(st, 200)
+            self.assertEqual([d["id"] for d in rev["drills"]], ["u1-d04", "u1-d01"])
+
+        st, combo = self.request_json(
+            "GET", "/api/japanese/drills?set=u1-arc-a&grammar=TK-3.8-verb-particles&mechanic=contrast"
+        )
+        self.assertEqual(st, 200)
+        self.assertEqual([d["id"] for d in combo["drills"]], ["u1-d01"])
+
+        st, empty = self.request_json("GET", "/api/japanese/drills?set=missing&mode=review")
+        self.assertEqual(st, 200)
+        self.assertEqual(empty["total"], 0)
+
+    def test_concurrent_mixed_study_state_endpoints_no_lost_updates(self) -> None:
+        n_threads = 16
+        iters = 5
+        barrier = threading.Barrier(n_threads)
+        errors: list[Exception] = []
+
+        def mixed_worker(tid: int) -> None:
+            try:
+                barrier.wait(timeout=5.0)
+                for j in range(iters):
+                    step_id = f"u1-step-{tid:02d}-{j}"
+                    st1, _ = self.request_json(
+                        "POST", "/api/japanese/progress/cursor", {"passage_id": "01-rainy-bakery-cat", "sentence_idx": j % 2}
+                    )
+                    st2, _ = self.request_json(
+                        "POST", "/api/japanese/progress/step", {"step_id": step_id, "completed": True}
+                    )
+                    st3, _ = self.request_json(
+                        "POST", "/api/japanese/progress/drill", {"drill_id": f"u1-d{(tid % 5) + 1:02d}", "correct": (j % 2 == 0)}
+                    )
+                    st4, _ = self.request_json(
+                        "POST", "/api/japanese/progress/telemetry", {"category": "word_lookup", "lemma": f"L{tid}"}
+                    )
+                    st5, _ = self.request_json("GET", "/api/japanese/study-path")
+                    st6, _ = self.request_json("GET", "/api/japanese/next-brief")
+                    for code in (st1, st2, st3, st4, st5, st6):
+                        if code != 200:
+                            errors.append(RuntimeError(f"tid={tid} expected 200, got {code}"))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(exc)
+
+        threads = [threading.Thread(target=mixed_worker, args=(i,)) for i in range(n_threads)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=20.0)
+        self.assertEqual(errors, [])
+
+        sstate = json.loads((self.root / "japanese" / "data" / "study-state.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(sstate["completed_steps"]), n_threads * iters)
+        total_attempts = sum(entry["attempts"] for entry in sstate["drill_srs"].values())
+        self.assertEqual(total_attempts, n_threads * iters)
+
+        flog = json.loads((self.root / "japanese" / "data" / "friction-log.json").read_text(encoding="utf-8"))
+        self.assertEqual(flog["totals"]["word_lookup"], n_threads * iters)
+
+    def test_residual_null_corrupt_state_and_unhashable_diagram_key(self) -> None:
+        # 1. Corrupt daily-log / vocab-bank / grammar-map + unhashable target_grammar on POST /progress/passage
+        daily_path = self.root / "japanese" / "data" / "daily-log.json"
+        daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        daily["totals"] = {"sentences": None, "passages_completed": None}
+        today = dt.date.today().isoformat()
+        daily["by_date"][today] = {
+            "sentences": None,
+            "passages_completed": None,
+            "reading_passages": None,
+            "events": None,
+        }
+        studio.write_json_atomic(daily_path, daily)
+
+        vocab_path = self.root / "japanese" / "data" / "vocab-bank.json"
+        vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+        vocab["words"]["猫"] = {
+            "lemma": "猫",
+            "reading": "ねこ",
+            "meanings": None,
+            "status": "learning",
+            "exposure_count": None,
+            "passages_seen": None,
+        }
+        studio.write_json_atomic(vocab_path, vocab)
+
+        grammar_path = self.root / "japanese" / "data" / "grammar-map.json"
+        grammar = json.loads(grammar_path.read_text(encoding="utf-8"))
+        grammar["concepts"][0]["exposure_count"] = None
+        grammar["concepts"][0]["variations_seen"] = None
+        studio.write_json_atomic(grammar_path, grammar)
+
+        ppath = self.root / "japanese" / "passages" / "01-rainy-bakery-cat.json"
+        pdata = json.loads(ppath.read_text(encoding="utf-8"))
+        pdata["target_grammar"] = [{"bad": 1}, "TK-3.8-verb-particles"]
+        studio.write_json_atomic(ppath, pdata)
+
+        st, res = self.request_json(
+            "POST",
+            "/api/japanese/progress/passage",
+            {"passage_id": "01-rainy-bakery-cat", "mode": "reading", "date": today},
+        )
+        self.assertEqual(st, 200, res)
+        self.assertTrue(res["ok"])
+        updated_daily = json.loads(daily_path.read_text(encoding="utf-8"))
+        self.assertIsInstance(updated_daily["by_date"][today]["events"], list)
+        self.assertEqual(len(updated_daily["by_date"][today]["events"]), 1)
+
+        # 2. Corrupt drill_srs streak/attempts/lapses on GET /drills?mode=review and POST /progress/drill
+        state = studio.default_study_state("japanese")
+        state["drill_srs"] = {
+            "u1-d01": {"drill_id": "u1-d01", "streak": None, "attempts": None, "lapses": None, "last_result": True}
+        }
+        studio.write_json_atomic(self.root / "japanese" / "data" / "study-state.json", state)
+
+        st, rev = self.request_json("GET", "/api/japanese/drills?mode=review")
+        self.assertEqual(st, 200, rev)
+        self.assertTrue(rev["ok"])
+
+        st, d_res = self.request_json(
+            "POST", "/api/japanese/progress/drill", {"drill_id": "u1-d01", "correct": True}
+        )
+        self.assertEqual(st, 200, d_res)
+        self.assertEqual(d_res["srs"]["attempts"], 1)
+        self.assertEqual(d_res["srs"]["streak"], 1)
+
+        # 3. Corrupt friction-log totals/buckets/recent_events on POST /progress/telemetry
+        flog_path = self.root / "japanese" / "data" / "friction-log.json"
+        studio.write_json_atomic(
+            flog_path,
+            {
+                "schema_version": "1.0",
+                "language": "japanese",
+                "totals": {"word_lookup": None},
+                "by_grammar": {"TK-3.8-verb-particles": {"total": None, "word_lookup": None}},
+                "by_lemma": None,
+                "by_passage": None,
+                "recent_events": None,
+            },
+        )
+        st, t_res = self.request_json(
+            "POST",
+            "/api/japanese/progress/telemetry",
+            {"category": "word_lookup", "grammar_id": "TK-3.8-verb-particles", "lemma": "猫"},
+        )
+        self.assertEqual(st, 200, t_res)
+        self.assertEqual(t_res["totals"]["word_lookup"], 1)
+
+        # 4. GET /next-brief with anki_lapses: "bad", variation_axes: 123, variations_seen: None
+        grammar = json.loads(grammar_path.read_text(encoding="utf-8"))
+        grammar["concepts"][0]["anki_friction"] = "high"
+        grammar["concepts"][0]["anki_lapses"] = "bad"
+        grammar["concepts"][0]["variation_axes"] = 123
+        grammar["concepts"][0]["variations_seen"] = "bad"
+        studio.write_json_atomic(grammar_path, grammar)
+        st, brief = self.request_json("GET", "/api/japanese/next-brief")
+        self.assertEqual(st, 200, brief)
+        self.assertTrue(brief["ok"])
+
+        # 5. GET /labs/<id> with unhashable diagram_key / extra_diagrams
+        lpath = self.root / "japanese" / "data" / "concept-labs.json"
+        ldata = json.loads(lpath.read_text(encoding="utf-8"))
+        ldata["labs"]["TK-3.8-verb-particles"]["diagram_key"] = {"bad": 1}
+        ldata["labs"]["TK-3.8-verb-particles"]["extra_diagrams"] = [{"bad": 2}, "teoku"]
+        studio.write_json_atomic(lpath, ldata)
+        st, lab_res = self.request_json("GET", "/api/japanese/labs/TK-3.8-verb-particles")
+        self.assertEqual(st, 200, lab_res)
+        self.assertTrue(lab_res["ok"])
+        self.assertNotIsInstance(lab_res["lab"]["diagram_key"], dict)
+        self.assertEqual(lab_res["lab"]["extra_diagrams"], ["teoku"])
+
+    def test_sibling_word_spotlight_brief_and_passage_null_unhashable_hardening(self) -> None:
+        # 1. POST /progress/word on meanings: null and non-dict corrupt entry
+        vocab_path = self.root / "japanese" / "data" / "vocab-bank.json"
+        vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+        vocab["words"]["猫_null"] = {
+            "lemma": "猫_null",
+            "reading": "ねこ",
+            "meanings": None,
+            "status": "new",
+            "exposure_count": 0,
+            "passages_seen": [],
+        }
+        vocab["words"]["猫_str"] = "corrupt"
+        vocab["words"]["犬_leech"] = {
+            "lemma": "犬_leech",
+            "reading": "いぬ",
+            "meanings": [None, {"bad": 1}],
+            "status": "learning",
+            "anki_lapses": 5,
+            "anki_leech": True,
+            "struggled": True,
+            "passages_seen": [],
+        }
+        vocab["words"]["鳥_leech"] = {
+            "lemma": "鳥_leech",
+            "reading": "とり",
+            "meanings": [123, "bird"],
+            "status": "learning",
+            "anki_lapses": 3,
+            "anki_leech": True,
+            "struggled": True,
+            "passages_seen": [],
+        }
+        studio.write_json_atomic(vocab_path, vocab)
+
+        st, w_null = self.request_json(
+            "POST",
+            "/api/japanese/progress/word",
+            {"lemma": "猫_null", "status": "learning", "meaning": "cat"},
+        )
+        self.assertEqual(st, 200, w_null)
+        self.assertEqual(w_null["word"]["meanings"], ["cat"])
+
+        st, w_str = self.request_json(
+            "POST",
+            "/api/japanese/progress/word",
+            {"lemma": "猫_str", "status": "familiar", "meaning": "kitty"},
+        )
+        self.assertEqual(st, 200, w_str)
+        self.assertEqual(w_str["word"]["lemma"], "猫_str")
+        self.assertEqual(w_str["word"]["status"], "familiar")
+        self.assertEqual(w_str["word"]["meanings"], ["kitty"])
+
+        # 2. GET /next-brief when top struggled/leech vocab has meanings: [null, {"bad": 1}]
+        st, brief = self.request_json("GET", "/api/japanese/next-brief")
+        self.assertEqual(st, 200, brief)
+        self.assertTrue(brief["ok"])
+        self.assertIn("犬_leech", brief["markdown"])
+        self.assertIn("bird", brief["markdown"])
+
+        # 3. GET /labs/<id> when passage spotlight has unhashable sentence_id: ["s01"]
+        ppath = self.root / "japanese" / "passages" / "01-rainy-bakery-cat.json"
+        pdata = json.loads(ppath.read_text(encoding="utf-8"))
+        pdata["grammar_spotlights"].append(
+            {"sentence_id": ["s01"], "grammar_id": "TK-3.8-verb-particles", "variation": "bad sid"}
+        )
+        studio.write_json_atomic(ppath, pdata)
+        st, lab_res = self.request_json("GET", "/api/japanese/labs/TK-3.8-verb-particles")
+        self.assertEqual(st, 200, lab_res)
+        self.assertTrue(lab_res["ok"])
+
+        # 4. GET /drills?mode=review when a drill entry has unhashable id
+        dpath = self.root / "japanese" / "data" / "drills.json"
+        ddata = json.loads(dpath.read_text(encoding="utf-8"))
+        ddata["drills"].append({"id": ["bad_id"], "set": "u1-arc-a", "grammar_id": "TK-3.8-verb-particles"})
+        studio.write_json_atomic(dpath, ddata)
+        st, rev_res = self.request_json("GET", "/api/japanese/drills?mode=review")
+        self.assertEqual(st, 200, rev_res)
+        self.assertTrue(rev_res["ok"])
+
+        # 5. POST /progress/passage with variations_seen: [{"bad": 1}] + unhashable grammar status -> 200,
+        #    and prerequisites: null -> clean 400 (no RemoteDisconnected)
+        gpath = self.root / "japanese" / "data" / "grammar-map.json"
+        gdata = json.loads(gpath.read_text(encoding="utf-8"))
+        gdata["concepts"][0]["variations_seen"] = [{"bad": 1}]
+        gdata["concepts"][1]["status"] = ["unseen"]
+        studio.write_json_atomic(gpath, gdata)
+        st, pass_ok = self.request_json(
+            "POST",
+            "/api/japanese/progress/passage",
+            {"passage_id": "01-rainy-bakery-cat", "mode": "reading"},
+        )
+        self.assertEqual(st, 200, pass_ok)
+        self.assertTrue((self.root / "japanese" / "GRAMMAR_OUTLINE.md").is_file())
+
+        gdata["concepts"][0]["prerequisites"] = None
+        studio.write_json_atomic(gpath, gdata)
+        st, pass_bad = self.request_json(
+            "POST",
+            "/api/japanese/progress/passage",
+            {"passage_id": "01-rainy-bakery-cat", "mode": "reading"},
+        )
+        self.assertEqual(st, 400, pass_bad)
+        self.assertFalse(pass_bad["ok"])
+        self.assertIn("prerequisites", str(pass_bad["error"]))
+
 
 class TestValidateContent(unittest.TestCase):
     def _make_full_root(self) -> tuple[tempfile.TemporaryDirectory[str], Path]:
@@ -1341,6 +1894,174 @@ class TestValidateContent(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("audio invalid or missing", out)
 
+    def test_validate_content_non_string_target_grammar(self) -> None:
+        _, root = self._make_full_root()
+        ppath = root / "japanese" / "passages" / "01-rainy-bakery-cat.json"
+        pdata = json.loads(ppath.read_text(encoding="utf-8"))
+        pdata["target_grammar"] = [{"bad": 1}]
+        _write_json(ppath, pdata)
+        code, out = self._run_validator(root)
+        self.assertEqual(code, 1)
+        self.assertIn("Invalid target_grammar", out)
+
+        _, root2 = self._make_full_root()
+        lpath2 = root2 / "japanese" / "data" / "concept-labs.json"
+        ldata2 = json.loads(lpath2.read_text(encoding="utf-8"))
+        out_pair2 = next(p for p in ldata2["labs"]["TK-4.4.4-noni"]["contrast_pairs"] if p.get("unacceptable"))
+        out_pair2["audio"] = ""
+        _write_json(lpath2, ldata2)
+        code2, out2 = self._run_validator(root2)
+        self.assertEqual(code2, 1)
+        self.assertIn("audio invalid or missing", out2)
+
+    def test_validate_content_non_utf8_unhashable_enums_and_jlab_empty_audio(self) -> None:
+        # 1. Non-UTF-8 bytes in passage JSON -> clean validation error (no UnicodeDecodeError crash)
+        _, root1 = self._make_full_root()
+        (root1 / "japanese" / "passages" / "01-rainy-bakery-cat.json").write_bytes(b"\xff\xfe{")
+        code1, out1 = self._run_validator(root1)
+        self.assertEqual(code1, 1)
+        self.assertIn("Invalid JSON", out1)
+
+        # 2. Unhashable list/dict values in mechanic / boundary / step.type / grammar.status / vocab.status
+        _, root2 = self._make_full_root()
+        dpath = root2 / "japanese" / "data" / "drills.json"
+        ddata = json.loads(dpath.read_text(encoding="utf-8"))
+        ddata["drills"][0]["mechanic"] = ["contrast"]
+        _write_json(dpath, ddata)
+
+        lpath = root2 / "japanese" / "data" / "concept-labs.json"
+        ldata = json.loads(lpath.read_text(encoding="utf-8"))
+        ldata["labs"]["TK-3.8-verb-particles"]["contrast_pairs"][0]["boundary"] = {"bad": 1}
+        _write_json(lpath, ldata)
+
+        spath = root2 / "japanese" / "data" / "study-path.json"
+        sdata = json.loads(spath.read_text(encoding="utf-8"))
+        sdata["units"][0]["arcs"][0]["steps"][0]["type"] = ["lab"]
+        _write_json(spath, sdata)
+
+        gpath = root2 / "japanese" / "data" / "grammar-map.json"
+        gdata = json.loads(gpath.read_text(encoding="utf-8"))
+        gdata["concepts"][0]["status"] = ["unseen"]
+        _write_json(gpath, gdata)
+
+        vpath = root2 / "japanese" / "data" / "vocab-bank.json"
+        vdata = json.loads(vpath.read_text(encoding="utf-8"))
+        first_word = next(iter(vdata["words"]))
+        vdata["words"][first_word]["status"] = ["new"]
+        _write_json(vpath, vdata)
+
+        code2, out2 = self._run_validator(root2)
+        self.assertEqual(code2, 1)
+        self.assertIn("invalid mechanic", out2)
+        self.assertIn("boundary invalid", out2)
+        self.assertIn("invalid type", out2)
+        self.assertIn("invalid status", out2)
+
+        # 3. Empty-string audio on jlab_examples must fail validation
+        _, root3 = self._make_full_root()
+        lpath3 = root3 / "japanese" / "data" / "concept-labs.json"
+        ldata3 = json.loads(lpath3.read_text(encoding="utf-8"))
+        ldata3["labs"]["TK-3.8-verb-particles"]["jlab_examples"][0]["audio"] = ""
+        _write_json(lpath3, ldata3)
+        code3, out3 = self._run_validator(root3)
+        self.assertEqual(code3, 1)
+        self.assertIn("jlab_examples[0].audio invalid", out3)
+
+    def test_sync_grammar_outline_and_study_path_null_unhashable_hardening(self) -> None:
+        # 1. Direct sync_grammar_outline.validate_grammar_map & render_outline_markdown hardening
+        bad_gmap = {
+            "schema_version": "1.0",
+            "language": "japanese",
+            "chapters": None,
+            "concepts": [
+                {
+                    "id": "TK-3.3-wa-mo-ga",
+                    "chapter": ["bad"],
+                    "section": "3.3",
+                    "title": "Topic",
+                    "jlpt_band": "N5",
+                    "mental_model": "Model",
+                    "core_forms": "Forms",
+                    "variation_axes": ["axis one"],
+                    "prerequisites": None,
+                    "variations_seen": [{"bad": 1}],
+                },
+                {
+                    "id": "TK-3.8-verb-particles",
+                    "chapter": 3,
+                    "section": "3.8",
+                    "title": "Particles",
+                    "jlpt_band": "N5",
+                    "mental_model": "Model",
+                    "core_forms": "Forms",
+                    "variation_axes": None,
+                    "prerequisites": "bad",
+                    "variations_seen": [{"bad": 1}, "axis one"],
+                },
+            ],
+        }
+        errs = sync_grammar_outline.validate_grammar_map(bad_gmap)
+        self.assertTrue(any("chapters" in e for e in errs), errs)
+        self.assertTrue(any("unknown chapter" in e for e in errs), errs)
+        self.assertTrue(any("prerequisites must be a list" in e for e in errs), errs)
+
+        bad_gmap_unhashable_prereq = {
+            "chapters": [{"chapter": 3, "title": "Basics", "summary": "Basics"}],
+            "concepts": [
+                {
+                    "id": "TK-3.3-wa-mo-ga",
+                    "chapter": 3,
+                    "section": "3.3",
+                    "title": "Topic",
+                    "jlpt_band": "N5",
+                    "mental_model": "Model",
+                    "core_forms": "Forms",
+                    "variation_axes": ["axis one", {"bad": 2}],
+                    "prerequisites": [{"bad": 1}],
+                    "variations_seen": [{"bad": 1}, "axis one"],
+                }
+            ],
+        }
+        errs2 = sync_grammar_outline.validate_grammar_map(bad_gmap_unhashable_prereq)
+        self.assertTrue(any("unknown prerequisite" in e for e in errs2), errs2)
+        rendered = sync_grammar_outline.render_outline_markdown(bad_gmap_unhashable_prereq)
+        self.assertIn("- [x] axis one", rendered)
+        self.assertIn("- [ ] {'bad': 2}", rendered)
+        rendered_null_axes = sync_grammar_outline.render_outline_markdown(bad_gmap)
+        self.assertIn("# Japanese Grammar Outline", rendered_null_axes)
+
+        # 2. validate_content on grammar-map chapters: null + prerequisites: null
+        _, root1 = self._make_full_root()
+        gpath1 = root1 / "japanese" / "data" / "grammar-map.json"
+        gdata1 = json.loads(gpath1.read_text(encoding="utf-8"))
+        gdata1["chapters"] = None
+        gdata1["concepts"][0]["prerequisites"] = None
+        _write_json(gpath1, gdata1)
+        code1, out1 = self._run_validator(root1)
+        self.assertEqual(code1, 1)
+        self.assertIn("chapters", out1)
+        self.assertIn("prerequisites must be a list", out1)
+
+        # 3. validate_content on study-path u1-high-friction-rescue with arcs: null
+        _, root2 = self._make_full_root()
+        spath2 = root2 / "japanese" / "data" / "study-path.json"
+        sdata2 = json.loads(spath2.read_text(encoding="utf-8"))
+        sdata2["units"][0]["arcs"] = None
+        _write_json(spath2, sdata2)
+        code2, out2 = self._run_validator(root2)
+        self.assertEqual(code2, 1)
+        self.assertIn("'arcs' must be a non-empty list", out2)
+
+        # 4. validate_content on study-path u1-high-friction-rescue with unhashable arc.id: ["u1-arc-a"]
+        _, root3 = self._make_full_root()
+        spath3 = root3 / "japanese" / "data" / "study-path.json"
+        sdata3 = json.loads(spath3.read_text(encoding="utf-8"))
+        sdata3["units"][0]["arcs"][0]["id"] = ["u1-arc-a"]
+        _write_json(spath3, sdata3)
+        code3, out3 = self._run_validator(root3)
+        self.assertEqual(code3, 1)
+        self.assertIn("Unit 1 missing arcs: u1-arc-a", out3)
+
 
 class TestTTSGenDryRun(unittest.TestCase):
     def _make_tts_root(self) -> Path:
@@ -1497,6 +2218,52 @@ class TestTTSGenDryRun(unittest.TestCase):
         _write_json(dpath, data)
         with self.assertRaises(ValueError):
             tts_gen.plan_drill_jobs(dpath, root / "japanese" / "audio" / "drills", "japanese")
+
+        with self.assertRaises(ValueError):
+            tts_gen.safe_audio_filename("foo\x00.mp3", "ctx")
+
+    def test_tts_gen_text_fallbacks_voices_and_non_dry_run(self) -> None:
+        # 1. drill_text fallbacks: spot_bug, cloze (including \1 backreference safety), parsons
+        self.assertEqual(
+            tts_gen.drill_text({"mechanic": "spot_bug", "sentence": "bad", "correction": "good"}),
+            "good",
+        )
+        self.assertEqual(
+            tts_gen.drill_text(
+                {"mechanic": "cloze", "sentence_with_blank": "A___B", "options": [r"\1"], "answer_index": 0}
+            ),
+            r"A\1B",
+        )
+        self.assertEqual(
+            tts_gen.drill_text({"mechanic": "parsons", "blocks": ["b", "a"], "answer_order": [1, 0]}),
+            "ab",
+        )
+
+        # 2. Voice selection for speaker="male"
+        self.assertEqual(tts_gen.resolve_voice("japanese", "male", None), "ja-JP-KeitaNeural")
+
+        # 3. Non-dry-run with mocked edge_tts updates .audio-cache.json and writes MP3
+        root = self._make_tts_root()
+        drills_path = root / "japanese" / "data" / "drills.json"
+        drills_audio = root / "japanese" / "audio" / "drills"
+
+        class FakeComm:
+            def __init__(self, text: str, voice: str) -> None:
+                self.text = text
+                self.voice = voice
+
+            async def save(self, out_file: str) -> None:
+                Path(out_file).write_bytes(DUMMY_MP3)
+
+        fake_edge = types.SimpleNamespace(Communicate=FakeComm)
+        jobs = tts_gen.plan_drill_jobs(drills_path, drills_audio, "japanese")
+        self.assertEqual(len(jobs), 3)
+        with mock.patch.dict(sys.modules, {"edge_tts": fake_edge}):
+            count = tts_gen.run_audio_jobs(jobs, drills_audio, dry_run=False)
+        self.assertEqual(count, 3)
+        cache = json.loads((drills_audio / ".audio-cache.json").read_text(encoding="utf-8"))
+        self.assertIn("d1.mp3", cache)
+        self.assertTrue((drills_audio / "d1.mp3").is_file())
 
 
 if __name__ == "__main__":

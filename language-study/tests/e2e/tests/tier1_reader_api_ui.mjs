@@ -13,11 +13,16 @@ import {
   setTheme,
   switchView,
   apiJson,
+  waitForNetworkResponse,
 } from "../lib/helpers.mjs";
 import {
   clickGrammarTokenInPassage,
+  clickPracticeOption,
   openConceptLabFromGrammar,
   openPassageInReader,
+  startPracticeViaApiParams,
+  submitPracticeAnswer,
+  waitForNextBriefLoaded,
 } from "../lib/ui_helpers.mjs";
 import { startStudio } from "../lib/studio_harness.mjs";
 
@@ -48,7 +53,7 @@ export function registerTier1ReaderApiUi(register) {
       await page.waitFor(async () => {
         const res = await fetch("/api/japanese/next-brief");
         const data = await res.json();
-        return (data?.summary?.friction_totals?.word_lookup || 0) >= 1;
+        return typeof data?.summary?.telemetry_totals === "object" && data.summary.telemetry_totals.word_lookup >= 1;
       }, { message: "word_lookup telemetry was not recorded" });
       page.assertClean();
     } finally {
@@ -65,7 +70,7 @@ export function registerTier1ReaderApiUi(register) {
       await page.waitFor(async () => {
         const res = await fetch("/api/japanese/next-brief");
         const data = await res.json();
-        return (data?.summary?.friction_totals?.audio_replay || 0) >= 1;
+        return typeof data?.summary?.telemetry_totals === "object" && data.summary.telemetry_totals.audio_replay >= 1;
       }, { message: "audio_replay telemetry was not recorded on 2nd play" });
       page.assertClean();
     } finally {
@@ -81,7 +86,7 @@ export function registerTier1ReaderApiUi(register) {
       await page.waitFor(async () => {
         const res = await fetch("/api/japanese/next-brief");
         const data = await res.json();
-        return (data?.summary?.friction_totals?.speed_slow || 0) >= 1;
+        return typeof data?.summary?.telemetry_totals === "object" && data.summary.telemetry_totals.speed_slow >= 1;
       }, { message: "speed_slow telemetry was not recorded for 0.85x" });
       page.assertClean();
     } finally {
@@ -112,8 +117,8 @@ export function registerTier1ReaderApiUi(register) {
 
       await page.waitFor(async () => {
         const data = await (await fetch("/api/japanese/next-brief")).json();
-        const totals = data?.summary?.friction_totals || {};
-        return (totals.early_reveal || 0) >= 1 && (totals.translation_peek || 0) >= 1;
+        const totals = data?.summary?.telemetry_totals;
+        return typeof totals === "object" && totals !== null && totals.early_reveal >= 1 && totals.translation_peek >= 1;
       }, { message: "early_reveal and translation_peek telemetry not recorded" });
       page.assertClean();
     } finally {
@@ -228,7 +233,7 @@ export function registerTier1ReaderApiUi(register) {
     const page = await launchStudioPage(browser, studio.url);
     try {
       await page.click("#openNextBriefBtn");
-      await page.waitForSelector("#nextBriefModal:not(.hidden)");
+      await waitForNextBriefLoaded(page);
       const content = await page.eval(() =>
         (document.getElementById("nextBriefSummary").textContent || "") + "\n" +
         (document.getElementById("nextBriefMarkdown").textContent || "")
@@ -331,6 +336,7 @@ export function registerTier1ReaderApiUi(register) {
       await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).length > 0);
       const src = await page.eval(() => window.__E2E_AUDIO_PLAYS__[0]?.src || "");
       assert.ok(src.includes("/audio/japanese/labs/"));
+      await waitForNetworkResponse(page, "/audio/japanese/labs/");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -342,17 +348,23 @@ export function registerTier1ReaderApiUi(register) {
     const first = data.drills[0];
     const page = await launchStudioPage(browser, studio.url);
     try {
-      await page.eval((opts) => window.LanguageStudio.startPractice(opts), {
+      await startPracticeViaApiParams(page, {
         set: first.set,
         grammar: first.grammar_id,
         mechanic: "contrast",
       });
-      await page.waitForSelector("#viewPractice:not(.hidden)");
-      await page.eval((idx) => {
-        const btns = document.querySelectorAll("#viewPractice [data-option-idx], #viewPractice .drill-option");
-        btns[idx]?.click();
-      }, first.answer_index);
-      await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).some((p) => p.src.includes("/audio/japanese/drills/")));
+      await clickPracticeOption(page, first.answer_index);
+      await submitPracticeAnswer(page);
+      await page.waitForSelector("#drillPlayAudioBtn");
+      const playCount = await page.eval(() => (window.__E2E_AUDIO_PLAYS__ || []).length);
+      if (playCount === 0) {
+        await page.click("#drillPlayAudioBtn");
+      }
+      await page.waitFor(
+        () => (window.__E2E_AUDIO_PLAYS__ || []).some((p) => p.src.includes("/audio/japanese/drills/")),
+        { message: "Drill feedback audio did not trigger /audio/japanese/drills/" }
+      );
+      await waitForNetworkResponse(page, "/audio/japanese/drills/");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -500,15 +512,31 @@ export function registerTier1ReaderApiUi(register) {
   register("T1-F20-04", "tier1", "F20 Practice shortcuts 1-4 and Enter select and advance drill when modals closed", async ({ browser, studio }) => {
     const page = await launchStudioPage(browser, studio.url);
     try {
-      await page.eval(() => window.LanguageStudio.startPractice({ set: "u1-arc-a", mechanic: "contrast" }));
-      await page.waitForSelector("#viewPractice:not(.hidden)");
-      await page.waitFor(() => document.querySelectorAll("#viewPractice [data-option-idx], #viewPractice .drill-option").length >= 3);
+      await startPracticeViaApiParams(page, { set: "u1-arc-a", mechanic: "contrast" });
+      await page.waitFor(() => document.querySelectorAll("#viewPractice [data-opt-idx], #viewPractice .drill-option").length >= 3);
+      const before = await page.eval(() => ({
+        head: document.querySelector("#viewPractice .drill-head-right")?.textContent || "",
+        prompt: document.querySelector("#viewPractice .drill-prompt")?.textContent || "",
+      }));
       await page.press("1");
-      await page.waitFor(() => {
-        const txt = document.getElementById("viewPractice")?.textContent || "";
-        return /Next|Correct|Incorrect|Explanation/i.test(txt);
-      }, { message: "Key 1 did not trigger drill option selection" });
+      await page.waitFor(
+        () =>
+          Boolean(document.querySelector("#viewPractice .drill-option.selected")) &&
+          Boolean(document.getElementById("drillSubmitBtn") && !document.getElementById("drillSubmitBtn").disabled),
+        { message: "Key 1 did not select option and enable #drillSubmitBtn" }
+      );
       await page.press("Enter");
+      await page.waitForSelector("#viewPractice #drillFeedback");
+      await page.press("Enter");
+      await page.waitFor(
+        (prevHead) => {
+          if (document.querySelector("#viewPractice .drill-summary-card")) return true;
+          const curHead = document.querySelector("#viewPractice .drill-head-right")?.textContent || "";
+          return curHead !== prevHead && !document.querySelector("#viewPractice #drillFeedback");
+        },
+        { message: "Second Enter did not advance to next drill" },
+        before.head
+      );
       page.assertClean();
     } finally {
       await page.dispose();
@@ -519,10 +547,26 @@ export function registerTier1ReaderApiUi(register) {
     const page = await launchStudioPage(browser, studio.url);
     try {
       await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
+      await page.eval(() => {
+        window.__E2E_AUDIO_PLAYS__ = [];
+        window.__E2E_AUDIO_PAUSES__ = 0;
+      });
+      await page.press("Space");
+      await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).length >= 1, {
+        message: "Space did not start Reader audio playback",
+      });
+      await waitForNetworkResponse(page, "/audio/japanese/");
+      await page.press("Space");
+      await page.waitFor(() => window.__E2E_AUDIO_PAUSES__ >= 1, {
+        message: "Second Space did not pause Reader audio playback",
+      });
       await page.press("ArrowRight");
       await page.waitFor(() => document.getElementById("activeSentLabel").textContent.includes("2 /"));
       await page.press("t");
-      await page.waitFor(() => document.getElementById("translationsBtn").classList.contains("active"));
+      await page.waitFor(
+        () => Boolean(document.querySelector('#passageCanvas .sentence-row[data-idx="1"] .sent-translation')),
+        { message: "Key 't' did not reveal .sent-translation on active sentence" }
+      );
       await page.press("f");
       await page.waitFor(() => document.querySelector('.seg-btn[data-furi="learning"]')?.classList.contains("active"));
       page.assertClean();

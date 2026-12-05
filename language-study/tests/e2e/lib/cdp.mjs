@@ -12,6 +12,58 @@ export const DEFAULT_CHROME_BIN =
   process.env.CHROME_BIN ||
   "/home/fuzzypumpking/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell";
 
+const ACTIVE_BROWSERS = new Set();
+
+function isProcAlive(proc) {
+  return Boolean(proc && proc.exitCode === null && proc.signalCode === null);
+}
+
+function killProcTree(proc, signal) {
+  if (!proc?.pid) return;
+  if (process.platform !== "win32") {
+    try {
+      process.kill(-proc.pid, signal);
+      return;
+    } catch {
+      // Fallback to direct PID kill if not a process group leader or already gone
+    }
+  }
+  try {
+    proc.kill(signal);
+  } catch {
+    // Already exited
+  }
+}
+
+async function terminateBrowserProc(proc, { graceMs = 1500 } = {}) {
+  if (!isProcAlive(proc)) return;
+  killProcTree(proc, "SIGTERM");
+  await new Promise((resolve) => {
+    const onExit = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      proc.off("exit", onExit);
+      if (isProcAlive(proc)) {
+        killProcTree(proc, "SIGKILL");
+      }
+      resolve();
+    }, graceMs);
+    proc.once("exit", onExit);
+    if (!isProcAlive(proc)) {
+      proc.off("exit", onExit);
+      clearTimeout(timer);
+      resolve();
+    }
+  });
+}
+
+export async function closeAllBrowsers() {
+  const entries = [...ACTIVE_BROWSERS];
+  await Promise.allSettled(entries.map((entry) => entry.close()));
+}
+
 const KEY_DEFS = {
   Enter: { key: "Enter", code: "Enter", keyCode: 13, text: "\r" },
   Escape: { key: "Escape", code: "Escape", keyCode: 27 },
@@ -199,7 +251,14 @@ export class CdpClient {
       this.sessionHandlers.set(sessionId, new Set());
     }
     this.sessionHandlers.get(sessionId).add(fn);
-    return () => this.sessionHandlers.get(sessionId)?.delete(fn);
+    return () => {
+      const set = this.sessionHandlers.get(sessionId);
+      if (!set) return;
+      set.delete(fn);
+      if (set.size === 0) {
+        this.sessionHandlers.delete(sessionId);
+      }
+    };
   }
 
   close() {
@@ -271,7 +330,7 @@ export class PageContext {
       }
     } else if (method === "Page.loadEventFired") {
       const resolvers = this._loadResolvers.splice(0);
-      for (const r of resolvers) r();
+      for (const r of resolvers) r.resolve();
     } else if (method === "Fetch.requestPaused") {
       this._onFetchPaused(params).catch(() => {});
     }
@@ -279,26 +338,37 @@ export class PageContext {
 
   async _onFetchPaused(params) {
     const reqUrl = params.request?.url || "";
-    for (const h of this._fetchHandlers) {
-      if (h.match(reqUrl, params.request)) {
-        const res = await h.handler(params.request);
-        const bodyB64 = Buffer.from(
-          typeof res.body === "string" ? res.body : JSON.stringify(res.body ?? {}),
-          "utf8"
-        ).toString("base64");
-        const headers = Object.entries(
-          res.headers || { "Content-Type": "application/json; charset=utf-8" }
-        ).map(([name, value]) => ({ name, value: String(value) }));
-        await this.send("Fetch.fulfillRequest", {
-          requestId: params.requestId,
-          responseCode: res.status ?? 200,
-          responseHeaders: headers,
-          body: bodyB64,
-        });
-        return;
+    try {
+      for (const h of this._fetchHandlers) {
+        if (h.match(reqUrl, params.request)) {
+          const res = await h.handler(params.request);
+          const bodyB64 = Buffer.from(
+            typeof res.body === "string" ? res.body : JSON.stringify(res.body ?? {}),
+            "utf8"
+          ).toString("base64");
+          const headers = Object.entries(
+            res.headers || { "Content-Type": "application/json; charset=utf-8" }
+          ).map(([name, value]) => ({ name, value: String(value) }));
+          await this.send("Fetch.fulfillRequest", {
+            requestId: params.requestId,
+            responseCode: res.status ?? 200,
+            responseHeaders: headers,
+            body: bodyB64,
+          });
+          return;
+        }
+      }
+      await this.send("Fetch.continueRequest", { requestId: params.requestId });
+    } catch (err) {
+      this.pageErrors.push(`Fetch mock handler error (${reqUrl}): ${err?.message || err}`);
+      if (!this._disposed) {
+        try {
+          await this.send("Fetch.failRequest", { requestId: params.requestId, errorReason: "Failed" });
+        } catch {
+          await this.send("Fetch.continueRequest", { requestId: params.requestId }).catch(() => {});
+        }
       }
     }
-    await this.send("Fetch.continueRequest", { requestId: params.requestId });
   }
 
   send(method, params = {}) {
@@ -354,32 +424,68 @@ export class PageContext {
     }
   }
 
-  async goto(url, { timeoutMs = 15000 } = {}) {
-    const loadPromise = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`Timed out loading ${url}`)), timeoutMs);
-      this._loadResolvers.push(() => {
+  async _awaitPageLoad(triggerFn, timeoutMsg, timeoutMs = 15000) {
+    let timer = null;
+    let entry = null;
+    const cleanup = () => {
+      if (timer) {
         clearTimeout(timer);
-        resolve();
-      });
+        timer = null;
+      }
+      if (entry) {
+        const idx = this._loadResolvers.indexOf(entry);
+        if (idx !== -1) this._loadResolvers.splice(idx, 1);
+        entry = null;
+      }
+    };
+    const loadPromise = new Promise((resolve, reject) => {
+      entry = {
+        resolve: () => {
+          cleanup();
+          resolve();
+        },
+        reject: (err) => {
+          cleanup();
+          reject(err);
+        },
+      };
+      this._loadResolvers.push(entry);
+      timer = setTimeout(() => {
+        entry?.reject(new Error(timeoutMsg));
+      }, timeoutMs);
     });
-    const nav = await this.send("Page.navigate", { url });
-    if (nav.errorText) {
-      throw new Error(`Navigation error for ${url}: ${nav.errorText}`);
+    loadPromise.catch(() => {});
+    try {
+      await triggerFn();
+      await loadPromise;
+    } catch (err) {
+      cleanup();
+      throw err;
     }
-    await loadPromise;
+  }
+
+  async goto(url, { timeoutMs = 15000 } = {}) {
+    await this._awaitPageLoad(
+      async () => {
+        const nav = await this.send("Page.navigate", { url });
+        if (nav.errorText) {
+          throw new Error(`Navigation error for ${url}: ${nav.errorText}`);
+        }
+      },
+      `Timed out loading ${url}`,
+      timeoutMs
+    );
     await this.sleep(150);
   }
 
   async reload({ timeoutMs = 15000 } = {}) {
-    const loadPromise = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("Timed out on Page.reload")), timeoutMs);
-      this._loadResolvers.push(() => {
-        clearTimeout(timer);
-        resolve();
-      });
-    });
-    await this.send("Page.reload", { ignoreCache: true });
-    await loadPromise;
+    await this._awaitPageLoad(
+      async () => {
+        await this.send("Page.reload", { ignoreCache: true });
+      },
+      "Timed out on Page.reload",
+      timeoutMs
+    );
     await this.sleep(150);
   }
 
@@ -412,12 +518,27 @@ export class PageContext {
 
   async waitFor(fnOrExpr, { timeout = 8000, interval = 50, message = "waitFor timeout" } = {}, ...args) {
     const deadline = Date.now() + timeout;
+    let lastErr = null;
     while (Date.now() < deadline) {
-      const val = await this.eval(fnOrExpr, ...args);
-      if (val) return val;
+      try {
+        const val = await this.eval(fnOrExpr, ...args);
+        if (val) return val;
+        lastErr = null;
+      } catch (err) {
+        const msg = err?.message || String(err);
+        if (
+          this._disposed ||
+          /WebSocket (not open|closed)|Session with given id not found|Target closed|SyntaxError:/i.test(msg)
+        ) {
+          throw err;
+        }
+        lastErr = err;
+      }
       await this.sleep(interval);
     }
-    throw new Error(`${message} (after ${timeout}ms)`);
+    throw new Error(
+      lastErr ? `${message} (after ${timeout}ms; last error: ${lastErr.message})` : `${message} (after ${timeout}ms)`
+    );
   }
 
   async waitForSelector(selector, { visible = true, timeout = 8000 } = {}) {
@@ -463,14 +584,64 @@ export class PageContext {
     );
   }
 
-  async _scrollCenter(selector) {
-    const box = await this.eval((sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      el.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
-      const r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2, width: r.width, height: r.height };
-    }, selector);
+  async _scrollCenter(selector, { timeoutMs = 1500 } = {}) {
+    const box = await this.eval(
+      async (sel, maxWaitMs) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+        const readState = () => {
+          const r = el.getBoundingClientRect();
+          return {
+            left: r.left,
+            top: r.top,
+            width: r.width,
+            height: r.height,
+            sx: window.scrollX,
+            sy: window.scrollY,
+          };
+        };
+        const moved = (a, b) =>
+          Math.abs(a.left - b.left) > 0.5 ||
+          Math.abs(a.top - b.top) > 0.5 ||
+          Math.abs(a.sx - b.sx) > 0.5 ||
+          Math.abs(a.sy - b.sy) > 0.5;
+
+        el.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
+        window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: "instant" });
+        const s0 = readState();
+        await nextFrame();
+        let prev = readState();
+
+        if (moved(s0, prev)) {
+          const deadline = performance.now() + maxWaitMs;
+          let stable = 0;
+          while (performance.now() < deadline) {
+            await nextFrame();
+            const cur = readState();
+            if (!moved(prev, cur)) {
+              stable += 1;
+              if (stable >= 2) break;
+            } else {
+              stable = 0;
+            }
+            prev = cur;
+          }
+          el.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
+          await nextFrame();
+          prev = readState();
+        }
+
+        return {
+          x: prev.left + prev.width / 2,
+          y: prev.top + prev.height / 2,
+          width: prev.width,
+          height: prev.height,
+        };
+      },
+      selector,
+      timeoutMs
+    );
     if (!box || box.width <= 0 || box.height <= 0) {
       throw new Error(`Element not clickable/visible: ${selector} (${JSON.stringify(box)})`);
     }
@@ -619,6 +790,12 @@ export class PageContext {
   async dispose() {
     if (this._disposed) return;
     this._disposed = true;
+    const pendingLoads = this._loadResolvers.splice(0);
+    for (const entry of pendingLoads) {
+      entry.reject(new Error("PageContext disposed during navigation"));
+    }
+    this._requestUrls.clear();
+    this._fetchHandlers.length = 0;
     this._unsub();
     await this.client
       .send("Target.disposeBrowserContext", { browserContextId: this.browserContextId })
@@ -627,10 +804,11 @@ export class PageContext {
 }
 
 export class HeadlessBrowser {
-  constructor({ proc, userDataDir, client }) {
+  constructor({ proc, userDataDir, client, closeHook = null }) {
     this.proc = proc;
     this.userDataDir = userDataDir;
     this.client = client;
+    this._closeHook = closeHook;
     this._closed = false;
   }
 
@@ -651,6 +829,9 @@ export class HeadlessBrowser {
   }
 
   async close() {
+    if (this._closeHook) {
+      return this._closeHook();
+    }
     if (this._closed) return;
     this._closed = true;
     try {
@@ -660,19 +841,7 @@ export class HeadlessBrowser {
       ]);
     } finally {
       this.client.close();
-      if (this.proc.exitCode === null) {
-        this.proc.kill("SIGTERM");
-        await new Promise((r) => {
-          const timer = setTimeout(() => {
-            if (this.proc.exitCode === null) this.proc.kill("SIGKILL");
-            r();
-          }, 1500);
-          this.proc.once("exit", () => {
-            clearTimeout(timer);
-            r();
-          });
-        });
-      }
+      await terminateBrowserProc(this.proc, { graceMs: 1500 });
       fs.rmSync(this.userDataDir, { recursive: true, force: true });
     }
   }
@@ -683,55 +852,118 @@ export async function launchBrowser({ binary = DEFAULT_CHROME_BIN, timeoutMs = 1
     throw new Error(`Headless Chromium binary not found at: ${binary}`);
   }
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "ls-e2e-chrome-"));
-  const args = [
-    "--headless",
-    "--remote-debugging-port=0",
-    `--user-data-dir=${userDataDir}`,
-    "--no-sandbox",
-    "--disable-gpu",
-    "--disable-dev-shm-usage",
-    "--disable-background-networking",
-    "--disable-default-apps",
-    "--mute-audio",
-    "--window-size=1280,800",
-    "about:blank",
-  ];
-  const proc = spawn(binary, args, {
-    env: {
-      ...process.env,
-      XDG_CONFIG_HOME: userDataDir,
-      XDG_CACHE_HOME: userDataDir,
-    },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  const state = { proc: null, client: null, closePromise: null };
+  const closeBrowser = ({ forceKill = false } = {}) => {
+    if (!state.closePromise) {
+      state.closePromise = (async () => {
+        try {
+          if (state.client) {
+            if (!forceKill) {
+              await Promise.race([
+                state.client.send("Browser.close").catch(() => {}),
+                new Promise((r) => setTimeout(r, 600)),
+              ]);
+            }
+            state.client.close();
+          }
+        } finally {
+          try {
+            if (state.proc) {
+              if (forceKill && isProcAlive(state.proc)) {
+                killProcTree(state.proc, "SIGKILL");
+                await terminateBrowserProc(state.proc, { graceMs: 250 });
+              } else {
+                await terminateBrowserProc(state.proc, { graceMs: 1500 });
+              }
+            }
+          } finally {
+            try {
+              fs.rmSync(userDataDir, { recursive: true, force: true });
+            } finally {
+              ACTIVE_BROWSERS.delete(entry);
+            }
+          }
+        }
+      })();
+    }
+    return state.closePromise;
+  };
+  const entry = { close: () => closeBrowser() };
+  ACTIVE_BROWSERS.add(entry);
 
-  let stderrBuf = "";
-  const wsUrl = await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(new Error(`Timed out waiting for DevTools WS URL. stderr:\n${stderrBuf}`));
-    }, timeoutMs);
+  try {
+    const args = [
+      "--headless",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "--no-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--disable-background-networking",
+      "--disable-default-apps",
+      "--mute-audio",
+      "--window-size=1280,800",
+      "about:blank",
+    ];
+    const proc = spawn(binary, args, {
+      detached: process.platform !== "win32",
+      env: {
+        ...process.env,
+        XDG_CONFIG_HOME: userDataDir,
+        XDG_CACHE_HOME: userDataDir,
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    state.proc = proc;
 
-    const onData = (chunk) => {
-      stderrBuf += chunk.toString("utf8");
-      const m = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (m) {
+    let stderrBuf = "";
+    const wsUrl = await new Promise((resolve, reject) => {
+      let settled = false;
+      const cleanupListeners = () => {
         clearTimeout(timer);
         proc.stderr.off("data", onData);
-        resolve(m[1]);
-      }
-    };
-    proc.stderr.on("data", onData);
-    proc.once("exit", (code) => {
-      clearTimeout(timer);
-      reject(new Error(`Chromium exited early (${code}). stderr:\n${stderrBuf}`));
-    });
-  }).catch((err) => {
-    if (proc.exitCode === null) proc.kill("SIGKILL");
-    fs.rmSync(userDataDir, { recursive: true, force: true });
-    throw err;
-  });
+        proc.off("exit", onExit);
+        proc.off("error", onError);
+      };
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
+        reject(new Error(`Timed out waiting for DevTools WS URL. stderr:\n${stderrBuf}`));
+      }, timeoutMs);
 
-  const client = new CdpClient(wsUrl);
-  await client.connect();
-  return new HeadlessBrowser({ proc, userDataDir, client });
+      const onData = (chunk) => {
+        stderrBuf += chunk.toString("utf8");
+        const m = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+        if (m && !settled) {
+          settled = true;
+          cleanupListeners();
+          resolve(m[1]);
+        }
+      };
+      const onExit = (code, signal) => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
+        reject(new Error(`Chromium exited early (code=${code}, signal=${signal}). stderr:\n${stderrBuf}`));
+      };
+      const onError = (err) => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
+        reject(new Error(`Failed to spawn Chromium: ${err.message}\nstderr:\n${stderrBuf}`));
+      };
+      proc.stderr.on("data", onData);
+      proc.once("exit", onExit);
+      proc.once("error", onError);
+    });
+
+    const client = new CdpClient(wsUrl);
+    state.client = client;
+    await client.connect();
+    return new HeadlessBrowser({ proc, userDataDir, client, closeHook: () => closeBrowser() });
+  } catch (err) {
+    await closeBrowser({ forceKill: true });
+    throw err;
+  }
 }

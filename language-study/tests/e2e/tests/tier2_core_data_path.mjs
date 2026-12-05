@@ -16,6 +16,7 @@ import {
 } from "../lib/helpers.mjs";
 import {
   openConceptLabFromGrammar,
+  waitForConceptLabOpen,
   waitForStudyPathReady,
 } from "../lib/ui_helpers.mjs";
 import { startStudio } from "../lib/studio_harness.mjs";
@@ -226,13 +227,26 @@ export function registerTier2CoreDataPath(register) {
     const page = await launchStudioPage(browser, studio.url);
     try {
       await openConceptLabFromGrammar(page, "TK-4.4.4-noni");
+      const clicked = await page.eval(() => {
+        window.__E2E_AUDIO_PLAYS__ = [];
+        const btn =
+          document.querySelector("#labModalBody .lab-pair-play") ||
+          [...document.querySelectorAll("#labModalBody button")].find((b) => /play|▶|🔊/i.test(b.textContent || ""));
+        if (!btn) return false;
+        btn.click();
+        return true;
+      });
+      assert.equal(clicked, true, "Lab audio play button missing");
+      await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).length >= 1, {
+        message: "Lab audio did not start playing before modal close",
+      });
       await page.eval(() => {
         window.__E2E_AUDIO_PAUSES__ = 0;
-        const btn = [...document.querySelectorAll("#labModalBody button")].find((b) => /play|▶|🔊/i.test(b.textContent || ""));
-        btn?.click();
       });
       await page.click("#labCloseBtn");
       await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
+      const pauses = await page.eval(() => window.__E2E_AUDIO_PAUSES__);
+      assert.ok(pauses >= 1, `Closing #conceptLabModal must pause lab audio (pauses=${pauses})`);
       page.assertClean();
     } finally {
       await page.dispose();
@@ -521,9 +535,23 @@ export function registerTier2CoreDataPath(register) {
         },
       }));
       await page.eval(() => window.LanguageStudio.openLab("TK-3.2-state-of-being"));
-      await page.waitForSelector("#conceptLabModal:not(.hidden)");
-      const xss = await page.eval(() => Boolean(window.__XSS_HIT__));
-      assert.equal(xss, false, "HTML special characters must be escaped!");
+      await waitForConceptLabOpen(page);
+      const xssCheck = await page.eval(() => ({
+        hit: Boolean(window.__XSS_HIT__),
+        modalText:
+          (document.getElementById("labModalTitle")?.textContent || "") +
+          "\n" +
+          (document.getElementById("labModalBody")?.textContent || ""),
+      }));
+      assert.equal(xssCheck.hit, false, "HTML special characters must be escaped!");
+      assert.ok(
+        xssCheck.modalText.includes("<img src=x onerror=window.__XSS_HIT__=1> State of Being"),
+        "Escaped title payload must be rendered in #conceptLabModal"
+      );
+      assert.ok(
+        xssCheck.modalText.includes("A < B & C > D"),
+        "Escaped mental_model payload must be rendered in #conceptLabModal"
+      );
       await page.clearMocks();
       page.assertClean();
     } finally {

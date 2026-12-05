@@ -113,7 +113,7 @@ def _load_json(path: Path, section: str, errors: list[str]) -> Any | None:
         return None
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         errors.append(f"[{section}] Invalid JSON in {path}: {exc}")
         return None
 
@@ -158,7 +158,7 @@ def validate_grammar(grammar_path: Path, lang: str, unit1: bool) -> tuple[list[s
             if cid:
                 grammar_ids.add(cid)
             st = c.get("status", "unseen")
-            if st not in VALID_GRAMMAR_STATUSES:
+            if not isinstance(st, str) or st not in VALID_GRAMMAR_STATUSES:
                 errors.append(f"[grammar] {cid}: invalid status {st!r}")
             exp = c.get("exposure_count", 0)
             if not is_non_bool_int(exp) or exp < 0:
@@ -190,7 +190,7 @@ def validate_vocab(vocab_path: Path, lang: str, manifest_concepts: set[str]) -> 
         if not isinstance(meanings, list) or not meanings or not all(isinstance(m, str) and m.strip() for m in meanings):
             errors.append(f"[vocab] {key}: meanings must be a non-empty list of strings")
         st = entry.get("status")
-        if st not in VALID_WORD_STATUSES:
+        if not isinstance(st, str) or st not in VALID_WORD_STATUSES:
             errors.append(f"[vocab] {key}: invalid status {st!r}")
         exp = entry.get("exposure_count")
         if not is_non_bool_int(exp) or exp < 0:
@@ -279,7 +279,9 @@ def validate_passages(
             errors.append(f"[passages:{pid}] 'target_grammar' must be a list")
         else:
             for gid in target_grammar:
-                if grammar_ids and gid not in grammar_ids:
+                if not isinstance(gid, str) or not gid.strip():
+                    errors.append(f"[passages:{pid}] Invalid target_grammar {gid!r}")
+                elif grammar_ids and gid not in grammar_ids:
                     errors.append(f"[passages:{pid}] Unknown target_grammar {gid!r}")
 
         sentences = data.get("sentences")
@@ -371,9 +373,9 @@ def validate_passages(
                     continue
                 sp_gid = sp.get("grammar_id")
                 sp_sid = sp.get("sentence_id")
-                if grammar_ids and sp_gid not in grammar_ids:
+                if not isinstance(sp_gid, str) or (grammar_ids and sp_gid not in grammar_ids):
                     errors.append(f"[passages:{pid}] Spotlight #{sp_idx} unknown grammar_id {sp_gid!r}")
-                if sp_sid not in sentence_ids:
+                if not isinstance(sp_sid, str) or sp_sid not in sentence_ids:
                     errors.append(f"[passages:{pid}] Spotlight #{sp_idx} unknown sentence_id {sp_sid!r}")
 
     return errors, passage_ids, total_sentences, total_audio
@@ -474,7 +476,7 @@ def validate_concept_labs(
                     errors.append(f"[concept-labs] {key}: contrast_pairs[{pidx}] must be an object")
                     continue
                 boundary = pair.get("boundary")
-                if boundary not in VALID_BOUNDARIES:
+                if not isinstance(boundary, str) or boundary not in VALID_BOUNDARIES:
                     errors.append(f"[concept-labs] {key}: contrast_pairs[{pidx}].boundary invalid: {boundary!r}")
                 else:
                     seen_boundaries.add(boundary)
@@ -483,9 +485,7 @@ def validate_concept_labs(
                         errors.append(f"[concept-labs] {key}: contrast_pairs[{pidx}].{pf} must be non-empty string")
                 is_unacceptable = pair.get("unacceptable") is True
                 audio_val = pair.get("audio")
-                if not is_unacceptable or (
-                    audio_val is not None and (not isinstance(audio_val, str) or bool(audio_val.strip()))
-                ):
+                if not is_unacceptable or audio_val is not None:
                     if not is_safe_audio_filename(audio_val):
                         errors.append(
                             f"[concept-labs] {key}: contrast_pairs[{pidx}].audio invalid or missing: {audio_val!r}"
@@ -524,7 +524,7 @@ def validate_concept_labs(
                         if not isinstance(ex.get(ef), str) or not ex[ef].strip():
                             errors.append(f"[concept-labs] {key}: jlab_examples[{eidx}].{ef} must be non-empty")
                     ex_audio = ex.get("audio")
-                    if ex_audio is not None and (not isinstance(ex_audio, str) or bool(ex_audio.strip())):
+                    if ex_audio is not None:
                         if not is_safe_audio_filename(ex_audio):
                             errors.append(f"[concept-labs] {key}: jlab_examples[{eidx}].audio invalid: {ex_audio!r}")
                         else:
@@ -604,7 +604,7 @@ def validate_drills(
             errors.append(f"[drills] {did}: unknown grammar_id {gid!r}")
 
         mech = drill.get("mechanic")
-        if mech not in VALID_MECHANICS_SET:
+        if not isinstance(mech, str) or mech not in VALID_MECHANICS_SET:
             errors.append(f"[drills] {did}: invalid mechanic {mech!r}")
             continue
         mechanic_counts[mech] += 1
@@ -823,7 +823,7 @@ def validate_study_path(
                     seen_steps.add(sid)
 
                 stype = step.get("type")
-                if stype not in VALID_STEP_TYPES:
+                if not isinstance(stype, str) or stype not in VALID_STEP_TYPES:
                     errors.append(f"[study-path] step {sid or sidx}: invalid type {stype!r}")
                 if not isinstance(step.get("title"), str) or not step["title"].strip():
                     errors.append(f"[study-path] step {sid or sidx}: missing or empty 'title'")
@@ -840,7 +840,7 @@ def validate_study_path(
                     errors.append(f"[study-path] step {sid}: unknown target_grammar {tgram!r}")
                 elif isinstance(tgram, list):
                     for tg in tgram:
-                        if grammar_ids and tg not in grammar_ids:
+                        if not isinstance(tg, str) or (grammar_ids and tg not in grammar_ids):
                             errors.append(f"[study-path] step {sid}: unknown target_grammar item {tg!r}")
 
                 pid = step.get("passage_id")
@@ -861,8 +861,13 @@ def validate_study_path(
         if u1_unit_found is None:
             errors.append(f"[study-path] Unit 1 missing unit id {U1_UNIT_ID!r}")
         else:
-            u1_arcs = u1_unit_found.get("arcs", [])
-            u1_arc_ids = {a.get("id") for a in u1_arcs if isinstance(a, dict)}
+            raw_u1_arcs = u1_unit_found.get("arcs")
+            u1_arcs = raw_u1_arcs if isinstance(raw_u1_arcs, list) else []
+            u1_arc_ids = {
+                a.get("id")
+                for a in u1_arcs
+                if isinstance(a, dict) and isinstance(a.get("id"), str)
+            }
             missing_arcs = [a for a in U1_ARC_IDS if a not in u1_arc_ids]
             if missing_arcs:
                 errors.append(f"[study-path] Unit 1 missing arcs: {', '.join(missing_arcs)}")

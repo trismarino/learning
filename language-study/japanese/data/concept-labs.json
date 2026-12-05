@@ -222,7 +222,7 @@
           "boundary": "inside",
           "label": "Noun / な-adjective requires なのに",
           "jp": "意外な反応なのに、相手は表情を全く隠さなかった。",
-          "reading": "いがいないはんのうなのに、あいてはひょうじょうをまったくかくさなかった。",
+          "reading": "いがいなはんのうなのに、あいてはひょうじょうをまったくかくさなかった。",
           "en": "Even though it was an unexpected reaction, the other person didn't hide their expression at all.",
           "note": "Because 反応 is a noun, explanatory の demands な before it: 反応なのに.",
           "audio": "lab-444-cp-02.mp3",
@@ -328,7 +328,7 @@
             "label": "何 (What)",
             "cells": [
               "何か (something)",
-              "何もかも (everything)",
+              "何もかも (idiomatic: everything)",
               "何も〜ない (nothing)",
               "何でも (anything: なんでも)"
             ]
@@ -348,7 +348,7 @@
               "いつ戻るか / 行くかどうか確認する",
               "—",
               "—",
-              "どうせ〜ても (even if...)"
+              "V-て + も (concessive: どうせ行っても…)"
             ]
           }
         ]
@@ -370,7 +370,7 @@
           "boundary": "inside",
           "label": "Embedded yes/no question (かどうか)",
           "jp": "恐らく大丈夫だと思うけど、本当に必要かどうか確認しよう。",
-          "reading": "おそらく大丈夫だとおもうけど、ほんとうにひつようかどうかくにんしよう。",
+          "reading": "おそらくだいじょうぶだとおもうけど、ほんとうにひつようかどうかかくにんしよう。",
           "en": "I think it's probably fine, but let's check whether it is really necessary.",
           "note": "かどうか embeds a plain yes/no clause (no だ before か) directly as the object of 確認しよう.",
           "audio": "lab-43-cp-02.mp3",
@@ -519,12 +519,12 @@
           "id": "cp-413-03",
           "boundary": "edge",
           "label": "Same verb, opposite completion boundary",
-          "jp": "空気を変えるために窓を開けてみたが、隣の重い窓はいくら押しても開けようとするだけで開かなかった。",
-          "reading": "くうきをかえるためにまどをあけてみたが、となりのをもいまどはいくらおしてもあけようとするだけであかなかった。",
-          "en": "I opened the window to see if it would change the air, whereas no matter how hard I pushed the heavy window next to it, I only tried to open it and it wouldn't open.",
+          "jp": "空気を変えるために窓を開けてみたが、隣の重い窓は、いくら押して開けようとしても開かなかった。",
+          "reading": "くうきをかえるためにまどをあけてみたが、となりのおもいまどは、いくらおしてあけようとしてもあかなかった。",
+          "en": "I opened the window to see if it would change the air, whereas no matter how hard I pushed and tried to open the heavy window next to it, it wouldn't open.",
           "note": "開けてみた means the window genuinely opened; 開けようとする captures effort against a jammed latch.",
           "audio": "lab-413-cp-03.mp3",
-          "tts_text": "空気を変えるために窓を開けてみたが、隣の重い窓はいくら押しても開けようとするだけで開かなかった。"
+          "tts_text": "空気を変えるために窓を開けてみたが、隣の重い窓は、いくら押して開けようとしても開かなかった。"
         },
         {
           "id": "cp-413-04",
@@ -576,7 +576,7 @@
     "TK-4.5.4-teoku": {
       "grammar_id": "TK-4.5.4-teoku",
       "hook_conflict": "Out of only 6 Jlab cards for 〜ておく, every single card has produced a lapse—a 100% lapse rate—and the base verb 置く ('put, place') sits right on your Kaishi leech list too. Why does such a short phrase feel slippery? Partly because textbooks reduce 〜ておく to 'do in advance', which leaves learners puzzled when someone says 'leave the window open' (開けておく), and partly because in real speech 〜ておく collapses into 〜とく and 〜でおく collapses into 〜どく (覚えといて, 読んどく), hiding おく from your ears altogether.",
-      "mental_model_deep": "Recover the literal spatial metaphor inside V-て + おく (always written in hiragana as an auxiliary, never kanji *て置く): you perform an action deliberately right now and 'place' its completed result onto the shelf so it stays ready for what comes next. Once you hold that single image, both everyday uses emerge automatically. First, proactive preparation: you check the schedule or make dinner ahead of time so you have breathing room later (先に状況を確認しておく, 晩ご飯を作っておく). Second, leaving a state standing as-is: you leave the light on, leave a door open, or leave something untouched for the moment (しばらくそのままにしておく). Keep 〜ておく cleanly distinct from its close neighbor 〜てある (TK-4.5.3): 〜てある is a static camera shot noticing an object already resting in a prepared state (お茶が用意してある, using が/は), whereas 〜ておく is the active, intentional agent putting that preparation in place (お茶を用意しておく, using を). Finally, train your ear for the spoken contraction: ておく slides into とく (書いておく -> 書いとく) and でおく slides into どく (読んでおく -> 読んどく), conjugating just like a regular u-verb (書いといた, 覚えといて).",
+      "mental_model_deep": "Recover the literal spatial metaphor inside V-て + おく (always written in hiragana as an auxiliary, never kanji *て置く): you perform an action deliberately right now and 'place' its completed result onto the shelf so it stays ready for what comes next. Once you hold that single image, both everyday uses emerge automatically. First, proactive preparation: you check the schedule or make dinner ahead of time so you have breathing room later (先に状況を確認しておく, 晩ご飯を作っておく). Second, leaving a state standing as-is: you leave the light on, leave a door open, or leave something untouched for the moment (しばらくそのままにしておく). Keep 〜ておく cleanly distinct from its close neighbor 〜てある (TK-4.5.3): 〜てある is a static camera shot noticing an object already resting in a prepared state—canonically marking that resting object with が or は (お茶が用意してある), though を can still appear when the agent's preparatory placement focus lingers (手紙を置いてある)—whereas 〜ておく always marks the active, intentional agent putting that preparation in place (お茶を用意しておく). Finally, train your ear for the spoken contraction: ておく slides into とく (書いておく -> 書いとく) and でおく slides into どく (読んでおく -> 読んどく), conjugating just like a regular u-verb (書いといた, 覚えといて).",
       "foreshadowing": "Because 〜ておく plants an action for a later payoff, it teams up constantly with Conditionals (TK-4.8: 確認しておけば安心だ / 買っておいたら便利だ) and Obligation (TK-4.9: 覚悟を決めておかなければならない). You will also meet the leaving-in-place half again in Unchanged States (TK-5.13: 〜ままにしておく).",
       "diagram_key": "teoku",
       "extra_diagrams": [
@@ -617,7 +617,7 @@
               "確認がしてある",
               "確認がしてあります",
               "(rarely contracted)",
-              "Object が/は V-てある (no を)"
+              "Object が/は V-てある (canonically が/は; を when prep focus lingers)"
             ]
           }
         ]

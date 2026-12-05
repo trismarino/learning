@@ -28,6 +28,54 @@ const MUTABLE_DATA_FILES = [
   "friction-log.json",
 ];
 
+const ACTIVE_STUDIOS = new Set();
+
+function isProcAlive(proc) {
+  return Boolean(proc && proc.exitCode === null && proc.signalCode === null);
+}
+
+async function terminateChild(proc, { graceMs = 1500 } = {}) {
+  if (!isProcAlive(proc)) return;
+  try {
+    proc.kill("SIGTERM");
+  } catch {
+    return;
+  }
+  await new Promise((resolve) => {
+    const onExit = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      proc.off("exit", onExit);
+      if (isProcAlive(proc)) {
+        try {
+          proc.kill("SIGKILL");
+        } catch {
+          // already gone
+        }
+      }
+      resolve();
+    }, graceMs);
+    proc.once("exit", onExit);
+    if (!isProcAlive(proc)) {
+      proc.off("exit", onExit);
+      clearTimeout(timer);
+      resolve();
+    }
+  });
+}
+
+function isLoopbackHost(hostname) {
+  const h = (hostname || "").toLowerCase();
+  return h === "127.0.0.1" || h === "localhost" || h === "::1" || h === "[::1]";
+}
+
+export async function closeAllStudios() {
+  const entries = [...ACTIVE_STUDIOS];
+  await Promise.allSettled(entries.map((entry) => entry.close()));
+}
+
 function copyDirRecursive(srcDir, dstDir) {
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
@@ -75,33 +123,91 @@ export async function startStudio({ lang = "japanese", seedMutator = null, force
   const externalUrl = !forceIsolated && process.env.STUDIO_URL ? process.env.STUDIO_URL.replace(/\/+$/, "") : null;
 
   if (externalUrl) {
-    const snapshots = snapshotMutableState(lang);
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(externalUrl);
+    } catch (err) {
+      throw new Error(`Invalid STUDIO_URL "${externalUrl}": ${err.message}`);
+    }
+    const localSnapshot = isLoopbackHost(parsedUrl.hostname);
+    if (!localSnapshot) {
+      console.warn(
+        `[e2e] STUDIO_URL (${externalUrl}) is non-loopback; skipping local REPO_LANG_ROOT snapshot/restore.`
+      );
+    }
+    const snapshots = localSnapshot ? snapshotMutableState(lang) : null;
     const health = await fetch(`${externalUrl}/api/health`).then((r) => r.json());
     if (!health?.ok) {
       throw new Error(`STUDIO_URL ${externalUrl} did not respond ok on /api/health`);
     }
+    let closePromise = null;
+    const closeExternal = () => {
+      if (!closePromise) {
+        closePromise = (async () => {
+          try {
+            if (snapshots) {
+              restoreMutableState(snapshots);
+            }
+          } finally {
+            ACTIVE_STUDIOS.delete(entry);
+          }
+        })();
+      }
+      return closePromise;
+    };
+    const entry = { close: closeExternal };
+    ACTIVE_STUDIOS.add(entry);
     return {
       url: externalUrl,
       isolated: false,
       tmpRoot: null,
       langDir: path.join(REPO_LANG_ROOT, lang),
       dataDir: path.join(REPO_LANG_ROOT, lang, "data"),
-      async close() {
-        restoreMutableState(snapshots);
-      },
+      close: closeExternal,
     };
   }
 
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ls-e2e-studio-"));
+  const state = { proc: null, closePromise: null };
+  const closeStudio = ({ forceKill = false } = {}) => {
+    if (!state.closePromise) {
+      state.closePromise = (async () => {
+        try {
+          if (state.proc) {
+            if (forceKill && isProcAlive(state.proc)) {
+              try {
+                state.proc.kill("SIGKILL");
+              } catch {
+                // already gone
+              }
+              await terminateChild(state.proc, { graceMs: 250 });
+            } else {
+              await terminateChild(state.proc, { graceMs: 1500 });
+            }
+          }
+        } finally {
+          try {
+            fs.rmSync(tmpRoot, { recursive: true, force: true });
+          } finally {
+            ACTIVE_STUDIOS.delete(entry);
+          }
+        }
+      })();
+    }
+    return state.closePromise;
+  };
+  const entry = { close: () => closeStudio() };
+  ACTIVE_STUDIOS.add(entry);
+
   try {
     // 1. Copy scripts/*.py (MUST copy so Path(__file__).resolve() resolves to tmpRoot)
     const tmpScripts = path.join(tmpRoot, "scripts");
     fs.mkdirSync(tmpScripts, { recursive: true });
-    for (const entry of fs.readdirSync(path.join(REPO_LANG_ROOT, "scripts"), { withFileTypes: true })) {
-      if (entry.isFile() && entry.name.endsWith(".py")) {
+    for (const entryItem of fs.readdirSync(path.join(REPO_LANG_ROOT, "scripts"), { withFileTypes: true })) {
+      if (entryItem.isFile() && entryItem.name.endsWith(".py")) {
         fs.copyFileSync(
-          path.join(REPO_LANG_ROOT, "scripts", entry.name),
-          path.join(tmpScripts, entry.name)
+          path.join(REPO_LANG_ROOT, "scripts", entryItem.name),
+          path.join(tmpScripts, entryItem.name)
         );
       }
     }
@@ -146,31 +252,59 @@ export async function startStudio({ lang = "japanese", seedMutator = null, force
       cwd: tmpRoot,
       stdio: ["ignore", "pipe", "pipe"],
     });
+    state.proc = proc;
 
     let outBuf = "";
     let errBuf = "";
     const url = await new Promise((resolve, reject) => {
+      let settled = false;
+      const cleanupListeners = () => {
+        clearTimeout(timer);
+        proc.stdout.off("data", onStdout);
+        proc.stderr.off("data", onStderr);
+        proc.off("exit", onExit);
+        proc.off("error", onError);
+      };
       const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
         reject(new Error(`Timed out waiting for isolated studio.py.\nstdout:\n${outBuf}\nstderr:\n${errBuf}`));
       }, 10000);
 
       const onStdout = (chunk) => {
         outBuf += chunk.toString("utf8");
         const m = outBuf.match(/listening at (http:\/\/127\.0\.0\.1:\d+)/);
-        if (m) {
-          clearTimeout(timer);
-          proc.stdout.off("data", onStdout);
+        if (m && !settled) {
+          settled = true;
+          cleanupListeners();
           resolve(m[1]);
         }
       };
-      proc.stdout.on("data", onStdout);
-      proc.stderr.on("data", (chunk) => {
+      const onStderr = (chunk) => {
         errBuf += chunk.toString("utf8");
-      });
-      proc.once("exit", (code) => {
-        clearTimeout(timer);
-        reject(new Error(`Isolated studio.py exited early (${code}).\nstdout:\n${outBuf}\nstderr:\n${errBuf}`));
-      });
+      };
+      const onExit = (code, signal) => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
+        reject(
+          new Error(
+            `Isolated studio.py exited early (code=${code}, signal=${signal}).\nstdout:\n${outBuf}\nstderr:\n${errBuf}`
+          )
+        );
+      };
+      const onError = (err) => {
+        if (settled) return;
+        settled = true;
+        cleanupListeners();
+        reject(new Error(`Failed to spawn isolated studio.py: ${err.message}\nstderr:\n${errBuf}`));
+      };
+
+      proc.stdout.on("data", onStdout);
+      proc.stderr.on("data", onStderr);
+      proc.once("exit", onExit);
+      proc.once("error", onError);
     });
 
     return {
@@ -180,25 +314,10 @@ export async function startStudio({ lang = "japanese", seedMutator = null, force
       langDir: tmpLangDir,
       dataDir: tmpDataDir,
       proc,
-      async close() {
-        if (proc.exitCode === null) {
-          proc.kill("SIGTERM");
-          await new Promise((r) => {
-            const t = setTimeout(() => {
-              if (proc.exitCode === null) proc.kill("SIGKILL");
-              r();
-            }, 1500);
-            proc.once("exit", () => {
-              clearTimeout(t);
-              r();
-            });
-          });
-        }
-        fs.rmSync(tmpRoot, { recursive: true, force: true });
-      },
+      close: () => closeStudio(),
     };
   } catch (err) {
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
+    await closeStudio({ forceKill: true });
     throw err;
   }
 }

@@ -1,0 +1,948 @@
+{
+  "schema_version": "1.0",
+  "language": "japanese",
+  "drills": [
+    {
+      "id": "u1-a-01",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "contrast",
+      "prompt": "Which sentence naturally says you check the condition inside the room (as the active stage of checking)?",
+      "options": [
+        "部屋に状態を確認します。",
+        "部屋へ状態を確認します。",
+        "部屋で状態を確認します。",
+        "部屋を状態を確認します。"
+      ],
+      "answer_index": 2,
+      "explanation": "確認する is an active action unfolding in a location, so the room is the event stage marked with で. に marks static existence (部屋に猫がいる) or a target/endpoint, not an action venue.",
+      "audio": "u1_a_01.mp3",
+      "tts_text": "部屋で状態を確認します。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["確認", "状態", "部屋"]
+    },
+    {
+      "id": "u1-a-02",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "cloze",
+      "prompt": "Choose the particle that marks the road as the space traversed by walking.",
+      "sentence_with_blank": "朝、遠くの駅まで静かな道___歩いた。",
+      "options": ["を", "で", "に", "へ"],
+      "answer_index": 0,
+      "explanation": "Motion verbs like 歩く, 走る, and 出る take を on the path or space moved through or exited (道を歩く). で would frame the road only as a static venue rather than the traversed path.",
+      "audio": "u1_a_02.mp3",
+      "tts_text": "朝、遠くの駅まで静かな道を歩いた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["歩く", "遠く", "道", "駅", "静か"]
+    },
+    {
+      "id": "u1-a-03",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "spot_bug",
+      "prompt": "Which segment of this sentence contains a particle error?",
+      "sentence": "大事な決断だから、必要な覚悟をは今ここで決める。",
+      "correction": "大事な決断だから、必要な覚悟は今ここで決める。",
+      "options": [
+        "大事な決断だから、",
+        "必要な覚悟をは",
+        "今ここで",
+        "決める。"
+      ],
+      "answer_index": 1,
+      "explanation": "When a direct object marked by を is topicalized with は, を is dropped completely (覚悟は決める). Unlike には or では, *をは is always ungrammatical.",
+      "audio": "u1_a_03.mp3",
+      "tts_text": "大事な決断だから、必要な覚悟は今ここで決める。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["覚悟", "決める", "必要", "今"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-a-04",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "parsons",
+      "prompt": "Assemble the sentence using the blocks below.",
+      "prompt_en": "In that room, I carefully watch the other person's reaction.",
+      "blocks": [
+        "その部屋では",
+        "相手の反応を",
+        "よく",
+        "見る。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [0, 2, 1, 3],
+        [1, 0, 2, 3]
+      ],
+      "explanation": "Location + で stacks with は (その部屋では) to set the stage as a topic. Any pre-verb ordering of the topicalized venue, direct object 相手の反応を, and adverb よく is natural as long as the verb 見る closes the clause.",
+      "audio": "u1_a_04.mp3",
+      "tts_text": "その部屋では相手の反応をよく見る。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["部屋", "相手", "反応", "見る", "よく"]
+    },
+    {
+      "id": "u1-a-05",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "contrast",
+      "prompt": "You want to ask 'By what means / using what tool do you contact them directly?' Which question fits?",
+      "options": [
+        "何に直接連絡しますか。",
+        "何で直接連絡しますか。",
+        "何を直接連絡しますか。",
+        "何へ直接連絡しますか。"
+      ],
+      "answer_index": 1,
+      "explanation": "何で (read なにで) uses instrument/means particle で to ask 'by what means/tool?' (By contrast, なんで means 'why?').",
+      "audio": "u1_a_05.mp3",
+      "tts_text": "なにで直接連絡しますか。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["直接", "連絡"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-a-06",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "cloze",
+      "prompt": "Select the particle that locks onto the exact arrival endpoint with 着く.",
+      "sentence_with_blank": "夕方になって、やっと元の駅___着いた。",
+      "options": ["で", "を", "から", "に"],
+      "answer_index": 3,
+      "explanation": "Arrival verbs like 着く pinpoint a final destination endpoint, which requires に (駅に着く). で marks the arena where an action happens rather than the arrival point.",
+      "audio": "u1_a_06.mp3",
+      "tts_text": "夕方になって、やっと元の駅に着いた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["駅", "着く"]
+    },
+    {
+      "id": "u1-a-07",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "listening_seg",
+      "prompt": "Listen closely to the clip. Which statement accurately describes what you heard?",
+      "options": [
+        "A small bag is quietly placed beside the table.",
+        "Someone is buying bread inside the bakery.",
+        "Someone is walking toward the station in the rain.",
+        "A black cat is sitting outside in front of the door."
+      ],
+      "answer_index": 0,
+      "explanation": "You heard: テーブルの横には小さいカバンをそっと置いてある。 Pinpoint location 横 stacks with は (横には) to focus on where the bag has been gently placed.",
+      "audio": "u1_a_07.mp3",
+      "tts_text": "テーブルの横には小さいカバンをそっと置いてある。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["横", "そっと", "置く"]
+    },
+    {
+      "id": "u1-a-08",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "cloze",
+      "prompt": "Complete the clause to express surprise that the result was unexpected despite your effort.",
+      "sentence_with_blank": "せっかく準備したのに、結果はまったく意外___。",
+      "options": ["なのに", "ので", "だった", "だから"],
+      "answer_index": 2,
+      "explanation": "のに already closed the first clause (準備したのに). The second clause reports the surprising past outcome using past state-of-being 意外だった.",
+      "audio": "u1_a_08.mp3",
+      "tts_text": "せっかく準備したのに、結果はまったく意外だった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["せっかく", "準備", "結果", "意外", "全く"]
+    },
+    {
+      "id": "u1-a-09",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "contrast",
+      "prompt": "Which sentence expresses frustration that the medicine had no effect despite your patience?",
+      "options": [
+        "ずっと我慢して薬を飲んだので、全く効果がなかった。",
+        "ずっと我慢して薬を飲んだから、全く効果がなかった。",
+        "ずっと我慢して薬を飲みますのに、全く効果がなかった。",
+        "ずっと我慢して薬を飲んだのに、全く効果がなかった。"
+      ],
+      "answer_index": 3,
+      "explanation": "のに collides an established premise (taking medicine patiently) against a violated expectation (no effect at all). ので and から express cause/reason, which makes the outcome sound expected rather than frustrating.",
+      "audio": "u1_a_09.mp3",
+      "tts_text": "ずっと我慢して薬を飲んだのに、全く効果がなかった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["我慢", "薬", "効果", "全く", "ずっと"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-a-10",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "spot_bug",
+      "prompt": "Spot the grammatical error in this contrast sentence.",
+      "sentence": "普段はとても静かのに、今日は急に様子を変えた。",
+      "correction": "普段はとても静かなのに、今日は急に様子を変えた。",
+      "options": [
+        "普段はとても",
+        "静かのに、",
+        "今日は急に",
+        "様子を変えた。"
+      ],
+      "answer_index": 1,
+      "explanation": "静か is a na-adjective, and explanatory の requires な before attaching to nouns or na-adjectives: 静かなのに (never *静かのに).",
+      "audio": "u1_a_10.mp3",
+      "tts_text": "普段はとても静かなのに、今日は急に様子を変えた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["静か", "様子", "変える", "今日"]
+    },
+    {
+      "id": "u1-a-11",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "parsons",
+      "prompt": "Order the blocks to form a natural sentence about frustrated resolve.",
+      "prompt_en": "Even though I had braced myself with resolve, in the end I ran away.",
+      "blocks": [
+        "覚悟を",
+        "決めたのに、",
+        "結局",
+        "逃げてしまった。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [],
+      "explanation": "覚悟を must immediately precede 決めたのに (its verb), and the subordinate clause 覚悟を決めたのに sets up the violated expectation before 結局逃げてしまった.",
+      "audio": "u1_a_11.mp3",
+      "tts_text": "覚悟を決めたのに、結局逃げてしまった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["覚悟", "決める", "結局", "逃げる"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-a-12",
+      "set": "u1-arc-a",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the spoken line. What tone and grammatical pattern does the speaker end on?",
+      "options": [
+        "A polite request asking someone to hurry",
+        "An objective explanation using ので",
+        "Hanging regret after trailing off on のに",
+        "A casual yes/no question using の？"
+      ],
+      "answer_index": 2,
+      "explanation": "You heard: せっかく友達に頼んでおいたのに…。 Ending directly on のに leaves the disappointed consequence hanging in the air.",
+      "audio": "u1_a_12.mp3",
+      "tts_text": "せっかく友達に頼んでおいたのに。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["せっかく", "友達", "頼む"]
+    },
+    {
+      "id": "u1-b-01",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "contrast",
+      "prompt": "You want to gently ask a close friend why they are hiding their expression so much. Which sounds natural in casual conversation?",
+      "options": [
+        "どうしてそんなに表情を隠してるの？",
+        "どうしてそんなに表情を隠してるだか？",
+        "どうしてそんなに表情を隠してるですか？",
+        "どうしてそんなに表情を隠してるか。"
+      ],
+      "answer_index": 0,
+      "explanation": "In casual speech, real questions use rising intonation or explanatory の？ (隠してるの？). Bare casual か sounds gruff/rhetorical, *だか is ungrammatical, and *るですか mixes plain verb + です.",
+      "audio": "u1_b_01.mp3",
+      "tts_text": "どうしてそんなに表情を隠してるの？",
+      "audio_when": "feedback",
+      "recycled_vocab": ["どうして", "表情", "隠す"]
+    },
+    {
+      "id": "u1-b-02",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "spot_bug",
+      "prompt": "Identify the ungrammatical part in this question.",
+      "sentence": "今の段階で、その確認は本当に必要だか？",
+      "correction": "今の段階で、その確認は本当に必要ですか。",
+      "options": [
+        "今の段階で、",
+        "その確認は",
+        "本当に",
+        "必要だか？"
+      ],
+      "answer_index": 3,
+      "explanation": "Assertive だ can never precede question marker か (*必要だか). Use polite 必要ですか, or casual 必要なの？ / 必要？",
+      "audio": "u1_b_02.mp3",
+      "tts_text": "今の段階で、その確認は本当に必要ですか。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["今", "確認", "本当", "必要"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-b-03",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "cloze",
+      "prompt": "Fill the blank to embed a yes/no question ('whether or not they accept it').",
+      "sentence_with_blank": "相手が納得する___、まだはっきり分からない。",
+      "options": ["だか", "かどうか", "でも", "も"],
+      "answer_index": 1,
+      "explanation": "To embed a yes/no question inside a verb like 分からない or 確認する, attach かどうか directly after the plain clause.",
+      "audio": "u1_b_03.mp3",
+      "tts_text": "相手が納得するかどうか、まだはっきり分からない。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["相手", "納得", "まだ"]
+    },
+    {
+      "id": "u1-b-04",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "parsons",
+      "prompt": "Arrange the blocks into a natural embedded wh-question.",
+      "prompt_en": "I don't know how the other person will react.",
+      "blocks": [
+        "相手が",
+        "どう反応するか",
+        "まだ",
+        "分からない。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [2, 0, 1, 3]
+      ],
+      "explanation": "相手がどう反応するか forms an embedded wh-clause (no だ or どうか needed when a question word like どう is already present), and まだ can sit before or after that embedded clause.",
+      "audio": "u1_b_04.mp3",
+      "tts_text": "相手がどう反応するかまだ分からない。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["相手", "どう", "反応", "まだ"]
+    },
+    {
+      "id": "u1-b-05",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "contrast",
+      "prompt": "Which sentence means 'Everyone forgives each other' (universal positive, NOT 'nobody')?",
+      "options": [
+        "ここでは誰もお互いを許していない。",
+        "ここでは誰かがお互いを許している。",
+        "ここでは誰もお互いを許している。",
+        "ここでは誰にもお互いを許さない。"
+      ],
+      "answer_index": 2,
+      "explanation": "Question word + も paired with a POSITIVE verb means 'every/all' (誰も許している = everyone forgives). Flipping the verb to negative turns 誰も into 'nobody'.",
+      "audio": "u1_b_05.mp3",
+      "tts_text": "ここでは誰もお互いを許している。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["誰", "お互い", "許す"]
+    },
+    {
+      "id": "u1-b-06",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "cloze",
+      "prompt": "Choose the right particle order for 'couldn't escape anywhere'.",
+      "sentence_with_blank": "部屋が閉まっていて、___逃げられなかった。",
+      "options": ["どこもに", "どこかに", "どこにも", "どこでも"],
+      "answer_index": 2,
+      "explanation": "With も + negative ('nowhere'), the directional/location particle に comes BEFORE も: どこにも逃げられなかった (whereas か precedes particles: どこかへ).",
+      "audio": "u1_b_06.mp3",
+      "tts_text": "部屋が閉まっていて、どこにも逃げられなかった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["部屋", "どこ", "逃げる"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-b-07",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "parsons",
+      "prompt": "Build a polite invitation asking someone to sit and rest for a while.",
+      "prompt_en": "Won't you sit in that place and rest for a while?",
+      "blocks": [
+        "あの場所に",
+        "座って",
+        "しばらく",
+        "休みませんか。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [0, 2, 1, 3],
+        [2, 0, 1, 3]
+      ],
+      "explanation": "Polite negative + か (休みませんか) makes a courteous invitation ('Won't you rest?'). しばらく can modify before あの場所に座って or right before 休みませんか.",
+      "audio": "u1_b_07.mp3",
+      "tts_text": "あの場所に座ってしばらく休みませんか。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["場所", "座る", "しばらく", "休む"]
+    },
+    {
+      "id": "u1-b-08",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "listening_seg",
+      "prompt": "Listen carefully to the clip. What does the speaker say?",
+      "options": [
+        "Anyone can listen without ignoring the relationship.",
+        "Nobody listened and they ignored the relationship.",
+        "Someone is secretly listening from the hallway.",
+        "Everyone forgot to ask about the relationship."
+      ],
+      "answer_index": 0,
+      "explanation": "You heard: 誰でも関係を無視しないで聞けるよ。 誰でも means 'anyone' (free choice), distinct from 誰も〜ない ('nobody') and 誰か ('someone').",
+      "audio": "u1_b_08.mp3",
+      "tts_text": "誰でも関係を無視しないで聞けるよ。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["誰", "関係", "無視", "聞く"]
+    },
+    {
+      "id": "u1-b-09",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "contrast",
+      "prompt": "You want to say 'I sent a letter directly to my friend.' Which particle pairing is right?",
+      "options": [
+        "友達で直接手紙を送った。",
+        "友達を手紙に送った。",
+        "友達から手紙が送った。",
+        "友達に直接手紙を送った。"
+      ],
+      "answer_index": 3,
+      "explanation": "With transfer verbs like 送る, the recipient target takes pinpoint に (友達に) while the item sent takes direct-object を (手紙を送った).",
+      "audio": "u1_b_09.mp3",
+      "tts_text": "友達に直接手紙を送った。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["友達", "直接", "手紙", "送る"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-b-10",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "spot_bug",
+      "prompt": "Which segment in this sentence uses the wrong particle?",
+      "sentence": "弟は頑張って、立派な先生へなった。",
+      "correction": "弟は頑張って、立派な先生になった。",
+      "options": [
+        "弟は",
+        "頑張って、",
+        "立派な",
+        "先生へなった。"
+      ],
+      "answer_index": 3,
+      "explanation": "なる marks arrival at a final resultant state or role, which demands pinpoint に (先生になった), never directional heading へ.",
+      "audio": "u1_b_10.mp3",
+      "tts_text": "弟は頑張って、立派な先生になった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["弟", "頑張る", "先生", "なる"]
+    },
+    {
+      "id": "u1-b-11",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "parsons",
+      "prompt": "Assemble the blocks to express surprise at a sudden change in situation.",
+      "prompt_en": "Even though everyone was satisfied with the situation, it suddenly changed.",
+      "blocks": [
+        "その状況に",
+        "みんなが満足だったのに、",
+        "急に",
+        "変わってしまった。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [],
+      "explanation": "Nouns and na-adjectives in the past take だった before のに (満足だったのに), and その状況に is the target of 満足.",
+      "audio": "u1_b_11.mp3",
+      "tts_text": "その状況にみんなが満足だったのに、急に変わってしまった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["状況", "みんな", "満足", "変わる"]
+    },
+    {
+      "id": "u1-b-12",
+      "set": "u1-arc-b",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the speaker's line. Which summary captures the contrast you heard?",
+      "options": [
+        "Because it is a pleasant memory, they want to forget it.",
+        "Even though I was supposed to forget it anyway, it still remains clearly in my memory.",
+        "Anyway, nobody remembers what happened yesterday.",
+        "Even though they wrote it down, they lost the note."
+      ],
+      "answer_index": 1,
+      "explanation": "You heard: どうせ忘れるはずだったのに、まだ記憶にはっきり残っている。 The speaker contrasts expecting to forget (忘れるはずだったのに) with the memory still remaining.",
+      "audio": "u1_b_12.mp3",
+      "tts_text": "どうせ忘れるはずだったのに、まだ記憶にはっきり残っている。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["どうせ", "忘れる", "記憶", "残る", "まだ"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-c-01",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "contrast",
+      "prompt": "You pushed hard against a heavy jammed window, but it never moved an inch. Which Japanese sentence describes that scene without contradicting itself?",
+      "options": [
+        "重い窓を開けてみたけど、少しも動かなかった。",
+        "重い窓を開けようとしたけど、少しも動かなかった。",
+        "重い窓を開けようてみたけど、少しも動かなかった。",
+        "重い窓を開けるとしたけど、少しも動かなかった。"
+      ],
+      "answer_index": 1,
+      "explanation": "開けてみた means you actually opened the window to test it—which clashes with 少しも動かなかった. Effortful attempt without guaranteed completion requires volitional + とする: 開けようとしたけど.",
+      "audio": "u1_c_01.mp3",
+      "tts_text": "重い窓を開けようとしたけど、少しも動かなかった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["重い", "窓", "開ける", "動く", "少し"]
+    },
+    {
+      "id": "u1-c-02",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "cloze",
+      "prompt": "Fill the blank to say you tasted a new curry blend to see what it was like.",
+      "sentence_with_blank": "スパイスを合わせて___、意外においしい味だった。",
+      "options": ["食べておいたら", "食べようとしたら", "食べてみせたら", "食べてみたら"],
+      "answer_index": 3,
+      "explanation": "You actually combined the spices and ate a bite to test the flavor, so exploratory 〜てみる fits (食べてみたら = when I tried eating it).",
+      "audio": "u1_c_02.mp3",
+      "tts_text": "スパイスを合わせて食べてみたら、意外においしい味だった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["合わせる", "食べる", "意外", "味"]
+    },
+    {
+      "id": "u1-c-03",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "spot_bug",
+      "prompt": "Find the faulty verb form in this attempt sentence.",
+      "sentence": "面倒な話を避けるとして、彼はすぐ部屋から逃げた。",
+      "correction": "面倒な話を避けようとして、彼はすぐ部屋から逃げた。",
+      "options": [
+        "面倒な話を",
+        "避けるとして、",
+        "彼はすぐ",
+        "部屋から逃げた。"
+      ],
+      "answer_index": 1,
+      "explanation": "とする ('make an attempt to') attaches to the VOLITIONAL form, never the plain dictionary form. For ru-verb 避ける, drop る and add よう -> 避けようとして.",
+      "audio": "u1_c_03.mp3",
+      "tts_text": "面倒な話を避けようとして、彼はすぐ部屋から逃げた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["避ける", "話", "逃げる", "部屋", "すぐ"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-c-04",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "parsons",
+      "prompt": "Assemble the blocks to describe an interrupted attempt to hide your feelings.",
+      "prompt_en": "I tried to hide my expression, but I ended up laughing.",
+      "blocks": [
+        "必死に",
+        "表情を",
+        "隠そうとしたけど、",
+        "笑ってしまった。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [1, 0, 2, 3]
+      ],
+      "explanation": "隠す -> volitional 隠そう + としたけど captures the effortful attempt before being overcome by laughter. Adverb 必死に can come before or after 表情を.",
+      "audio": "u1_c_04.mp3",
+      "tts_text": "必死に表情を隠そうとしたけど、笑ってしまった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["必死", "表情", "隠す", "笑う"]
+    },
+    {
+      "id": "u1-c-05",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "cloze",
+      "prompt": "Choose the form meaning 'I want to try out a new method (to see how it works)'.",
+      "sentence_with_blank": "自分の能力を伸ばすために、新しい方法を___。",
+      "options": ["使ってみたい", "使おうとする", "使っておく", "使えてみる"],
+      "answer_index": 0,
+      "explanation": "Desire + exploratory test combines 〜てみる + 〜たい -> 使ってみたい ('I want to try using it'). *使えてみる mixes potential stem incorrectly.",
+      "audio": "u1_c_05.mp3",
+      "tts_text": "自分の能力を伸ばすために、新しい方法を使ってみたい。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["能力", "新しい", "方法", "使う"]
+    },
+    {
+      "id": "u1-c-06",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the spoken sentence. Did the speaker actually consult their friend, or only try without succeeding?",
+      "options": [
+        "They tried to consult their friend, but the friend refused to listen.",
+        "They prepared a list of questions in advance before meeting.",
+        "They forgot to consult anyone and worried alone.",
+        "They actually consulted their friend directly to see what advice they'd get."
+      ],
+      "answer_index": 3,
+      "explanation": "You heard: ひとりで悩まないで、友達に直接相談してみた。 〜てみた indicates the consultation actually took place as an exploratory step.",
+      "audio": "u1_c_06.mp3",
+      "tts_text": "ひとりで悩まないで、友達に直接相談してみた。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["悩む", "友達", "直接", "相談"]
+    },
+    {
+      "id": "u1-c-07",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "contrast",
+      "prompt": "Which sentence focuses on your deliberate action of reserving seats ahead of time (rather than passively observing seats already reserved)?",
+      "options": [
+        "みんなが来る前に、先に席が取ってある。",
+        "みんなが来る前に、先に席を取ってみた。",
+        "みんなが来る前に、先に席を取っておいた。",
+        "みんなが来る前に、先に席を取っていった。"
+      ],
+      "answer_index": 2,
+      "explanation": "取る + ておく (取っておいた) spotlights the intentional agent actively preparing seats in advance with を. 席が取ってある describes the resulting state without highlighting the active agent.",
+      "audio": "u1_c_07.mp3",
+      "tts_text": "みんなが来る前に、先に席を取っておいた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["みんな", "来る", "前", "先に", "席", "取る"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-c-08",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "cloze",
+      "prompt": "Select the ending that means 'verify the necessary schedule ahead of time'.",
+      "sentence_with_blank": "明日の予定が大事だから、今夜のうちに必要事項を確認___。",
+      "options": ["してある", "しておく", "してみよう", "していった"],
+      "answer_index": 1,
+      "explanation": "確認しておく is required for active future preparation by an agent ('verify ahead of time'). してある describes an already-finished resting state (canonically marking the resting object with が/は, though を can appear when placement focus lingers) rather than future prep.",
+      "audio": "u1_c_08.mp3",
+      "tts_text": "明日の予定が大事だから、今夜のうちに必要事項を確認しておく。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["明日", "予定", "大事", "必要", "確認"]
+    },
+    {
+      "id": "u1-c-09",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "spot_bug",
+      "prompt": "Which part of this sentence misuses 〜ておく?",
+      "sentence": "恐らく明日は冷たい雨が降っておくから、コートを着よう。",
+      "correction": "恐らく明日は冷たい雨が降るから、コートを着よう。",
+      "options": [
+        "恐らく明日は",
+        "冷たい雨が",
+        "降っておくから、",
+        "コートを着よう。"
+      ],
+      "answer_index": 2,
+      "explanation": "〜ておく requires intentional human agency (doing something deliberately for the future). Uncontrolled natural weather like 雨が降る cannot take 〜ておく.",
+      "audio": "u1_c_09.mp3",
+      "tts_text": "恐らく明日は冷たい雨が降るから、コートを着よう。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["恐らく", "明日", "冷たい", "雨", "降る"]
+    },
+    {
+      "id": "u1-c-10",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "spot_bug",
+      "prompt": "Spot the malformed casual contraction in this request.",
+      "sentence": "大事な約束だから、忘れずにちゃんと覚えているといてね。",
+      "correction": "大事な約束だから、忘れずにちゃんと覚えといてね。",
+      "options": [
+        "大事な約束だから、",
+        "忘れずに",
+        "ちゃんと",
+        "覚えているといてね。"
+      ],
+      "answer_index": 3,
+      "explanation": "覚えておいて contracts directly from て + おいて into といて: 覚えといてね (not *覚えているといて).",
+      "audio": "u1_c_10.mp3",
+      "tts_text": "大事な約束だから、忘れずにちゃんと覚えといてね。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["大事", "約束", "忘れる", "覚える"]
+    },
+    {
+      "id": "u1-c-11",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "parsons",
+      "prompt": "Arrange the blocks to say 'Let's leave the current state as it is for a while.'",
+      "prompt_en": "For a while, let's leave this state as it is.",
+      "blocks": [
+        "しばらく",
+        "この状態を",
+        "そのままに",
+        "しておこう。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [1, 0, 2, 3]
+      ],
+      "explanation": "〜ておく also means deliberately leaving something untouched (そのままにしておこう). Time adverb しばらく and object この状態を can swap order before そのままにしておこう.",
+      "audio": "u1_c_11.mp3",
+      "tts_text": "しばらくこの状態をそのままにしておこう。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["しばらく", "状態"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-c-12",
+      "set": "u1-arc-c",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the casual dialogue clip. What did the speaker promise to do?",
+      "options": [
+        "Buy the drinks in advance before everyone arrives.",
+        "Buy the drinks and walk away toward the station.",
+        "Taste the drinks first to check if they are sweet.",
+        "Throw away the leftover drinks after the party."
+      ],
+      "answer_index": 0,
+      "explanation": "You heard: いつも感謝してるから、飲み物は先に買っとくよ。 買っとく is the casual contraction of 買っておく (buying in advance so they're ready).",
+      "audio": "u1_c_12.mp3",
+      "tts_text": "いつも感謝してるから、飲み物は先に買っとくよ。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["いつも", "感謝", "先に", "買う"]
+    },
+    {
+      "id": "u1-d-01",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "contrast",
+      "prompt": "A friend asks you at home: 'Are you taking that heavy umbrella out with you?' Which sentence matches 'taking it away from here'?",
+      "options": [
+        "この重い傘を外へ持っていくよ。",
+        "この重い傘を外へ持ってくるよ。",
+        "この重い傘をここへ持っていくよ。",
+        "この重い傘を部屋へ持ってきたよ。"
+      ],
+      "answer_index": 0,
+      "explanation": "持っていく means holding something and moving AWAY from the speaker's current location ('take'); 持ってくる moves TOWARD the speaker ('bring').",
+      "audio": "u1_d_01.mp3",
+      "tts_text": "この重い傘を外へ持っていくよ。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["重い", "傘", "持つ"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-d-02",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "cloze",
+      "prompt": "Choose the trajectory ending for a friend running from afar TOWARD where you are standing.",
+      "sentence_with_blank": "遠くから友達が駅の前まで走って___。",
+      "options": ["いった", "きた", "おいた", "みた"],
+      "answer_index": 1,
+      "explanation": "Because the motion is directed toward the speaker's vantage point at the station, manner + motion toward camera takes 〜てきた (走ってきた).",
+      "audio": "u1_d_02.mp3",
+      "tts_text": "遠くから友達が駅の前まで走ってきた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["遠く", "友達", "駅", "前", "走る"]
+    },
+    {
+      "id": "u1-d-03",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "cloze",
+      "prompt": "Complete the sentence to describe an ongoing shift moving forward into the future.",
+      "sentence_with_blank": "二人の関係は、今後少しずつ変わって___はずだ。",
+      "options": ["くる", "おく", "みる", "いく"],
+      "answer_index": 3,
+      "explanation": "今後 ('from now onward') points away from the present camera into the future, so continuing change takes 〜ていく (変わっていく).",
+      "audio": "u1_d_03.mp3",
+      "tts_text": "二人の関係は、今後少しずつ変わっていくはずだ。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["関係", "今後", "変わる"]
+    },
+    {
+      "id": "u1-d-04",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "parsons",
+      "prompt": "Order the blocks to express enduring patiently from the past up to the present.",
+      "prompt_en": "Up until now, I have kept enduring patiently.",
+      "blocks": [
+        "これまで",
+        "ずっと",
+        "一人で",
+        "我慢してきた。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [0, 2, 1, 3],
+        [2, 0, 1, 3]
+      ],
+      "explanation": "これまで ('up until now') anchors the trajectory ending at the speaker's present moment, requiring 〜てきた (我慢してきた). Before the verb, これまで sits ahead of ずっと while 一人で can sit in any of the three pre-verb slots (これまでずっと一人で / これまで一人でずっと / 一人でこれまでずっと).",
+      "audio": "u1_d_04.mp3",
+      "tts_text": "これまでずっと一人で我慢してきた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["ずっと", "我慢"]
+    },
+    {
+      "id": "u1-d-05",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "spot_bug",
+      "prompt": "Spot the timeline clash in this sentence.",
+      "sentence": "これまで十年間、この静かな町にずっと住んでいく。",
+      "correction": "これまで十年間、この静かな町にずっと住んできた。",
+      "options": [
+        "これまで十年間、",
+        "この静かな町に",
+        "ずっと",
+        "住んでいく。"
+      ],
+      "answer_index": 3,
+      "explanation": "これまで ('up until now') traces time from the past toward the speaker's present, which requires 〜てきた (住んできた), not future-directed 〜ていく.",
+      "audio": "u1_d_05.mp3",
+      "tts_text": "これまで十年間、この静かな町にずっと住んできた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["静か", "町", "ずっと"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-d-06",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the spoken line. What sequence of actions is the speaker describing?",
+      "options": [
+        "Leaving an extra umbrella at a friend's house for later.",
+        "Buying an umbrella on the way out and heading onward.",
+        "Returning an umbrella they had borrowed yesterday.",
+        "Standing inside the shop waiting for the rain to stop."
+      ],
+      "answer_index": 1,
+      "explanation": "You heard: 雨が強いから、余計な荷物になるけど傘を買っていくよ。 〜ていく here encodes buying first and then continuing outward.",
+      "audio": "u1_d_06.mp3",
+      "tts_text": "雨が強いから、余計な荷物になるけど傘を買っていくよ。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["雨", "強い", "余計", "荷物", "傘", "買う"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-d-07",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "mechanic": "listening_seg",
+      "prompt": "Listen to the clip. What perceptual change does the speaker notice?",
+      "options": [
+        "The stars slowly faded away into the clouds.",
+        "They tried counting the stars but couldn't see any.",
+        "While gazing at the sky, bright stars gradually came into view.",
+        "They decided to go home before dark."
+      ],
+      "answer_index": 2,
+      "explanation": "You heard: 空を眺めていると、何だか明るい星が見えてきた。 Perceptual emergence into your field of vision uses 〜てくる (見えてきた).",
+      "audio": "u1_d_07.mp3",
+      "tts_text": "空を眺めていると、何だか明るい星が見えてきた。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["空", "眺める", "何だか", "星"]
+    },
+    {
+      "id": "u1-d-08",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-3.8-verb-particles",
+      "mechanic": "contrast",
+      "prompt": "In Story 03, you step off the train at a quiet station. Which particle marks the train you exit with 降りる?",
+      "options": [
+        "夜の駅で静かに列車を降りた。",
+        "夜の駅で静かに列車に降りた。",
+        "夜の駅に静かに列車を降りた。",
+        "夜の駅を静かに列車で降りた。"
+      ],
+      "answer_index": 0,
+      "explanation": "Exit motion verbs like 降りる and 出る take を on the space/vehicle exited (列車を降りる), while the station where the action happens takes stage particle で (駅で).",
+      "audio": "u1_d_08.mp3",
+      "tts_text": "夜の駅で静かに列車を降りた。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["夜", "駅", "静か", "降りる"]
+    },
+    {
+      "id": "u1-d-09",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.4.4-noni",
+      "mechanic": "spot_bug",
+      "prompt": "Identify the grammatical bug in this multi-clause sentence.",
+      "sentence": "せっかく高い薬を選んだがのに、効果は全くなかった。",
+      "correction": "せっかく高い薬を選んだのに、効果は全くなかった。",
+      "options": [
+        "せっかく",
+        "高い薬を",
+        "選んだがのに、",
+        "効果は全くなかった。"
+      ],
+      "answer_index": 2,
+      "explanation": "のに attaches directly to plain verbs (選んだのに) or noun/na-adj + な (意外なのに). Never stack が before のに.",
+      "audio": "u1_d_09.mp3",
+      "tts_text": "せっかく高い薬を選んだのに、効果は全くなかった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["せっかく", "高い", "薬", "効果", "全く"]
+    },
+    {
+      "id": "u1-d-10",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.3-question-marker",
+      "mechanic": "parsons",
+      "prompt": "Assemble an embedded question checking whether the situation has settled.",
+      "prompt_en": "I'll ask whether the other person's situation has settled or not.",
+      "blocks": [
+        "相手の状況が",
+        "落ち着いたかどうか",
+        "これから",
+        "確認しよう。"
+      ],
+      "answer_order": [0, 1, 2, 3],
+      "alt_orders": [
+        [2, 0, 1, 3]
+      ],
+      "explanation": "相手の状況が落ち着いたかどうか embeds a yes/no clause directly before 確認しよう, and これから can sit either at the start or right before the main verb.",
+      "audio": "u1_d_10.mp3",
+      "tts_text": "相手の状況が落ち着いたかどうかこれから確認しよう。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["相手", "状況", "確認"]
+    },
+    {
+      "id": "u1-d-11",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.13-trying",
+      "mechanic": "spot_bug",
+      "prompt": "Spot the grammar clash between the first verb and the unmoved result.",
+      "sentence": "大きな覚悟を決めて重い扉を開けてみたけど、全く動かなかった。",
+      "correction": "大きな覚悟を決めて重い扉を開けようとしたけど、全く動かなかった。",
+      "options": [
+        "大きな覚悟を決めて重い扉を",
+        "開けてみたけど、",
+        "全く",
+        "動かなかった。"
+      ],
+      "answer_index": 1,
+      "explanation": "開けてみた entails that you actually opened the door to see what happened—which contradicts 全く動かなかった ('it didn't move at all'). Effort against a jammed door requires volitional + とした (開けようとしたけど).",
+      "audio": "u1_d_11.mp3",
+      "tts_text": "大きな覚悟を決めて重い扉を開けようとしたけど、全く動かなかった。",
+      "audio_when": "feedback",
+      "recycled_vocab": ["覚悟", "決める", "重い", "扉", "開ける", "全く", "動く"],
+      "speaker": "male"
+    },
+    {
+      "id": "u1-d-12",
+      "set": "u1-arc-d",
+      "grammar_id": "TK-4.5.4-teoku",
+      "mechanic": "listening_seg",
+      "prompt": "Listen carefully to the final clip. Why does the speaker feel completely reassured?",
+      "options": [
+        "They realized they don't need to prepare anything at all.",
+        "They asked someone else to carry their luggage to the station.",
+        "They decided to postpone the trip until next week.",
+        "They already finished preparing everything that might be needed in advance."
+      ],
+      "answer_index": 3,
+      "explanation": "You heard: 要る物はすべてすっかり準備しておいたから、もう安心だ。 準備しておいた signals deliberate advance preparation so everything is ready now.",
+      "audio": "u1_d_12.mp3",
+      "tts_text": "要る物はすべてすっかり準備しておいたから、もう安心だ。",
+      "audio_when": "prompt",
+      "recycled_vocab": ["要る", "すっかり", "準備", "もう", "安心"]
+    }
+  ]
+}

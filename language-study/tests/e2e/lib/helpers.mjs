@@ -26,7 +26,17 @@ export const ALL_TELEMETRY_CATEGORIES = [
   "translation_peek",
 ];
 export const NEW_DIAGRAM_KEYS = ["teiku_tekuru", "teoku", "temiru", "question_ka"];
-export const SPOILER_LABEL_RE = /\b(distractor|wrong|incorrect|correct answer|trap|answer)\s*:/i;
+export const SPOILER_LABEL_RE = /(?:\b(?:distractor|wrong|incorrect|correct answer|trap|answer)\s*:|\(\s*(?:distractor|wrong|incorrect|correct(?:\s+answer)?|trap|answer)\s*\)|\[\s*(?:distractor|wrong|incorrect|correct(?:\s+answer)?|trap|answer)\s*\])/i;
+
+export async function waitForNetworkResponse(page, urlPart, timeoutMs = 3000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const hit = page.responses.find((r) => r.url.includes(urlPart));
+    if (hit) return hit;
+    await page.sleep(25);
+  }
+  throw new Error(`Timed out waiting for network response matching "${urlPart}" (after ${timeoutMs}ms)`);
+}
 
 export async function apiJson(baseUrl, route, opts = {}) {
   const res = await fetch(`${baseUrl}${route}`, {

@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -45,6 +47,7 @@ VALID_TELEMETRY_CATEGORIES = (
 )
 MAX_RECENT_TELEMETRY_EVENTS = 100
 MAX_TELEMETRY_DETAIL_CHARS = 4096
+MAX_ID_LEN = 256
 CURSOR_KEYS = ("unit_id", "arc_id", "step_id", "passage_id", "sentence_idx", "drill_set", "drill_idx")
 CURSOR_INT_KEYS = {"sentence_idx", "drill_idx"}
 
@@ -155,11 +158,14 @@ def check_health(port: int, timeout: float = 1.5) -> dict[str, Any] | None:
 
 
 def safe_resolve(base: Path, rel_path: str) -> Path | None:
-    """Resolve rel_path safely inside base, returning None on traversal or missing file."""
+    """Resolve rel_path safely inside base, returning None on traversal, dotfiles, or missing file."""
     if "\x00" in rel_path:
         return None
     clean = unquote(rel_path).lstrip("/")
-    if not clean or "\x00" in clean or ".." in Path(clean).parts:
+    if not clean or "\x00" in clean or "\\" in clean:
+        return None
+    parts = Path(clean).parts
+    if ".." in parts or any(part.startswith(".") for part in parts):
         return None
     candidate = (base / clean).resolve()
     base_resolved = base.resolve()
@@ -170,11 +176,63 @@ def safe_resolve(base: Path, rel_path: str) -> Path | None:
     return candidate
 
 
-def read_json(path: Path, default: Any) -> Any:
-    """Read JSON file or return default if missing."""
-    if not path.is_file():
+def _safe_int(val: Any, default: int = 0) -> int:
+    if isinstance(val, bool) or val is None:
         return default
-    return json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(val, float) and not math.isfinite(val):
+        return default
+    try:
+        return int(val)
+    except (TypeError, ValueError, OverflowError):
+        return default
+
+
+def _safe_float(val: Any, default: float = 0.0) -> float:
+    if isinstance(val, bool) or val is None:
+        return default
+    try:
+        out = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return out if math.isfinite(out) else default
+
+
+def _reject_nonfinite_json_const(arg: str) -> Any:
+    raise ValueError(f"Invalid JSON constant: {arg}")
+
+
+def _validate_bounded_str(
+    val: Any,
+    field: str,
+    *,
+    required: bool = False,
+    max_len: int = MAX_ID_LEN,
+) -> str | None:
+    if val is None:
+        if required:
+            raise ValueError(f"Missing '{field}'.")
+        return None
+    if not isinstance(val, str):
+        raise ValueError(f"'{field}' must be a string.")
+    cleaned = val.strip()
+    if not cleaned:
+        if required:
+            raise ValueError(f"Missing '{field}'.")
+        return None
+    if len(cleaned) > max_len:
+        raise ValueError(f"'{field}' exceeds {max_len} chars.")
+    return cleaned
+
+
+def read_json(path: Path, default: Any) -> Any:
+    """Read JSON file or return a deep copy of default if missing or unreadable."""
+    if not path.is_file():
+        return copy.deepcopy(default)
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        sys.stderr.write(f"[language-studio] Warning: failed to read JSON {path}: {exc}\n")
+        return copy.deepcopy(default)
 
 
 def utc_now() -> dt.datetime:
@@ -205,7 +263,10 @@ def write_json_atomic(path: Path, payload: Any) -> None:
     with STATE_LOCK:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
         tmp.replace(path)
 
 
@@ -213,7 +274,12 @@ def discover_languages() -> list[str]:
     """Return sorted language directory names under language-study/."""
     langs: list[str] = []
     for entry in sorted(LANG_ROOT.iterdir()):
-        if not entry.is_dir() or entry.name.startswith(".") or entry.name in EXCLUDED_LANG_DIRS:
+        if (
+            not entry.is_dir()
+            or entry.name.startswith(".")
+            or entry.name in EXCLUDED_LANG_DIRS
+            or not SAFE_ID_RE.match(entry.name)
+        ):
             continue
         if (entry / "passages").is_dir() or (entry / "data").is_dir():
             langs.append(entry.name)
@@ -237,9 +303,10 @@ def load_concept_manifest() -> dict[str, Any]:
     manifest_path = MEDIA_CONCEPTS_DIR / "manifest.json"
     if manifest_path.is_file():
         data = read_json(manifest_path, {})
-        concepts = data.get("concepts", data)
-        if isinstance(concepts, dict):
-            return concepts
+        if isinstance(data, dict):
+            concepts = data.get("concepts", data)
+            if isinstance(concepts, dict):
+                return concepts
     concepts: dict[str, str] = {}
     if MEDIA_CONCEPTS_DIR.is_dir():
         for ext in ("svg", "png", "webp", "jpg"):
@@ -249,24 +316,63 @@ def load_concept_manifest() -> dict[str, Any]:
 
 
 def load_vocab_bank(lang_dir: Path, lang: str) -> dict[str, Any]:
-    return read_json(
-        lang_dir / "data" / "vocab-bank.json",
-        {"schema_version": "1.0", "language": lang, "updated_at": dt.date.today().isoformat(), "words": {}},
-    )
+    default_payload: dict[str, Any] = {
+        "schema_version": "1.0",
+        "language": lang,
+        "updated_at": dt.date.today().isoformat(),
+        "words": {},
+    }
+    data = read_json(lang_dir / "data" / "vocab-bank.json", default_payload)
+    if not isinstance(data, dict):
+        return copy.deepcopy(default_payload)
+    data.setdefault("schema_version", "1.0")
+    data.setdefault("language", lang)
+    data.setdefault("updated_at", dt.date.today().isoformat())
+    if not isinstance(data.get("words"), dict):
+        data["words"] = {}
+    return data
 
 
 def load_daily_log(lang_dir: Path, lang: str) -> dict[str, Any]:
-    return read_json(
-        lang_dir / "data" / "daily-log.json",
-        {"schema_version": "1.0", "language": lang, "totals": {"sentences": 0, "passages_completed": 0}, "by_date": {}},
-    )
+    default_payload: dict[str, Any] = {
+        "schema_version": "1.0",
+        "language": lang,
+        "totals": {"sentences": 0, "passages_completed": 0},
+        "by_date": {},
+    }
+    data = read_json(lang_dir / "data" / "daily-log.json", default_payload)
+    if not isinstance(data, dict):
+        return copy.deepcopy(default_payload)
+    data.setdefault("schema_version", "1.0")
+    data.setdefault("language", lang)
+    totals = data.get("totals")
+    if not isinstance(totals, dict):
+        data["totals"] = {"sentences": 0, "passages_completed": 0}
+    else:
+        totals.setdefault("sentences", 0)
+        totals.setdefault("passages_completed", 0)
+    if not isinstance(data.get("by_date"), dict):
+        data["by_date"] = {}
+    return data
 
 
 def load_grammar_map(lang_dir: Path, lang: str) -> dict[str, Any]:
-    return read_json(
-        lang_dir / "data" / "grammar-map.json",
-        {"schema_version": "1.0", "language": lang, "chapters": [], "concepts": []},
-    )
+    default_payload: dict[str, Any] = {
+        "schema_version": "1.0",
+        "language": lang,
+        "chapters": [],
+        "concepts": [],
+    }
+    data = read_json(lang_dir / "data" / "grammar-map.json", default_payload)
+    if not isinstance(data, dict):
+        return copy.deepcopy(default_payload)
+    data.setdefault("schema_version", "1.0")
+    data.setdefault("language", lang)
+    if not isinstance(data.get("chapters"), list):
+        data["chapters"] = []
+    if not isinstance(data.get("concepts"), list):
+        data["concepts"] = []
+    return data
 
 
 def load_study_path(lang_dir: Path, lang: str) -> dict[str, Any]:
@@ -409,35 +515,51 @@ def list_passages(lang_dir: Path, lang: str) -> list[dict[str, Any]]:
         return []
     daily = load_daily_log(lang_dir, lang)
     completions_by_id: dict[str, int] = {}
-    for day_data in daily.get("by_date", {}).values():
-        for ev in day_data.get("events", []):
-            pid = ev.get("passage_id")
-            if pid:
-                completions_by_id[pid] = completions_by_id.get(pid, 0) + 1
+    by_date = daily.get("by_date", {})
+    if isinstance(by_date, dict):
+        for day_data in by_date.values():
+            if not isinstance(day_data, dict):
+                continue
+            events = day_data.get("events", [])
+            if not isinstance(events, list):
+                continue
+            for ev in events:
+                if not isinstance(ev, dict):
+                    continue
+                pid = ev.get("passage_id")
+                if isinstance(pid, str) and pid:
+                    completions_by_id[pid] = completions_by_id.get(pid, 0) + 1
 
     items: list[dict[str, Any]] = []
     for path in sorted(passages_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
-        pid = data.get("id") or path.stem
-        sentences = data.get("sentences", [])
+        if not isinstance(data, dict):
+            continue
+        raw_pid = data.get("id")
+        pid = raw_pid.strip() if isinstance(raw_pid, str) and raw_pid.strip() else path.stem
+        raw_sentences = data.get("sentences")
+        sentences = [s for s in raw_sentences if isinstance(s, dict)] if isinstance(raw_sentences, list) else []
+        raw_tg = data.get("target_grammar")
+        target_grammar = raw_tg if isinstance(raw_tg, list) else []
         audio_dir = passages_dir / pid / "audio"
         has_audio = bool(data.get("audio_track")) or any(
-            s.get("audio") and (audio_dir / s["audio"]).is_file() for s in sentences
+            isinstance(s.get("audio"), str) and s.get("audio") and (audio_dir / s["audio"]).is_file()
+            for s in sentences
         )
         items.append(
             {
                 "id": pid,
-                "title": data.get("title", pid),
-                "title_en": data.get("title_en", ""),
-                "genre": data.get("genre", "story"),
-                "mode": data.get("mode", "story"),
-                "level": data.get("level", ""),
-                "summary": data.get("summary", ""),
+                "title": data.get("title") if isinstance(data.get("title"), str) else pid,
+                "title_en": data.get("title_en") if isinstance(data.get("title_en"), str) else "",
+                "genre": data.get("genre") if isinstance(data.get("genre"), str) else "story",
+                "mode": data.get("mode") if isinstance(data.get("mode"), str) else "story",
+                "level": data.get("level") if isinstance(data.get("level"), str) else "",
+                "summary": data.get("summary") if isinstance(data.get("summary"), str) else "",
                 "sentence_count": len(sentences),
-                "target_grammar": data.get("target_grammar", []),
+                "target_grammar": target_grammar,
                 "completions": completions_by_id.get(pid, 0),
                 "has_audio": has_audio,
             }
@@ -452,13 +574,17 @@ def load_passage(lang_dir: Path, passage_id: str) -> dict[str, Any] | None:
     passages_dir = lang_dir / "passages"
     direct = passages_dir / f"{passage_id}.json"
     if direct.is_file():
-        return json.loads(direct.read_text(encoding="utf-8"))
+        try:
+            data = json.loads(direct.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        return data if isinstance(data, dict) else None
     for path in sorted(passages_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
-        if data.get("id") == passage_id:
+        if isinstance(data, dict) and data.get("id") == passage_id:
             return data
     return None
 
@@ -471,34 +597,55 @@ def compute_stats(lang_dir: Path, lang: str) -> dict[str, Any]:
     grammar = load_grammar_map(lang_dir, lang)
     study_state = load_study_state(lang_dir, lang, create=False)
 
-    today_entry = daily.get("by_date", {}).get(today, {})
-    words = vocab.get("words", {})
-    word_counts = {"new": 0, "learning": 0, "familiar": 0, "known": 0}
-    for w in words.values():
-        st = w.get("status", "new")
-        word_counts[st] = word_counts.get(st, 0) + 1
+    by_date = daily.get("by_date", {})
+    if not isinstance(by_date, dict):
+        by_date = {}
+    today_entry = by_date.get(today, {})
+    if not isinstance(today_entry, dict):
+        today_entry = {}
+    totals = daily.get("totals", {})
+    if not isinstance(totals, dict):
+        totals = {}
 
-    concepts = grammar.get("concepts", [])
+    words = vocab.get("words", {})
+    if not isinstance(words, dict):
+        words = {}
+    word_counts = {"new": 0, "learning": 0, "familiar": 0, "known": 0}
+    tracked_words = 0
+    struggled_words = 0
+    for w in words.values():
+        if not isinstance(w, dict):
+            continue
+        tracked_words += 1
+        st = w.get("status", "new")
+        if not isinstance(st, str) or not st:
+            st = "new"
+        word_counts[st] = word_counts.get(st, 0) + 1
+        if w.get("struggled"):
+            struggled_words += 1
+
+    concepts = [c for c in grammar.get("concepts", []) if isinstance(c, dict)]
     grammar_practiced = sum(
-        1 for c in concepts if int(c.get("exposure_count", 0)) > 0 or c.get("status", "unseen") != "unseen"
+        1 for c in concepts if _safe_int(c.get("exposure_count", 0)) > 0 or c.get("status", "unseen") != "unseen"
     )
-    struggled_words = sum(1 for w in words.values() if w.get("struggled"))
 
     # Last 7 days history
     history: list[dict[str, Any]] = []
     for offset in range(6, -1, -1):
         d = (dt.date.today() - dt.timedelta(days=offset)).isoformat()
-        day = daily.get("by_date", {}).get(d, {})
-        history.append({"date": d, "sentences": int(day.get("sentences", 0))})
+        day = by_date.get(d, {})
+        if not isinstance(day, dict):
+            day = {}
+        history.append({"date": d, "sentences": _safe_int(day.get("sentences", 0))})
 
     return {
         "language": lang,
         "today": today,
-        "today_sentences": int(today_entry.get("sentences", 0)),
-        "today_passages": int(today_entry.get("passages_completed", 0)),
-        "total_sentences": int(daily.get("totals", {}).get("sentences", 0)),
-        "total_passages": int(daily.get("totals", {}).get("passages_completed", 0)),
-        "tracked_words": len(words),
+        "today_sentences": _safe_int(today_entry.get("sentences", 0)),
+        "today_passages": _safe_int(today_entry.get("passages_completed", 0)),
+        "total_sentences": _safe_int(totals.get("sentences", 0)),
+        "total_passages": _safe_int(totals.get("passages_completed", 0)),
+        "tracked_words": tracked_words,
         "known_words": word_counts.get("known", 0),
         "struggled_words": struggled_words,
         "word_counts": word_counts,
@@ -533,35 +680,48 @@ def collect_passage_examples(lang_dir: Path, lang: str, grammar_id: str) -> tupl
     for path in sorted(passages_dir.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             continue
-        pid = data.get("id") or path.stem
-        ptitle = data.get("title", pid)
-        ptitle_en = data.get("title_en", "")
+        if not isinstance(data, dict):
+            continue
+        raw_pid = data.get("id")
+        pid = raw_pid.strip() if isinstance(raw_pid, str) and raw_pid.strip() else path.stem
+        ptitle = data.get("title") if isinstance(data.get("title"), str) else pid
+        ptitle_en = data.get("title_en") if isinstance(data.get("title_en"), str) else ""
+        raw_spotlights = data.get("grammar_spotlights")
+        spotlights = raw_spotlights if isinstance(raw_spotlights, list) else []
         spotlight_sids = {
             sp.get("sentence_id")
-            for sp in data.get("grammar_spotlights", [])
-            if isinstance(sp, dict) and sp.get("grammar_id") == grammar_id
+            for sp in spotlights
+            if isinstance(sp, dict)
+            and sp.get("grammar_id") == grammar_id
+            and isinstance(sp.get("sentence_id"), str)
+            and sp.get("sentence_id")
         }
         seen_sids: set[str] = set()
-        for idx, sent in enumerate(data.get("sentences", [])):
+        raw_sentences = data.get("sentences")
+        sentences = raw_sentences if isinstance(raw_sentences, list) else []
+        for idx, sent in enumerate(sentences):
             if not isinstance(sent, dict):
                 continue
-            sid = sent.get("id") or f"s{idx + 1:02d}"
+            raw_sid = sent.get("id")
+            sid = raw_sid if isinstance(raw_sid, str) and raw_sid else f"s{idx + 1:02d}"
             tok_match = False
-            for tok in sent.get("tokens", []):
+            raw_tokens = sent.get("tokens")
+            tokens = raw_tokens if isinstance(raw_tokens, list) else []
+            for tok in tokens:
                 if not isinstance(tok, dict):
                     continue
                 if tok.get("grammar_id") == grammar_id:
                     tok_match = True
                     diag = tok.get("diagram")
-                    if diag in KNOWN_DIAGRAM_KEYS and diag not in discovered_diagrams:
+                    if isinstance(diag, str) and diag in KNOWN_DIAGRAM_KEYS and diag not in discovered_diagrams:
                         discovered_diagrams.append(diag)
             if (tok_match or sid in spotlight_sids) and sid not in seen_sids:
                 seen_sids.add(sid)
-                if sent.get("audio"):
+                if isinstance(sent.get("audio"), str) and sent.get("audio"):
                     audio_url: str | None = f"/audio/{lang}/{pid}/{sent['audio']}"
-                elif data.get("mode") == "song" and data.get("audio_track"):
+                elif data.get("mode") == "song" and isinstance(data.get("audio_track"), str) and data.get("audio_track"):
                     audio_url = f"/audio/{lang}/tracks/{data['audio_track']}"
                 else:
                     audio_url = None
@@ -572,8 +732,8 @@ def collect_passage_examples(lang_dir: Path, lang: str, grammar_id: str) -> tupl
                         "passage_title_en": ptitle_en,
                         "sentence_id": sid,
                         "sentence_idx": idx,
-                        "text": sent.get("text", ""),
-                        "translation": sent.get("translation", ""),
+                        "text": sent.get("text", "") if isinstance(sent.get("text"), str) else "",
+                        "translation": sent.get("translation", "") if isinstance(sent.get("translation"), str) else "",
                         "audio_url": audio_url,
                     }
                 )
@@ -582,7 +742,15 @@ def collect_passage_examples(lang_dir: Path, lang: str, grammar_id: str) -> tupl
 
 def get_lab_payload(lang_dir: Path, lang: str, grammar_id: str) -> dict[str, Any] | None:
     grammar = load_grammar_map(lang_dir, lang)
-    concept = next((c for c in grammar.get("concepts", []) if c.get("id") == grammar_id), None)
+    concepts_raw = grammar.get("concepts", [])
+    concept = (
+        next(
+            (c for c in concepts_raw if isinstance(c, dict) and c.get("id") == grammar_id),
+            None,
+        )
+        if isinstance(concepts_raw, list)
+        else None
+    )
     if concept is None:
         return None
 
@@ -595,7 +763,7 @@ def get_lab_payload(lang_dir: Path, lang: str, grammar_id: str) -> dict[str, Any
     if has_deep_lab:
         lab = dict(raw_lab)
         cand = lab.get("diagram_key")
-        if cand not in KNOWN_DIAGRAM_KEYS:
+        if not isinstance(cand, str) or cand not in KNOWN_DIAGRAM_KEYS:
             if mapped_primary in KNOWN_DIAGRAM_KEYS:
                 cand = mapped_primary
             elif passage_diagrams:
@@ -606,11 +774,13 @@ def get_lab_payload(lang_dir: Path, lang: str, grammar_id: str) -> dict[str, Any
         raw_extra = lab.get("extra_diagrams")
         if not isinstance(raw_extra, list):
             raw_extra = mapped_extra
-        lab["extra_diagrams"] = [k for k in raw_extra if k in KNOWN_DIAGRAM_KEYS and k != cand]
+        lab["extra_diagrams"] = [
+            k for k in raw_extra if isinstance(k, str) and k in KNOWN_DIAGRAM_KEYS and k != cand
+        ]
         lab.setdefault("grammar_id", grammar_id)
-        lab.setdefault("contrast_pairs", [])
-        lab.setdefault("jlab_examples", [])
-        lab.setdefault("recycled_vocab", [])
+        for list_field in ("contrast_pairs", "jlab_examples", "recycled_vocab"):
+            if not isinstance(lab.get(list_field), list):
+                lab[list_field] = []
     else:
         if mapped_primary in KNOWN_DIAGRAM_KEYS:
             cand = mapped_primary
@@ -619,18 +789,18 @@ def get_lab_payload(lang_dir: Path, lang: str, grammar_id: str) -> dict[str, Any
         else:
             cand = None
         raw_extra = mapped_extra or passage_diagrams
-        extra = [k for k in raw_extra if k in KNOWN_DIAGRAM_KEYS and k != cand]
+        extra = [k for k in raw_extra if isinstance(k, str) and k in KNOWN_DIAGRAM_KEYS and k != cand]
         lab = {
             "grammar_id": grammar_id,
             "is_baseline": True,
-            "title": concept.get("title", grammar_id),
-            "section": concept.get("section", ""),
-            "jlpt_band": concept.get("jlpt_band", ""),
-            "mental_model": concept.get("mental_model", ""),
-            "core_forms": concept.get("core_forms", ""),
-            "patterns": concept.get("patterns", []),
-            "variation_axes": concept.get("variation_axes", []),
-            "prerequisites": concept.get("prerequisites", []),
+            "title": concept.get("title") if isinstance(concept.get("title"), str) else grammar_id,
+            "section": concept.get("section") if isinstance(concept.get("section"), str) else "",
+            "jlpt_band": concept.get("jlpt_band") if isinstance(concept.get("jlpt_band"), str) else "",
+            "mental_model": concept.get("mental_model") if isinstance(concept.get("mental_model"), str) else "",
+            "core_forms": concept.get("core_forms") if isinstance(concept.get("core_forms"), str) else "",
+            "patterns": concept.get("patterns") if isinstance(concept.get("patterns"), list) else [],
+            "variation_axes": concept.get("variation_axes") if isinstance(concept.get("variation_axes"), list) else [],
+            "prerequisites": concept.get("prerequisites") if isinstance(concept.get("prerequisites"), list) else [],
             "diagram_key": cand,
             "extra_diagrams": extra,
             "contrast_pairs": [],
@@ -660,8 +830,10 @@ def get_drills_payload(lang_dir: Path, lang: str, query_params: dict[str, list[s
 
     all_drills = [d for d in load_drills(lang_dir, lang).get("drills", []) if isinstance(d, dict)]
     study_state = load_study_state(lang_dir, lang, create=True)
-    drill_srs = study_state.get("drill_srs", {})
-    cursor = study_state.get("cursor", {})
+    raw_srs = study_state.get("drill_srs", {})
+    drill_srs = raw_srs if isinstance(raw_srs, dict) else {}
+    raw_cursor = study_state.get("cursor", {})
+    cursor = raw_cursor if isinstance(raw_cursor, dict) else {}
 
     filtered: list[dict[str, Any]] = []
     for d in all_drills:
@@ -678,10 +850,11 @@ def get_drills_payload(lang_dir: Path, lang: str, query_params: dict[str, list[s
         due_items: list[tuple[tuple[int, int, float, int], dict[str, Any]]] = []
         other_items: list[tuple[tuple[int, float, int], dict[str, Any]]] = []
         for idx, d in enumerate(filtered):
-            srs = drill_srs.get(d.get("id"))
+            did = d.get("id")
+            srs = drill_srs.get(did) if isinstance(did, str) else None
             if isinstance(srs, dict):
                 last_res = srs.get("last_result")
-                streak = int(srs.get("streak", 0))
+                streak = _safe_int(srs.get("streak", 0))
                 due_dt = parse_utc_iso(srs.get("due_at"))
                 is_due = (last_res is False) or (streak == 0) or (due_dt is not None and due_dt <= now)
                 due_ts = due_dt.timestamp() if due_dt is not None else 0.0
@@ -718,11 +891,19 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
     grammar = load_grammar_map(lang_dir, lang)
     drills_data = load_drills(lang_dir, lang)
 
-    concept_list = [c for c in grammar.get("concepts", []) if isinstance(c, dict) and c.get("id")]
+    raw_concepts = grammar.get("concepts", [])
+    concept_list = (
+        [c for c in raw_concepts if isinstance(c, dict) and isinstance(c.get("id"), str) and c.get("id")]
+        if isinstance(raw_concepts, list)
+        else []
+    )
     concept_by_id = {c["id"]: c for c in concept_list}
-    drill_by_id = {
-        d["id"]: d for d in drills_data.get("drills", []) if isinstance(d, dict) and d.get("id")
-    }
+    raw_drills_list = drills_data.get("drills", [])
+    drill_by_id = (
+        {d["id"]: d for d in raw_drills_list if isinstance(d, dict) and isinstance(d.get("id"), str) and d.get("id")}
+        if isinstance(raw_drills_list, list)
+        else {}
+    )
 
     passage_grammar_hits: dict[str, int] = {}
     passages_dir = lang_dir / "passages"
@@ -730,79 +911,96 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
         for path in sorted(passages_dir.glob("*.json")):
             try:
                 pdata = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 continue
-            for gid in pdata.get("target_grammar", []):
-                if isinstance(gid, str) and gid:
-                    passage_grammar_hits[gid] = passage_grammar_hits.get(gid, 0) + 1
-            for sp in pdata.get("grammar_spotlights", []):
-                if isinstance(sp, dict) and isinstance(sp.get("grammar_id"), str) and sp["grammar_id"]:
-                    gid = sp["grammar_id"]
-                    passage_grammar_hits[gid] = passage_grammar_hits.get(gid, 0) + 1
-            for sent in pdata.get("sentences", []):
-                if not isinstance(sent, dict):
-                    continue
-                for tok in sent.get("tokens", []):
-                    if isinstance(tok, dict) and isinstance(tok.get("grammar_id"), str) and tok["grammar_id"]:
-                        gid = tok["grammar_id"]
+            if not isinstance(pdata, dict):
+                continue
+            raw_tg = pdata.get("target_grammar")
+            if isinstance(raw_tg, list):
+                for gid in raw_tg:
+                    if isinstance(gid, str) and gid:
                         passage_grammar_hits[gid] = passage_grammar_hits.get(gid, 0) + 1
+            raw_sp = pdata.get("grammar_spotlights")
+            if isinstance(raw_sp, list):
+                for sp in raw_sp:
+                    if isinstance(sp, dict) and isinstance(sp.get("grammar_id"), str) and sp["grammar_id"]:
+                        gid = sp["grammar_id"]
+                        passage_grammar_hits[gid] = passage_grammar_hits.get(gid, 0) + 1
+            raw_sents = pdata.get("sentences")
+            if isinstance(raw_sents, list):
+                for sent in raw_sents:
+                    if not isinstance(sent, dict):
+                        continue
+                    raw_toks = sent.get("tokens")
+                    if not isinstance(raw_toks, list):
+                        continue
+                    for tok in raw_toks:
+                        if isinstance(tok, dict) and isinstance(tok.get("grammar_id"), str) and tok["grammar_id"]:
+                            gid = tok["grammar_id"]
+                            passage_grammar_hits[gid] = passage_grammar_hits.get(gid, 0) + 1
 
+    raw_totals = friction.get("totals")
+    totals_map = raw_totals if isinstance(raw_totals, dict) else {}
     telemetry_totals = {
-        cat: int(friction.get("totals", {}).get(cat, 0)) for cat in VALID_TELEMETRY_CATEGORIES
+        cat: _safe_int(totals_map.get(cat, 0)) for cat in VALID_TELEMETRY_CATEGORIES
     }
     telemetry_event_count = sum(telemetry_totals.values())
 
     top_friction_grammar: list[dict[str, Any]] = []
-    for gid, bucket in friction.get("by_grammar", {}).items():
+    raw_by_grammar = friction.get("by_grammar")
+    for gid, bucket in (raw_by_grammar if isinstance(raw_by_grammar, dict) else {}).items():
         if not isinstance(bucket, dict):
             continue
         concept = concept_by_id.get(gid, {})
         top_friction_grammar.append(
             {
                 "grammar_id": gid,
-                "title": concept.get("title", gid),
-                "total": int(bucket.get("total", 0)),
-                "breakdown": {k: int(v) for k, v in bucket.items() if k != "total"},
+                "title": concept.get("title") if isinstance(concept.get("title"), str) else gid,
+                "total": _safe_int(bucket.get("total", 0)),
+                "breakdown": {k: _safe_int(v) for k, v in bucket.items() if k != "total"},
             }
         )
     top_friction_grammar.sort(key=lambda item: (-item["total"], item["grammar_id"]))
     top_friction_grammar = top_friction_grammar[:10]
 
     top_friction_lemmas: list[dict[str, Any]] = []
-    for lemma, bucket in friction.get("by_lemma", {}).items():
+    raw_by_lemma = friction.get("by_lemma")
+    for lemma, bucket in (raw_by_lemma if isinstance(raw_by_lemma, dict) else {}).items():
         if not isinstance(bucket, dict):
             continue
         top_friction_lemmas.append(
             {
                 "lemma": lemma,
-                "total": int(bucket.get("total", 0)),
-                "breakdown": {k: int(v) for k, v in bucket.items() if k != "total"},
+                "total": _safe_int(bucket.get("total", 0)),
+                "breakdown": {k: _safe_int(v) for k, v in bucket.items() if k != "total"},
             }
         )
     top_friction_lemmas.sort(key=lambda item: (-item["total"], item["lemma"]))
     top_friction_lemmas = top_friction_lemmas[:15]
 
     top_friction_passages: list[dict[str, Any]] = []
-    for pid, bucket in friction.get("by_passage", {}).items():
+    raw_by_passage = friction.get("by_passage")
+    for pid, bucket in (raw_by_passage if isinstance(raw_by_passage, dict) else {}).items():
         if not isinstance(bucket, dict):
             continue
         top_friction_passages.append(
             {
                 "passage_id": pid,
-                "total": int(bucket.get("total", 0)),
-                "breakdown": {k: int(v) for k, v in bucket.items() if k != "total"},
+                "total": _safe_int(bucket.get("total", 0)),
+                "breakdown": {k: _safe_int(v) for k, v in bucket.items() if k != "total"},
             }
         )
     top_friction_passages.sort(key=lambda item: (-item["total"], item["passage_id"]))
     top_friction_passages = top_friction_passages[:10]
 
     weak_drills: list[dict[str, Any]] = []
-    for did, srs in study_state.get("drill_srs", {}).items():
+    raw_drill_srs = study_state.get("drill_srs")
+    for did, srs in (raw_drill_srs if isinstance(raw_drill_srs, dict) else {}).items():
         if not isinstance(srs, dict):
             continue
         last_res = srs.get("last_result")
-        lapses = int(srs.get("lapses", 0))
-        streak = int(srs.get("streak", 0))
+        lapses = _safe_int(srs.get("lapses", 0))
+        streak = _safe_int(srs.get("streak", 0))
         if last_res is False or lapses > 0 or streak == 0:
             meta = drill_by_id.get(did, {})
             weak_drills.append(
@@ -813,30 +1011,39 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
                     "last_result": last_res,
                     "lapses": lapses,
                     "streak": streak,
-                    "attempts": int(srs.get("attempts", 0)),
+                    "attempts": _safe_int(srs.get("attempts", 0)),
                 }
             )
     weak_drills.sort(key=lambda item: (item["last_result"] is not False, -item["lapses"], item["streak"], item["drill_id"]))
 
-    words = vocab.get("words", {})
+    raw_words = vocab.get("words")
+    words = raw_words if isinstance(raw_words, dict) else {}
     struggled_vocab_all: list[dict[str, Any]] = []
     for lemma, entry in words.items():
         if not isinstance(entry, dict):
             continue
-        lapses = int(entry.get("anki_lapses") or 0)
+        lapses = _safe_int(entry.get("anki_lapses") or 0)
         is_struggled = bool(entry.get("struggled") or entry.get("anki_leech") or lapses >= 2)
         if not is_struggled:
             continue
-        passages_seen = entry.get("passages_seen") or []
+        passages_seen = entry.get("passages_seen")
+        if not isinstance(passages_seen, list):
+            passages_seen = []
+        raw_meanings = entry.get("meanings")
+        meanings = (
+            [m.strip() for m in raw_meanings if isinstance(m, str) and m.strip()]
+            if isinstance(raw_meanings, list)
+            else []
+        )
         struggled_vocab_all.append(
             {
                 "lemma": lemma,
-                "reading": entry.get("reading", ""),
-                "meanings": entry.get("meanings", []),
-                "status": entry.get("status", "new"),
+                "reading": entry.get("reading", "") if isinstance(entry.get("reading"), str) else "",
+                "meanings": meanings,
+                "status": entry.get("status", "new") if isinstance(entry.get("status"), str) else "new",
                 "anki_lapses": lapses,
                 "anki_leech": bool(entry.get("anki_leech")),
-                "anki_difficulty": float(entry.get("anki_difficulty") or 0.0),
+                "anki_difficulty": _safe_float(entry.get("anki_difficulty") or 0.0),
                 "passages_seen": passages_seen,
                 "unseen_in_passages": len(passages_seen) == 0,
             }
@@ -861,16 +1068,18 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
         if friction_band != "high" and status != "learning":
             continue
         hits = passage_grammar_hits.get(cid, 0)
-        axes = c.get("variation_axes") or []
-        seen_vars = c.get("variations_seen") or []
+        raw_axes = c.get("variation_axes")
+        axes = raw_axes if isinstance(raw_axes, list) else []
+        raw_seen_vars = c.get("variations_seen")
+        seen_vars = raw_seen_vars if isinstance(raw_seen_vars, list) else []
         if hits == 0 or len(seen_vars) < len(axes):
             passage_coverage_gaps.append(
                 {
                     "grammar_id": cid,
-                    "title": c.get("title", cid),
+                    "title": c.get("title", cid) if isinstance(c.get("title"), str) else cid,
                     "status": status,
                     "anki_friction": friction_band or "unknown",
-                    "anki_lapses": int(c.get("anki_lapses") or 0),
+                    "anki_lapses": _safe_int(c.get("anki_lapses") or 0),
                     "passage_hits": hits,
                     "variations_seen": len(seen_vars),
                     "variation_axes_total": len(axes),
@@ -963,7 +1172,13 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
     lines.extend(["", "## 4. Priority Struggled / Leech Vocabulary to Recycle"])
     if top_struggled_vocab:
         for item in top_struggled_vocab[:10]:
-            meanings = "; ".join(item["meanings"][:2]) if item["meanings"] else ""
+            raw_item_meanings = item.get("meanings")
+            safe_meanings = (
+                [m for m in raw_item_meanings if isinstance(m, str) and m.strip()]
+                if isinstance(raw_item_meanings, list)
+                else []
+            )
+            meanings = "; ".join(safe_meanings[:2]) if safe_meanings else ""
             seen_tag = "unseen in passages" if item["unseen_in_passages"] else f"seen in {len(item['passages_seen'])} passage(s)"
             lines.append(
                 f"- **{item['lemma']}** ({item['reading']}) — {meanings} [lapses={item['anki_lapses']}, {seen_tag}]"
@@ -999,40 +1214,63 @@ def get_next_brief_payload(lang_dir: Path, lang: str) -> dict[str, Any]:
 
 def update_word_status(lang_dir: Path, lang: str, body: dict[str, Any]) -> dict[str, Any]:
     """Update a single word's familiarity status in vocab-bank.json."""
-    lemma = str(body.get("lemma") or "").strip()
-    status = str(body.get("status") or "").strip().lower()
-    if not lemma:
-        raise ValueError("Missing 'lemma'.")
+    lemma = _validate_bounded_str(body.get("lemma"), "lemma", required=True)
+    assert lemma is not None
+    raw_status = body.get("status")
+    if not isinstance(raw_status, str):
+        raise ValueError("'status' must be a string.")
+    status = raw_status.strip().lower()
     if status not in VALID_WORD_STATUSES:
         raise ValueError(f"Invalid status '{status}'. Expected one of {sorted(VALID_WORD_STATUSES)}.")
+
+    reading = _validate_bounded_str(body.get("reading"), "reading", required=False, max_len=1024) or ""
+    pos = _validate_bounded_str(body.get("pos"), "pos", required=False, max_len=MAX_ID_LEN) or ""
+    concept_slug = _validate_bounded_str(body.get("concept_slug"), "concept_slug", required=False, max_len=MAX_ID_LEN) or ""
+    meaning = _validate_bounded_str(body.get("meaning"), "meaning", required=False, max_len=1024) or ""
 
     with STATE_LOCK:
         vocab_path = lang_dir / "data" / "vocab-bank.json"
         vocab = load_vocab_bank(lang_dir, lang)
-        words = vocab.setdefault("words", {})
+        words = vocab.get("words")
+        if not isinstance(words, dict):
+            words = {}
+            vocab["words"] = words
         today = dt.date.today().isoformat()
 
-        entry = words.get(lemma) or {
-            "lemma": lemma,
-            "reading": str(body.get("reading") or ""),
-            "meanings": [],
-            "pos": str(body.get("pos") or ""),
-            "concept_slug": str(body.get("concept_slug") or ""),
-            "status": status,
-            "exposure_count": 0,
-            "passages_seen": [],
-            "last_seen": today,
-        }
+        raw_entry = words.get(lemma)
+        entry = (
+            raw_entry
+            if isinstance(raw_entry, dict)
+            else {
+                "lemma": lemma,
+                "reading": reading,
+                "meanings": [],
+                "pos": pos,
+                "concept_slug": concept_slug,
+                "status": status,
+                "exposure_count": 0,
+                "passages_seen": [],
+                "last_seen": today,
+            }
+        )
+        if not isinstance(entry.get("lemma"), str) or not entry.get("lemma"):
+            entry["lemma"] = lemma
         entry["status"] = status
-        if body.get("reading") and not entry.get("reading"):
-            entry["reading"] = str(body["reading"])
-        if body.get("pos") and not entry.get("pos"):
-            entry["pos"] = str(body["pos"])
-        if body.get("concept_slug") and not entry.get("concept_slug"):
-            entry["concept_slug"] = str(body["concept_slug"])
-        meaning = str(body.get("meaning") or "").strip()
-        if meaning and meaning not in entry.setdefault("meanings", []):
-            entry["meanings"].append(meaning)
+        if reading and not entry.get("reading"):
+            entry["reading"] = reading
+        if pos and not entry.get("pos"):
+            entry["pos"] = pos
+        if concept_slug and not entry.get("concept_slug"):
+            entry["concept_slug"] = concept_slug
+        raw_meanings = entry.get("meanings")
+        meanings = (
+            [m for m in raw_meanings if isinstance(m, str) and m.strip()]
+            if isinstance(raw_meanings, list)
+            else []
+        )
+        if meaning and meaning not in meanings:
+            meanings.append(meaning)
+        entry["meanings"] = meanings
         entry["last_seen"] = today
         words[lemma] = entry
         vocab["updated_at"] = today
@@ -1044,39 +1282,74 @@ def update_word_status(lang_dir: Path, lang: str, body: dict[str, Any]) -> dict[
 
 def record_passage_completion(lang_dir: Path, lang: str, body: dict[str, Any]) -> dict[str, Any]:
     """Log passage completion, update vocab exposures and grammar variation coverage."""
-    passage_id = str(body.get("passage_id") or "").strip()
-    mode = str(body.get("mode") or "reading").strip().lower()
+    passage_id = _validate_bounded_str(body.get("passage_id"), "passage_id", required=True)
+    assert passage_id is not None
+    raw_mode = body.get("mode")
+    if raw_mode is not None and not isinstance(raw_mode, str):
+        raise ValueError("'mode' must be a string.")
+    mode = (raw_mode or "reading").strip().lower()
     if mode not in {"reading", "listening"}:
         mode = "reading"
     passage = load_passage(lang_dir, passage_id)
     if passage is None:
         raise ValueError(f"Passage '{passage_id}' not found.")
 
-    sentences = passage.get("sentences", [])
-    sent_count = int(body.get("sentences_count") or len(sentences))
-    if sent_count <= 0:
+    raw_sentences = passage.get("sentences")
+    sentences = raw_sentences if isinstance(raw_sentences, list) else []
+    raw_sc = body.get("sentences_count")
+    if raw_sc is not None:
+        if not isinstance(raw_sc, int) or isinstance(raw_sc, bool) or raw_sc <= 0:
+            raise ValueError("'sentences_count' must be a positive integer.")
+        sent_count = raw_sc
+    else:
         sent_count = len(sentences)
-    today = str(body.get("date") or dt.date.today().isoformat())
+
+    raw_date = body.get("date")
+    if raw_date is not None:
+        if not isinstance(raw_date, str) or not raw_date.strip():
+            raise ValueError("'date' must be a valid ISO date (YYYY-MM-DD).")
+        try:
+            today = dt.date.fromisoformat(raw_date.strip()).isoformat()
+        except ValueError as exc:
+            raise ValueError("'date' must be a valid ISO date (YYYY-MM-DD).") from exc
+    else:
+        today = dt.date.today().isoformat()
     now_iso = dt.datetime.now().isoformat(timespec="seconds")
 
     with STATE_LOCK:
         # 1. Update daily-log.json
         daily_path = lang_dir / "data" / "daily-log.json"
         daily = load_daily_log(lang_dir, lang)
-        totals = daily.setdefault("totals", {"sentences": 0, "passages_completed": 0})
-        totals["sentences"] = int(totals.get("sentences", 0)) + sent_count
-        totals["passages_completed"] = int(totals.get("passages_completed", 0)) + 1
+        totals = daily.get("totals")
+        if not isinstance(totals, dict):
+            totals = {"sentences": 0, "passages_completed": 0}
+            daily["totals"] = totals
+        totals["sentences"] = _safe_int(totals.get("sentences", 0)) + sent_count
+        totals["passages_completed"] = _safe_int(totals.get("passages_completed", 0)) + 1
 
-        by_date = daily.setdefault("by_date", {})
-        day_entry = by_date.setdefault(
-            today,
-            {"sentences": 0, "passages_completed": 0, "reading_passages": 0, "listening_passages": 0, "events": []},
-        )
-        day_entry["sentences"] = int(day_entry.get("sentences", 0)) + sent_count
-        day_entry["passages_completed"] = int(day_entry.get("passages_completed", 0)) + 1
+        by_date = daily.get("by_date")
+        if not isinstance(by_date, dict):
+            by_date = {}
+            daily["by_date"] = by_date
+        day_entry = by_date.get(today)
+        if not isinstance(day_entry, dict):
+            day_entry = {
+                "sentences": 0,
+                "passages_completed": 0,
+                "reading_passages": 0,
+                "listening_passages": 0,
+                "events": [],
+            }
+            by_date[today] = day_entry
+        day_entry["sentences"] = _safe_int(day_entry.get("sentences", 0)) + sent_count
+        day_entry["passages_completed"] = _safe_int(day_entry.get("passages_completed", 0)) + 1
         mode_key = f"{mode}_passages"
-        day_entry[mode_key] = int(day_entry.get(mode_key, 0)) + 1
-        day_entry.setdefault("events", []).append(
+        day_entry[mode_key] = _safe_int(day_entry.get(mode_key, 0)) + 1
+        events = day_entry.get("events")
+        if not isinstance(events, list):
+            events = []
+            day_entry["events"] = events
+        events.append(
             {"timestamp": now_iso, "passage_id": passage_id, "mode": mode, "sentences": sent_count}
         )
         write_json_atomic(daily_path, daily)
@@ -1084,43 +1357,67 @@ def record_passage_completion(lang_dir: Path, lang: str, body: dict[str, Any]) -
         # 2. Update vocab-bank.json exposures for all content tokens
         vocab_path = lang_dir / "data" / "vocab-bank.json"
         vocab = load_vocab_bank(lang_dir, lang)
-        words = vocab.setdefault("words", {})
+        words = vocab.get("words")
+        if not isinstance(words, dict):
+            words = {}
+            vocab["words"] = words
         seen_in_passage: dict[str, dict[str, Any]] = {}
-        for sent in sentences:
-            for tok in sent.get("tokens", []):
-                pos = str(tok.get("pos") or "").lower()
-                lemma = str(tok.get("lemma") or tok.get("surface") or "").strip()
-                if not lemma or pos in {"punct", "punctuation", "symbol"}:
+        if isinstance(sentences, list):
+            for sent in sentences:
+                if not isinstance(sent, dict):
                     continue
-                info = seen_in_passage.setdefault(
-                    lemma,
-                    {
-                        "count": 0,
-                        "reading": str(tok.get("reading") or ""),
-                        "meaning": str(tok.get("core_meaning") or tok.get("gloss") or ""),
-                        "pos": str(tok.get("pos") or ""),
-                        "concept_slug": str(tok.get("concept_slug") or ""),
-                    },
-                )
-                info["count"] += 1
+                raw_tokens = sent.get("tokens")
+                if not isinstance(raw_tokens, list):
+                    continue
+                for tok in raw_tokens:
+                    if not isinstance(tok, dict):
+                        continue
+                    pos = str(tok.get("pos") or "").lower()
+                    lemma = str(tok.get("lemma") or tok.get("surface") or "").strip()
+                    if not lemma or pos in {"punct", "punctuation", "symbol"}:
+                        continue
+                    info = seen_in_passage.setdefault(
+                        lemma,
+                        {
+                            "count": 0,
+                            "reading": str(tok.get("reading") or ""),
+                            "meaning": str(tok.get("core_meaning") or tok.get("gloss") or ""),
+                            "pos": str(tok.get("pos") or ""),
+                            "concept_slug": str(tok.get("concept_slug") or ""),
+                        },
+                    )
+                    info["count"] += 1
 
         for lemma, info in seen_in_passage.items():
-            entry = words.get(lemma) or {
-                "lemma": lemma,
-                "reading": info["reading"],
-                "meanings": [],
-                "pos": info["pos"],
-                "concept_slug": info["concept_slug"],
-                "status": "new",
-                "exposure_count": 0,
-                "passages_seen": [],
-                "last_seen": today,
-            }
-            entry["exposure_count"] = int(entry.get("exposure_count", 0)) + info["count"]
-            if passage_id not in entry.setdefault("passages_seen", []):
-                entry["passages_seen"].append(passage_id)
-            if info["meaning"] and info["meaning"] not in entry.setdefault("meanings", []):
-                entry["meanings"].append(info["meaning"])
+            raw_entry = words.get(lemma)
+            entry = (
+                raw_entry
+                if isinstance(raw_entry, dict)
+                else {
+                    "lemma": lemma,
+                    "reading": info["reading"],
+                    "meanings": [],
+                    "pos": info["pos"],
+                    "concept_slug": info["concept_slug"],
+                    "status": "new",
+                    "exposure_count": 0,
+                    "passages_seen": [],
+                    "last_seen": today,
+                }
+            )
+            entry["exposure_count"] = _safe_int(entry.get("exposure_count", 0)) + info["count"]
+            passages_seen = entry.get("passages_seen")
+            if not isinstance(passages_seen, list):
+                passages_seen = []
+                entry["passages_seen"] = passages_seen
+            if passage_id not in passages_seen:
+                passages_seen.append(passage_id)
+            meanings = entry.get("meanings")
+            if not isinstance(meanings, list):
+                meanings = []
+                entry["meanings"] = meanings
+            if info["meaning"] and info["meaning"] not in meanings:
+                meanings.append(info["meaning"])
             if info["concept_slug"] and not entry.get("concept_slug"):
                 entry["concept_slug"] = info["concept_slug"]
             if info["reading"] and not entry.get("reading"):
@@ -1135,33 +1432,52 @@ def record_passage_completion(lang_dir: Path, lang: str, body: dict[str, Any]) -
         grammar_path = lang_dir / "data" / "grammar-map.json"
         if grammar_path.is_file():
             grammar = load_grammar_map(lang_dir, lang)
-            concept_by_id = {c["id"]: c for c in grammar.get("concepts", []) if "id" in c}
+            concepts_raw = grammar.get("concepts", [])
+            concept_by_id = (
+                {
+                    c["id"]: c
+                    for c in concepts_raw
+                    if isinstance(c, dict) and isinstance(c.get("id"), str) and c.get("id")
+                }
+                if isinstance(concepts_raw, list)
+                else {}
+            )
             touched_counts: dict[str, int] = {}
             variations_added: dict[str, list[str]] = {}
 
-            for sp in passage.get("grammar_spotlights", []):
-                gid = sp.get("grammar_id")
-                if gid in concept_by_id:
-                    touched_counts[gid] = touched_counts.get(gid, 0) + 1
-                    var_text = str(sp.get("variation") or "").strip()
-                    if var_text:
-                        variations_added.setdefault(gid, []).append(var_text)
+            raw_spotlights = passage.get("grammar_spotlights")
+            if isinstance(raw_spotlights, list):
+                for sp in raw_spotlights:
+                    if not isinstance(sp, dict):
+                        continue
+                    gid = sp.get("grammar_id")
+                    if isinstance(gid, str) and gid in concept_by_id:
+                        touched_counts[gid] = touched_counts.get(gid, 0) + 1
+                        var_text = str(sp.get("variation") or "").strip()
+                        if var_text:
+                            variations_added.setdefault(gid, []).append(var_text)
 
-            for gid in passage.get("target_grammar", []):
-                if gid in concept_by_id and gid not in touched_counts:
-                    touched_counts[gid] = 1
+            raw_tg = passage.get("target_grammar")
+            if isinstance(raw_tg, list):
+                for gid in raw_tg:
+                    if isinstance(gid, str) and gid in concept_by_id and gid not in touched_counts:
+                        touched_counts[gid] = 1
 
             for gid, hits in touched_counts.items():
                 c = concept_by_id[gid]
-                c["exposure_count"] = int(c.get("exposure_count", 0)) + hits
+                c["exposure_count"] = _safe_int(c.get("exposure_count", 0)) + hits
                 c["last_practiced"] = today
-                seen_vars = c.setdefault("variations_seen", [])
+                seen_vars = c.get("variations_seen")
+                if not isinstance(seen_vars, list):
+                    seen_vars = []
+                    c["variations_seen"] = seen_vars
                 for v in variations_added.get(gid, []):
                     if v not in seen_vars:
                         seen_vars.append(v)
-                if c.get("status") in {None, "", "unseen"}:
+                raw_status = c.get("status")
+                if raw_status is None or (isinstance(raw_status, str) and raw_status in {"", "unseen"}):
                     c["status"] = "learning"
-                elif c.get("status") == "learning" and c["exposure_count"] >= 5:
+                elif raw_status == "learning" and c["exposure_count"] >= 5:
                     c["status"] = "practicing"
 
             grammar["updated_at"] = today
@@ -1203,6 +1519,8 @@ def _validate_cursor_patch(patch: Any) -> dict[str, Any]:
                 if not cleaned:
                     updates[key] = None
                 else:
+                    if len(cleaned) > MAX_ID_LEN:
+                        raise ValueError(f"'{key}' exceeds {MAX_ID_LEN} chars.")
                     if not SAFE_ID_RE.match(cleaned):
                         raise ValueError(f"Invalid identifier for '{key}'.")
                     updates[key] = cleaned
@@ -1226,6 +1544,8 @@ def record_step_progress(lang_dir: Path, lang: str, body: dict[str, Any]) -> dic
     if not isinstance(raw_step_id, str) or not raw_step_id.strip():
         raise ValueError("Missing or invalid 'step_id'.")
     step_id = raw_step_id.strip()
+    if len(step_id) > MAX_ID_LEN:
+        raise ValueError(f"'step_id' exceeds {MAX_ID_LEN} chars.")
     if not SAFE_ID_RE.match(step_id):
         raise ValueError("Invalid 'step_id'.")
 
@@ -1256,6 +1576,8 @@ def record_drill_progress(lang_dir: Path, lang: str, body: dict[str, Any]) -> di
     if not isinstance(raw_drill_id, str) or not raw_drill_id.strip():
         raise ValueError("Missing or invalid 'drill_id'.")
     drill_id = raw_drill_id.strip()
+    if len(drill_id) > MAX_ID_LEN:
+        raise ValueError(f"'drill_id' exceeds {MAX_ID_LEN} chars.")
     if not SAFE_ID_RE.match(drill_id):
         raise ValueError("Invalid 'drill_id'.")
 
@@ -1268,24 +1590,23 @@ def record_drill_progress(lang_dir: Path, lang: str, body: dict[str, Any]) -> di
         if not isinstance(drill_idx, int) or isinstance(drill_idx, bool) or drill_idx < 0:
             raise ValueError("'drill_idx' must be a non-negative integer.")
 
-    mechanic = body.get("mechanic")
-    if mechanic is not None and not isinstance(mechanic, str):
-        raise ValueError("'mechanic' must be a string.")
-    grammar_id = body.get("grammar_id")
-    if grammar_id is not None and not isinstance(grammar_id, str):
-        raise ValueError("'grammar_id' must be a string.")
+    mechanic = _validate_bounded_str(body.get("mechanic"), "mechanic", required=False, max_len=MAX_ID_LEN)
+    grammar_id = _validate_bounded_str(body.get("grammar_id"), "grammar_id", required=False, max_len=MAX_ID_LEN)
 
     with STATE_LOCK:
         state = load_study_state(lang_dir, lang, create=True)
-        srs_map = state.setdefault("drill_srs", {})
+        srs_map = state.get("drill_srs")
+        if not isinstance(srs_map, dict):
+            srs_map = {}
+            state["drill_srs"] = srs_map
         prev = srs_map.get(drill_id) if isinstance(srs_map.get(drill_id), dict) else {}
         now = utc_now()
         now_iso = utc_now_iso(now)
-        attempts = int(prev.get("attempts", 0)) + 1
-        lapses = int(prev.get("lapses", 0))
+        attempts = _safe_int(prev.get("attempts", 0)) + 1
+        lapses = _safe_int(prev.get("lapses", 0))
 
         if correct:
-            streak = int(prev.get("streak", 0)) + 1
+            streak = _safe_int(prev.get("streak", 0)) + 1
             interval_days = SRS_INTERVAL_DAYS[min(streak - 1, len(SRS_INTERVAL_DAYS) - 1)]
             due_at = utc_now_iso(now + dt.timedelta(days=interval_days))
         else:
@@ -1313,7 +1634,11 @@ def record_drill_progress(lang_dir: Path, lang: str, body: dict[str, Any]) -> di
 
         srs_map[drill_id] = srs_entry
         if drill_idx is not None:
-            state["cursor"]["drill_idx"] = drill_idx
+            cursor = state.get("cursor")
+            if not isinstance(cursor, dict):
+                cursor = {}
+                state["cursor"] = cursor
+            cursor["drill_idx"] = drill_idx
         state["updated_at"] = now_iso
         write_json_atomic(lang_dir / "data" / "study-state.json", state)
 
@@ -1325,8 +1650,8 @@ def _bump_friction_bucket(container: dict[str, Any], key: str, category: str) ->
     if not isinstance(bucket, dict):
         bucket = {"total": 0}
         container[key] = bucket
-    bucket["total"] = int(bucket.get("total", 0)) + 1
-    bucket[category] = int(bucket.get(category, 0)) + 1
+    bucket["total"] = _safe_int(bucket.get("total", 0)) + 1
+    bucket[category] = _safe_int(bucket.get(category, 0)) + 1
 
 
 def record_telemetry_event(lang_dir: Path, lang: str, body: dict[str, Any]) -> dict[str, Any]:
@@ -1345,11 +1670,18 @@ def record_telemetry_event(lang_dir: Path, lang: str, body: dict[str, Any]) -> d
         if isinstance(val, str):
             cleaned = val.strip()
             if cleaned:
-                if field == "detail" and len(json.dumps(cleaned, ensure_ascii=False)) > MAX_TELEMETRY_DETAIL_CHARS:
-                    raise ValueError(f"Telemetry 'detail' exceeds {MAX_TELEMETRY_DETAIL_CHARS} chars.")
+                if field == "detail":
+                    if len(json.dumps(cleaned, ensure_ascii=False, allow_nan=False)) > MAX_TELEMETRY_DETAIL_CHARS:
+                        raise ValueError(f"Telemetry 'detail' exceeds {MAX_TELEMETRY_DETAIL_CHARS} chars.")
+                elif len(cleaned) > MAX_ID_LEN:
+                    raise ValueError(f"Telemetry '{field}' exceeds {MAX_ID_LEN} chars.")
                 event_extras[field] = cleaned
         elif field == "detail" and isinstance(val, (int, float, bool, dict, list)):
-            if isinstance(val, (dict, list)) and len(json.dumps(val, ensure_ascii=False)) > MAX_TELEMETRY_DETAIL_CHARS:
+            try:
+                encoded_detail = json.dumps(val, ensure_ascii=False, allow_nan=False)
+            except ValueError as exc:
+                raise ValueError(f"Invalid telemetry 'detail': {exc}") from exc
+            if len(encoded_detail) > MAX_TELEMETRY_DETAIL_CHARS:
                 raise ValueError(f"Telemetry 'detail' exceeds {MAX_TELEMETRY_DETAIL_CHARS} chars.")
             event_extras[field] = val
         else:
@@ -1358,18 +1690,34 @@ def record_telemetry_event(lang_dir: Path, lang: str, body: dict[str, Any]) -> d
     with STATE_LOCK:
         log = load_friction_log(lang_dir, lang, create=True)
         now_iso = utc_now_iso()
-        totals = log.setdefault("totals", {cat: 0 for cat in VALID_TELEMETRY_CATEGORIES})
-        totals[category] = int(totals.get(category, 0)) + 1
+        totals = log.get("totals")
+        if not isinstance(totals, dict):
+            totals = {cat: 0 for cat in VALID_TELEMETRY_CATEGORIES}
+            log["totals"] = totals
+        totals[category] = _safe_int(totals.get(category, 0)) + 1
 
         if "grammar_id" in event_extras:
-            _bump_friction_bucket(log.setdefault("by_grammar", {}), event_extras["grammar_id"], category)
+            by_grammar = log.get("by_grammar")
+            if not isinstance(by_grammar, dict):
+                by_grammar = {}
+                log["by_grammar"] = by_grammar
+            _bump_friction_bucket(by_grammar, event_extras["grammar_id"], category)
         if "lemma" in event_extras:
-            _bump_friction_bucket(log.setdefault("by_lemma", {}), event_extras["lemma"], category)
+            by_lemma = log.get("by_lemma")
+            if not isinstance(by_lemma, dict):
+                by_lemma = {}
+                log["by_lemma"] = by_lemma
+            _bump_friction_bucket(by_lemma, event_extras["lemma"], category)
         if "passage_id" in event_extras:
-            _bump_friction_bucket(log.setdefault("by_passage", {}), event_extras["passage_id"], category)
+            by_passage = log.get("by_passage")
+            if not isinstance(by_passage, dict):
+                by_passage = {}
+                log["by_passage"] = by_passage
+            _bump_friction_bucket(by_passage, event_extras["passage_id"], category)
 
         ev = {"timestamp": now_iso, "category": category, **event_extras}
-        recent = list(log.get("recent_events", []))
+        raw_recent = log.get("recent_events")
+        recent = list(raw_recent) if isinstance(raw_recent, list) else []
         recent.append(ev)
         log["recent_events"] = recent[-MAX_RECENT_TELEMETRY_EVENTS:]
         log["updated_at"] = now_iso
@@ -1384,22 +1732,29 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         sys.stderr.write(f"[language-studio] {self.address_string()} - {format % args}\n")
 
-    def send_json(self, status: int, payload: Any) -> None:
-        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    def send_json(self, status: int, payload: Any, *, head_only: bool = False) -> None:
+        raw = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(raw)
+        if not head_only:
+            self.wfile.write(raw)
 
-    def send_file(self, path: Path) -> None:
+    def send_file(self, path: Path, *, head_only: bool = False) -> None:
         mime = MIME_TYPES.get(path.suffix.lower(), "application/octet-stream")
         size = path.stat().st_size
         range_header = self.headers.get("Range")
 
         if range_header and range_header.startswith("bytes="):
             spec = range_header[6:].strip()
+            if "-" not in spec:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             parts = spec.split("-", 1)
             try:
                 if not parts[0]:
@@ -1416,41 +1771,55 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             except ValueError:
                 self.send_response(416)
                 self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
             if size == 0 or start < 0 or start >= size or end < start:
                 self.send_response(416)
                 self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
             end = min(end, size - 1)
             length = end - start + 1
-            with path.open("rb") as fh:
-                fh.seek(start)
-                chunk = fh.read(length)
+            if not head_only:
+                with path.open("rb") as fh:
+                    fh.seek(start)
+                    chunk = fh.read(length)
+                actual_len = len(chunk)
+            else:
+                chunk = b""
+                actual_len = length
             self.send_response(206)
             self.send_header("Content-Type", mime)
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
-            self.send_header("Content-Length", str(len(chunk)))
+            self.send_header("Content-Length", str(actual_len))
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
-            self.wfile.write(chunk)
+            if not head_only:
+                self.wfile.write(chunk)
             return
 
-        data = path.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", mime)
         self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Length", str(size))
         if path.suffix.lower() in {".html", ".js", ".css", ".json", ".svg"}:
             self.send_header("Cache-Control", "no-cache")
         else:
             self.send_header("Cache-Control", "public, max-age=3600")
         self.end_headers()
-        self.wfile.write(data)
+        if not head_only:
+            self.wfile.write(path.read_bytes())
+
+    def do_HEAD(self) -> None:
+        self._handle_get_or_head(head_only=True)
 
     def do_GET(self) -> None:
+        self._handle_get_or_head(head_only=False)
+
+    def _handle_get_or_head(self, *, head_only: bool = False) -> None:
         parsed = urlparse(self.path)
         req_path = parsed.path
         query_params = parse_qs(parsed.query)
@@ -1459,6 +1828,7 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             self.send_json(
                 200,
                 {"ok": True, "service": SERVICE_NAME, "port": self.server.server_port, "pid": os.getpid()},
+                head_only=head_only,
             )
             return
 
@@ -1466,12 +1836,13 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             langs = []
             for lang in discover_languages():
                 ldir = get_lang_dir(lang)
-                assert ldir is not None
+                if ldir is None:
+                    continue
                 st = compute_stats(ldir, lang)
                 st["label"] = LANGUAGE_LABELS.get(lang, lang.title())
                 st["passage_count"] = len(list_passages(ldir, lang))
                 langs.append(st)
-            self.send_json(200, {"languages": langs})
+            self.send_json(200, {"languages": langs}, head_only=head_only)
             return
 
         if req_path.startswith("/api/"):
@@ -1480,26 +1851,35 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
                 lang = parts[0]
                 ldir = get_lang_dir(lang)
                 if ldir is None:
-                    self.send_json(404, {"ok": False, "error": f"Unknown language '{lang}'."})
+                    self.send_json(404, {"ok": False, "error": f"Unknown language '{lang}'."}, head_only=head_only)
                     return
 
                 resource = parts[1]
                 if resource == "passages" and len(parts) == 2:
-                    self.send_json(200, {"passages": list_passages(ldir, lang)})
+                    self.send_json(200, {"passages": list_passages(ldir, lang)}, head_only=head_only)
                     return
 
                 if resource == "passages" and len(parts) == 3:
                     passage = load_passage(ldir, parts[2])
                     if passage is None:
-                        self.send_json(404, {"ok": False, "error": f"Passage '{parts[2]}' not found."})
+                        self.send_json(404, {"ok": False, "error": f"Passage '{parts[2]}' not found."}, head_only=head_only)
                         return
                     vocab = load_vocab_bank(ldir, lang).get("words", {})
                     word_states: dict[str, Any] = {}
-                    for sent in passage.get("sentences", []):
-                        for tok in sent.get("tokens", []):
-                            lemma = str(tok.get("lemma") or tok.get("surface") or "").strip()
-                            if lemma and lemma not in word_states:
-                                word_states[lemma] = vocab.get(lemma, {"status": "new", "exposure_count": 0})
+                    raw_sents = passage.get("sentences", [])
+                    if isinstance(raw_sents, list):
+                        for sent in raw_sents:
+                            if not isinstance(sent, dict):
+                                continue
+                            raw_toks = sent.get("tokens", [])
+                            if not isinstance(raw_toks, list):
+                                continue
+                            for tok in raw_toks:
+                                if not isinstance(tok, dict):
+                                    continue
+                                lemma = str(tok.get("lemma") or tok.get("surface") or "").strip()
+                                if lemma and lemma not in word_states:
+                                    word_states[lemma] = vocab.get(lemma, {"status": "new", "exposure_count": 0})
                     self.send_json(
                         200,
                         {
@@ -1507,44 +1887,45 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
                             "word_states": word_states,
                             "concept_manifest": load_concept_manifest(),
                         },
+                        head_only=head_only,
                     )
                     return
 
                 if resource == "grammar" and len(parts) == 2:
-                    self.send_json(200, load_grammar_map(ldir, lang))
+                    self.send_json(200, load_grammar_map(ldir, lang), head_only=head_only)
                     return
 
                 if resource == "vocab" and len(parts) == 2:
                     vocab = load_vocab_bank(ldir, lang)
                     vocab["concept_manifest"] = load_concept_manifest()
-                    self.send_json(200, vocab)
+                    self.send_json(200, vocab, head_only=head_only)
                     return
 
                 if resource == "stats" and len(parts) == 2:
-                    self.send_json(200, compute_stats(ldir, lang))
+                    self.send_json(200, compute_stats(ldir, lang), head_only=head_only)
                     return
 
                 if resource == "study-path" and len(parts) == 2:
-                    self.send_json(200, get_study_path_payload(ldir, lang))
+                    self.send_json(200, get_study_path_payload(ldir, lang), head_only=head_only)
                     return
 
                 if resource == "labs" and len(parts) == 3:
                     payload = get_lab_payload(ldir, lang, parts[2])
                     if payload is None:
-                        self.send_json(404, {"ok": False, "error": f"Grammar concept '{parts[2]}' not found."})
+                        self.send_json(404, {"ok": False, "error": f"Grammar concept '{parts[2]}' not found."}, head_only=head_only)
                         return
-                    self.send_json(200, payload)
+                    self.send_json(200, payload, head_only=head_only)
                     return
 
                 if resource == "drills" and len(parts) == 2:
-                    self.send_json(200, get_drills_payload(ldir, lang, query_params))
+                    self.send_json(200, get_drills_payload(ldir, lang, query_params), head_only=head_only)
                     return
 
                 if resource == "next-brief" and len(parts) == 2:
-                    self.send_json(200, get_next_brief_payload(ldir, lang))
+                    self.send_json(200, get_next_brief_payload(ldir, lang), head_only=head_only)
                     return
 
-            self.send_json(404, {"ok": False, "error": "Unknown API endpoint."})
+            self.send_json(404, {"ok": False, "error": "Unknown API endpoint."}, head_only=head_only)
             return
 
         if req_path.startswith("/media/concepts/"):
@@ -1553,7 +1934,7 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             if target is None:
                 self.send_error(404, "Concept image not found")
                 return
-            self.send_file(target)
+            self.send_file(target, head_only=head_only)
             return
 
         if req_path.startswith("/audio/"):
@@ -1581,7 +1962,7 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
                         base = ldir / "passages" / sub / "audio"
                     target = safe_resolve(base, filename)
                     if target is not None:
-                        self.send_file(target)
+                        self.send_file(target, head_only=head_only)
                         return
             self.send_error(404, "Audio file not found")
             return
@@ -1591,7 +1972,7 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
         if target is None:
             self.send_error(404, "Not found")
             return
-        self.send_file(target)
+        self.send_file(target, head_only=head_only)
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
@@ -1616,8 +1997,11 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            body = json.loads(self.rfile.read(length).decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            body = json.loads(
+                self.rfile.read(length).decode("utf-8"),
+                parse_constant=_reject_nonfinite_json_const,
+            )
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
             self.send_json(400, {"ok": False, "error": f"Invalid JSON: {exc}"})
             return
 

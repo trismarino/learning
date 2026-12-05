@@ -115,14 +115,7 @@ export function registerTier1CoreDataPath(register) {
       const renderedArcs = await page.eval(() =>
         [...document.querySelectorAll("#viewStudyPath [data-arc-id]")].map((el) => el.dataset.arcId)
       );
-      if (renderedArcs.length > 0) {
-        assert.deepEqual(renderedArcs, ["u1-arc-a", "u1-arc-b", "u1-arc-c", "u1-arc-d"]);
-      } else {
-        const txt = await page.eval(() => document.getElementById("viewStudyPath").textContent);
-        for (const arc of u1.arcs) {
-          assert.ok(txt.includes(arc.title), `Missing arc title ${arc.title}`);
-        }
-      }
+      assert.deepEqual(renderedArcs, ["u1-arc-a", "u1-arc-b", "u1-arc-c", "u1-arc-d"]);
       page.assertClean();
     } finally {
       await page.dispose();
@@ -148,7 +141,7 @@ export function registerTier1CoreDataPath(register) {
       }, steps.map((s) => s.title));
       assert.equal(info.lockedCount, 0, "Unit 1 must have zero daily-cap locks");
       assert.deepEqual(info.missingTitles, [], "All 13 step titles must render in #viewStudyPath");
-      if (info.count > 0) assert.equal(info.count, 13);
+      assert.equal(info.count, 13);
       page.assertClean();
     } finally {
       await page.dispose();
@@ -159,14 +152,18 @@ export function registerTier1CoreDataPath(register) {
     const { steps } = await getAllSteps(studio.url);
     const labStep = steps.find((s) => s.type === "lab" && s.grammar_id);
     assert.ok(labStep, "No lab step found in Unit 1");
+    const labApi = await apiJson(studio.url, `/api/japanese/labs/${encodeURIComponent(labStep.grammar_id)}`);
+    assert.equal(labApi.status, 200);
 
     const page = await launchStudioPage(browser, studio.url);
     try {
       await waitForStudyPathReady(page);
       const clicked = await page.eval((step) => {
         const root = document.getElementById("viewStudyPath");
-        const container = root.querySelector(`[data-step-id="${step.id}"]`) || root;
+        const container = root.querySelector(`[data-step-id="${step.id}"]`);
+        if (!container) return false;
         const btn =
+          container.querySelector(".step-action-btn") ||
           container.querySelector(`[data-action="open-step"], button[data-step-id="${step.id}"]`) ||
           [...container.querySelectorAll("button")].find((b) =>
             /open|start|lab/i.test(b.textContent || "")
@@ -177,8 +174,13 @@ export function registerTier1CoreDataPath(register) {
       }, labStep);
       assert.equal(clicked, true, `Failed to click lab step ${labStep.id}`);
       await waitForConceptLabOpen(page);
-      const modalTxt = await page.eval(() => document.getElementById("conceptLabModal").textContent);
-      assert.ok(modalTxt.includes(labStep.grammar_id) || modalTxt.length > 40);
+      const modalTitle = await page.eval(() => document.getElementById("labModalTitle")?.textContent || "");
+      const modalTxt = await page.eval(() => document.getElementById("conceptLabModal").textContent || "");
+      assert.equal(modalTitle.trim(), labApi.data.concept.title.trim(), "Opened lab title must match step grammar_id");
+      assert.ok(
+        modalTxt.includes((labApi.data.lab.hook_conflict || labApi.data.concept.mental_model).slice(0, 20)),
+        "Opened lab body must match step grammar_id content"
+      );
       page.assertClean();
     } finally {
       await page.dispose();
@@ -187,7 +189,9 @@ export function registerTier1CoreDataPath(register) {
 
   register("T1-F02-05", "tier1", "F02 Clicking a Study Path passage step loads target passage & mode in #viewReader", async ({ browser, studio }) => {
     const { steps } = await getAllSteps(studio.url);
-    const passStep = steps.find((s) => s.type === "passage" && s.passage_id);
+    const passStep = steps.find(
+      (s) => (s.type === "passage" || s.type === "reading" || s.type === "listening") && s.passage_id
+    );
     assert.ok(passStep, "No passage step found in Unit 1");
 
     const page = await launchStudioPage(browser, studio.url);
@@ -197,10 +201,8 @@ export function registerTier1CoreDataPath(register) {
         const root = document.getElementById("viewStudyPath");
         const container = root.querySelector(`[data-step-id="${step.id}"]`);
         const btn = container
-          ? container.querySelector("button")
-          : [...root.querySelectorAll("button")].find((b) =>
-              (b.closest("div,li,article")?.textContent || "").includes(step.title)
-            );
+          ? container.querySelector(".step-action-btn") || container.querySelector("button")
+          : null;
         if (!btn) return false;
         btn.click();
         return true;
@@ -227,8 +229,14 @@ export function registerTier1CoreDataPath(register) {
 
   register("T1-F02-06", "tier1", "F02 Clicking a Study Path practice step opens #viewPractice for target drill_set", async ({ browser, studio }) => {
     const { steps } = await getAllSteps(studio.url);
-    const pracStep = steps.find((s) => s.type === "practice" && s.drill_set);
+    const pracStep = steps.find(
+      (s) =>
+        (s.type === "practice" || s.type === "drill" || s.type === "drills" || s.type === "drill_set") &&
+        s.drill_set
+    );
     assert.ok(pracStep, "No practice step found in Unit 1");
+    const setDrills = await getAllDrills(studio.url, `set=${encodeURIComponent(pracStep.drill_set)}`);
+    assert.ok(setDrills.drills.length > 0, `No drills found for set ${pracStep.drill_set}`);
 
     const page = await launchStudioPage(browser, studio.url);
     try {
@@ -237,17 +245,25 @@ export function registerTier1CoreDataPath(register) {
         const root = document.getElementById("viewStudyPath");
         const container = root.querySelector(`[data-step-id="${step.id}"]`);
         const btn = container
-          ? container.querySelector("button")
-          : [...root.querySelectorAll("button")].find((b) =>
-              (b.closest("div,li,article")?.textContent || "").includes(step.title)
-            );
+          ? container.querySelector(".step-action-btn") || container.querySelector("button")
+          : null;
         if (!btn) return false;
         btn.click();
         return true;
       }, pracStep);
       assert.equal(clicked, true, `Could not launch practice step ${pracStep.id}`);
       await page.waitForSelector("#viewPractice:not(.hidden)");
-      await page.waitFor(() => document.querySelectorAll("#viewPractice button").length > 0);
+      await page.waitFor(() => {
+        const v = document.getElementById("viewPractice");
+        return Boolean(v && !/Loading/i.test(v.textContent || "") && v.querySelector(".drill-card"));
+      }, { message: "#viewPractice did not finish loading target drill set" });
+      const loaded = await page.eval(() => ({
+        setVal: document.getElementById("practiceSetSelect")?.value || "",
+        text: document.getElementById("viewPractice")?.textContent || "",
+      }));
+      assert.equal(loaded.setVal, pracStep.drill_set);
+      assert.ok(loaded.text.includes(pracStep.drill_set));
+      assert.ok(loaded.text.includes(setDrills.drills[0].prompt.slice(0, 15)));
       page.assertClean();
     } finally {
       await page.dispose();
@@ -445,7 +461,7 @@ export function registerTier1CoreDataPath(register) {
       assert.ok(typeof d.explanation === "string" && d.explanation.trim().length > 0, `${d.id} missing explanation`);
       if (d.mechanic === "parsons") continue;
       assert.ok(
-        Number.isInteger(d.answer_index) && d.answer_index >= 0 && d.answer_index < d.options.length,
+        Number.isInteger(d.answer_index) && d.answer_index > -1 && d.answer_index < d.options.length,
         `${d.id} invalid answer_index=${d.answer_index}`
       );
     }
@@ -459,16 +475,17 @@ export function registerTier1CoreDataPath(register) {
       await page.eval((setId) => window.LanguageStudio.startPractice({ set: setId }), "u1-arc-a");
       await page.waitForSelector("#viewPractice:not(.hidden)");
       await page.waitFor(() => document.querySelectorAll("#viewPractice button").length >= 3);
-      const domCheck = await page.eval((exp) => {
+      const domCheck = await page.eval((exp, spoilerSrc) => {
         const view = document.getElementById("viewPractice");
         const visibleText = view.innerText || "";
         const spoilerAttr = view.querySelector('[data-correct="true"], [data-is-answer="true"]');
+        const spoilerRe = new RegExp(spoilerSrc, "i");
         return {
           explanationVisible: visibleText.includes(exp),
           hasSpoilerAttr: Boolean(spoilerAttr),
-          hasSpoilerText: /\b(distractor|wrong|correct answer)\s*:/i.test(visibleText),
+          hasSpoilerText: spoilerRe.test(visibleText),
         };
-      }, first.explanation);
+      }, first.explanation, SPOILER_LABEL_RE.source);
       assert.equal(domCheck.explanationVisible, false, "Explanation must NOT be visible before answering");
       assert.equal(domCheck.hasSpoilerAttr, false, "DOM must not expose data-correct='true' spoiler");
       assert.equal(domCheck.hasSpoilerText, false, "DOM must not expose spoiler labels");

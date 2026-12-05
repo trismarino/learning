@@ -36,6 +36,7 @@
     speed: 1.0,
     autoPlayedKey: "",
     isLoading: false,
+    isSubmitting: false,
     requestToken: 0,
   };
 
@@ -148,6 +149,7 @@
     }
 
     const token = opts.token ?? ++pState.requestToken;
+    LS.stopAudio();
     pState.isLoading = true;
 
     try {
@@ -155,10 +157,10 @@
       if (pState.allGrammars.length === 0) {
         try {
           const metaResp = await LS.api(`/api/${lang}/drills`);
-          if (token !== pState.requestToken) return;
+          if (token !== pState.requestToken || lang !== (LS.getState().lang || "japanese")) return;
           collectDynamicMetadata(metaResp.drills || []);
         } catch (_) {
-          if (token !== pState.requestToken) return;
+          if (token !== pState.requestToken || lang !== (LS.getState().lang || "japanese")) return;
           collectDynamicMetadata([]);
         }
       }
@@ -171,7 +173,7 @@
 
       const qs = params.toString();
       const resp = await LS.api(`/api/${lang}/drills${qs ? `?${qs}` : ""}`);
-      if (token !== pState.requestToken) return;
+      if (token !== pState.requestToken || lang !== (LS.getState().lang || "japanese")) return;
 
       pState.drills = resp.drills || [];
       pState.drillSrs = resp.drill_srs || {};
@@ -200,6 +202,7 @@
       pState.selectedOption = null;
       pState.parsonsOrder = [];
       pState.submitted = false;
+      pState.isSubmitting = false;
       pState.lastCorrect = null;
       pState.lastSrs = null;
       pState.finished = false;
@@ -247,7 +250,7 @@
     try {
       await fetchDrills({ forceZero, restart: Boolean(opts.restart), token: myToken });
     } catch (err) {
-      if (myToken === pState.requestToken && container) {
+      if (myToken === pState.requestToken && lang === (LS.getState().lang || "japanese") && container) {
         container.innerHTML = `<div class="card empty-state">Could not load drills: ${LS.escapeHtml(err.message)}</div>`;
       }
     } finally {
@@ -255,6 +258,17 @@
         pState.isLoading = false;
       }
     }
+  }
+
+  function reset() {
+    pState.requestToken += 1;
+    pState.isLoading = false;
+    pState.isSubmitting = false;
+    pState.lang = null;
+    pState.drills = [];
+    pState.allSets = [...DEFAULT_SETS];
+    pState.allGrammars = [];
+    pState.drillSrs = {};
   }
 
   async function show() {
@@ -269,16 +283,16 @@
     if (!cursor) {
       try {
         const spResp = await LS.api(`/api/${lang}/study-path`);
-        if (pState.requestToken !== tokenBefore || pState.isLoading) return;
+        if (pState.requestToken !== tokenBefore || pState.isLoading || lang !== (LS.getState().lang || "japanese")) return;
         state.studyPathData = spResp;
         state.studyState = spResp?.study_state || null;
         cursor = state.studyState?.cursor;
       } catch (_) {
-        if (pState.requestToken !== tokenBefore || pState.isLoading) return;
+        if (pState.requestToken !== tokenBefore || pState.isLoading || lang !== (LS.getState().lang || "japanese")) return;
         cursor = null;
       }
     }
-    if (pState.requestToken !== tokenBefore || pState.isLoading) return;
+    if (pState.requestToken !== tokenBefore || pState.isLoading || lang !== (LS.getState().lang || "japanese")) return;
     const defaultSet = cursor?.drill_set || "all";
     await start({ set: defaultSet });
   }
@@ -296,7 +310,7 @@
   }
 
   function isReadyToSubmit(drill) {
-    if (!drill || pState.submitted) return false;
+    if (!drill || pState.submitted || pState.isSubmitting) return false;
     if (drill.mechanic === "parsons") {
       return pState.parsonsOrder.length === (drill.blocks || []).length && (drill.blocks || []).length > 0;
     }
@@ -306,41 +320,62 @@
   async function submitCurrent() {
     const drill = currentDrill();
     if (!isReadyToSubmit(drill)) return;
+    LS.stopAudio();
 
     let isCorrect = false;
     if (drill.mechanic === "parsons") {
+      const blocks = drill.blocks || [];
       const validOrders = [
         drill.answer_order,
         ...(Array.isArray(drill.alt_orders) ? drill.alt_orders : []),
       ];
+      const userTextOrder = pState.parsonsOrder.map((i) => blocks[i] ?? "");
       isCorrect = validOrders.some(
         (ord) =>
           Array.isArray(ord) &&
           ord.length === pState.parsonsOrder.length &&
-          ord.every((v, i) => v === pState.parsonsOrder[i])
+          (ord.every((v, i) => v === pState.parsonsOrder[i]) ||
+            ord.every((v, i) => (blocks[v] ?? "") === userTextOrder[i]))
       );
     } else {
       isCorrect = pState.selectedOption === drill.answer_index;
     }
 
-    pState.submitted = true;
-    pState.lastCorrect = isCorrect;
-    pState.sessionTotal += 1;
-    if (isCorrect) pState.sessionCorrect += 1;
-
+    const submitToken = pState.requestToken;
     const state = LS.getState();
     const lang = state.lang || "japanese";
+    pState.isSubmitting = true;
+    const submitBtn = document.getElementById("drillSubmitBtn");
+    if (submitBtn) submitBtn.disabled = true;
+
     try {
-      const resp = await LS.api(`/api/${lang}/progress/drill`, {
-        method: "POST",
-        body: {
-          drill_id: drill.id,
-          correct: isCorrect,
-          mechanic: typeof drill.mechanic === "string" ? drill.mechanic : undefined,
-          grammar_id: typeof drill.grammar_id === "string" ? drill.grammar_id : undefined,
-          ...(isTrackingSetCursor() ? { drill_idx: pState.idx } : {}),
-        },
-      });
+      let resp = null;
+      try {
+        resp = await LS.api(`/api/${lang}/progress/drill`, {
+          method: "POST",
+          body: {
+            drill_id: drill.id,
+            correct: isCorrect,
+            mechanic: typeof drill.mechanic === "string" ? drill.mechanic : undefined,
+            grammar_id: typeof drill.grammar_id === "string" ? drill.grammar_id : undefined,
+            ...(isTrackingSetCursor() ? { drill_idx: pState.idx } : {}),
+          },
+        });
+      } catch (err) {
+        if (submitToken === pState.requestToken && lang === (LS.getState().lang || "japanese")) {
+          LS.showToast(`Could not save drill progress: ${err.message}`);
+        }
+      }
+
+      if (submitToken !== pState.requestToken || lang !== (LS.getState().lang || "japanese")) {
+        return;
+      }
+
+      pState.submitted = true;
+      pState.lastCorrect = isCorrect;
+      pState.sessionTotal += 1;
+      if (isCorrect) pState.sessionCorrect += 1;
+
       if (resp?.srs) {
         pState.drillSrs[drill.id] = resp.srs;
         pState.lastSrs = resp.srs;
@@ -349,20 +384,22 @@
         state.studyState = resp.study_state;
         if (state.studyPathData) state.studyPathData.study_state = resp.study_state;
       }
-    } catch (err) {
-      LS.showToast(`Could not save drill progress: ${err.message}`);
-    }
 
-    render();
+      render();
 
-    // Audio reinforcement ONLY after submission for non-prompt-audio drills
-    if (drill.audio_when !== "prompt") {
-      playDrillAudio(drill);
+      // Audio reinforcement ONLY after submission for non-prompt-audio drills
+      if (drill.audio_when !== "prompt") {
+        playDrillAudio(drill);
+      }
+    } finally {
+      if (submitToken === pState.requestToken) {
+        pState.isSubmitting = false;
+      }
     }
   }
 
   async function advanceNext() {
-    if (!pState.submitted || pState.finished) return;
+    if (!pState.submitted || pState.finished || pState.isSubmitting) return;
     LS.stopAudio();
 
     if (pState.idx + 1 >= pState.drills.length) {
@@ -452,7 +489,7 @@
     const escaped = LS.escapeHtml(raw);
     const blankHtml = `<span class="cloze-blank">${LS.escapeHtml(chosenText)}</span>`;
     if (/(____|___|＿＿|\[\s*\])/.test(escaped)) {
-      return escaped.replace(/(____|___|＿＿|\[\s*\])/, blankHtml);
+      return escaped.replace(/(____|___|＿＿|\[\s*\])/, () => blankHtml);
     }
     return `${escaped} ${blankHtml}`;
   }
@@ -727,7 +764,7 @@
 
     for (const btn of container.querySelectorAll(".drill-option[data-opt-idx]")) {
       btn.addEventListener("click", () => {
-        if (pState.submitted) return;
+        if (pState.submitted || pState.isSubmitting) return;
         pState.selectedOption = Number(btn.dataset.optIdx);
         render();
       });
@@ -735,7 +772,7 @@
 
     for (const btn of container.querySelectorAll("#parsonsPool .parsons-block[data-block-idx]")) {
       btn.addEventListener("click", () => {
-        if (pState.submitted) return;
+        if (pState.submitted || pState.isSubmitting) return;
         const bIdx = Number(btn.dataset.blockIdx);
         if (!pState.parsonsOrder.includes(bIdx)) {
           pState.parsonsOrder.push(bIdx);
@@ -746,7 +783,7 @@
 
     for (const btn of container.querySelectorAll("#parsonsTray .parsons-block[data-tray-pos]")) {
       btn.addEventListener("click", () => {
-        if (pState.submitted) return;
+        if (pState.submitted || pState.isSubmitting) return;
         const pos = Number(btn.dataset.trayPos);
         if (pos >= 0 && pos < pState.parsonsOrder.length) {
           pState.parsonsOrder.splice(pos, 1);
@@ -756,13 +793,13 @@
     }
 
     container.querySelector("#parsonsUndoBtn")?.addEventListener("click", () => {
-      if (pState.submitted || !pState.parsonsOrder.length) return;
+      if (pState.submitted || pState.isSubmitting || !pState.parsonsOrder.length) return;
       pState.parsonsOrder.pop();
       render();
     });
 
     container.querySelector("#parsonsClearBtn")?.addEventListener("click", () => {
-      if (pState.submitted || !pState.parsonsOrder.length) return;
+      if (pState.submitted || pState.isSubmitting || !pState.parsonsOrder.length) return;
       pState.parsonsOrder = [];
       render();
     });
@@ -775,7 +812,11 @@
   }
 
   function handleKey(e) {
-    if (pState.finished) return false;
+    if (pState.finished || pState.isLoading) return false;
+    if (pState.isSubmitting) {
+      if (e.key === "Enter" || ["1", "2", "3", "4"].includes(e.key)) return true;
+      return false;
+    }
     const drill = currentDrill();
     if (!drill) return false;
 
@@ -818,5 +859,5 @@
     return false;
   }
 
-  LS.registerModule("practice", { start, show, handleKey });
+  LS.registerModule("practice", { start, show, reset, handleKey });
 })();

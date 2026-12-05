@@ -16,12 +16,17 @@ import {
   clickGrammarTokenInPassage,
   openConceptLabFromGrammar,
   openPassageInReader,
+  startPracticeViaApiParams,
+  unpinGrammarTokenInPassage,
+  waitForConceptLabOpen,
+  waitForNextBriefLoaded,
+  waitForStudyPathReady,
 } from "../lib/ui_helpers.mjs";
 import { startStudio } from "../lib/studio_harness.mjs";
 
 export function registerTier2ReaderApiUi(register) {
   // === F15 Reader + Telemetry Boundaries (8) ===
-  register("T2-F15-01", "tier2", "T2-F15-01 audio_replay 1st play=0 vs 2nd replay on same sentence=1", async ({ browser, studio }) => {
+  register("T2-F15-01", "tier2", "T2-F15-01 audio_replay 1st play=0 vs 2nd replay on same sentence=1", async ({ browser }) => {
     const iso = await startStudio({ forceIsolated: true });
     try {
       const page = await launchStudioPage(browser, iso.url);
@@ -30,12 +35,13 @@ export function registerTier2ReaderApiUi(register) {
         await page.click('#passageCanvas .sentence-row[data-idx="0"] .sent-play-btn');
         await page.sleep(150);
         const after1 = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(after1.data.summary.friction_totals?.audio_replay || 0, 0, "1st play must NOT fire audio_replay");
+        assert.equal(typeof after1.data.summary?.telemetry_totals, "object");
+        assert.equal(after1.data.summary.telemetry_totals.audio_replay, 0, "1st play must NOT fire audio_replay");
 
         await page.click("#replayBtn");
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          return (b.summary.friction_totals?.audio_replay || 0) === 1;
+          return typeof b.summary?.telemetry_totals === "object" && b.summary.telemetry_totals.audio_replay === 1;
         });
         page.assertClean();
       } finally {
@@ -58,7 +64,8 @@ export function registerTier2ReaderApiUi(register) {
         await page.click('#passageCanvas .sentence-row[data-idx="1"] .sent-play-btn');
         await page.sleep(150);
         const brief = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(brief.data.summary.friction_totals?.audio_replay || 0, 1, "1st play on s02 must NOT increment audio_replay");
+        assert.equal(typeof brief.data.summary?.telemetry_totals, "object");
+        assert.equal(brief.data.summary.telemetry_totals.audio_replay, 1, "1st play on s02 must NOT increment audio_replay");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -79,12 +86,13 @@ export function registerTier2ReaderApiUi(register) {
         await page.select("#speedSelect", "1");
         await page.sleep(120);
         const before = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(before.data.summary.friction_totals?.speed_slow || 0, 0);
+        assert.equal(typeof before.data.summary?.telemetry_totals, "object");
+        assert.equal(before.data.summary.telemetry_totals.speed_slow, 0);
 
         await page.select("#speedSelect", "0.75");
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          return (b.summary.friction_totals?.speed_slow || 0) === 1;
+          return typeof b.summary?.telemetry_totals === "object" && b.summary.telemetry_totals.speed_slow === 1;
         });
         page.assertClean();
       } finally {
@@ -107,7 +115,7 @@ export function registerTier2ReaderApiUi(register) {
         });
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          return (b.summary.friction_totals?.early_reveal || 0) === 1;
+          return typeof b.summary?.telemetry_totals === "object" && b.summary.telemetry_totals.early_reveal === 1;
         });
         await page.eval(() => {
           const row = document.querySelector('#passageCanvas .sentence-row[data-idx="0"]');
@@ -115,7 +123,8 @@ export function registerTier2ReaderApiUi(register) {
         });
         await page.sleep(120);
         const afterHide = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(afterHide.data.summary.friction_totals.early_reveal, 1, "Hide must NOT increment early_reveal");
+        assert.equal(typeof afterHide.data.summary?.telemetry_totals, "object");
+        assert.equal(afterHide.data.summary.telemetry_totals.early_reveal, 1, "Hide must NOT increment early_reveal");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -137,7 +146,7 @@ export function registerTier2ReaderApiUi(register) {
         });
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          return (b.summary.friction_totals?.translation_peek || 0) === 1;
+          return typeof b.summary?.telemetry_totals === "object" && b.summary.telemetry_totals.translation_peek === 1;
         });
         await page.eval(() => {
           const row = document.querySelector('#passageCanvas .sentence-row[data-idx="0"]');
@@ -145,7 +154,8 @@ export function registerTier2ReaderApiUi(register) {
         });
         await page.sleep(120);
         const afterCollapse = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(afterCollapse.data.summary.friction_totals.translation_peek, 1);
+        assert.equal(typeof afterCollapse.data.summary?.telemetry_totals, "object");
+        assert.equal(afterCollapse.data.summary.telemetry_totals.translation_peek, 1);
         page.assertClean();
       } finally {
         await page.dispose();
@@ -164,12 +174,13 @@ export function registerTier2ReaderApiUi(register) {
         await clickGrammarTokenInPassage(page, "なのに");
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          return (b.summary.friction_totals?.word_lookup || 0) === 1;
+          return typeof b.summary?.telemetry_totals === "object" && b.summary.telemetry_totals.word_lookup === 1;
         });
-        await clickGrammarTokenInPassage(page, "なのに").catch(() => {}); // unpin
+        await unpinGrammarTokenInPassage(page, "なのに");
         await page.sleep(120);
         const after = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(after.data.summary.friction_totals.word_lookup, 1);
+        assert.equal(typeof after.data.summary?.telemetry_totals, "object");
+        assert.equal(after.data.summary.telemetry_totals.word_lookup, 1);
         page.assertClean();
       } finally {
         await page.dispose();
@@ -179,20 +190,25 @@ export function registerTier2ReaderApiUi(register) {
     }
   });
 
-  register("T2-F15-07", "tier2", "T2-F15-07 Out-of-bounds saved sentence_idx clamps cleanly on Reader render", async ({ browser, studio }) => {
-    await apiJson(studio.url, "/api/japanese/progress/cursor", {
-      method: "POST",
-      body: { passage_id: "01-rainy-bakery-cat", sentence_idx: 999 },
-    });
-    const page = await launchStudioPage(browser, studio.url);
+  register("T2-F15-07", "tier2", "T2-F15-07 Out-of-bounds saved sentence_idx clamps cleanly on Reader render", async ({ browser }) => {
+    const iso = await startStudio({ forceIsolated: true });
     try {
-      await switchView(page, "reader");
-      await page.waitForSelector("#passageCanvas .sentence-row.active");
-      const activeIdx = await page.eval(() => Number(document.querySelector("#passageCanvas .sentence-row.active")?.dataset.idx));
-      assert.ok(activeIdx >= 0 && activeIdx < 20);
-      page.assertClean();
+      await apiJson(iso.url, "/api/japanese/progress/cursor", {
+        method: "POST",
+        body: { passage_id: "01-rainy-bakery-cat", sentence_idx: 999 },
+      });
+      const page = await launchStudioPage(browser, iso.url);
+      try {
+        await switchView(page, "reader");
+        await page.waitForSelector("#passageCanvas .sentence-row.active");
+        const activeIdx = await page.eval(() => Number(document.querySelector("#passageCanvas .sentence-row.active")?.dataset.idx));
+        assert.ok(Number.isInteger(activeIdx) && activeIdx > -1 && activeIdx < 20, `Clamped activeIdx out of range: ${activeIdx}`);
+        page.assertClean();
+      } finally {
+        await page.dispose();
+      }
     } finally {
-      await page.dispose();
+      await iso.close();
     }
   });
 
@@ -263,22 +279,50 @@ export function registerTier2ReaderApiUi(register) {
     }
   });
 
-  register("T2-F17-02", "tier2", "T2-F17-02 #nextBriefRefreshBtn fetches updated telemetry counts", async ({ browser, studio }) => {
-    const page = await launchStudioPage(browser, studio.url);
+  register("T2-F17-02", "tier2", "T2-F17-02 #nextBriefRefreshBtn fetches updated telemetry counts", async ({ browser }) => {
+    const iso = await startStudio({ forceIsolated: true });
     try {
-      await page.click("#openNextBriefBtn");
-      await page.waitForSelector("#nextBriefModal:not(.hidden)");
-      await apiJson(studio.url, "/api/japanese/progress/telemetry", {
-        method: "POST",
-        body: { category: "translation_peek", passage_id: "01-rainy-bakery-cat" },
-      });
-      await page.click("#nextBriefRefreshBtn");
-      await page.sleep(150);
-      const md = await page.eval(() => document.getElementById("nextBriefMarkdown").textContent);
-      assert.ok(md.length > 20);
-      page.assertClean();
+      const page = await launchStudioPage(browser, iso.url);
+      try {
+        await page.click("#openNextBriefBtn");
+        await waitForNextBriefLoaded(page);
+        const before = await page.eval(() => ({
+          summary: document.getElementById("nextBriefSummary")?.textContent || "",
+          md: document.getElementById("nextBriefMarkdown")?.textContent || "",
+        }));
+        assert.match(before.summary, /Telemetry Events\s*0/);
+        assert.match(before.md, /Reader telemetry events:\s*\*\*0\*\*/);
+
+        await apiJson(iso.url, "/api/japanese/progress/telemetry", {
+          method: "POST",
+          body: { category: "translation_peek", passage_id: "01-rainy-bakery-cat" },
+        });
+        await page.click("#nextBriefRefreshBtn");
+        await page.waitFor(() => {
+          const md = document.getElementById("nextBriefMarkdown")?.textContent || "";
+          const sum = document.getElementById("nextBriefSummary")?.textContent || "";
+          return (
+            md.trim().length > 20 &&
+            !/Generating brief/i.test(md) &&
+            /translation_peek=1/.test(md) &&
+            /Telemetry Events\s*1/.test(sum)
+          );
+        }, { message: "#nextBriefRefreshBtn did not load updated telemetry count (translation_peek=1)" });
+
+        const after = await page.eval(() => ({
+          summary: document.getElementById("nextBriefSummary")?.textContent || "",
+          md: document.getElementById("nextBriefMarkdown")?.textContent || "",
+        }));
+        assert.match(after.summary, /Telemetry Events\s*1/);
+        assert.match(after.md, /Reader telemetry events:\s*\*\*1\*\*/);
+        assert.match(after.md, /translation_peek=1/);
+        assert.notEqual(after.md, before.md);
+        page.assertClean();
+      } finally {
+        await page.dispose();
+      }
     } finally {
-      await page.dispose();
+      await iso.close();
     }
   });
 
@@ -298,21 +342,40 @@ export function registerTier2ReaderApiUi(register) {
     }
   });
 
-  register("T2-F17-04", "tier2", "T2-F17-04 Esc closes #nextBriefModal without mutating active Practice drill", async ({ browser, studio }) => {
-    const page = await launchStudioPage(browser, studio.url);
+  register("T2-F17-04", "tier2", "T2-F17-04 Esc closes #nextBriefModal without mutating active Practice drill", async ({ browser }) => {
+    const iso = await startStudio({ forceIsolated: true });
     try {
-      await page.eval(() => window.LanguageStudio.startPractice({ set: "u1-arc-a", mechanic: "contrast" }));
-      await page.waitForSelector("#viewPractice:not(.hidden)");
-      await page.click("#openNextBriefBtn");
-      await page.waitForSelector("#nextBriefModal:not(.hidden)");
-      await page.press("1");
-      await page.press("Escape");
-      await page.waitFor(() => document.getElementById("nextBriefModal").classList.contains("hidden"));
-      const practiceActive = await page.eval(() => !document.getElementById("viewPractice").classList.contains("hidden"));
-      assert.equal(practiceActive, true);
-      page.assertClean();
+      const page = await launchStudioPage(browser, iso.url);
+      try {
+        await startPracticeViaApiParams(page, { set: "u1-arc-a", mechanic: "contrast" });
+        await page.click("#openNextBriefBtn");
+        await page.waitForSelector("#nextBriefModal:not(.hidden)");
+        await page.click("#nextBriefMarkdown");
+        await page.press("1");
+        await page.press("Enter");
+        assert.equal(
+          await page.eval(() => document.getElementById("nextBriefModal").classList.contains("hidden")),
+          false,
+          "#nextBriefModal must remain open after 1 and Enter"
+        );
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("nextBriefModal").classList.contains("hidden"));
+        const after = await page.eval(() => ({
+          practiceActive: !document.getElementById("viewPractice").classList.contains("hidden"),
+          selectedCount: document.querySelectorAll("#viewPractice .drill-option.selected").length,
+          hasFeedback: Boolean(document.getElementById("drillFeedback")),
+        }));
+        assert.equal(after.practiceActive, true);
+        assert.equal(after.selectedCount, 0, "Option must not be selected while #nextBriefModal was open");
+        assert.equal(after.hasFeedback, false, "Feedback must not appear while #nextBriefModal was open");
+        const sp = await apiJson(iso.url, "/api/japanese/study-path");
+        assert.deepEqual(sp.data.study_state.drill_srs, {});
+        page.assertClean();
+      } finally {
+        await page.dispose();
+      }
     } finally {
-      await page.dispose();
+      await iso.close();
     }
   });
 
@@ -375,7 +438,7 @@ export function registerTier2ReaderApiUi(register) {
       await page.click("#playBtn");
       await clickGrammarTokenInPassage(page, "なのに");
       await page.click("#popOpenLabBtn");
-      await page.waitForSelector("#conceptLabModal:not(.hidden)");
+      await waitForConceptLabOpen(page);
       await page.eval(() => {
         window.__E2E_AUDIO_PAUSES__ = 0;
         const btn = [...document.querySelectorAll("#labModalBody button")].find((b) => /play|▶|🔊/i.test(b.textContent || ""));
@@ -417,8 +480,12 @@ export function registerTier2ReaderApiUi(register) {
     try {
       const page = await launchStudioPage(browser, iso.url);
       try {
-        await page.waitForSelector("#viewStudyPath");
-        await page.sleep(150);
+        await waitForStudyPathReady(page);
+        await page.waitFor(() => /No Study Path Yet for japanese/i.test(document.getElementById("viewStudyPath")?.textContent || ""), {
+          message: "Missing study-path.json empty-state heading did not render",
+        });
+        const emptyBox = await page.getBox("#viewStudyPath .empty-state");
+        assert.ok(emptyBox && emptyBox.height > 0, "Expected visible #viewStudyPath .empty-state container");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -436,7 +503,12 @@ export function registerTier2ReaderApiUi(register) {
       const page = await launchStudioPage(browser, iso.url);
       try {
         await switchView(page, "practice");
-        await page.sleep(150);
+        await page.waitFor(
+          () => /No drills match/i.test(document.getElementById("viewPractice")?.textContent || ""),
+          { message: "Missing drills.json empty-state message did not render" }
+        );
+        const emptyBox = await page.getBox("#viewPractice .empty-state");
+        assert.ok(emptyBox && emptyBox.height > 0, "Expected visible #viewPractice .empty-state container");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -500,19 +572,69 @@ export function registerTier2ReaderApiUi(register) {
   });
 
   // === F20 UI, Shortcuts & Responsive Boundaries (6) ===
-  register("T2-F20-01", "tier2", "T2-F20-01 Open modal blocks Practice 1-4/Enter AND Reader Space/r/f/t hotkeys", async ({ browser, studio }) => {
-    const page = await launchStudioPage(browser, studio.url);
+  register("T2-F20-01", "tier2", "T2-F20-01 Open modal blocks Practice 1-4/Enter AND Reader Space/r/f/t hotkeys", async ({ browser }) => {
+    const iso = await startStudio({ forceIsolated: true });
     try {
-      await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
-      await page.click("#openNextBriefBtn");
-      await page.waitForSelector("#nextBriefModal:not(.hidden)");
-      await page.press("t");
-      const transActive = await page.eval(() => document.getElementById("translationsBtn").classList.contains("active"));
-      assert.equal(transActive, false, "Reader 't' shortcut must be blocked while modal is open");
-      await page.press("Escape");
-      page.assertClean();
+      const page = await launchStudioPage(browser, iso.url);
+      try {
+        // 1. Reader hotkeys blocked while #nextBriefModal is open
+        await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
+        await page.click("#openNextBriefBtn");
+        await page.waitForSelector("#nextBriefModal:not(.hidden)");
+        await page.click("#nextBriefMarkdown");
+        await page.press("t");
+        await page.press("f");
+        await page.press("r");
+        await page.press("Space");
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("nextBriefModal").classList.contains("hidden"));
+        const readerAfter = await page.eval(() => ({
+          translationsCount: document.querySelectorAll("#passageCanvas .sent-translation").length,
+          furiAllActive: Boolean(document.querySelector('.seg-btn[data-furi="all"]')?.classList.contains("active")),
+          plays: (window.__E2E_AUDIO_PLAYS__ || []).length,
+        }));
+        assert.equal(readerAfter.translationsCount, 0, "Reader 't' shortcut must be blocked while modal is open");
+        assert.equal(readerAfter.furiAllActive, true, "Reader 'f' shortcut must be blocked while modal is open");
+        assert.equal(readerAfter.plays, 0, "Reader Space/r shortcuts must be blocked while modal is open");
+        const brief = await apiJson(iso.url, "/api/japanese/next-brief");
+        assert.equal(typeof brief.data.summary?.telemetry_totals, "object");
+        assert.equal(brief.data.summary.telemetry_totals.translation_peek, 0);
+
+        // 2. Practice 1-4 / Enter blocked while #nextBriefModal AND #conceptLabModal are open
+        await startPracticeViaApiParams(page, { set: "u1-arc-a", mechanic: "contrast" });
+
+        await page.click("#openNextBriefBtn");
+        await page.waitForSelector("#nextBriefModal:not(.hidden)");
+        await page.click("#nextBriefMarkdown");
+        await page.press("1");
+        await page.press("Enter");
+        assert.equal(await page.eval(() => document.getElementById("nextBriefModal").classList.contains("hidden")), false);
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("nextBriefModal").classList.contains("hidden"));
+
+        await page.eval(() => window.LanguageStudio.openLab("TK-4.4.4-noni"));
+        await waitForConceptLabOpen(page);
+        await page.click("#labModalTitle");
+        await page.press("1");
+        await page.press("Enter");
+        assert.equal(await page.eval(() => document.getElementById("conceptLabModal").classList.contains("hidden")), false);
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
+
+        const pracAfter = await page.eval(() => ({
+          selectedCount: document.querySelectorAll("#viewPractice .drill-option.selected").length,
+          hasFeedback: Boolean(document.getElementById("drillFeedback")),
+        }));
+        assert.equal(pracAfter.selectedCount, 0, "Practice '1' shortcut must be blocked while modals are open");
+        assert.equal(pracAfter.hasFeedback, false, "Practice 'Enter' shortcut must be blocked while modals are open");
+        const sp = await apiJson(iso.url, "/api/japanese/study-path");
+        assert.deepEqual(sp.data.study_state.drill_srs, {});
+        page.assertClean();
+      } finally {
+        await page.dispose();
+      }
     } finally {
-      await page.dispose();
+      await iso.close();
     }
   });
 
@@ -540,6 +662,19 @@ export function registerTier2ReaderApiUi(register) {
           const overflow = await page.eval(() => document.documentElement.scrollWidth > 390);
           assert.equal(overflow, false, `Horizontal overflow on view=${v} theme=${theme}`);
         }
+        await page.eval(() => window.LanguageStudio.openLab("TK-4.5.5-teiku-tekuru"));
+        await waitForConceptLabOpen(page);
+        const labOverflow = await page.eval(() => document.documentElement.scrollWidth > 390);
+        assert.equal(labOverflow, false, `Horizontal overflow on #conceptLabModal theme=${theme}`);
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
+
+        await page.click("#openNextBriefBtn");
+        await waitForNextBriefLoaded(page);
+        const briefOverflow = await page.eval(() => document.documentElement.scrollWidth > 390);
+        assert.equal(briefOverflow, false, `Horizontal overflow on #nextBriefModal theme=${theme}`);
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("nextBriefModal").classList.contains("hidden"));
       }
       page.assertClean();
     } finally {
@@ -570,7 +705,12 @@ export function registerTier2ReaderApiUi(register) {
       await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
       await clickGrammarTokenInPassage(page, "なのに");
       const box = await page.getBox("#wordPopover");
-      assert.ok(box.left >= 10 && box.right <= 1270 && box.top >= 10);
+      const audioBarBox = await page.getBox("#audioBar");
+      assert.ok(box.left >= 10 && box.right <= 1270 && box.top >= 10, `Popover out of viewport bounds: ${JSON.stringify(box)}`);
+      assert.ok(box.bottom <= 800 - 60, `Popover bottom ${box.bottom} overlaps bottom audio bar zone`);
+      if (audioBarBox && audioBarBox.height > 0) {
+        assert.ok(box.bottom <= audioBarBox.top, `Popover bottom ${box.bottom} overlaps #audioBar top ${audioBarBox.top}`);
+      }
       page.assertClean();
     } finally {
       await page.dispose();

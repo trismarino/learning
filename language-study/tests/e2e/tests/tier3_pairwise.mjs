@@ -17,12 +17,15 @@ import {
   switchView,
 } from "../lib/helpers.mjs";
 import {
+  advancePracticeDrill,
   clickGrammarTokenInPassage,
   clickPracticeOption,
   openConceptLabFromGrammar,
   openPassageInReader,
   startPracticeViaApiParams,
+  submitPracticeAnswer,
   waitForConceptLabOpen,
+  waitForNextBriefLoaded,
   waitForStudyPathReady,
 } from "../lib/ui_helpers.mjs";
 import { startStudio } from "../lib/studio_harness.mjs";
@@ -33,15 +36,15 @@ export function registerTier3Pairwise(register) {
     try {
       await waitForStudyPathReady(page);
       const clicked = await page.eval(() => {
-        const card = document.querySelector('#viewStudyPath [data-step-id], #viewStudyPath');
-        const btn = [...card.querySelectorAll("button")].find((b) =>
-          /TK-3\.8|Particles|Lab/i.test((b.closest("[data-step-id]")?.textContent || "") + b.textContent)
-        );
+        const rows = [...document.querySelectorAll("#viewStudyPath [data-step-id]")];
+        const targetRow = rows.find((row) => /TK-3\.8-verb-particles/i.test(row.textContent || ""));
+        if (!targetRow) return false;
+        const btn = targetRow.querySelector(".step-action-btn") || targetRow.querySelector("button");
         if (!btn) return false;
         btn.click();
         return true;
       });
-      assert.equal(clicked, true);
+      assert.equal(clicked, true, "Study Path step for TK-3.8-verb-particles not found");
       await waitForConceptLabOpen(page);
       await page.eval(() => {
         [...document.querySelectorAll("#conceptLabModal button")]
@@ -49,6 +52,12 @@ export function registerTier3Pairwise(register) {
           ?.click();
       });
       await page.waitForSelector("#viewPractice:not(.hidden)");
+      await page.waitFor(() => {
+        const v = document.getElementById("viewPractice");
+        return Boolean(v && !/Loading/i.test(v.textContent || "") && v.querySelector(".drill-card"));
+      }, { message: "#viewPractice did not load drills for TK-3.8-verb-particles" });
+      const grammarVal = await page.eval(() => document.getElementById("practiceGrammarSelect")?.value || "");
+      assert.equal(grammarVal, "TK-3.8-verb-particles");
       page.assertClean();
     } finally {
       await page.dispose();
@@ -131,26 +140,44 @@ export function registerTier3Pairwise(register) {
     }
   });
 
-  register("T3-05", "tier3", "Practice Feedback Concept Lab -> Modal Open Blocks 1-4/Enter -> Esc -> Enter Advances", async ({ browser, studio }) => {
-    const page = await launchStudioPage(browser, studio.url);
+  register("T3-05", "tier3", "Practice Feedback Concept Lab -> Modal Open Blocks 1-4/Enter -> Esc -> Enter Advances", async ({ browser }) => {
+    const iso = await startStudio({ forceIsolated: true });
     try {
-      const { drills } = await getAllDrills(studio.url, "set=u1-arc-a&mechanic=cloze");
-      const target = drills[0];
-      await startPracticeViaApiParams(page, { set: "u1-arc-a", mechanic: "cloze" });
-      await clickPracticeOption(page, (target.answer_index + 1) % target.options.length);
-      await page.eval(() => {
-        [...document.querySelectorAll("#viewPractice button")].find((b) => /concept lab|open lab/i.test(b.textContent || ""))?.click();
-      });
-      await waitForConceptLabOpen(page);
-      await page.press("1");
-      await page.press("Enter");
-      assert.equal(await page.eval(() => document.getElementById("conceptLabModal").classList.contains("hidden")), false);
-      await page.press("Escape");
-      await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
-      await page.press("Enter");
-      page.assertClean();
+      const page = await launchStudioPage(browser, iso.url);
+      try {
+        const { drills } = await getAllDrills(iso.url, "set=u1-arc-a&mechanic=cloze");
+        const target = drills[0];
+        await startPracticeViaApiParams(page, { set: "u1-arc-a", mechanic: "cloze" });
+        await clickPracticeOption(page, (target.answer_index + 1) % target.options.length);
+        await submitPracticeAnswer(page);
+        await page.waitForSelector("#drillOpenLabBtn");
+        const before = await page.eval(() => ({
+          head: document.querySelector("#viewPractice .drill-head-right")?.textContent || "",
+          prompt: document.querySelector("#viewPractice .drill-prompt")?.textContent || "",
+        }));
+        await page.click("#drillOpenLabBtn");
+        await waitForConceptLabOpen(page);
+        await page.click("#labModalTitle");
+        await page.press("1");
+        await page.press("Enter");
+        assert.equal(await page.eval(() => document.getElementById("conceptLabModal").classList.contains("hidden")), false);
+        const duringModal = await page.eval(() => ({
+          head: document.querySelector("#viewPractice .drill-head-right")?.textContent || "",
+          prompt: document.querySelector("#viewPractice .drill-prompt")?.textContent || "",
+        }));
+        assert.equal(duringModal.head, before.head, "Practice must not advance while #conceptLabModal is open");
+        assert.equal(duringModal.prompt, before.prompt, "Practice prompt must not change while #conceptLabModal is open");
+        await page.press("Escape");
+        await page.waitFor(() => document.getElementById("conceptLabModal").classList.contains("hidden"));
+        // Escape restores focus to #drillOpenLabBtn; move focus off non-option button so Enter advances
+        await page.click("#viewPractice .drill-prompt");
+        await advancePracticeDrill(page);
+        page.assertClean();
+      } finally {
+        await page.dispose();
+      }
     } finally {
-      await page.dispose();
+      await iso.close();
     }
   });
 
@@ -172,7 +199,7 @@ export function registerTier3Pairwise(register) {
       const page = await launchStudioPage(browser, iso.url);
       try {
         await page.click("#openNextBriefBtn");
-        await page.waitForSelector("#nextBriefModal:not(.hidden)");
+        await waitForNextBriefLoaded(page);
         const txt = await page.eval(() =>
           document.getElementById("nextBriefSummary").textContent + "\n" + document.getElementById("nextBriefMarkdown").textContent
         );
@@ -225,7 +252,7 @@ export function registerTier3Pairwise(register) {
       await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
       await clickGrammarTokenInPassage(page, "なのに");
       await page.click("#openNextBriefBtn");
-      await page.waitForSelector("#nextBriefModal:not(.hidden)");
+      await waitForNextBriefLoaded(page);
       page.assertClean();
     } finally {
       await page.dispose();
@@ -250,11 +277,32 @@ export function registerTier3Pairwise(register) {
   register("T3-10", "tier3", "Reader Finish Passage -> Stats Update + Study Path Step Completion", async ({ browser }) => {
     const iso = await startStudio({ forceIsolated: true });
     try {
+      const { steps } = await getAllSteps(iso.url);
+      const passStep = steps.find(
+        (s) => (s.type === "passage" || s.type === "reading" || s.type === "listening") && s.passage_id
+      );
+      assert.ok(passStep, "Expected passage step in Unit 1");
       const page = await launchStudioPage(browser, iso.url);
       try {
-        await openPassageInReader(page, "01-rainy-bakery-cat", "reading");
+        await page.eval(
+          (st) => window.LanguageStudio.openPassageStep(st.passage_id, st.mode || "reading", st.id),
+          passStep
+        );
+        await page.waitForSelector("#viewReader:not(.hidden)");
+        await page.waitForSelector("#passageCanvas .sentence-row");
         await page.click("#finishBtn");
         await page.waitFor(() => (document.getElementById("todayPill")?.textContent || "").includes("20"));
+        await page.waitFor(async (stepId) => {
+          const sp = await (await fetch("/api/japanese/study-path")).json();
+          return (sp?.study_state?.completed_steps || []).includes(stepId);
+        }, { message: "Study Path passage step did not mark completed" }, passStep.id);
+        await switchView(page, "study-path");
+        await waitForStudyPathReady(page);
+        const stepCompletedInDom = await page.eval(
+          (sid) => Boolean(document.querySelector(`#viewStudyPath [data-step-id="${sid}"].completed`)),
+          passStep.id
+        );
+        assert.equal(stepCompletedInDom, true, "Completed passage step should show .completed in #viewStudyPath");
         page.assertClean();
       } finally {
         await page.dispose();
@@ -277,8 +325,8 @@ export function registerTier3Pairwise(register) {
         assert.equal(rate, 0.85);
         await page.waitFor(async () => {
           const b = await (await fetch("/api/japanese/next-brief")).json();
-          const t = b.summary.friction_totals || {};
-          return (t.speed_slow || 0) >= 1 && (t.audio_replay || 0) >= 1;
+          const t = b.summary?.telemetry_totals;
+          return typeof t === "object" && t !== null && t.speed_slow >= 1 && t.audio_replay >= 1;
         });
         page.assertClean();
       } finally {
@@ -293,13 +341,20 @@ export function registerTier3Pairwise(register) {
     const page = await launchStudioPage(browser, studio.url);
     try {
       await startPracticeViaApiParams(page, { mechanic: "listening_seg" });
+      await page.waitForSelector("#drillPlayAudioBtn");
+      const playsBefore = await page.eval(() => (window.__E2E_AUDIO_PLAYS__ || []).length);
+      if (playsBefore === 0) {
+        await page.click("#drillPlayAudioBtn");
+      }
+      await page.waitFor(() => (window.__E2E_AUDIO_PLAYS__ || []).length >= 1, {
+        message: "listening_seg audio did not start before switching to Reader",
+      });
       await page.eval(() => {
-        [...document.querySelectorAll("#viewPractice button")].find((b) => /play|listen|audio/i.test(b.textContent || ""))?.click();
         window.__E2E_AUDIO_PAUSES__ = 0;
       });
       await switchView(page, "reader");
       const pauses = await page.eval(() => window.__E2E_AUDIO_PAUSES__);
-      assert.ok(pauses >= 0);
+      assert.ok(pauses >= 1, `Switching from Practice to Reader must pause drill audio (pauses=${pauses})`);
       page.assertClean();
     } finally {
       await page.dispose();
@@ -363,8 +418,14 @@ export function registerTier3Pairwise(register) {
       const page = await launchStudioPage(browser, iso.url);
       try {
         await switchView(page, "practice");
-        await page.waitFor(() => (document.getElementById("viewPractice")?.textContent || "").includes(drills[2].prompt.slice(0, 12)) ||
-          (document.getElementById("viewPractice")?.textContent || "").includes("3 /"));
+        const snippet = drills[2].prompt.slice(0, 12);
+        await page.waitFor(
+          (s) =>
+            (document.getElementById("viewPractice")?.textContent || "").includes(s) ||
+            (document.getElementById("viewPractice")?.textContent || "").includes("3 /"),
+          { message: "Practice did not resume at drill_idx=2" },
+          snippet
+        );
         page.assertClean();
       } finally {
         await page.dispose();
@@ -441,10 +502,16 @@ export function registerTier3Pairwise(register) {
       try {
         await openPassageInReader(page, "01-rainy-bakery-cat", "listening");
         await page.click('#passageCanvas .sentence-row[data-idx="0"] .sent-play-btn');
+        await page.waitFor(() => Boolean(window.__E2E_LAST_AUDIO__));
         await page.eval(() => window.__e2eTriggerAudioEnded());
+        await page.waitFor(
+          () => !document.querySelector('#passageCanvas .sentence-row[data-idx="0"] .sent-tokens')?.classList.contains("listening-masked"),
+          { message: "Sentence 0 did not unmask after natural audio ended" }
+        );
         await page.sleep(150);
         const afterNatural = await apiJson(iso.url, "/api/japanese/next-brief");
-        assert.equal(afterNatural.data.summary.friction_totals?.early_reveal || 0, 0, "Natural audio end must NOT fire early_reveal");
+        assert.equal(typeof afterNatural.data.summary?.telemetry_totals, "object");
+        assert.equal(afterNatural.data.summary.telemetry_totals.early_reveal, 0, "Natural audio end must NOT fire early_reveal");
         page.assertClean();
       } finally {
         await page.dispose();

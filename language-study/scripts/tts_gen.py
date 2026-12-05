@@ -82,7 +82,7 @@ def safe_audio_filename(raw: Any, context: str) -> str | None:
     name = raw.strip()
     if not name:
         return None
-    if "/" in name or "\\" in name or ".." in Path(name).parts or name.startswith("."):
+    if "\x00" in name or "/" in name or "\\" in name or ".." in Path(name).parts or name.startswith("."):
         raise ValueError(f"{context}: unsafe audio filename '{name}'")
     return name
 
@@ -130,7 +130,8 @@ def drill_text(drill: dict[str, Any]) -> str:
                 and 0 <= idx < len(options)
                 and isinstance(options[idx], str)
             ):
-                filled = BLANK_RE.sub(options[idx].strip(), blank_sent, count=1)
+                replacement = options[idx].strip()
+                filled = BLANK_RE.sub(lambda _m: replacement, blank_sent, count=1)
                 return filled.strip()
             return blank_sent.strip()
     elif mechanic == "parsons":

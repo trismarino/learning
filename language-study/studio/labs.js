@@ -33,6 +33,7 @@
 
   let previouslyFocusedEl = null;
   let bound = false;
+  let openLabSeq = 0;
 
   function getEls() {
     return {
@@ -63,14 +64,25 @@
   function close() {
     const { modal } = getEls();
     if (!modal) return;
+    openLabSeq += 1;
     LS.stopAudio();
     modal.classList.add("hidden");
     const briefModal = document.getElementById("nextBriefModal");
     if (!briefModal || briefModal.classList.contains("hidden")) {
       document.body.classList.remove("modal-open");
     }
-    if (previouslyFocusedEl && typeof previouslyFocusedEl.focus === "function") {
-      previouslyFocusedEl.focus();
+    let target = previouslyFocusedEl;
+    if (target && !target.isConnected && target.dataset?.sentIdx && target.dataset?.tokIdx) {
+      const reanchored = document.querySelector(
+        `#passageCanvas .tok[data-sent-idx="${target.dataset.sentIdx}"][data-tok-idx="${target.dataset.tokIdx}"]`
+      );
+      if (reanchored) {
+        if (!reanchored.hasAttribute("tabindex")) reanchored.setAttribute("tabindex", "-1");
+        target = reanchored;
+      }
+    }
+    if (target && target.isConnected && typeof target.focus === "function") {
+      target.focus();
     }
     previouslyFocusedEl = null;
   }
@@ -129,8 +141,9 @@
     if (!modal || typeof grammarId !== "string" || !grammarId.trim()) return;
 
     if (!isOpen()) {
-      previouslyFocusedEl = document.activeElement;
+      previouslyFocusedEl = opts.returnFocusEl || document.activeElement;
     }
+    const mySeq = ++openLabSeq;
     modal.classList.remove("hidden");
     document.body.classList.add("modal-open");
     title.textContent = grammarId;
@@ -149,8 +162,14 @@
     try {
       data = await LS.api(`/api/${lang}/labs/${encodeURIComponent(grammarId)}`);
     } catch (err) {
+      if (mySeq !== openLabSeq || lang !== (LS.getState().lang || "japanese") || !isOpen()) {
+        return;
+      }
       badges.innerHTML = `<span class="meta-badge bad">Error</span>`;
       body.innerHTML = `<div class="empty-state">Could not load Concept Lab for ${LS.escapeHtml(grammarId)}: ${LS.escapeHtml(err.message)}</div>`;
+      return;
+    }
+    if (mySeq !== openLabSeq || lang !== (LS.getState().lang || "japanese") || !isOpen()) {
       return;
     }
 

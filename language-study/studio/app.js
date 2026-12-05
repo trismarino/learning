@@ -41,6 +41,10 @@
     audioToken: 0,
     loadLanguageSeq: 0,
     viewSwitchSeq: 0,
+    nextBriefSeq: 0,
+    passageSeq: 0,
+    grammarSeq: 0,
+    vocabSeq: 0,
   };
 
   const modules = {
@@ -274,7 +278,7 @@
     return state.wordStates[lemma] || { status: "new", exposure_count: 0 };
   }
 
-  function renderRuby(tok, showFuri) {
+  function renderRuby(tok, showFuri, sentIdx = -1, tokIdx = -1) {
     const surface = tok.surface || "";
     const reading = tok.reading || "";
     const span = document.createElement("span");
@@ -283,6 +287,11 @@
       span.className = "tok punct";
       span.textContent = surface;
       return span;
+    }
+
+    if (sentIdx >= 0 && tokIdx >= 0) {
+      span.dataset.sentIdx = String(sentIdx);
+      span.dataset.tokIdx = String(tokIdx);
     }
 
     const lemma = tok.lemma || surface;
@@ -419,15 +428,58 @@
 
   function positionPopover(anchorEl) {
     const pop = els.wordPopover;
+    const margin = 12;
+    const gap = 8;
+    pop.style.maxHeight = "";
+    pop.style.overflowY = "";
     pop.classList.remove("hidden");
+
     const rect = anchorEl.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
+    const audioVisible = els.audioBar && !els.audioBar.classList.contains("hidden");
+    const audioRect = audioVisible ? els.audioBar.getBoundingClientRect() : null;
+    const maxBottom =
+      audioRect && audioRect.height > 0
+        ? Math.min(window.innerHeight - 78, audioRect.top - gap)
+        : window.innerHeight - margin;
+
     let left = rect.left + rect.width / 2 - popRect.width / 2;
-    left = Math.max(12, Math.min(left, window.innerWidth - popRect.width - 12));
-    let top = rect.bottom + 8;
-    if (top + popRect.height > window.innerHeight - 78) {
-      top = Math.max(12, rect.top - popRect.height - 8);
+    left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+
+    const spaceBelow = maxBottom - (rect.bottom + gap);
+    const spaceAbove = rect.top - gap - margin;
+    let top;
+
+    if (popRect.height <= spaceBelow) {
+      top = rect.bottom + gap;
+    } else if (popRect.height <= spaceAbove) {
+      top = rect.top - popRect.height - gap;
+    } else {
+      const canPlaceRight = rect.right + gap + popRect.width <= window.innerWidth - margin;
+      const canPlaceLeft = rect.left - gap - popRect.width >= margin;
+      if (Math.max(spaceBelow, spaceAbove) < 220 && (canPlaceRight || canPlaceLeft)) {
+        left = canPlaceRight ? rect.right + gap : rect.left - popRect.width - gap;
+        const maxH = Math.max(140, Math.floor(maxBottom - margin));
+        if (popRect.height > maxH) {
+          pop.style.maxHeight = `${maxH}px`;
+          pop.style.overflowY = "auto";
+        }
+        const clampedH = Math.min(popRect.height, maxH);
+        top = Math.max(margin, Math.min(rect.top, maxBottom - clampedH));
+      } else if (spaceBelow >= spaceAbove) {
+        const avail = Math.max(48, Math.floor(spaceBelow));
+        pop.style.maxHeight = `${avail}px`;
+        pop.style.overflowY = "auto";
+        top = rect.bottom + gap;
+      } else {
+        const avail = Math.max(48, Math.floor(spaceAbove));
+        pop.style.maxHeight = `${avail}px`;
+        pop.style.overflowY = "auto";
+        const clampedH = Math.min(popRect.height, avail);
+        top = Math.max(margin, rect.top - clampedH - gap);
+      }
     }
+
     pop.style.left = `${Math.round(left)}px`;
     pop.style.top = `${Math.round(top)}px`;
   }
@@ -439,7 +491,7 @@
       state.pinnedToken.el.classList.remove("pinned");
     }
     if (pin) {
-      state.pinnedToken = { el: anchorEl, tok };
+      state.pinnedToken = { el: anchorEl, tok, passageId: state.currentPassage?.id || null };
       anchorEl.classList.add("pinned");
     }
 
@@ -557,6 +609,14 @@
     els.revealAllBtn.classList.toggle("hidden", state.mode !== "listening");
     els.hideAllBtn.classList.toggle("hidden", state.mode !== "listening");
 
+    const prevPinned = state.pinnedToken
+      ? {
+          passageId: state.pinnedToken.passageId || p.id,
+          sentIdx: state.pinnedToken.el?.dataset?.sentIdx ?? "",
+          tokIdx: state.pinnedToken.el?.dataset?.tokIdx ?? "",
+        }
+      : null;
+
     els.passageCanvas.innerHTML = "";
     const head = document.createElement("div");
     head.className = "passage-title-block";
@@ -595,8 +655,8 @@
         sp.textContent = sent.speaker_label || sent.speaker;
         tokenBox.appendChild(sp);
       }
-      for (const tok of sent.tokens || []) {
-        tokenBox.appendChild(renderRuby(tok, state.furigana));
+      for (const [tokIdx, tok] of (sent.tokens || []).entries()) {
+        tokenBox.appendChild(renderRuby(tok, state.furigana, idx, tokIdx));
       }
       if (masked) {
         tokenBox.addEventListener("click", () => {
@@ -679,6 +739,25 @@
     els.finishBtn.textContent = `Finish Passage (+${sentences.length} sentences)`;
     els.passageFooter.classList.remove("hidden");
     updateAudioBarLabel();
+
+    if (prevPinned) {
+      let reanchored = null;
+      if (prevPinned.passageId === p.id && prevPinned.sentIdx !== "" && prevPinned.tokIdx !== "") {
+        const cand = els.passageCanvas.querySelector(
+          `.tok[data-sent-idx="${prevPinned.sentIdx}"][data-tok-idx="${prevPinned.tokIdx}"]`
+        );
+        if (cand && !cand.closest(".listening-masked")) {
+          reanchored = cand;
+        }
+      }
+      if (reanchored && state.pinnedToken) {
+        state.pinnedToken.el = reanchored;
+        reanchored.classList.add("pinned");
+        positionPopover(reanchored);
+      } else {
+        closePopover();
+      }
+    }
   }
 
   function updateAudioBarLabel() {
@@ -688,6 +767,7 @@
   }
 
   function stopAudio() {
+    const wasPlaying = state.isPlaying;
     state.audioToken += 1;
     state.isPlaying = false;
     state.audio.ontimeupdate = null;
@@ -696,8 +776,10 @@
     state.audio.pause();
     window.speechSynthesis?.cancel();
     updateAudioBarLabel();
-    if (state.view === "reader" && state.currentPassage) {
-      renderPassage();
+    if (wasPlaying && state.view === "reader" && state.currentPassage) {
+      for (const btn of els.passageCanvas.querySelectorAll(".sent-play-btn")) {
+        btn.textContent = "▶";
+      }
     }
   }
 
@@ -895,9 +977,12 @@
   }
 
   async function selectPassage(passageId, opts = {}) {
+    const mySeq = ++state.passageSeq;
+    const reqLang = state.lang;
     stopAudio();
     closePopover();
-    const payload = await apiGet(`/api/${state.lang}/passages/${encodeURIComponent(passageId)}`);
+    const payload = await apiGet(`/api/${reqLang}/passages/${encodeURIComponent(passageId)}`);
+    if (mySeq !== state.passageSeq || reqLang !== state.lang) return;
     state.currentPassage = payload.passage;
     state.wordStates = payload.word_states || {};
     state.conceptManifest = payload.concept_manifest || {};
@@ -937,6 +1022,12 @@
   async function loadLanguage(lang) {
     const myLangSeq = ++state.loadLanguageSeq;
     const startViewSeq = state.viewSwitchSeq;
+    state.passageSeq += 1;
+    state.grammarSeq += 1;
+    state.vocabSeq += 1;
+    modules.practice?.reset?.();
+    stopAudio();
+    closePopover();
     state.lang = lang;
     state.sentencePlayCounts = Object.create(null);
     state.telemetrySent.clear();
@@ -993,7 +1084,10 @@
   }
 
   async function loadGrammarView() {
-    const data = await apiGet(`/api/${state.lang}/grammar`);
+    const mySeq = ++state.grammarSeq;
+    const reqLang = state.lang;
+    const data = await apiGet(`/api/${reqLang}/grammar`);
+    if (mySeq !== state.grammarSeq || reqLang !== state.lang) return;
     state.grammarData = data;
     const prevCh = els.grammarChapterFilter.value;
     els.grammarChapterFilter.innerHTML = '<option value="all">All Chapters</option>';
@@ -1048,6 +1142,10 @@
     });
 
     els.grammarList.innerHTML = "";
+    if (filtered.length === 0) {
+      els.grammarList.innerHTML = `<div class="card empty-state" style="grid-column:1/-1">No concepts match the current filters.</div>`;
+      return;
+    }
     for (const c of filtered) {
       const card = document.createElement("article");
       card.className = "card grammar-card";
@@ -1066,7 +1164,7 @@
           <h3>${escapeHtml(c.title)}</h3>
           <div style="display:flex;gap:4px;align-items:center;flex-shrink:0">
             ${frictionBadge}
-            <span class="meta-badge ${statusCls}">§${escapeHtml(c.section)} · ${escapeHtml(c.jlpt_band)} · ${c.exposure_count || 0}×</span>
+            <span class="meta-badge ${statusCls}">§${escapeHtml(c.section)} · ${escapeHtml(c.jlpt_band)} · ${escapeHtml(c.exposure_count || 0)}×</span>
           </div>
         </div>
         ${ankiLine}
@@ -1092,7 +1190,10 @@
   }
 
   async function loadVocabView() {
-    const data = await apiGet(`/api/${state.lang}/vocab`);
+    const mySeq = ++state.vocabSeq;
+    const reqLang = state.lang;
+    const data = await apiGet(`/api/${reqLang}/vocab`);
+    if (mySeq !== state.vocabSeq || reqLang !== state.lang) return;
     state.vocabData = data;
     state.conceptManifest = data.concept_manifest || state.conceptManifest;
     renderVocabView();
@@ -1169,7 +1270,7 @@
             <span class="vocab-lemma">${escapeHtml(w.lemma)}</span>
             <span class="vocab-reading">${escapeHtml(w.reading || "")}</span>
             ${struggledBadge}
-            <span class="pop-exposure" style="margin-left:auto">${w.exposure_count || 0}×</span>
+            <span class="pop-exposure" style="margin-left:auto">${escapeHtml(w.exposure_count || 0)}×</span>
           </div>
           <div class="vocab-meaning">${escapeHtml((w.meanings || []).join("; ") || "—")}</div>
           ${ankiLine}
@@ -1209,7 +1310,7 @@
 
   function switchView(viewName, opts = {}) {
     state.viewSwitchSeq += 1;
-    if (state.view === "reader" && viewName !== "reader") {
+    if (state.view !== viewName) {
       stopAudio();
     }
     state.view = viewName;
@@ -1314,21 +1415,42 @@
 
   async function openNextBriefModal() {
     if (!els.nextBriefModal) return;
-    briefPreviouslyFocused = document.activeElement;
+    const mySeq = ++state.nextBriefSeq;
+    const reqLang = state.lang;
+    const wasHidden = els.nextBriefModal.classList.contains("hidden");
+    if (wasHidden) {
+      briefPreviouslyFocused = document.activeElement;
+    }
     closePopover();
     els.nextBriefModal.classList.remove("hidden");
     document.body.classList.add("modal-open");
-    els.nextBriefCloseBtn?.focus();
+    if (wasHidden) {
+      els.nextBriefCloseBtn?.focus();
+    }
     if (els.nextBriefSummary) els.nextBriefSummary.innerHTML = "";
     if (els.nextBriefMarkdown) els.nextBriefMarkdown.textContent = "Generating brief...";
     try {
-      const data = await apiGet(`/api/${state.lang}/next-brief`);
+      const data = await apiGet(`/api/${reqLang}/next-brief`);
+      if (
+        mySeq !== state.nextBriefSeq ||
+        reqLang !== state.lang ||
+        els.nextBriefModal.classList.contains("hidden")
+      ) {
+        return;
+      }
       state.lastBriefMarkdown = data.markdown || "";
       renderBriefSummary(data.summary);
       if (els.nextBriefMarkdown) {
         els.nextBriefMarkdown.textContent = state.lastBriefMarkdown || "(Empty brief)";
       }
     } catch (err) {
+      if (
+        mySeq !== state.nextBriefSeq ||
+        reqLang !== state.lang ||
+        els.nextBriefModal.classList.contains("hidden")
+      ) {
+        return;
+      }
       state.lastBriefMarkdown = "";
       if (els.nextBriefMarkdown) {
         els.nextBriefMarkdown.textContent = `Could not generate brief: ${err.message}`;
@@ -1338,6 +1460,7 @@
 
   function closeNextBriefModal() {
     if (!els.nextBriefModal) return;
+    state.nextBriefSeq += 1;
     els.nextBriefModal.classList.add("hidden");
     if (!modules.labs?.isOpen?.()) {
       document.body.classList.remove("modal-open");
@@ -1383,8 +1506,18 @@
 
   function openLab(grammarId, opts = {}) {
     if (!grammarId) return;
+    let returnFocusEl = opts.returnFocusEl || null;
+    if (!returnFocusEl && els.wordPopover?.contains(document.activeElement)) {
+      const anchor = state.pinnedToken?.el;
+      if (anchor && anchor.isConnected) {
+        if (!anchor.hasAttribute("tabindex")) anchor.setAttribute("tabindex", "-1");
+        returnFocusEl = anchor;
+      } else {
+        returnFocusEl = els.passageSelect || document.querySelector('.nav-tab[data-view="reader"]');
+      }
+    }
     closePopover();
-    modules.labs?.open?.(grammarId, opts);
+    modules.labs?.open?.(grammarId, { ...opts, returnFocusEl });
   }
 
   function startPractice(opts = {}) {
@@ -1486,25 +1619,38 @@
 
     els.finishBtn.addEventListener("click", async () => {
       const p = state.currentPassage;
-      if (!p) return;
+      if (!p || els.finishBtn.disabled) return;
+      const reqLang = state.lang;
+      const myPassageSeq = state.passageSeq;
+      const myStepId = state.activeStepId;
+      els.finishBtn.disabled = true;
       try {
-        const resp = await apiPost(`/api/${state.lang}/progress/passage`, {
+        const resp = await apiPost(`/api/${reqLang}/progress/passage`, {
           passage_id: p.id,
           mode: state.mode,
           sentences_count: (p.sentences || []).length,
         });
+        if (reqLang !== state.lang) return;
         updateHeaderStats(resp.stats);
-        const refreshed = await apiGet(`/api/${state.lang}/passages`);
+        const refreshed = await apiGet(`/api/${reqLang}/passages`);
+        if (reqLang !== state.lang) return;
         state.passages = refreshed.passages || [];
-        const pPayload = await apiGet(`/api/${state.lang}/passages/${encodeURIComponent(p.id)}`);
-        state.wordStates = pPayload.word_states || {};
-        if (state.activeStepId) {
-          await completeStep(state.activeStepId).catch(() => {});
+        const pPayload = await apiGet(`/api/${reqLang}/passages/${encodeURIComponent(p.id)}`);
+        if (reqLang !== state.lang) return;
+        if (myPassageSeq === state.passageSeq && state.currentPassage?.id === p.id) {
+          state.wordStates = pPayload.word_states || {};
+          if (myStepId) {
+            await completeStep(myStepId).catch(() => {});
+          }
+          if (reqLang === state.lang && myPassageSeq === state.passageSeq && state.currentPassage?.id === p.id) {
+            renderPassage();
+          }
         }
-        renderPassage();
         showToast(`Logged +${resp.sentences_logged} sentences (${resp.words_updated} words updated)!`);
       } catch (err) {
         showToast(`Failed to log passage: ${err.message}`);
+      } finally {
+        els.finishBtn.disabled = false;
       }
     });
 
@@ -1553,8 +1699,8 @@
     els.popOpenLabBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
       const gid = els.popOpenLabBtn.dataset.grammarId;
-      closePopover();
       if (gid) openLab(gid);
+      else closePopover();
     });
     document.addEventListener("click", (e) => {
       if (state.pinnedToken && !els.wordPopover.contains(e.target)) {
@@ -1590,9 +1736,43 @@
       renderVocabView();
     });
 
+    function trapModalTab(modalEl, e) {
+      if (e.key !== "Tab" || !modalEl || modalEl.classList.contains("hidden")) return false;
+      const focusables = [
+        ...modalEl.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ),
+      ].filter((el) => {
+        const st = getComputedStyle(el);
+        return st.display !== "none" && st.visibility !== "hidden" && el.getBoundingClientRect().width > 0;
+      });
+      if (!focusables.length) {
+        e.preventDefault();
+        return true;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!modalEl.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return true;
+      }
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+        return true;
+      }
+      if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+        return true;
+      }
+      return false;
+    }
+
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || e.target.isContentEditable) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const briefOpen = els.nextBriefModal && !els.nextBriefModal.classList.contains("hidden");
       const labOpen =
@@ -1608,11 +1788,26 @@
           modules.labs?.close?.();
           return;
         }
-        closePopover();
-        return;
+        if (els.wordPopover && !els.wordPopover.classList.contains("hidden")) {
+          closePopover();
+          return;
+        }
+      }
+
+      if (e.key === "Tab") {
+        if (briefOpen) {
+          trapModalTab(els.nextBriefModal, e);
+          return;
+        }
+        if (labOpen) {
+          trapModalTab(els.conceptLabModal, e);
+          return;
+        }
       }
 
       if (briefOpen || labOpen) return;
+
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || e.target.isContentEditable) return;
 
       if (state.view === "practice") {
         if (["1", "2", "3", "4"].includes(e.key) || e.key === "Enter") {
@@ -1631,6 +1826,14 @@
 
       if (state.view !== "reader") return;
       if (e.code === "Space") {
+        const isAlreadyActiveNavTab =
+          e.target.classList?.contains("nav-tab") && e.target.classList?.contains("active");
+        if (
+          !isAlreadyActiveNavTab &&
+          (e.target.tagName === "BUTTON" || e.target.closest?.("button, a, #wordPopover"))
+        ) {
+          return;
+        }
         e.preventDefault();
         if (state.mode === "listening" && !state.revealedSentences.has(state.activeSentenceIdx)) {
           revealSentenceManually(state.activeSentenceIdx);

@@ -117,6 +117,8 @@ body {
 
 .nav-tabs {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 6px;
   background: var(--surface-alt);
   padding: 4px;
@@ -275,11 +277,14 @@ button.ghost.active {
   align-items: center;
   gap: 10px;
   flex: 1 1 320px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .passage-select-wrap select {
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
+  max-width: 100%;
   font-weight: 600;
 }
 
@@ -517,6 +522,10 @@ button.ghost.active {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
+}
+
+html[data-theme="dark"] .sentence-row.active .sent-play-btn {
+  color: #0b1220;
 }
 
 .sent-content {
@@ -983,6 +992,7 @@ rt {
 
 .grammar-card-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
@@ -992,6 +1002,8 @@ rt {
 .grammar-card h3 {
   margin: 0;
   font-size: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .grammar-patterns {
@@ -1275,6 +1287,11 @@ rt {
   border-color: var(--accent);
 }
 
+.step-row.current .meta-badge.accent {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+}
+
 .step-row.completed {
   background: var(--surface);
   border-color: var(--ok);
@@ -1297,6 +1314,10 @@ rt {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
+}
+
+html[data-theme="dark"] .step-row.current .step-index-dot {
+  color: #0b1220;
 }
 
 .step-row.completed .step-index-dot {
@@ -1973,11 +1994,37 @@ body.modal-open {
   font-size: 0.82rem;
   line-height: 1.5;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   max-height: 46vh;
   overflow-y: auto;
 }
 
 @media (max-width: 680px) {
+  .topbar {
+    padding: 10px 12px;
+  }
+  .nav-tabs {
+    width: 100%;
+  }
+  .nav-tab {
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+  .passage-select-wrap {
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+  }
+  .passage-select-wrap select {
+    width: 100%;
+    min-width: 0;
+  }
+  .filter-bar select,
+  .practice-filters select,
+  .filter-bar input[type="search"] {
+    max-width: 100%;
+    min-width: 0;
+  }
   .sentence-row {
     grid-template-columns: 32px 1fr;
   }

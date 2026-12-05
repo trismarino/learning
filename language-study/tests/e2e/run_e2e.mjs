@@ -19,9 +19,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { launchBrowser } from "./lib/cdp.mjs";
+import { closeAllBrowsers, launchBrowser } from "./lib/cdp.mjs";
 import { runSelfTest } from "./lib/selftest.mjs";
-import { startStudio } from "./lib/studio_harness.mjs";
+import { closeAllStudios, startStudio } from "./lib/studio_harness.mjs";
 import { registerTier1CoreDataPath } from "./tests/tier1_core_data_path.mjs";
 import { registerTier1DrillsLabs } from "./tests/tier1_drills_labs.mjs";
 import { registerTier1ReaderApiUi } from "./tests/tier1_reader_api_ui.mjs";
@@ -30,6 +30,7 @@ import { registerTier2DrillsLabs } from "./tests/tier2_drills_labs.mjs";
 import { registerTier2ReaderApiUi } from "./tests/tier2_reader_api_ui.mjs";
 import { registerTier3Pairwise } from "./tests/tier3_pairwise.mjs";
 import { registerTier4Scenarios } from "./tests/tier4_scenarios.mjs";
+import { registerTier5Adversarial } from "./tests/tier5_adversarial.mjs";
 
 function parseArgs(argv) {
   const opts = {
@@ -47,7 +48,7 @@ function parseArgs(argv) {
     else if (arg.startsWith("--screenshots-dir=")) opts.screenshotsDir = arg.slice("--screenshots-dir=".length);
     else if (arg === "--help" || arg === "-h") {
       console.log(
-        "Usage: node language-study/tests/e2e/run_e2e.mjs [--self-test] [--tier=1|2|3|4|all] [--grep=REGEX] [--screenshots-dir=DIR] [--list]"
+        "Usage: node language-study/tests/e2e/run_e2e.mjs [--self-test] [--tier=1|2|3|4|5|all] [--grep=REGEX] [--screenshots-dir=DIR] [--list]"
       );
       process.exit(0);
     } else {
@@ -70,19 +71,12 @@ function collectTests() {
   registerTier2ReaderApiUi(register);
   registerTier3Pairwise(register);
   registerTier4Scenarios(register);
+  registerTier5Adversarial(register);
   return tests;
 }
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  fs.mkdirSync(opts.screenshotsDir, { recursive: true });
-
-  if (opts.selfTest) {
-    console.log(`[e2e] Running --self-test (screenshots -> ${opts.screenshotsDir})...`);
-    const results = await runSelfTest({ screenshotsDir: opts.screenshotsDir });
-    console.log(`[e2e] SELF-TEST PASSED (${results.length}/${results.length} checks).`);
-    return;
-  }
 
   const allTests = collectTests();
   const tierNorm = opts.tier === "all" ? null : `tier${opts.tier.replace(/^tier/i, "")}`;
@@ -93,7 +87,7 @@ async function main() {
   });
 
   if (opts.list) {
-    const counts = { tier1: 0, tier2: 0, tier3: 0, tier4: 0 };
+    const counts = { tier1: 0, tier2: 0, tier3: 0, tier4: 0, tier5: 0 };
     for (const t of selected) {
       counts[t.tier] = (counts[t.tier] || 0) + 1;
       console.log(`${t.id}\t[${t.tier}]\t${t.title}`);
@@ -102,8 +96,55 @@ async function main() {
     return;
   }
 
+  fs.mkdirSync(opts.screenshotsDir, { recursive: true });
+
+  let cleanupPromise = null;
+  const cleanup = () => {
+    if (!cleanupPromise) {
+      cleanupPromise = (async () => {
+        await Promise.allSettled([closeAllStudios(), closeAllBrowsers()]);
+      })();
+    }
+    return cleanupPromise;
+  };
+
+  let signalHandled = false;
+  const onSig = (sig) => {
+    const code = sig === "SIGTERM" ? 143 : 130;
+    if (signalHandled) {
+      console.error(`\n[e2e] Received repeat ${sig}, awaiting active cleanup...`);
+      return;
+    }
+    signalHandled = true;
+    console.error(`\n[e2e] Received ${sig}, cleaning up...`);
+    void cleanup().finally(() => {
+      process.exit(code);
+    });
+  };
+  process.on("SIGINT", onSig);
+  process.on("SIGTERM", onSig);
+
+  if (opts.selfTest) {
+    console.log(`[e2e] Running --self-test (screenshots -> ${opts.screenshotsDir})...`);
+    try {
+      const results = await runSelfTest({ screenshotsDir: opts.screenshotsDir });
+      if (!signalHandled) {
+        console.log(`[e2e] SELF-TEST PASSED (${results.length}/${results.length} checks).`);
+      }
+    } finally {
+      await cleanup();
+      if (!signalHandled) {
+        process.off("SIGINT", onSig);
+        process.off("SIGTERM", onSig);
+      }
+    }
+    return;
+  }
+
   if (selected.length === 0) {
     console.error(`[e2e] No tests matched (--tier=${opts.tier}, --grep=${opts.grep}).`);
+    process.off("SIGINT", onSig);
+    process.off("SIGTERM", onSig);
     process.exitCode = 1;
     return;
   }
@@ -116,38 +157,26 @@ async function main() {
 
   let studio = null;
   let browser = null;
-  let cleanupStarted = false;
-
-  const cleanup = async () => {
-    if (cleanupStarted) return;
-    cleanupStarted = true;
-    if (browser) await browser.close().catch(() => {});
-    if (studio) await studio.close().catch(() => {});
-  };
-
-  const onSig = async (sig) => {
-    console.error(`\n[e2e] Received ${sig}, cleaning up...`);
-    await cleanup();
-    process.exit(130);
-  };
-  process.once("SIGINT", () => void onSig("SIGINT"));
-  process.once("SIGTERM", () => void onSig("SIGTERM"));
-
   let passed = 0;
   let failed = 0;
   const failures = [];
 
   try {
     studio = await startStudio({ lang: "japanese" });
+    if (signalHandled) return;
     browser = await launchBrowser();
+    if (signalHandled) return;
 
     for (const t of selected) {
+      if (signalHandled) break;
       const start = Date.now();
       try {
         await t.fn({ studio, browser, screenshotsDir: opts.screenshotsDir });
+        if (signalHandled) break;
         passed++;
         console.log(`  PASS  ${t.id} (${Date.now() - start}ms) — ${t.title}`);
       } catch (err) {
+        if (signalHandled) break;
         failed++;
         failures.push({ id: t.id, title: t.title, error: err?.stack || String(err) });
         console.log(`  FAIL  ${t.id} (${Date.now() - start}ms) — ${t.title}`);
@@ -156,7 +185,13 @@ async function main() {
     }
   } finally {
     await cleanup();
+    if (!signalHandled) {
+      process.off("SIGINT", onSig);
+      process.off("SIGTERM", onSig);
+    }
   }
+
+  if (signalHandled) return;
 
   console.log(`\n[e2e] Summary: ${passed} passed, ${failed} failed, ${selected.length} total.`);
   if (failures.length > 0) {
@@ -164,7 +199,8 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+main().catch(async (err) => {
   console.error("[e2e] Fatal error:", err);
+  await Promise.allSettled([closeAllStudios(), closeAllBrowsers()]);
   process.exit(1);
 });
