@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-04",
   "plot_threads": {
     "thread-local-linearization": {
       "title": "Local Linearization",
@@ -123,15 +123,16 @@
         "Proof Theory",
         "Constructive Mathematics"
       ],
-      "status": "rusty",
-      "confidence": 3,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": 1,
-      "next_review": "2026-11-27",
-      "notes": "Baseline Diagnostic 0 (Q1): solid direct-proof direction; light warm-up on choosing contrapositive vs. contradiction.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Bridge 01 (Q7–Q8): 4/4 strategy sort + exact contrapositive proof order, rejecting unlabeled distractor.",
       "materials": [
         "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
-        "bridges/01-pre-phase-1-bridge.md"
+        "bridges/01-pre-phase-1-bridge.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -194,12 +195,13 @@
       ],
       "status": "solid",
       "confidence": 4,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": 7,
-      "next_review": "2026-12-03",
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 14,
+      "next_review": "2026-12-18",
       "notes": "Baseline Diagnostic 0 (Q4): ordered double inclusion cleanly (caveat: Q4 leaked distractor label; quick Phase 1 sanity-check).",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -227,14 +229,15 @@
         "Category Theory (Morphisms)",
         "Abstract Algebra"
       ],
-      "status": "learning",
-      "confidence": 2,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": null,
-      "next_review": null,
-      "notes": "Split into PR-06a (rusty) and PR-06b (gap); track mastery via children.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Both sub-concepts PR-06a and PR-06b cleared cleanly in Bridge 01.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -256,15 +259,16 @@
         "Category Theory (Morphisms)",
         "Abstract Algebra"
       ],
-      "status": "rusty",
-      "confidence": 3,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": 1,
-      "next_review": "2026-11-27",
-      "notes": "Baseline Diagnostic 0 (Q5a): gave valid counterexamples for x^2, flagged Concept fuzzy & Q5a had one-to-one/onto hint; do quick un-hinted recall check.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Bridge 01 (Q1): 4/4 on un-hinted 2x2 map axis sort.",
       "materials": [
         "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
-        "bridges/01-pre-phase-1-bridge.md"
+        "bridges/01-pre-phase-1-bridge.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -286,15 +290,16 @@
         "Category Theory (Morphisms)",
         "Abstract Algebra"
       ],
-      "status": "gap",
-      "confidence": 1,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": null,
-      "next_review": null,
-      "notes": "Baseline Diagnostic 0 (Q5b/Q6): Q5b placeholder leaked answer; Q6 placed g^{-1}(U intersect V) in Can Fail. Priority Phase 1 bridge.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Bridge 01 (Q2–Q4): exact preimages including empty set {}, exact intersection proof order, and sharp injectivity diagnosis on forward-image bug.",
       "materials": [
         "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
-        "bridges/01-pre-phase-1-bridge.md"
+        "bridges/01-pre-phase-1-bridge.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -321,14 +326,15 @@
         "Convex Optimization",
         "Metric Geometry"
       ],
-      "status": "learning",
-      "confidence": 2,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": null,
-      "next_review": null,
-      "notes": "Split into PR-07a (solid) and PR-07b (gap); track mastery via children.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Both sub-concepts PR-07a and PR-07b solid after Diagnostic 0 and Bridge 01.",
       "materials": [
-        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md"
+        "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {
@@ -377,15 +383,16 @@
         "Convex Optimization",
         "Metric Geometry"
       ],
-      "status": "gap",
-      "confidence": 1,
-      "last_reviewed": "2026-11-26",
-      "review_interval_days": null,
-      "next_review": null,
-      "notes": "Baseline Diagnostic 0 (Q7): flagged Not sure / Recall on Triangle Inequality and epsilon/2 splitting. Priority Phase 1 bridge.",
+      "status": "solid",
+      "confidence": 4,
+      "last_reviewed": "2026-12-04",
+      "review_interval_days": 7,
+      "next_review": "2026-12-11",
+      "notes": "Bridge 01 (Q5–Q6): strong geometric vector-backtracking intuition for strict triangle inequality and epsilon-budget rule (minor cloze typo putting |x-z| instead of |x-y|+|y-w|+|w-z| in middle slot).",
       "materials": [
         "diagnostics/results/2026-11-26-baseline-diagnostic-0.md",
-        "bridges/01-pre-phase-1-bridge.md"
+        "bridges/01-pre-phase-1-bridge.md",
+        "submissions/2026-12-04-234727-01-bridge-pre-phase-1.md"
       ]
     },
     {

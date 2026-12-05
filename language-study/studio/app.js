@@ -13,7 +13,10 @@
     grammarData: null,
     vocabData: null,
     stats: null,
-    view: "reader",
+    studyPathData: null,
+    studyState: null,
+    activeStepId: null,
+    view: "study-path",
     mode: "reading", // reading | listening
     furigana: "all", // all | learning | off
     spotlight: true,
@@ -26,18 +29,36 @@
     speed: 1.0,
     pinnedToken: null,
     hoverHideTimer: null,
+    hoverTelemetryTimer: null,
+    sentencePlayCounts: Object.create(null),
+    telemetrySent: new Set(),
+    lastSavedCursorKey: "",
+    cursorSaveTimer: null,
+    lastBriefMarkdown: "",
     vocabLimit: 120,
     assetVersion: Date.now(),
     audio: new Audio(),
+    audioToken: 0,
+    loadLanguageSeq: 0,
+    viewSwitchSeq: 0,
+  };
+
+  const modules = {
+    studyPath: null,
+    labs: null,
+    practice: null,
   };
 
   const els = {
     langSelect: document.getElementById("langSelect"),
     todayPill: document.getElementById("todayPill"),
     knownPill: document.getElementById("knownPill"),
+    openNextBriefBtn: document.getElementById("openNextBriefBtn"),
     themeBtn: document.getElementById("themeBtn"),
     navTabs: document.querySelectorAll(".nav-tab"),
+    viewStudyPath: document.getElementById("viewStudyPath"),
     viewReader: document.getElementById("viewReader"),
+    viewPractice: document.getElementById("viewPractice"),
     viewGrammar: document.getElementById("viewGrammar"),
     viewVocab: document.getElementById("viewVocab"),
     passageSelect: document.getElementById("passageSelect"),
@@ -62,6 +83,7 @@
     popGrammarBox: document.getElementById("popGrammarBox"),
     popGrammarTitle: document.getElementById("popGrammarTitle"),
     popGrammarNote: document.getElementById("popGrammarNote"),
+    popOpenLabBtn: document.getElementById("popOpenLabBtn"),
     popExposure: document.getElementById("popExposure"),
     popStatusPills: document.getElementById("popStatusPills"),
     audioBar: document.getElementById("audioBar"),
@@ -83,6 +105,13 @@
     vocabSearch: document.getElementById("vocabSearch"),
     vocabSummary: document.getElementById("vocabSummary"),
     vocabGrid: document.getElementById("vocabGrid"),
+    conceptLabModal: document.getElementById("conceptLabModal"),
+    nextBriefModal: document.getElementById("nextBriefModal"),
+    nextBriefCloseBtn: document.getElementById("nextBriefCloseBtn"),
+    nextBriefSummary: document.getElementById("nextBriefSummary"),
+    nextBriefCopyBtn: document.getElementById("nextBriefCopyBtn"),
+    nextBriefRefreshBtn: document.getElementById("nextBriefRefreshBtn"),
+    nextBriefMarkdown: document.getElementById("nextBriefMarkdown"),
     toast: document.getElementById("toast"),
   };
 
@@ -93,20 +122,131 @@
     showToast._timer = setTimeout(() => els.toast.classList.add("hidden"), 2800);
   }
 
+  async function api(url, opts = {}) {
+    const fetchOpts = { method: opts.method || "GET", headers: { ...(opts.headers || {}) } };
+    if (opts.body !== undefined) {
+      if (typeof opts.body === "string") {
+        fetchOpts.body = opts.body;
+      } else {
+        fetchOpts.headers["Content-Type"] = "application/json";
+        fetchOpts.body = JSON.stringify(opts.body);
+      }
+    }
+    const res = await fetch(url, fetchOpts);
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      data = null;
+    }
+    if (!res.ok) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    return data;
+  }
+
   async function apiGet(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+    return api(url, { method: "GET" });
   }
 
   async function apiPost(url, payload) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+    return api(url, { method: "POST", body: payload });
+  }
+
+  function recordTelemetry(category, data = {}, dedupeKey = null) {
+    if (!category || !state.lang) return;
+    if (dedupeKey) {
+      if (state.telemetrySent.has(dedupeKey)) return;
+      state.telemetrySent.add(dedupeKey);
+    }
+    const payload = { category };
+    for (const field of ["passage_id", "sentence_id", "lemma", "grammar_id"]) {
+      const val = data[field];
+      if (val !== undefined && val !== null) {
+        const str = String(val).trim();
+        if (str) payload[field] = str;
+      }
+    }
+    if (data.detail !== undefined && data.detail !== null) {
+      const d = data.detail;
+      if (typeof d === "string" || typeof d === "boolean") {
+        payload.detail = d;
+      } else if (typeof d === "number") {
+        if (Number.isFinite(d)) payload.detail = d;
+      } else {
+        payload.detail = JSON.stringify(d);
+      }
+    }
+    apiPost(`/api/${state.lang}/progress/telemetry`, payload).catch(() => {});
+  }
+
+  async function saveCursor(patch) {
+    if (!patch || !state.lang) return null;
+    if (!state.studyState) {
+      state.studyState = { cursor: {}, completed_steps: [], drill_srs: {} };
+    }
+    const prevCursor = state.studyState.cursor || {};
+    const nextPatch = { ...patch };
+    if (
+      nextPatch.passage_id !== undefined &&
+      nextPatch.passage_id !== prevCursor.passage_id &&
+      nextPatch.sentence_idx === undefined
+    ) {
+      nextPatch.sentence_idx = 0;
+    }
+    if (
+      nextPatch.drill_set !== undefined &&
+      nextPatch.drill_set !== prevCursor.drill_set &&
+      nextPatch.drill_idx === undefined
+    ) {
+      nextPatch.drill_idx = 0;
+    }
+    state.studyState.cursor = { ...prevCursor, ...nextPatch };
+    if (state.studyPathData) {
+      state.studyPathData.study_state = state.studyState;
+    }
+    const resp = await apiPost(`/api/${state.lang}/progress/cursor`, nextPatch);
+    if (resp?.study_state) {
+      state.studyState = resp.study_state;
+      if (state.studyPathData) state.studyPathData.study_state = resp.study_state;
+    }
+    return resp;
+  }
+
+  function scheduleCursorSave(passageId, idx) {
+    if (!passageId) return;
+    const key = `${passageId}:${idx}`;
+    if (key === state.lastSavedCursorKey) return;
+    state.lastSavedCursorKey = key;
+    if (!state.studyState) {
+      state.studyState = { cursor: {}, completed_steps: [], drill_srs: {} };
+    }
+    state.studyState.cursor = {
+      ...(state.studyState.cursor || {}),
+      passage_id: passageId,
+      sentence_idx: idx,
+    };
+    clearTimeout(state.cursorSaveTimer);
+    state.cursorSaveTimer = setTimeout(() => {
+      saveCursor({ passage_id: passageId, sentence_idx: idx }).catch(() => {});
+    }, 220);
+  }
+
+  async function completeStep(stepId, nextCursor) {
+    if (!stepId || !state.lang) return null;
+    const body = { step_id: stepId, completed: true };
+    if (nextCursor && typeof nextCursor === "object") {
+      body.next_cursor = nextCursor;
+    }
+    const resp = await apiPost(`/api/${state.lang}/progress/step`, body);
+    if (resp?.study_state) {
+      state.studyState = resp.study_state;
+      if (state.studyPathData) {
+        state.studyPathData.study_state = resp.study_state;
+      }
+    }
+    modules.studyPath?.render?.();
+    return resp;
   }
 
   function initTheme() {
@@ -194,8 +334,7 @@
         const row = span.closest(".sentence-row");
         const idx = Number(row?.dataset.idx ?? -1);
         if (idx >= 0 && !state.revealedSentences.has(idx)) {
-          state.revealedSentences.add(idx);
-          renderPassage();
+          revealSentenceManually(idx);
           return;
         }
       }
@@ -208,7 +347,40 @@
     return span;
   }
 
+  function revealSentenceManually(idx) {
+    const p = state.currentPassage;
+    if (!p || idx < 0 || idx >= (p.sentences || []).length) return;
+    if (!state.revealedSentences.has(idx)) {
+      state.revealedSentences.add(idx);
+      const sent = p.sentences[idx];
+      recordTelemetry(
+        "early_reveal",
+        { passage_id: p.id, sentence_id: sent?.id },
+        `early_reveal:${p.id}:${sent?.id || idx}`
+      );
+    }
+    renderPassage();
+  }
+
+  function toggleSentenceTranslation(idx) {
+    const p = state.currentPassage;
+    if (!p || idx < 0 || idx >= (p.sentences || []).length) return;
+    if (state.expandedTranslations.has(idx)) {
+      state.expandedTranslations.delete(idx);
+    } else {
+      state.expandedTranslations.add(idx);
+      const sent = p.sentences[idx];
+      recordTelemetry(
+        "translation_peek",
+        { passage_id: p.id, sentence_id: sent?.id },
+        `translation_peek:${p.id}:${sent?.id || idx}`
+      );
+    }
+    renderPassage();
+  }
+
   function schedulePopoverHide() {
+    clearTimeout(state.hoverTelemetryTimer);
     clearTimeout(state.hoverHideTimer);
     state.hoverHideTimer = setTimeout(() => {
       if (!state.pinnedToken) els.wordPopover.classList.add("hidden");
@@ -216,6 +388,7 @@
   }
 
   function closePopover() {
+    clearTimeout(state.hoverTelemetryTimer);
     if (state.pinnedToken?.el) {
       state.pinnedToken.el.classList.remove("pinned");
     }
@@ -261,6 +434,7 @@
 
   function openPopover(anchorEl, tok, pin) {
     clearTimeout(state.hoverHideTimer);
+    clearTimeout(state.hoverTelemetryTimer);
     if (state.pinnedToken?.el) {
       state.pinnedToken.el.classList.remove("pinned");
     }
@@ -285,8 +459,16 @@
       els.popGrammarBox.classList.remove("hidden");
       els.popGrammarTitle.textContent = tok.grammar_id || "Grammar Pattern";
       els.popGrammarNote.textContent = tok.grammar_note || "";
+      if (els.popOpenLabBtn) {
+        els.popOpenLabBtn.classList.toggle("hidden", !tok.grammar_id);
+        els.popOpenLabBtn.dataset.grammarId = tok.grammar_id || "";
+      }
     } else {
       els.popGrammarBox.classList.add("hidden");
+      if (els.popOpenLabBtn) {
+        els.popOpenLabBtn.classList.add("hidden");
+        els.popOpenLabBtn.dataset.grammarId = "";
+      }
     }
 
     const ankiSuffix =
@@ -302,6 +484,26 @@
     }
 
     positionPopover(anchorEl);
+
+    // Silent word_lookup telemetry
+    const p = state.currentPassage;
+    const row = anchorEl.closest(".sentence-row");
+    const rowIdx = row ? Number(row.dataset.idx) : -1;
+    const sent = rowIdx >= 0 ? p?.sentences?.[rowIdx] : null;
+    const dedupeKey = `word_lookup:${p?.id || ""}:${sent?.id || ""}:${lemma}`;
+    const payload = {
+      passage_id: p?.id,
+      sentence_id: sent?.id,
+      lemma,
+      grammar_id: tok.grammar_id || undefined,
+    };
+    if (pin) {
+      recordTelemetry("word_lookup", payload, dedupeKey);
+    } else {
+      state.hoverTelemetryTimer = setTimeout(() => {
+        recordTelemetry("word_lookup", payload, dedupeKey);
+      }, 350);
+    }
   }
 
   async function setWordStatus(tok, newStatus) {
@@ -398,8 +600,7 @@
       }
       if (masked) {
         tokenBox.addEventListener("click", () => {
-          state.revealedSentences.add(idx);
-          renderPassage();
+          revealSentenceManually(idx);
         });
       }
       content.appendChild(tokenBox);
@@ -423,9 +624,12 @@
         revBtn.className = "mini-btn";
         revBtn.textContent = masked ? "Reveal" : "Hide";
         revBtn.addEventListener("click", () => {
-          if (masked) state.revealedSentences.add(idx);
-          else state.revealedSentences.delete(idx);
-          renderPassage();
+          if (masked) {
+            revealSentenceManually(idx);
+          } else {
+            state.revealedSentences.delete(idx);
+            renderPassage();
+          }
         });
         actions.appendChild(revBtn);
       }
@@ -434,11 +638,21 @@
       trBtn.className = "mini-btn";
       trBtn.textContent = showTrans ? "Hide Gloss" : "Gloss";
       trBtn.addEventListener("click", () => {
-        if (state.expandedTranslations.has(idx)) state.expandedTranslations.delete(idx);
-        else state.expandedTranslations.add(idx);
-        renderPassage();
+        toggleSentenceTranslation(idx);
       });
       actions.appendChild(trBtn);
+
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("button, .tok, a")) return;
+        if (state.activeSentenceIdx !== idx) {
+          state.activeSentenceIdx = idx;
+          scheduleCursorSave(p.id, idx);
+          for (const r of list.querySelectorAll(".sentence-row")) {
+            r.classList.toggle("active", Number(r.dataset.idx) === idx);
+          }
+          updateAudioBarLabel();
+        }
+      });
 
       row.appendChild(playBtn);
       row.appendChild(content);
@@ -474,11 +688,17 @@
   }
 
   function stopAudio() {
+    state.audioToken += 1;
     state.isPlaying = false;
+    state.audio.ontimeupdate = null;
+    state.audio.onended = null;
+    state.audio.onerror = null;
     state.audio.pause();
     window.speechSynthesis?.cancel();
     updateAudioBarLabel();
-    renderPassage();
+    if (state.view === "reader" && state.currentPassage) {
+      renderPassage();
+    }
   }
 
   function playSentence(idx, continuous) {
@@ -491,17 +711,41 @@
       return;
     }
 
+    state.audioToken += 1;
+    const token = state.audioToken;
     state.activeSentenceIdx = idx;
     state.isPlaying = true;
     const sent = sentences[idx];
+    scheduleCursorSave(p.id, idx);
+
+    // Silent audio_replay & speed_slow telemetry
+    const sentKey = `${p.id}:${sent.id || idx}`;
+    const playCount = (state.sentencePlayCounts[sentKey] || 0) + 1;
+    state.sentencePlayCounts[sentKey] = playCount;
+    if (playCount >= 2) {
+      recordTelemetry(
+        "audio_replay",
+        { passage_id: p.id, sentence_id: sent.id, detail: `count=${playCount}` },
+        `audio_replay:${sentKey}`
+      );
+    }
+    if (state.speed <= 0.85) {
+      recordTelemetry(
+        "speed_slow",
+        { passage_id: p.id, sentence_id: sent.id, detail: state.speed },
+        `speed_slow:${p.id}:${state.speed}`
+      );
+    }
+
     const row = els.passageCanvas.querySelector(`.sentence-row[data-idx="${idx}"]`);
     row?.scrollIntoView({ behavior: "smooth", block: "center" });
 
     renderPassage();
 
     const onSentenceDone = () => {
-      if (!state.isPlaying) return;
+      if (!state.isPlaying || token !== state.audioToken) return;
       if (state.mode === "listening") {
+        // Auto-reveal after playback completes: do NOT emit early_reveal
         state.revealedSentences.add(idx);
       }
       if (state.loopSentence) {
@@ -513,6 +757,11 @@
       }
     };
 
+    const onPlayFailure = (err) => {
+      if (token !== state.audioToken || !state.isPlaying || err?.name === "AbortError") return;
+      speakFallback(sent, onSentenceDone, state.speed);
+    };
+
     if (p.mode === "song" && p.audio_track && typeof sent.start_sec === "number") {
       const src = `/audio/${state.lang}/tracks/${encodeURIComponent(p.audio_track)}`;
       if (!state.audio.src.endsWith(src)) {
@@ -520,64 +769,193 @@
       }
       state.audio.currentTime = sent.start_sec;
       state.audio.playbackRate = state.speed;
+      state.audio.onended = null;
+      state.audio.onerror = () => onPlayFailure();
       state.audio.ontimeupdate = () => {
+        if (token !== state.audioToken) return;
         if (typeof sent.end_sec === "number" && state.audio.currentTime >= sent.end_sec) {
           state.audio.ontimeupdate = null;
           onSentenceDone();
         }
       };
-      state.audio.play().catch(() => speakFallback(sent, onSentenceDone));
+      state.audio.play().catch(onPlayFailure);
       return;
     }
 
     if (sent.audio) {
       state.audio.ontimeupdate = null;
       state.audio.onended = onSentenceDone;
-      state.audio.onerror = () => speakFallback(sent, onSentenceDone);
+      state.audio.onerror = () => onPlayFailure();
       state.audio.src = `/audio/${state.lang}/${encodeURIComponent(p.id)}/${encodeURIComponent(sent.audio)}`;
       state.audio.playbackRate = state.speed;
-      state.audio.play().catch(() => speakFallback(sent, onSentenceDone));
+      state.audio.play().catch(onPlayFailure);
       return;
     }
 
-    speakFallback(sent, onSentenceDone);
+    speakFallback(sent, onSentenceDone, state.speed);
   }
 
-  function speakFallback(sent, onDone) {
+  function speakFallback(sent, onDone, rateOverride) {
     if (!window.speechSynthesis) {
-      stopAudio();
-      return;
+      if (typeof onDone === "function") onDone();
+      else stopAudio();
+      return false;
     }
     window.speechSynthesis.cancel();
-    const text = sent.text || (sent.tokens || []).map((t) => t.surface).join("");
+    const text = sent?.text || (sent?.tokens || []).map((t) => t.surface).join("");
+    if (!text) {
+      if (typeof onDone === "function") onDone();
+      return false;
+    }
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = state.lang === "korean" ? "ko-KR" : "ja-JP";
-    utter.rate = state.speed;
-    utter.onend = onDone;
-    utter.onerror = onDone;
+    utter.rate = Number(rateOverride || state.speed) || 1.0;
+    utter.onend = () => {
+      if (typeof onDone === "function") onDone();
+    };
+    utter.onerror = () => {
+      if (typeof onDone === "function") onDone();
+    };
     window.speechSynthesis.speak(utter);
+    return true;
   }
 
-  async function selectPassage(passageId) {
+  async function playAudioUrl(url, fallbackText, speed, callbacks = {}) {
+    stopAudio();
+    const token = state.audioToken;
+    const isStale = () => token !== state.audioToken;
+    const rate = Number(speed || state.speed) || 1.0;
+    const onEnded = () => {
+      if (isStale()) return;
+      callbacks?.onEnded?.();
+    };
+    const triggerFallback = () => {
+      if (isStale()) return { playing: false, source: "aborted" };
+      if (fallbackText) {
+        const started = speakFallback({ text: fallbackText }, onEnded, rate);
+        if (started) {
+          callbacks?.onStart?.();
+          return { playing: true, source: "tts" };
+        }
+      }
+      callbacks?.onError?.();
+      return { playing: false, source: "none" };
+    };
+
+    if (!url) {
+      return triggerFallback();
+    }
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const finishResolve = (val) => {
+        if (!settled) {
+          settled = true;
+          resolve(val);
+        }
+      };
+      state.audio.ontimeupdate = null;
+      state.audio.onended = () => {
+        state.audio.onended = null;
+        onEnded();
+      };
+      state.audio.onerror = () => {
+        state.audio.onerror = null;
+        if (isStale()) {
+          finishResolve({ playing: false, source: "aborted" });
+          return;
+        }
+        finishResolve(triggerFallback());
+      };
+      state.audio.src = url;
+      state.audio.playbackRate = rate;
+      const playPromise = state.audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            if (isStale()) {
+              finishResolve({ playing: false, source: "aborted" });
+              return;
+            }
+            callbacks?.onStart?.();
+            finishResolve({ playing: true, source: "mp3" });
+          })
+          .catch((err) => {
+            if (isStale() || err?.name === "AbortError") {
+              finishResolve({ playing: false, source: "aborted" });
+              return;
+            }
+            finishResolve(triggerFallback());
+          });
+      } else {
+        callbacks?.onStart?.();
+        finishResolve({ playing: true, source: "mp3" });
+      }
+    });
+  }
+
+  async function selectPassage(passageId, opts = {}) {
     stopAudio();
     closePopover();
     const payload = await apiGet(`/api/${state.lang}/passages/${encodeURIComponent(passageId)}`);
     state.currentPassage = payload.passage;
     state.wordStates = payload.word_states || {};
     state.conceptManifest = payload.concept_manifest || {};
-    state.activeSentenceIdx = 0;
+    state.sentencePlayCounts = Object.create(null);
+    if (!opts.preserveStep) {
+      state.activeStepId = null;
+    }
+    if (els.passageSelect && els.passageSelect.value !== passageId) {
+      els.passageSelect.value = passageId;
+    }
+
+    const sentences = state.currentPassage?.sentences || [];
+    const maxIdx = Math.max(0, sentences.length - 1);
+    let initialIdx = 0;
+    if (typeof opts.sentenceIdx === "number") {
+      initialIdx = opts.sentenceIdx;
+    } else if (
+      state.studyState?.cursor?.passage_id === passageId &&
+      typeof state.studyState?.cursor?.sentence_idx === "number"
+    ) {
+      initialIdx = state.studyState.cursor.sentence_idx;
+    }
+    state.activeSentenceIdx = Math.max(0, Math.min(maxIdx, initialIdx));
     state.revealedSentences.clear();
     state.expandedTranslations.clear();
     renderPassage();
+
+    if (state.activeSentenceIdx > 0 && state.view === "reader") {
+      const row = els.passageCanvas.querySelector(`.sentence-row[data-idx="${state.activeSentenceIdx}"]`);
+      row?.scrollIntoView({ behavior: "auto", block: "nearest" });
+    }
+    if (!opts.skipCursorSave && state.currentPassage) {
+      scheduleCursorSave(state.currentPassage.id, state.activeSentenceIdx);
+    }
   }
 
   async function loadLanguage(lang) {
+    const myLangSeq = ++state.loadLanguageSeq;
+    const startViewSeq = state.viewSwitchSeq;
     state.lang = lang;
-    const [passagesResp, statsResp] = await Promise.all([
+    state.sentencePlayCounts = Object.create(null);
+    state.telemetrySent.clear();
+    state.lastSavedCursorKey = "";
+    state.activeStepId = null;
+    state.studyPathData = null;
+    state.studyState = null;
+    state.grammarData = null;
+    state.vocabData = null;
+
+    const [passagesResp, statsResp, spResp] = await Promise.all([
       apiGet(`/api/${lang}/passages`),
       apiGet(`/api/${lang}/stats`),
+      apiGet(`/api/${lang}/study-path`).catch(() => null),
     ]);
+    if (myLangSeq !== state.loadLanguageSeq) return;
     state.passages = passagesResp.passages || [];
+    state.studyPathData = spResp;
+    state.studyState = spResp?.study_state || null;
     updateHeaderStats(statsResp);
 
     els.passageSelect.innerHTML = "";
@@ -588,15 +966,30 @@
       els.passageSelect.appendChild(opt);
     }
 
-    if (state.passages.length > 0) {
-      await selectPassage(state.passages[0].id);
+    const savedPid = state.studyState?.cursor?.passage_id;
+    const hasSavedPid = savedPid && state.passages.some((p) => p.id === savedPid);
+    const initialPid = hasSavedPid ? savedPid : state.passages[0]?.id;
+
+    if (initialPid) {
+      await selectPassage(initialPid, { skipCursorSave: true });
     } else {
       state.currentPassage = null;
       renderPassage();
     }
+    if (myLangSeq !== state.loadLanguageSeq) return;
 
-    if (state.view === "grammar") await loadGrammarView();
-    if (state.view === "vocab") await loadVocabView();
+    if (state.view === "study-path") {
+      if (modules.studyPath?.render && spResp) modules.studyPath.render();
+      else if (state.viewSwitchSeq === startViewSeq) await modules.studyPath?.load?.();
+    } else if (state.viewSwitchSeq === startViewSeq) {
+      if (state.view === "practice") {
+        await modules.practice?.show?.();
+      } else if (state.view === "grammar") {
+        await loadGrammarView();
+      } else if (state.view === "vocab") {
+        await loadVocabView();
+      }
+    }
   }
 
   async function loadGrammarView() {
@@ -690,6 +1083,9 @@
             )
             .join("")}
         </ul>
+        <div class="grammar-card-actions">
+          <button type="button" class="ghost mini-btn open-lab-btn" data-grammar-id="${escapeHtml(c.id)}">Open Concept Lab →</button>
+        </div>
       `;
       els.grammarList.appendChild(card);
     }
@@ -811,26 +1207,201 @@
     }
   }
 
-  function switchView(viewName) {
+  function switchView(viewName, opts = {}) {
+    state.viewSwitchSeq += 1;
+    if (state.view === "reader" && viewName !== "reader") {
+      stopAudio();
+    }
     state.view = viewName;
     for (const tab of els.navTabs) {
       tab.classList.toggle("active", tab.dataset.view === viewName);
     }
-    els.viewReader.classList.toggle("hidden", viewName !== "reader");
-    els.viewGrammar.classList.toggle("hidden", viewName !== "grammar");
-    els.viewVocab.classList.toggle("hidden", viewName !== "vocab");
-    els.audioBar.classList.toggle("hidden", viewName !== "reader");
+    els.viewStudyPath?.classList.toggle("hidden", viewName !== "study-path");
+    els.viewReader?.classList.toggle("hidden", viewName !== "reader");
+    els.viewPractice?.classList.toggle("hidden", viewName !== "practice");
+    els.viewGrammar?.classList.toggle("hidden", viewName !== "grammar");
+    els.viewVocab?.classList.toggle("hidden", viewName !== "vocab");
+    els.audioBar?.classList.toggle("hidden", viewName !== "reader");
     closePopover();
-    if (viewName === "grammar") loadGrammarView();
-    if (viewName === "vocab") loadVocabView();
+    if (!opts.skipModuleShow) {
+      if (viewName === "study-path") {
+        if (state.studyPathData && modules.studyPath?.render) modules.studyPath.render();
+        else modules.studyPath?.load?.();
+      }
+      if (viewName === "practice") modules.practice?.show?.();
+      if (viewName === "grammar") loadGrammarView();
+      if (viewName === "vocab") loadVocabView();
+    }
   }
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function renderBriefSummary(summary) {
+    if (!els.nextBriefSummary) return;
+    if (!summary || typeof summary !== "object") {
+      els.nextBriefSummary.innerHTML = "";
+      return;
+    }
+    const items = [];
+    if (typeof summary.completed_steps === "number") {
+      items.push({ label: "Completed Steps", value: String(summary.completed_steps) });
+    }
+    const telemetry = summary.telemetry_totals || summary.friction_totals || summary.totals;
+    if (typeof summary.telemetry_event_count === "number") {
+      items.push({ label: "Telemetry Events", value: String(summary.telemetry_event_count) });
+    } else if (telemetry && typeof telemetry === "object") {
+      const totalEvents = Object.values(telemetry).reduce((a, b) => a + (Number(b) || 0), 0);
+      items.push({ label: "Telemetry Events", value: String(totalEvents) });
+    } else if (typeof summary.total_telemetry_events === "number") {
+      items.push({ label: "Telemetry Events", value: String(summary.total_telemetry_events) });
+    }
+    if (Array.isArray(summary.weak_drills)) {
+      items.push({ label: "Weak / Missed Drills", value: String(summary.weak_drills.length) });
+    } else if (Array.isArray(summary.drill_misses)) {
+      items.push({ label: "Drill Misses", value: String(summary.drill_misses.length) });
+    } else if (typeof summary.drill_misses === "number") {
+      items.push({ label: "Drill Misses", value: String(summary.drill_misses) });
+    }
+    if (typeof summary.struggled_vocab_total === "number") {
+      items.push({ label: "Struggled Vocab", value: String(summary.struggled_vocab_total) });
+    } else if (Array.isArray(summary.struggled_vocab)) {
+      items.push({ label: "Struggled Vocab", value: String(summary.struggled_vocab.length) });
+    } else if (typeof summary.struggled_vocab_count === "number") {
+      items.push({ label: "Struggled Vocab", value: String(summary.struggled_vocab_count) });
+    }
+    if (Array.isArray(summary.passage_coverage_gaps)) {
+      items.push({ label: "Coverage Gaps", value: String(summary.passage_coverage_gaps.length) });
+    }
+    if (Array.isArray(summary.frontier_unseen_grammar)) {
+      items.push({ label: "Grammar Frontier", value: String(summary.frontier_unseen_grammar.length) });
+    } else if (Array.isArray(summary.grammar_frontier)) {
+      items.push({ label: "Grammar Frontier", value: String(summary.grammar_frontier.length) });
+    } else if (Array.isArray(summary.high_friction_grammar)) {
+      items.push({ label: "High-Friction Grammar", value: String(summary.high_friction_grammar.length) });
+    }
+    if (items.length === 0) {
+      for (const [k, v] of Object.entries(summary)) {
+        if (typeof v === "number" || typeof v === "string") {
+          items.push({ label: k.replace(/_/g, " "), value: String(v) });
+        } else if (Array.isArray(v)) {
+          items.push({ label: k.replace(/_/g, " "), value: String(v.length) });
+        }
+      }
+    }
+    els.nextBriefSummary.innerHTML = `
+      <div class="brief-summary-grid">
+        ${items
+          .slice(0, 6)
+          .map(
+            (it) => `
+          <div class="brief-stat-box">
+            <div class="brief-stat-label">${escapeHtml(it.label)}</div>
+            <div class="brief-stat-val">${escapeHtml(it.value)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  let briefPreviouslyFocused = null;
+
+  async function openNextBriefModal() {
+    if (!els.nextBriefModal) return;
+    briefPreviouslyFocused = document.activeElement;
+    closePopover();
+    els.nextBriefModal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    els.nextBriefCloseBtn?.focus();
+    if (els.nextBriefSummary) els.nextBriefSummary.innerHTML = "";
+    if (els.nextBriefMarkdown) els.nextBriefMarkdown.textContent = "Generating brief...";
+    try {
+      const data = await apiGet(`/api/${state.lang}/next-brief`);
+      state.lastBriefMarkdown = data.markdown || "";
+      renderBriefSummary(data.summary);
+      if (els.nextBriefMarkdown) {
+        els.nextBriefMarkdown.textContent = state.lastBriefMarkdown || "(Empty brief)";
+      }
+    } catch (err) {
+      state.lastBriefMarkdown = "";
+      if (els.nextBriefMarkdown) {
+        els.nextBriefMarkdown.textContent = `Could not generate brief: ${err.message}`;
+      }
+    }
+  }
+
+  function closeNextBriefModal() {
+    if (!els.nextBriefModal) return;
+    els.nextBriefModal.classList.add("hidden");
+    if (!modules.labs?.isOpen?.()) {
+      document.body.classList.remove("modal-open");
+    }
+    if (briefPreviouslyFocused && typeof briefPreviouslyFocused.focus === "function") {
+      briefPreviouslyFocused.focus();
+    }
+    briefPreviouslyFocused = null;
+  }
+
+  async function copyNextBriefMarkdown() {
+    const text = state.lastBriefMarkdown || els.nextBriefMarkdown?.textContent || "";
+    if (!text) {
+      showToast("Nothing to copy yet");
+      return;
+    }
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (_) {
+        copied = false;
+      }
+    }
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+    }
+    showToast(copied ? "Brief copied to clipboard!" : "Copy failed — select text manually");
+  }
+
+  function openLab(grammarId, opts = {}) {
+    if (!grammarId) return;
+    closePopover();
+    modules.labs?.open?.(grammarId, opts);
+  }
+
+  function startPractice(opts = {}) {
+    switchView("practice", { skipModuleShow: true });
+    return modules.practice?.start?.(opts || {});
+  }
+
+  async function openPassageStep(passageId, mode = "reading", stepId = null) {
+    state.activeStepId = stepId || null;
+    state.mode = mode === "listening" ? "listening" : "reading";
+    for (const b of document.querySelectorAll("[data-mode]")) {
+      b.classList.toggle("active", b.dataset.mode === state.mode);
+    }
+    switchView("reader");
+    if (passageId) {
+      await selectPassage(passageId, { preserveStep: true });
+    }
   }
 
   function bindEvents() {
@@ -839,6 +1410,14 @@
     for (const tab of els.navTabs) {
       tab.addEventListener("click", () => switchView(tab.dataset.view));
     }
+
+    els.openNextBriefBtn?.addEventListener("click", () => openNextBriefModal());
+    els.nextBriefCloseBtn?.addEventListener("click", () => closeNextBriefModal());
+    els.nextBriefRefreshBtn?.addEventListener("click", () => openNextBriefModal());
+    els.nextBriefCopyBtn?.addEventListener("click", () => copyNextBriefMarkdown());
+    els.nextBriefModal?.addEventListener("click", (e) => {
+      if (e.target === els.nextBriefModal) closeNextBriefModal();
+    });
 
     els.langSelect.addEventListener("change", () => loadLanguage(els.langSelect.value));
     els.passageSelect.addEventListener("change", () => selectPassage(els.passageSelect.value));
@@ -872,12 +1451,31 @@
     els.translationsBtn.addEventListener("click", () => {
       state.showAllTranslations = !state.showAllTranslations;
       els.translationsBtn.classList.toggle("active", state.showAllTranslations);
+      if (state.showAllTranslations && state.currentPassage) {
+        recordTelemetry(
+          "translation_peek",
+          { passage_id: state.currentPassage.id, detail: "bulk" },
+          `translation_peek_all:${state.currentPassage.id}`
+        );
+      }
       renderPassage();
     });
 
     els.revealAllBtn.addEventListener("click", () => {
-      const total = state.currentPassage?.sentences?.length || 0;
-      for (let i = 0; i < total; i++) state.revealedSentences.add(i);
+      const p = state.currentPassage;
+      const total = p?.sentences?.length || 0;
+      let newlyRevealed = 0;
+      for (let i = 0; i < total; i++) {
+        if (!state.revealedSentences.has(i)) newlyRevealed += 1;
+        state.revealedSentences.add(i);
+      }
+      if (newlyRevealed > 0 && p) {
+        recordTelemetry(
+          "early_reveal",
+          { passage_id: p.id, detail: `bulk:${newlyRevealed}` },
+          `early_reveal_all:${p.id}`
+        );
+      }
       renderPassage();
     });
 
@@ -900,6 +1498,9 @@
         state.passages = refreshed.passages || [];
         const pPayload = await apiGet(`/api/${state.lang}/passages/${encodeURIComponent(p.id)}`);
         state.wordStates = pPayload.word_states || {};
+        if (state.activeStepId) {
+          await completeStep(state.activeStepId).catch(() => {});
+        }
         renderPassage();
         showToast(`Logged +${resp.sentences_logged} sentences (${resp.words_updated} words updated)!`);
       } catch (err) {
@@ -929,9 +1530,18 @@
     els.speedSelect.addEventListener("change", () => {
       state.speed = Number(els.speedSelect.value) || 1.0;
       state.audio.playbackRate = state.speed;
+      if (state.speed <= 0.85) {
+        const p = state.currentPassage;
+        const sent = p?.sentences?.[state.activeSentenceIdx];
+        recordTelemetry(
+          "speed_slow",
+          { passage_id: p?.id, sentence_id: sent?.id, detail: state.speed },
+          `speed_slow:${p?.id || "none"}:${state.speed}`
+        );
+      }
     });
 
-    // Popover hover persistence
+    // Popover hover persistence & Concept Lab link
     els.wordPopover.addEventListener("mouseenter", () => clearTimeout(state.hoverHideTimer));
     els.wordPopover.addEventListener("mouseleave", () => {
       if (!state.pinnedToken) schedulePopoverHide();
@@ -940,13 +1550,25 @@
       e.stopPropagation();
       closePopover();
     });
+    els.popOpenLabBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const gid = els.popOpenLabBtn.dataset.grammarId;
+      closePopover();
+      if (gid) openLab(gid);
+    });
     document.addEventListener("click", (e) => {
       if (state.pinnedToken && !els.wordPopover.contains(e.target)) {
         closePopover();
       }
     });
 
-    // Grammar & vocab filters
+    // Grammar & vocab filters + Concept Lab trigger
+    els.grammarList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-lab-btn");
+      if (btn?.dataset.grammarId) {
+        openLab(btn.dataset.grammarId);
+      }
+    });
     for (const el of [
       els.grammarChapterFilter,
       els.grammarBandFilter,
@@ -970,17 +1592,48 @@
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || e.target.isContentEditable) return;
+
+      const briefOpen = els.nextBriefModal && !els.nextBriefModal.classList.contains("hidden");
+      const labOpen =
+        modules.labs?.isOpen?.() ||
+        (els.conceptLabModal && !els.conceptLabModal.classList.contains("hidden"));
+
       if (e.key === "Escape") {
+        if (briefOpen) {
+          closeNextBriefModal();
+          return;
+        }
+        if (labOpen) {
+          modules.labs?.close?.();
+          return;
+        }
         closePopover();
         return;
       }
+
+      if (briefOpen || labOpen) return;
+
+      if (state.view === "practice") {
+        if (["1", "2", "3", "4"].includes(e.key) || e.key === "Enter") {
+          if (e.key === "Enter" && e.target.tagName === "BUTTON") {
+            const isOptionBtn =
+              e.target.classList.contains("drill-option") ||
+              e.target.classList.contains("parsons-block");
+            if (!isOptionBtn) return;
+          }
+          if (modules.practice?.handleKey?.(e)) {
+            e.preventDefault();
+          }
+        }
+        return;
+      }
+
       if (state.view !== "reader") return;
       if (e.code === "Space") {
         e.preventDefault();
         if (state.mode === "listening" && !state.revealedSentences.has(state.activeSentenceIdx)) {
-          state.revealedSentences.add(state.activeSentenceIdx);
-          renderPassage();
+          revealSentenceManually(state.activeSentenceIdx);
         } else if (state.isPlaying) {
           stopAudio();
         } else {
@@ -995,10 +1648,7 @@
         e.preventDefault();
         els.nextBtn.click();
       } else if (e.key === "t" || e.key === "T") {
-        const idx = state.activeSentenceIdx;
-        if (state.expandedTranslations.has(idx)) state.expandedTranslations.delete(idx);
-        else state.expandedTranslations.add(idx);
-        renderPassage();
+        toggleSentenceTranslation(state.activeSentenceIdx);
       } else if (e.key === "f" || e.key === "F") {
         const order = ["all", "learning", "off"];
         const next = order[(order.indexOf(state.furigana) + 1) % order.length];
@@ -1016,6 +1666,7 @@
   async function init() {
     initTheme();
     bindEvents();
+    switchView(state.view, { skipModuleShow: true });
     const langsResp = await apiGet("/api/languages");
     state.languages = langsResp.languages || [];
     els.langSelect.innerHTML = "";
@@ -1030,7 +1681,39 @@
     await loadLanguage(defaultLang);
   }
 
-  init().catch((err) => {
-    els.passageCanvas.innerHTML = `<div class="empty-state">Failed to load Language Studio: ${escapeHtml(err.message)}</div>`;
-  });
+  window.LanguageStudio = {
+    getState: () => state,
+    api,
+    showToast,
+    playAudioUrl,
+    stopAudio,
+    openLab,
+    startPractice,
+    openPassageStep,
+    switchView,
+    completeStep,
+    saveCursor,
+    openNextBriefModal,
+    recordTelemetry,
+    updateHeaderStats,
+    registerModule: (name, impl) => {
+      if (name && impl) modules[name] = impl;
+    },
+    escapeHtml,
+  };
+
+  function boot() {
+    init().catch((err) => {
+      const target = els.viewStudyPath || els.passageCanvas;
+      if (target) {
+        target.innerHTML = `<div class="card empty-state">Failed to load Language Studio: ${escapeHtml(err.message)}</div>`;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

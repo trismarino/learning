@@ -1,6 +1,6 @@
 # Knowledge Map Dashboard
 
-> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-01`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
+> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-04`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
 
 ## Phase Architecture Overview
 
@@ -24,20 +24,16 @@ Total concepts tracked: **80**
 | Status | Count | Meaning |
 | :--- | ---: | :--- |
 | `mastered` | 0 | Independent Tier 4+ proof mastery & cross-thread synthesis |
-| `solid` | 8 | Clean definition recall & Tier 3 execution; unlocks dependents |
-| `learning` | 6 | Currently active in lessons / scaffolded practice |
-| `rusty` | 3 | Previously seen, needs quick bridge/warm-up |
-| `gap` | 7 | Active prerequisite gap blocking downstream concepts |
+| `solid` | 14 | Clean definition recall & Tier 3 execution; unlocks dependents |
+| `learning` | 4 | Currently active in lessons / scaffolded practice |
+| `rusty` | 1 | Previously seen, needs quick bridge/warm-up |
+| `gap` | 5 | Active prerequisite gap blocking downstream concepts |
 | `unknown` | 56 | Not yet diagnosed or started |
 
 ## Active Gaps & Blockers
 
 | ID | Concept | Status | Downstream Concepts Blocked |
 | :--- | :--- | :--- | :--- |
-| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `rusty` | AN-1.3, PR-04, PR-06, PR-06a, PR-06b, PR-07, PR-07a, PR-07b, PR-11, PR-11a, PR-11b |
-| `PR-06a` | Injectivity & Surjectivity | `rusty` | AN-1.1, AN-1.2, AN-3.3, AN-5.3, PR-11, PR-11a, PR-11b |
-| `PR-06b` | Preimages & Set-Map Identities | `gap` | AN-1.1, AN-1.2, AN-3.3, AN-5.3, PR-11, PR-11a, PR-11b |
-| `PR-07b` | Triangle Inequality & Epsilon-Splitting | `gap` | AN-1.3, AN-2.1, PR-08, PR-08a, PR-08b, PR-12, PR-12a, PR-12b |
 | `PR-08b` | Derivative Rules & Chain Rule | `gap` | AN-3.7, PR-09, PR-10, PR-10a, PR-10b |
 | `PR-09` | Calc 2 Recall — Definite Integrals & Fundamental Theorem | `gap` | AN-4.1, PR-10, PR-10a, PR-10b |
 | `PR-10b` | Taylor Polynomials | `gap` | AN-3.8 |
@@ -49,14 +45,18 @@ Total concepts tracked: **80**
 
 | ID | Concept | Phase | Current Status | Prerequisites |
 | :--- | :--- | :--- | :--- | :--- |
-| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | 0. Prerequisites | `rusty` | `PR-01`, `PR-02` |
+| `PR-08` | Calc 2 Recall — Limits, Derivatives & Chain Rule | 0. Prerequisites | `learning` | `PR-07a`, `PR-07b` |
+| `PR-08b` | Derivative Rules & Chain Rule | 0. Prerequisites | `gap` | `PR-07a`, `PR-07b` |
+| `PR-11` | Linear Algebra — Vector Spaces, Span, Basis & Linear Maps | 0. Prerequisites | `learning` | `PR-03`, `PR-06a`, `PR-06b` |
+| `PR-11b` | Span, Linear Independence & Basis | 0. Prerequisites | `gap` | `PR-03`, `PR-06a`, `PR-06b` |
+| `AN-1.1` | Relations, Equivalence Relations & Partitions | 1. Foundations, Fields & Completeness | `unknown` | `PR-05`, `PR-06a`, `PR-06b` |
+| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | 1. Foundations, Fields & Completeness | `unknown` | `PR-04`, `PR-06a`, `PR-06b` |
+| `AN-1.3` | Ordered Fields & the Axioms of R | 1. Foundations, Fields & Completeness | `unknown` | `PR-03`, `PR-07a`, `PR-07b` |
 
 ## Spaced Deep Review Due
 
 | ID | Concept | Due Date | Implicit Pulses (Solid/Mastered Dependents) |
 | :--- | :--- | :--- | :--- |
-| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `2026-11-27` | `PR-04`, `PR-07a`, `PR-11a` |
-| `PR-06a` | Injectivity & Surjectivity | `2026-11-27` | `PR-11a` |
 | `PR-12a` | Dot Product & Euclidean Norm | `2026-11-27` | None |
 
 ## Master Plot Threads
@@ -80,15 +80,15 @@ Total concepts tracked: **80**
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | `PR-01` | Propositional Logic, Implications & Contrapositive | `solid` | 4/5 | — | `duality-structure` | Mathematical Logic, Boolean Algebras |
 | `PR-02` | Quantifiers (ForAll / Exists) & Negation | `solid` | 5/5 | `PR-01` | `neighborhoods-continuity` | Predicate Logic, Model Theory |
-| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `rusty` | 3/5 | `PR-01`, `PR-02` | `duality-structure` | Proof Theory, Constructive Mathematics |
+| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `solid` | 4/5 | `PR-01`, `PR-02` | `duality-structure` | Proof Theory, Constructive Mathematics |
 | `PR-04` | Mathematical Induction & Well-Ordering | `solid` | 4/5 | `PR-03` | `infinity-cardinality` | Combinatorics, Order Theory, Peano Arithmetic |
 | `PR-05` | Sets, Subsets, Set Operations & Double Inclusion | `solid` | 4/5 | `PR-02` | `neighborhoods-continuity`, `infinity-cardinality` | Set Theory, Order & Lattice Theory |
-| `PR-06` | Functions, Injectivity, Surjectivity, Images & Preimages | `learning` | 2/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
-| `PR-06a` | Injectivity & Surjectivity *(child of `PR-06`)* | `rusty` | 3/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
-| `PR-06b` | Preimages & Set-Map Identities *(child of `PR-06`)* | `gap` | 1/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
-| `PR-07` | Real Inequalities, Absolute Value & Triangle Inequality | `learning` | 2/5 | `PR-03` | `neighborhoods-continuity`, `completeness-holes` | Convex Optimization, Metric Geometry |
+| `PR-06` | Functions, Injectivity, Surjectivity, Images & Preimages | `solid` | 4/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
+| `PR-06a` | Injectivity & Surjectivity *(child of `PR-06`)* | `solid` | 4/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
+| `PR-06b` | Preimages & Set-Map Identities *(child of `PR-06`)* | `solid` | 4/5 | `PR-03`, `PR-05` | `neighborhoods-continuity`, `duality-structure` | Category Theory (Morphisms), Abstract Algebra |
+| `PR-07` | Real Inequalities, Absolute Value & Triangle Inequality | `solid` | 4/5 | `PR-03` | `neighborhoods-continuity`, `completeness-holes` | Convex Optimization, Metric Geometry |
 | `PR-07a` | Absolute-Value Intervals *(child of `PR-07`)* | `solid` | 4/5 | `PR-03` | `neighborhoods-continuity`, `completeness-holes` | Convex Optimization, Metric Geometry |
-| `PR-07b` | Triangle Inequality & Epsilon-Splitting *(child of `PR-07`)* | `gap` | 1/5 | `PR-03` | `neighborhoods-continuity`, `completeness-holes` | Convex Optimization, Metric Geometry |
+| `PR-07b` | Triangle Inequality & Epsilon-Splitting *(child of `PR-07`)* | `solid` | 4/5 | `PR-03` | `neighborhoods-continuity`, `completeness-holes` | Convex Optimization, Metric Geometry |
 | `PR-08` | Calc 2 Recall — Limits, Derivatives & Chain Rule | `learning` | 2/5 | `PR-07a`, `PR-07b` | `local-linearization` | Differential Equations, Differential Geometry |
 | `PR-08a` | Limit Intuition & Point Behavior *(child of `PR-08`)* | `solid` | 4/5 | `PR-07a`, `PR-07b` | `local-linearization` | Differential Equations, Differential Geometry |
 | `PR-08b` | Derivative Rules & Chain Rule *(child of `PR-08`)* | `gap` | 1/5 | `PR-07a`, `PR-07b` | `local-linearization` | Differential Equations, Differential Geometry |

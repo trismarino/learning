@@ -7,6 +7,7 @@
     { label: "⊆", latex: "\\subseteq ", title: "Subset" },
     { label: "∩", latex: "\\cap ", title: "Intersection" },
     { label: "∪", latex: "\\cup ", title: "Union" },
+    { label: "∅", latex: "\\emptyset", title: "Empty set" },
     { label: "≤", latex: "\\le ", title: "Less or equal" },
     { label: "≥", latex: "\\ge ", title: "Greater or equal" },
     { label: "≠", latex: "\\ne ", title: "Not equal" },
@@ -15,6 +16,8 @@
     { label: "∞", latex: "\\infty", title: "Infinity" },
     { label: "ℝ", latex: "\\mathbb{R}", title: "Real numbers" },
     { label: "ℕ", latex: "\\mathbb{N}", title: "Natural numbers" },
+    { label: "ℤ", latex: "\\mathbb{Z}", title: "Integers" },
+    { label: "ℚ", latex: "\\mathbb{Q}", title: "Rational numbers" },
     { label: "sup", latex: "\\sup ", title: "Supremum" },
     { label: "inf", latex: "\\inf ", title: "Infimum" },
     { label: "|·|", latex: "|#0|", title: "Absolute value" },
@@ -214,11 +217,12 @@
         if (used.has(bid)) continue;
         const blk = blockMap.get(bid);
         if (!blk) continue;
-        const card = el("div", { class: "p-block", draggable: "true" }, [
+        const card = el("div", { class: "p-block p-block-bank", draggable: "true" }, [
           el("span", { html: blk.text }),
           el("div", { class: "p-actions" }, [
             el("button", {
               type: "button",
+              class: "p-add-btn",
               text: "+ Add",
               onClick: () => {
                 resp.ordered_ids.push(bid);

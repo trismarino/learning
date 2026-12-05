@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "language": "japanese",
+  "units": [
+    {
+      "id": "u1-high-friction-rescue",
+      "title": "Unit 1: High-Friction Grammar Rescue",
+      "description": "Zero-daily-cap narrative Concept Labs, story immersion, and zero-spoiler drills targeting your highest-lapse Jlab grammar and struggled Kaishi vocabulary.",
+      "arcs": [
+        {
+          "id": "u1-arc-a",
+          "title": "Arc 1A: Verb Roles & Frustrated Expectation",
+          "description": "Untangle verb-particle semantic roles (を・に・へ・で) and violated-expectation contrast (のに) before reading Story 01 and consolidating with 12 audio-backed drills.",
+          "steps": [
+            {
+              "id": "u1-s01-lab-particles",
+              "type": "lab",
+              "title": "Lab: Verb Action Particles (を・に・へ・で)",
+              "subtitle": "Map semantic roles—object/path, pinpoint target, directional heading, and action stage—without relying on English word order.",
+              "grammar_id": "TK-3.8-verb-particles",
+              "estimated_minutes": 6
+            },
+            {
+              "id": "u1-s02-lab-noni",
+              "type": "lab",
+              "title": "Lab: Unexpected Contrast (のに)",
+              "subtitle": "See how explanatory の + に turns unmet expectations into surprise, irony, or regret—and why nouns require なのに.",
+              "grammar_id": "TK-4.4.4-noni",
+              "estimated_minutes": 5
+            },
+            {
+              "id": "u1-s03-passage-bakery",
+              "type": "passage",
+              "title": "Story 01: The Rainy-Day Bakery and the Black Cat",
+              "subtitle": "Read in context with live spotlights on を・に・へ・で (s02–s17) and 七時半なのに (s03).",
+              "passage_id": "01-rainy-bakery-cat",
+              "mode": "reading",
+              "target_grammar": [
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni"
+              ],
+              "estimated_minutes": 8
+            },
+            {
+              "id": "u1-s04-drills-arc-a",
+              "type": "drill",
+              "title": "Arc 1A Drills: Particles & Contrast",
+              "subtitle": "12 zero-spoiler drills across all 5 mechanics recycling high-lapse Kaishi leeches like 覚悟, 我慢, 意外, and せっかく.",
+              "drill_set": "u1-arc-a",
+              "target_grammar": [
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni"
+              ],
+              "estimated_minutes": 8
+            }
+          ]
+        },
+        {
+          "id": "u1-arc-b",
+          "title": "Arc 1B: Questions, Indefinites & Kyoto Immersion",
+          "description": "Master the か uncertainty operator—register splits, embedded か/かどうか clauses, and Q-word quantifiers—then read Story 02 and drill both Arcs 1A & 1B.",
+          "steps": [
+            {
+              "id": "u1-s05-lab-questions",
+              "type": "lab",
+              "title": "Lab: Questions (か), かどうか & Question Words",
+              "subtitle": "Separate polite vs. casual questions, embedded yes/no clauses, and the Q-word + か/も/でも quantifier grid.",
+              "grammar_id": "TK-4.3-question-marker",
+              "estimated_minutes": 6
+            },
+            {
+              "id": "u1-s06-passage-curry",
+              "type": "passage",
+              "title": "Story 02: Inside a Small Kyoto Curry Shop",
+              "subtitle": "Spot polite questions (s06), に vs. で venues and tools (s01–s19), and unexpected のに (s14).",
+              "passage_id": "02-kyoto-curry-shop",
+              "mode": "reading",
+              "target_grammar": [
+                "TK-4.3-question-marker",
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni"
+              ],
+              "estimated_minutes": 8
+            },
+            {
+              "id": "u1-s07-drills-arc-b",
+              "type": "drill",
+              "title": "Arc 1B Drills: Questions & Particle Recycling",
+              "subtitle": "12 drills testing embedded か/かどうか, Q-word indefinites (誰か/誰も/誰でも), and Arc 1A carryover.",
+              "drill_set": "u1-arc-b",
+              "target_grammar": [
+                "TK-4.3-question-marker",
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni"
+              ],
+              "estimated_minutes": 8
+            }
+          ]
+        },
+        {
+          "id": "u1-arc-c",
+          "title": "Arc 1C: Trying Out & Preparing in Advance",
+          "description": "Close the zero-passage coverage gap on two high-lapse auxiliary systems—exploratory 〜てみる vs. effortful 〜ようとする, and deliberate preparation 〜ておく / 〜とく.",
+          "steps": [
+            {
+              "id": "u1-s08-lab-trying",
+              "type": "lab",
+              "title": "Lab: Trying Out (〜てみる) vs. Attempting (〜ようとする)",
+              "subtitle": "Split English 'try' along completion vs. effort while previewing volitional forms and quotation particle と.",
+              "grammar_id": "TK-4.13-trying",
+              "estimated_minutes": 6
+            },
+            {
+              "id": "u1-s09-lab-teoku",
+              "type": "lab",
+              "title": "Lab: Action Done in Advance (〜ておく / 〜とく)",
+              "subtitle": "Visualize deliberately placing an action's result onto the future shelf, plus casual 〜とく/どく contractions.",
+              "grammar_id": "TK-4.5.4-teoku",
+              "estimated_minutes": 5
+            },
+            {
+              "id": "u1-s10-drills-arc-c",
+              "type": "drill",
+              "title": "Arc 1C Drills: Trying & Preparing",
+              "subtitle": "12 drills contrasting 〜てみる vs. 〜ようとする and 〜ておく vs. 〜てある / 〜とく with struggled Kaishi verbs.",
+              "drill_set": "u1-arc-c",
+              "target_grammar": [
+                "TK-4.13-trying",
+                "TK-4.5.4-teoku"
+              ],
+              "estimated_minutes": 8
+            }
+          ]
+        },
+        {
+          "id": "u1-arc-d",
+          "title": "Arc 1D: Directional Trajectory & Unit 1 Synthesis",
+          "description": "Tackle Jlab's #1 highest-lapse grammar point (〜ていく / 〜てくる), experience Story 03 ear-first in listening mode, and finish with a 12-drill Unit 1 synthesis set.",
+          "steps": [
+            {
+              "id": "u1-s11-lab-trajectory",
+              "type": "lab",
+              "title": "Lab: Directional & Temporal Trajectory (〜ていく / 〜てくる)",
+              "subtitle": "Anchor your camera at 'Here & Now' to track physical motion and temporal change toward or away from the speaker.",
+              "grammar_id": "TK-4.5.5-teiku-tekuru",
+              "estimated_minutes": 6
+            },
+            {
+              "id": "u1-s12-passage-train",
+              "type": "passage",
+              "title": "Story 03 (Listening-First): The Old Train That Carries Stars",
+              "subtitle": "Ear-first midnight journey hearing 聞こえてきた (s08), 走って来た (s09), 登っていく (s17), and のに (s02, s17).",
+              "passage_id": "03-star-carrying-train",
+              "mode": "listening",
+              "target_grammar": [
+                "TK-4.5.5-teiku-tekuru",
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni"
+              ],
+              "estimated_minutes": 9
+            },
+            {
+              "id": "u1-s13-drills-arc-d",
+              "type": "drill",
+              "title": "Arc 1D Drills: Trajectory & Unit 1 Synthesis",
+              "subtitle": "12 capstone drills combining 〜ていく/〜てくる with all 6 Unit 1 high-friction grammar concepts.",
+              "drill_set": "u1-arc-d",
+              "target_grammar": [
+                "TK-4.5.5-teiku-tekuru",
+                "TK-3.8-verb-particles",
+                "TK-4.4.4-noni",
+                "TK-4.3-question-marker",
+                "TK-4.13-trying",
+                "TK-4.5.4-teoku"
+              ],
+              "estimated_minutes": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

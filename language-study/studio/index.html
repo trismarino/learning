@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="/styles.css" />
   <script defer src="/diagrams.js"></script>
   <script defer src="/app.js"></script>
+  <script defer src="/study-path.js"></script>
+  <script defer src="/labs.js"></script>
+  <script defer src="/practice.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -15,12 +18,14 @@
         <span class="brand-mark">語</span>
         <div>
           <h1>Language Studio</h1>
-          <div class="brand-sub">High-volume reading &amp; listening</div>
+          <div class="brand-sub">Active reading, listening &amp; structured practice</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Studio views">
-        <button type="button" class="nav-tab active" data-view="reader">Reader</button>
+        <button type="button" class="nav-tab active" data-view="study-path">Study Path</button>
+        <button type="button" class="nav-tab" data-view="reader">Reader</button>
+        <button type="button" class="nav-tab" data-view="practice">Practice</button>
         <button type="button" class="nav-tab" data-view="grammar">Grammar Map</button>
         <button type="button" class="nav-tab" data-view="vocab">Vocab Bank</button>
       </nav>
@@ -30,14 +35,20 @@
         <select id="langSelect" title="Target language"></select>
         <span id="todayPill" class="stat-pill" title="Sentences practiced today">Today: 0</span>
         <span id="knownPill" class="stat-pill" title="Known words tracked">Known: 0</span>
+        <button id="openNextBriefBtn" type="button" class="ghost icon-btn" title="Generate Next Content Brief">Next Brief</button>
         <button id="themeBtn" type="button" class="ghost icon-btn" title="Toggle theme">Theme</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- VIEW 1: READER / LISTENER -->
-    <section id="viewReader" class="view-panel">
+    <!-- VIEW 1: STUDY PATH -->
+    <section id="viewStudyPath" class="view-panel">
+      <div class="card empty-state">Loading study path...</div>
+    </section>
+
+    <!-- VIEW 2: READER / LISTENER -->
+    <section id="viewReader" class="view-panel hidden">
       <div class="passage-bar card">
         <div class="passage-select-wrap">
           <label for="passageSelect" class="field-label">Passage</label>
@@ -90,7 +101,12 @@
       </section>
     </section>
 
-    <!-- VIEW 2: GRAMMAR MAP -->
+    <!-- VIEW 3: PRACTICE -->
+    <section id="viewPractice" class="view-panel hidden">
+      <div class="card empty-state">Select a drill set or start from Study Path.</div>
+    </section>
+
+    <!-- VIEW 4: GRAMMAR MAP -->
     <section id="viewGrammar" class="view-panel hidden">
       <div class="card filter-bar">
         <select id="grammarChapterFilter">
@@ -117,7 +133,7 @@
       <div id="grammarList" class="grammar-grid"></div>
     </section>
 
-    <!-- VIEW 3: VOCAB BANK -->
+    <!-- VIEW 5: VOCAB BANK -->
     <section id="viewVocab" class="view-panel hidden">
       <div class="card filter-bar">
         <select id="vocabStatusFilter">
@@ -163,6 +179,7 @@
       <div id="popGrammarBox" class="pop-grammar hidden">
         <div id="popGrammarTitle" class="pop-grammar-title"></div>
         <div id="popGrammarNote" class="pop-grammar-note"></div>
+        <button id="popOpenLabBtn" type="button" class="pop-lab-btn hidden">Open Concept Lab →</button>
       </div>
       <div class="pop-footer">
         <span id="popExposure" class="pop-exposure">Seen 0×</span>
@@ -177,7 +194,7 @@
   </div>
 
   <!-- STICKY AUDIO BAR -->
-  <footer id="audioBar" class="audio-bar">
+  <footer id="audioBar" class="audio-bar hidden">
     <div class="audio-inner">
       <div class="audio-controls">
         <button id="prevBtn" type="button" class="ghost icon-btn" title="Previous sentence (←)">⏮</button>
@@ -201,6 +218,42 @@
       </div>
     </div>
   </footer>
+
+  <!-- CONCEPT LAB MODAL -->
+  <div id="conceptLabModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+    <div class="modal-dialog lab-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="labModalTitle">Concept Lab</h2>
+          <div id="labModalBadges" class="modal-badges"></div>
+        </div>
+        <button id="labCloseBtn" type="button" class="pop-close modal-close" title="Close (Esc)" aria-label="Close Concept Lab">✕</button>
+      </div>
+      <div id="labModalBody" class="modal-body"></div>
+      <div id="labModalFooter" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- NEXT CONTENT BRIEF MODAL -->
+  <div id="nextBriefModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nextBriefTitle">
+    <div class="modal-dialog brief-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="nextBriefTitle">Next Content Brief</h2>
+          <span class="meta-badge">Auto-synthesized from friction, drill misses &amp; grammar frontier</span>
+        </div>
+        <button id="nextBriefCloseBtn" type="button" class="pop-close modal-close" title="Close (Esc)" aria-label="Close Next Brief">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="nextBriefSummary" class="brief-summary"></div>
+        <div class="brief-actions">
+          <button id="nextBriefCopyBtn" type="button" class="primary">Copy Brief Markdown</button>
+          <button id="nextBriefRefreshBtn" type="button" class="ghost">Refresh</button>
+        </div>
+        <pre id="nextBriefMarkdown" class="brief-markdown"></pre>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
 </body>

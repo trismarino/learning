@@ -1,0 +1,252 @@
+{
+  "set_id": "01-bridge-pre-phase-1",
+  "set_title": "Bridge 01: Pre-Phase 1 Essentials (PR-03, PR-06, PR-07b)",
+  "mode": "practice",
+  "started_at": "2026-12-05T03:54:22.702Z",
+  "answers": [
+    {
+      "item_id": "b1_inj_surj_axis",
+      "title": "1. The 2×2 Map Axis",
+      "type": "bucket_sort",
+      "concept_ids": [
+        "PR-06a"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "assignments": {
+          "m1": "Bijective",
+          "m3": "Surjective Only",
+          "m4": "Neither",
+          "m2": "Injective Only"
+        },
+        "buckets": {
+          "Bijective": [
+            "$f(x) = 2x + 3$"
+          ],
+          "Injective Only": [
+            "$f(x) = e^x$"
+          ],
+          "Surjective Only": [
+            "$f(x) = x^3 - x$"
+          ],
+          "Neither": [
+            "$f(x) = |x|$"
+          ]
+        }
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b2_preimage_compute",
+      "title": "2. Computing Preimages (Including Boundary Cases)",
+      "type": "math_free",
+      "concept_ids": [
+        "PR-06b"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "math_fields": {
+          "pre_pos": "\\left\\lbrack-2,-1\\right\\rbrack\\cup\\left\\lbrack1,2\\right\\rbrack",
+          "pre_empty": "\\left\\lbrace\\right\\rbrace"
+        }
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b3_preimage_proof",
+      "title": "3. Proving Preimage Preserves Intersection",
+      "type": "parsons",
+      "concept_ids": [
+        "PR-06b",
+        "PR-05"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "ordered_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "indents": {
+          "p1": 0,
+          "p2": 0,
+          "p3": 0,
+          "p4": 0
+        },
+        "bank_order": [
+          "p3",
+          "px",
+          "p4",
+          "p1",
+          "p2"
+        ],
+        "ordered_blocks": [
+          {
+            "id": "p1",
+            "text": "Let $x \\in g^{-1}(U \\cap V)$ be arbitrary.",
+            "indent": 0
+          },
+          {
+            "id": "p2",
+            "text": "By definition of preimage, $g(x) \\in U \\cap V$, so $g(x) \\in U$ and $g(x) \\in V$.",
+            "indent": 0
+          },
+          {
+            "id": "p3",
+            "text": "Therefore $x \\in g^{-1}(U)$ and $x \\in g^{-1}(V)$, meaning $x \\in g^{-1}(U) \\cap g^{-1}(V)$.",
+            "indent": 0
+          },
+          {
+            "id": "p4",
+            "text": "Hence $g^{-1}(U \\cap V) \\subseteq g^{-1}(U) \\cap g^{-1}(V)$.",
+            "indent": 0
+          }
+        ]
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b4_forward_image_bug",
+      "title": "4. Spot the Bug: Forward Image & Intersection",
+      "type": "spot_bug",
+      "concept_ids": [
+        "PR-06b"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "selected_lines": [
+          3
+        ],
+        "why": "This only works if g is injective, otherwise it is possible that two values map to y that are different."
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b5_triangle_cloze",
+      "title": "5. Three-Term Stepping-Stone Bound",
+      "type": "cloze",
+      "concept_ids": [
+        "PR-07b"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "slots": {
+          "expanded_sum": "|x-z|",
+          "final_eps": "\\epsilon",
+          "rule_used": "Triangle Inequality"
+        }
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b6_triangle_boundary",
+      "title": "6. Boundary Case of the Triangle Inequality",
+      "type": "mcq_why",
+      "concept_ids": [
+        "PR-07b"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "selected_id": "opp",
+        "selected_label": "Whenever $a$ and $b$ have opposite signs (neither is $0$)",
+        "why": "If we have two numbers, one positive and one negative, and imagine they are vectors starting at 0, the absolute value of the sum is like taking the length when putting the vectors end to end, where they backtrack on each other, whereas the sum of absolute values is the sum of the lengths regardless of direction."
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b7_strategy_sort",
+      "title": "7. Signal-to-Strategy Sorting",
+      "type": "bucket_sort",
+      "concept_ids": [
+        "PR-03"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "assignments": {
+          "st1": "Direct",
+          "st3": "Contradiction",
+          "st4": "Contrapositive",
+          "st2": "Contrapositive"
+        },
+        "buckets": {
+          "Direct": [
+            "If $n$ is odd, then $n^2$ is odd."
+          ],
+          "Contrapositive": [
+            "If $3n + 2$ is odd, then $n$ is odd.",
+            "If $n^2$ is divisible by $3$, then $n$ is divisible by $3$."
+          ],
+          "Contradiction": [
+            "There is no smallest positive real number."
+          ]
+        }
+      },
+      "photos": []
+    },
+    {
+      "item_id": "b8_contrapositive_parsons",
+      "title": "8. Contrapositive Proof Structure",
+      "type": "parsons",
+      "concept_ids": [
+        "PR-03"
+      ],
+      "not_sure": false,
+      "fuzzy_reasons": [],
+      "response": {
+        "ordered_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "indents": {
+          "c1": 0,
+          "c2": 1,
+          "c3": 1,
+          "c4": 0
+        },
+        "bank_order": [
+          "c3",
+          "c1",
+          "c2",
+          "c4",
+          "cx"
+        ],
+        "ordered_blocks": [
+          {
+            "id": "c1",
+            "text": "We prove the contrapositive: assume $n$ is odd, so $n = 2k + 1$ for some $k \\in \\mathbb{Z}$.",
+            "indent": 0
+          },
+          {
+            "id": "c2",
+            "text": "Compute $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.",
+            "indent": 1
+          },
+          {
+            "id": "c3",
+            "text": "Since $2k^2 + 2k \\in \\mathbb{Z}$, $n^2$ is odd.",
+            "indent": 1
+          },
+          {
+            "id": "c4",
+            "text": "By contrapositive equivalence, if $n^2$ is even, then $n$ is even.",
+            "indent": 0
+          }
+        ]
+      },
+      "photos": []
+    }
+  ],
+  "photos": [],
+  "submitted_at": "2026-12-04T23:47:27",
+  "stamp": "2026-12-04-234727-01-bridge-pre-phase-1"
+}

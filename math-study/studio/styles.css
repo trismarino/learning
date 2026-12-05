@@ -420,9 +420,48 @@ textarea.notes-box {
   flex-shrink: 0;
 }
 
-.p-actions button {
-  padding: 2px 6px;
+.p-actions button:not(.p-add-btn) {
+  padding: 4px 8px;
+  min-height: 30px;
   font-size: 0.78rem;
+}
+
+.p-block-bank {
+  padding: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.p-block-bank > span {
+  padding: 10px 12px;
+  flex: 1;
+  align-self: center;
+}
+
+.p-block-bank .p-actions {
+  align-items: stretch;
+}
+
+.p-add-btn {
+  align-self: stretch;
+  min-width: 78px;
+  padding: 8px 14px;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-add-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
 }
 
 /* MCQ */

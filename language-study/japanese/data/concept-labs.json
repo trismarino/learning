@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.0",
+  "language": "japanese",
+  "labs": {
+    "TK-3.8-verb-particles": {
+      "grammar_id": "TK-3.8-verb-particles",
+      "hook_conflict": "Imagine stepping into the rainy-day bakery from Story 01 and wanting to say two ordinary things: 'There is a black cat in the bakery' and 'I buy hot bread at the bakery.' In English, the preposition 'in' or 'at' happily covers both sentences. In Japanese, however, putting に in the second sentence collapses immediately, while putting で in the first feels just as wrong. Worse still, a little later you walk down a small road toward the station (小さい道を歩いた) or step out of a Kyoto curry shop (店を出る) and suddenly を—the particle you were told meant 'direct object'—attaches to roads and doorways you never ate, kicked, or carried. If you try to survive on English preposition equations ('に = at/to', 'で = by/at', 'を = object'), every new verb feels like an arbitrary trap—including why 何で can mean either 'by what means?' (なにで) or 'why?' (なんで), and why 医者へなる breaks even though へ means 'to'.",
+      "mental_model_deep": "Japanese does not use word order to assign grammatical roles; instead, every noun phrase wears a postpositional semantic tag that tells the verb exactly how that noun participates in the scene. Think of the four core verb particles as distinct physical roles rather than English prepositions. に is a pinpoint laser: it locks onto an exact static existence site (パン屋に猫がいる), a final arrival or target point (駅に着く, 相手に合図を送る), a specific point in time (七時半に), or a resultant state (静かになる). へ is a directional compass arrow: it aims a physical or figurative motion toward a heading without insisting on arrival or transformation (京都へ行く, お好きな席へどうぞ), which is why it cannot mark a static existence site or a result state like なる. で draws the active stage or instrument: it frames the arena where an event unfolds (台所で鍋を混ぜる) or the tool, vehicle, or reason enabling that event (スプーンで食べる, 電車で行く). And を marks whatever the verb's action directly acts upon or traverses—which includes not only direct objects (パンを買う) but also continuous spaces moved through or exited (道を歩く, 店を出る). Split your mental check cleanly into two moves: first ask what semantic role the verb demands (static pinpoint vs. active stage vs. traversed space), and second check topic stacking. When a noun marked by に, へ, or で becomes the sentence topic, は stacks right behind it (図書館には, 京都では); when a direct object marked by を becomes the topic, は replaces を outright—so 日本語は習う is natural, while *日本語をは習う is always ungrammatical.",
+      "foreshadowing": "Seeing に as a pinpoint target and で as an arena/means pays off far beyond simple travel sentences. In Change & Decision (TK-4.7), that exact target に powers 静かになる ('become quiet') and カレーにする ('decide on curry'). In Conditionals (TK-4.8), tracking whether a clause lands on an automatic consequence (〜と) or a selected target sets up clean cause-and-effect framing. And right ahead in Giving & Receiving (TK-4.14), the pinpoint role of に marks the recipient/target of あげる and くれる, while に and から alternate to mark the source in もらう—all without you having to unlearn a single English preposition shortcut.",
+      "diagram_key": "ni",
+      "extra_diagrams": [
+        "wo",
+        "e",
+        "de"
+      ],
+      "axis_matrix": {
+        "title": "Particle Role Matrix: Semantic Role × Topic Stacking",
+        "x_label": "Semantic Role",
+        "y_label": "Particle Family",
+        "columns": [
+          "Static Site / Target",
+          "Direction / Traversed Path",
+          "Action Stage / Tool",
+          "Topicalized (+は)"
+        ],
+        "rows": [
+          {
+            "label": "に (Pinpoint)",
+            "cells": [
+              "パン屋に猫がいる (existence)",
+              "駅に着く (arrival endpoint)",
+              "× (use で for action stage)",
+              "図書館には本がある (stacks: には)"
+            ]
+          },
+          {
+            "label": "へ (Heading)",
+            "cells": [
+              "× (医者へなる invalid)",
+              "京都へ行く (directional aim)",
+              "× (direction only)",
+              "お好きな席へはどうぞ (stacks: へは)"
+            ]
+          },
+          {
+            "label": "で (Stage / Means)",
+            "cells": [
+              "× (use に for existence)",
+              "× (not directional heading)",
+              "台所で作る / スプーンで食べる",
+              "この店ではカレーだけ出す (stacks: では)"
+            ]
+          },
+          {
+            "label": "を (Object / Path)",
+            "cells": [
+              "パンを食べる (direct object)",
+              "道を歩く / 店を出る (traversed)",
+              "× (use で for tool)",
+              "辛い料理は食べない (を drops!)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-38-01",
+          "boundary": "inside",
+          "label": "Pinpoint existence site (に)",
+          "jp": "パン屋の横に黒い猫がじっと座っている。",
+          "reading": "ぱんやのよこにくろいねこがじっとすわっている。",
+          "en": "A black cat is sitting still beside the bakery.",
+          "note": "Static presence/posture anchored at a location takes pinpoint に (パン屋の横に), never で.",
+          "audio": "lab-38-cp-01.mp3",
+          "tts_text": "パン屋の横に黒い猫がじっと座っている。"
+        },
+        {
+          "id": "cp-38-02",
+          "boundary": "inside",
+          "label": "Active event stage (で)",
+          "jp": "あの店で毎日の状況を確認している。",
+          "reading": "あのみせでまいにちのじょうきょうをかくにんしている。",
+          "en": "I check on the daily situation at that shop.",
+          "note": "Because 確認する is an active event unfolding inside a venue, the location takes stage particle で.",
+          "audio": "lab-38-cp-02.mp3",
+          "tts_text": "あの店で毎日の状況を確認している。"
+        },
+        {
+          "id": "cp-38-03",
+          "boundary": "edge",
+          "label": "Traversed path & exit space (を)",
+          "jp": "雨を避けながら、静かな道を歩いて駅へ戻る。",
+          "reading": "あめをさけながら、しずかなみちをあるいてえきへもどる。",
+          "en": "While avoiding the rain, I walk along the quiet road and head back toward the station.",
+          "note": "Motion verb 歩く takes を on 道 to mark the path traversed, while へ points toward the destination heading 駅.",
+          "audio": "lab-38-cp-03.mp3",
+          "tts_text": "雨を避けながら、静かな道を歩いて駅へ戻る。"
+        },
+        {
+          "id": "cp-38-04",
+          "boundary": "edge",
+          "label": "Topic replacement (を drops) vs. stacking (には)",
+          "jp": "甘い物は我慢するけど、この部屋には大事な手紙を置いてある。",
+          "reading": "あまいものはがまんするけど、このへやにはだいじなてがみをおいてある。",
+          "en": "I hold back on sweets, though in this room I have left an important letter.",
+          "note": "Direct-object を vanishes under topic は (甘い物は我慢する), whereas pinpoint に stacks cleanly with は (この部屋には).",
+          "audio": "lab-38-cp-04.mp3",
+          "tts_text": "甘い物は我慢するけど、この部屋には大事な手紙を置いてある。"
+        },
+        {
+          "id": "cp-38-05",
+          "boundary": "outside",
+          "label": "Result target cannot use へ; を cannot stack with は",
+          "jp": "友達と相談して、医者へなる覚悟をした。",
+          "reading": "ともだちとそうだんして、いしゃへなるかくごをした。",
+          "en": "Intended: After consulting my friend, I resolved to become a doctor.",
+          "note": "Ungrammatical: なる marks a final resultant identity/state, which requires pinpoint に (医者になる), never directional へ. Likewise, *覚悟をはした is always invalid.",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-38-01",
+          "jp": "遠坂を頼む",
+          "reading": "とおさかをたのむ",
+          "en": "I'm counting on you for Tohsaka.",
+          "note": "Verb 頼む takes the entrusted person or matter directly with を, even when English inserts prepositions like 'for' or 'with'.",
+          "lapses": 1,
+          "audio": "lab-38-jlab-01.mp3",
+          "tts_text": "遠坂を頼む",
+          "speaker": "male"
+        },
+        {
+          "id": "jlab-38-02",
+          "jp": "恐ろしい夢を見た",
+          "reading": "おそろしいゆめをみた",
+          "en": "I had a terrifying dream.",
+          "note": "In Japanese you 'see' a dream (夢を見る) with direct-object を rather than 'having' one.",
+          "lapses": 1,
+          "audio": "lab-38-jlab-02.mp3",
+          "tts_text": "恐ろしい夢を見た",
+          "speaker": "male"
+        }
+      ],
+      "recycled_vocab": [
+        "覚悟",
+        "我慢",
+        "確認",
+        "状況",
+        "避ける",
+        "相手",
+        "戻る",
+        "置く"
+      ]
+    },
+    "TK-4.4.4-noni": {
+      "grammar_id": "TK-4.4.4-noni",
+      "hook_conflict": "Every textbook glosses のに as 'although / even though', right next to けど and が ('but'). So why does a sentence like '明日、京都へ行きますのに、お土産は何がいいですか' sound jarringly wrong to a native ear—and why does '意外のに' break completely unless you insert a hidden な? In Story 01, when the narrator checks the clock and sighs 'まだ七時半なのに' ('even though it's only 7:30...'), there is a sharp emotional edge—a clash between what ought to be true at dawn and the warm bakery lights already glowing. If you treat のに as a generic 'but', you miss both its grammatical anatomy and its emotional sting.",
+      "mental_model_deep": "のに is the exact morphological twin of explanatory cause ので (TK-4.4.3). It fuses two familiar pieces: the explanatory nominalizer の—which packages Clause A as an already-settled premise and forces nouns and na-adjectives to take な (意外なのに, まだ七時半なのに; past だったのに)—plus the pinpoint target particle に, here acting like a collision point. When you place Clause B right up against an established premise with のに, you declare a violated expectation, irony, or bruised sense of fairness: 'Given settled fact A, surprisingly/frustratingly B happened anyway!' Because のに encodes genuine surprise or grievance over a clash of facts, it has two strict boundaries that けど and が do not share. First, you cannot use のに as a polite conversational softener or neutral topic bridge ('I'm going to Kyoto, so...'). Second, Clause B after のに cannot be the speaker's own command, request, or invitation (such as 〜てください or 〜ましょう)—you cannot scold reality with a violated expectation and then issue an order in the same breath. Finally, when a speaker trails off at the end of a sentence with 〜のに… (せっかく覚悟したのに…), the unspoken second half is left hanging in the air as pure regret or disappointment.",
+      "foreshadowing": "Mastering the な-insertion inside なのに pays immediate dividends everywhere explanatory の appears. You will see that exact same な-rule again in formal explanations (〜のだ / 〜なんだ), Quoted Descriptions (TK-4.12: 〜というのに), Formal Conclusions (TK-5.11: 〜わけだ), and even Conditionals (TK-4.8), where 〜たら discovers an unexpected result without the personal grievance carried by のに. And trailing sentence-final 〜のに… links naturally with regret expressions like 〜てしまう (TK-5.3).",
+      "diagram_key": "noni",
+      "extra_diagrams": [
+        "kedo",
+        "kara",
+        "node"
+      ],
+      "axis_matrix": {
+        "title": "Contrast Connectors: Clause Attachment × Expectation Stance",
+        "x_label": "Clause Attachment",
+        "y_label": "Connector",
+        "columns": [
+          "Verb / い-Adj",
+          "Noun / な-Adj (Non-Past)",
+          "Noun / な-Adj (Past)",
+          "Sentence-Final Trailing"
+        ],
+        "rows": [
+          {
+            "label": "のに (Violated Expectation)",
+            "cells": [
+              "頑張ったのに (surprise / regret)",
+              "意外なのに (requires な!)",
+              "必要だったのに (だった + のに)",
+              "せっかく待ったのに… (hanging regret)"
+            ]
+          },
+          {
+            "label": "けど / が (Neutral / Softener)",
+            "cells": [
+              "頑張ったけど (neutral contrast)",
+              "意外だけど (requires だ!)",
+              "必要だったけど (neutral past)",
+              "行きたいんですけど… (polite hedge)"
+            ]
+          },
+          {
+            "label": "ので (Objective Cause Twin)",
+            "cells": [
+              "頑張ったので (natural reason)",
+              "意外なので (requires な!)",
+              "必要だったので (past reason)",
+              "時間がないので… (soft excuse)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-444-01",
+          "boundary": "inside",
+          "label": "Frustrated expectation after a verb (〜たのに)",
+          "jp": "せっかく覚悟して我慢したのに、全く効果がなかった。",
+          "reading": "せっかくかくごしてがまんしたのに、まったくこうかがなかった。",
+          "en": "Even though I went to the trouble of steeling myself and enduring it, there was no effect at all.",
+          "note": "せっかく ('with much trouble') and frustrated outcome 全く効果がなかった naturally lock together with のに.",
+          "audio": "lab-444-cp-01.mp3",
+          "tts_text": "せっかく覚悟して我慢したのに、全く効果がなかった。"
+        },
+        {
+          "id": "cp-444-02",
+          "boundary": "inside",
+          "label": "Noun / な-adjective requires なのに",
+          "jp": "意外な反応なのに、相手は表情を全く隠さなかった。",
+          "reading": "いがいないはんのうなのに、あいてはひょうじょうをまったくかくさなかった。",
+          "en": "Even though it was an unexpected reaction, the other person didn't hide their expression at all.",
+          "note": "Because 反応 is a noun, explanatory の demands な before it: 反応なのに.",
+          "audio": "lab-444-cp-02.mp3",
+          "tts_text": "意外な反応なのに、相手は表情を全く隠さなかった。"
+        },
+        {
+          "id": "cp-444-03",
+          "boundary": "edge",
+          "label": "Sentence-final trailing regret (〜のに…)",
+          "jp": "みんなのために確認しておいたのに。",
+          "reading": "みんなのためにかくにんしておいたのに。",
+          "en": "Even though I made sure to check it in advance for everyone...",
+          "note": "Ending directly on のに leaves the disappointed consequence unstated—an everyday spoken pattern for unspoken regret.",
+          "audio": "lab-444-cp-03.mp3",
+          "tts_text": "みんなのために確認しておいたのに。"
+        },
+        {
+          "id": "cp-444-04",
+          "boundary": "edge",
+          "label": "Neutral background / invitation needs が or けど",
+          "jp": "これから状況を確認しますが、少し時間がかかります。",
+          "reading": "これからじょうきょうをかくにんしますが、すこしじかんがかかります。",
+          "en": "I'll check the situation from here on, and it will take a little time.",
+          "note": "No expectation is being violated here—using のに would sound bizarrely aggrieved, so neutral が/けど is required.",
+          "audio": "lab-444-cp-04.mp3",
+          "tts_text": "これから状況を確認しますが、少し時間がかかります。"
+        },
+        {
+          "id": "cp-444-05",
+          "boundary": "outside",
+          "label": "Cannot link のに to speaker's invitation/command (or drop な)",
+          "jp": "まだ時間がないのに、早く逃げましょう！",
+          "reading": "まだじかんがないのに、はやくにげましょう！",
+          "en": "Intended: Even though we don't have time, let's hurry and run!",
+          "note": "Ungrammatical: のに cannot attach to a speaker's volitional invitation/command (〜ましょう / 〜てください). Use から/ので for reason or けど for contrast. Also invalid: *意外のに (missing な).",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-444-01",
+          "jp": "負けたのに偉そうだニャ",
+          "reading": "まけたのにえらそうだニャ",
+          "en": "Even though he lost, he acts so full of himself, nya.",
+          "note": "Classic violated-expectation contrast: losing [A] colliding with acting arrogant [B] with そうだ appearance.",
+          "lapses": 2,
+          "audio": "lab-444-jlab-01.mp3",
+          "tts_text": "負けたのに偉そうだニャ",
+          "speaker": "male"
+        },
+        {
+          "id": "jlab-444-02",
+          "jp": "みんなで頑張ったのに悔しいよ",
+          "reading": "みんなでがんばったのにくやしいよ",
+          "en": "We all worked so hard, yet it's so frustrating!",
+          "note": "のに pairs naturally with emotional frustration (悔しい) and assertive sentence-final よ.",
+          "lapses": 2,
+          "audio": "lab-444-jlab-02.mp3",
+          "tts_text": "みんなで頑張ったのに悔しいよ"
+        }
+      ],
+      "recycled_vocab": [
+        "せっかく",
+        "覚悟",
+        "我慢",
+        "意外",
+        "効果",
+        "全く",
+        "反応",
+        "表情",
+        "隠す"
+      ]
+    },
+    "TK-4.3-question-marker": {
+      "grammar_id": "TK-4.3-question-marker",
+      "hook_conflict": "Look closely at two of your highest-lapse Jlab cards: 誰かいないかな ('I wonder if someone is there') and 誰も頑張ってる ('Everyone is doing their best'). Wait—didn't every beginner cheat sheet tell you 誰も means 'nobody'? And why does a casual question like 食べるか？ sound gruff or confrontational in conversation, whereas 食べるの？ sounds natural and warm—and why does attaching か after だ (*学生だか) sound completely broken? Calling か 'the Japanese question mark' hides what か actually does and leaves learners guessing across three separate systems.",
+      "mental_model_deep": "か is not a punctuation mark; it is an open-uncertainty operator. Once you separate its three distinct jobs, every piece locks into place. First, at the sentence boundary, register splits cleanly: after polite ます or です, か forms a crisp, courteous question (辛いんですか) or polite negative invitation (休みませんか). In casual speech, however, bare sentence-final か sounds blunt, challenging, or rhetorical—unless you soften it inward into self-wondering かな ('I wonder if...'). Real casual questions rely on rising intonation (食べる？) or explanatory の？ (食べるの？), and だ + か (*学生だか) is strictly ungrammatical because assertive だ clashes with open uncertainty か (drop だ: 学生か / 学生なの？). Second, inside a larger sentence, か acts as a clause-embedding bracket: wrapping a plain clause in 〜か (wh-question: いつ戻るか) or 〜かどうか (yes/no question: 必要かどうか) turns an open question into a noun-like package inside verbs such as 知る, 確認する, or 分からない. Third, attached to question words (誰, 何, どこ, いつ), か forms a three-way quantifier grid: Q + か creates an existential 'some-' (誰か = someone, 何か = something); Q + でも creates universal free-choice 'any-' (誰でも = anyone, 何でも = anything); and Q + も marks universal totality—which means 'every/all' on a positive verb (誰も頑張ってる = everyone is trying hard) and flips to 'none/no-' on a negative verb (誰もいない = nobody is here). Watch particle order closely too: case particles follow か (誰かに, どこかへ) yet precede も (誰にも, どこにも)!",
+      "foreshadowing": "Learning to hear 〜か and 〜かどうか as self-contained noun-like clauses prepares you directly for Quoted Clauses (TK-4.11: 〜かと思う, 〜か聞く) and Conditionals (TK-4.8: どうせ行っても… / もし必要なら…). Meanwhile, self-directed かな connects right into Nuanced Sentence-Ending Particles (TK-4.18) such as っけ and ものか.",
+      "diagram_key": "question_ka",
+      "extra_diagrams": [],
+      "axis_matrix": {
+        "title": "The か Uncertainty Operator & Question-Word Quantifier Grid",
+        "x_label": "Quantifier / Clause Role",
+        "y_label": "Base Element",
+        "columns": [
+          "+ か (Some- / Embedded)",
+          "+ も + Positive (Every)",
+          "+ も + Negative (None)",
+          "+ でも (Any- / Free Choice)"
+        ],
+        "rows": [
+          {
+            "label": "誰 (Who)",
+            "cells": [
+              "誰か (someone)",
+              "誰も (everyone: 誰も頑張ってる)",
+              "誰も〜ない (nobody: 誰もいない)",
+              "誰でも (anyone)"
+            ]
+          },
+          {
+            "label": "何 (What)",
+            "cells": [
+              "何か (something)",
+              "何もかも (everything)",
+              "何も〜ない (nothing)",
+              "何でも (anything: なんでも)"
+            ]
+          },
+          {
+            "label": "どこ (Where)",
+            "cells": [
+              "どこかへ (somewhere; particle after か)",
+              "どこも (everywhere)",
+              "どこにも〜ない (nowhere; に before も!)",
+              "どこでも (anywhere)"
+            ]
+          },
+          {
+            "label": "Clause (Wh vs. Y/N)",
+            "cells": [
+              "いつ戻るか / 行くかどうか確認する",
+              "—",
+              "—",
+              "どうせ〜ても (even if...)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-43-01",
+          "boundary": "inside",
+          "label": "Existential Q-word + か with self-wondering かな",
+          "jp": "部屋の様子がおかしいから、誰か隠れているのかな。",
+          "reading": "へやのようすがおかしいから、だれかかくれているのかな。",
+          "en": "Because the room looks strange, I wonder if someone is hiding.",
+          "note": "誰か picks out an unspecified 'someone', while のかな softens the casual question into inward wondering.",
+          "audio": "lab-43-cp-01.mp3",
+          "tts_text": "部屋の様子がおかしいから、誰か隠れているのかな。"
+        },
+        {
+          "id": "cp-43-02",
+          "boundary": "inside",
+          "label": "Embedded yes/no question (かどうか)",
+          "jp": "恐らく大丈夫だと思うけど、本当に必要かどうか確認しよう。",
+          "reading": "おそらく大丈夫だとおもうけど、ほんとうにひつようかどうかくにんしよう。",
+          "en": "I think it's probably fine, but let's check whether it is really necessary.",
+          "note": "かどうか embeds a plain yes/no clause (no だ before か) directly as the object of 確認しよう.",
+          "audio": "lab-43-cp-02.mp3",
+          "tts_text": "恐らく大丈夫だと思うけど、本当に必要かどうか確認しよう。"
+        },
+        {
+          "id": "cp-43-03",
+          "boundary": "edge",
+          "label": "Q + も flips polarity: 'nobody' vs. 'everyone'",
+          "jp": "状況は厳しいけど、誰も諦めないで前に進んでいる。",
+          "reading": "じょうきょうはきびしいけど、だれもあきらめないでまえにすすんでいる。",
+          "en": "Even though the situation is tough, nobody gives up and everyone keeps moving forward.",
+          "note": "With a negative verb (諦めないで), 誰も reads as 'nobody'; pair 誰も with a positive verb (誰も頑張ってる) and it means 'everyone'.",
+          "audio": "lab-43-cp-03.mp3",
+          "tts_text": "状況は厳しいけど、誰も諦めないで前に進んでいる。"
+        },
+        {
+          "id": "cp-43-04",
+          "boundary": "edge",
+          "label": "Particle order: case particle after か vs. before も",
+          "jp": "どこにも逃げられないし、誰にも相談できなかった。",
+          "reading": "どこにもにげられないし、だれにもそうだんできなかった。",
+          "en": "I couldn't escape anywhere, and I couldn't consult anyone.",
+          "note": "With も, the case particle に comes first (どこにも, 誰にも); with か, the case particle comes after (どこかへ, 誰かに).",
+          "audio": "lab-43-cp-04.mp3",
+          "tts_text": "どこにも逃げられないし、誰にも相談できなかった。",
+          "speaker": "male"
+        },
+        {
+          "id": "cp-43-05",
+          "boundary": "outside",
+          "label": "Assertive だ cannot precede か (*だか)",
+          "jp": "弟は学生だか？",
+          "reading": "おとうとはがくせいだか？",
+          "en": "Intended: Is your younger brother a student?",
+          "note": "Ungrammatical: だ asserts certainty and collides with question marker か. Use 学生ですか (polite) or 学生なの？ / 学生？ (casual).",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-43-01",
+          "jp": "誰かいないかな",
+          "reading": "だれかいないかな",
+          "en": "I wonder if there's someone here?",
+          "note": "Layers existential 誰か ('someone'), negative existence いない, and self-wondering かな in a single compact line.",
+          "lapses": 2,
+          "audio": "lab-43-jlab-01.mp3",
+          "tts_text": "誰かいないかな"
+        },
+        {
+          "id": "jlab-43-02",
+          "jp": "誰も頑張ってる",
+          "reading": "だれもがんばってる",
+          "en": "Everyone is doing their best.",
+          "note": "Crucial polarity edge case: 誰も paired with a positive verb means 'everyone', not 'nobody'.",
+          "lapses": 1,
+          "audio": "lab-43-jlab-02.mp3",
+          "tts_text": "誰も頑張ってる",
+          "speaker": "male"
+        }
+      ],
+      "recycled_vocab": [
+        "恐らく",
+        "必要",
+        "確認",
+        "様子",
+        "状況",
+        "弟",
+        "逃げる",
+        "諦める",
+        "どうせ"
+      ]
+    },
+    "TK-4.13-trying": {
+      "grammar_id": "TK-4.13-trying",
+      "hook_conflict": "English uses one single verb, 'try', for two completely different worlds. In Story 02, you dip a silver spoon into a mystery Kyoto curry to taste how spicy it is (ひと口食べてみると). In another scene, you strain both hands against a rusted train door that refuses to budge an inch (開けようとしたけど、開かなかった). If you flatten both into 'try', you start making impossible claims like *重いドアを開けてみたけど、少しも動かなかった—literally saying you successfully opened the door to see what it was like, even though it never moved!",
+      "mental_model_deep": "Japanese keeps those two worlds cleanly separated along a single boundary: whether the action actually completes as an experiment, or remains an effortful aim. First, V-てみる literally chains V-て ('do V') with みる ('and look/see what happens', written in hiragana as a regular ru-verb). Because the verb itself happens, 食べてみた means you really ate a bite in order to observe the result—which is why 食べてみたい ('I'd like to try eating it') and 使ってみてください ('please give it a try') are warm, everyday invitations. Second, V(volitional) + とする builds 'attempt' from two upcoming frontier pieces: the verb's volitional form (〜よう for ru-verbs like 開けよう, o-row + う for u-verbs like 話そう, and しよう / こよう for する / 来る), which expresses an internal impulse ('let's do V'), wrapped inside the quotation particle と and the action verb する. Literally, you 'make a move toward [let's do V]'. Because you are only aiming at the action, 〜ようとする leaves completion open—and is the natural pattern when an attempt is interrupted, resisted, or caught mid-motion (逃げようとしたけど見つかった, 何かを言おうとしている).",
+      "foreshadowing": "Notice that you have not reached Volitional (TK-4.10) or Quoted Clauses (TK-4.11) yet in your grammar map—and that is precisely why 〜ようとする is such a valuable bridge! Seeing 開けよう + と + する right now gives you an intuitive preview of how volitional stems capture inner intention (行こう！) and how quotation particle と packages a thought or impulse as an object for する, 思う, or 決める (行こうと思う = 'I'm thinking of going').",
+      "diagram_key": "temiru",
+      "extra_diagrams": [],
+      "axis_matrix": {
+        "title": "Two Faces of 'Try': Action Completion × Speaker Intention",
+        "x_label": "Construction",
+        "y_label": "Context / Outcome",
+        "columns": [
+          "V-てみる (Do & Observe)",
+          "V(volitional) + とする (Aim & Attempt)"
+        ],
+        "rows": [
+          {
+            "label": "Exploratory Test (Action completes)",
+            "cells": [
+              "直接話してみた (spoke to see how it went)",
+              "× (sounds like straining just to utter words)"
+            ]
+          },
+          {
+            "label": "Blocked or Interrupted Effort",
+            "cells": [
+              "× (開けてみたけど開かなかった contradicts itself!)",
+              "ドアを開けようとしたけど、開かなかった"
+            ]
+          },
+          {
+            "label": "Caught Mid-Motion Right Now",
+            "cells": [
+              "今、使って試しているところ",
+              "何かを言おうとしている (about to / trying to say)"
+            ]
+          },
+          {
+            "label": "Desire / Soft Suggestion",
+            "cells": [
+              "新しい方法をやってみたい / 食べてみてください",
+              "× (rarely imperative; describes observed effort)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-413-01",
+          "boundary": "inside",
+          "label": "Exploratory test run (〜てみる)",
+          "jp": "効果を確かめるために、新しいやり方を自分で使ってみた。",
+          "reading": "こうかをたしかめるために、あたらしいやりかたをじぶんでつかってみた。",
+          "en": "To confirm the effect, I tried using the new method myself.",
+          "note": "The speaker actually used the method to observe how well it worked—classic exploratory 〜てみる.",
+          "audio": "lab-413-cp-01.mp3",
+          "tts_text": "効果を確かめるために、新しいやり方を自分で使ってみた。"
+        },
+        {
+          "id": "cp-413-02",
+          "boundary": "inside",
+          "label": "Effortful / interrupted attempt (volitional + とする)",
+          "jp": "相手の反応が怖くて、思わず本当の気持ちを隠そうとした。",
+          "reading": "あいてのはんのうがこわくて、おもわずほんとうのきもちをかくそうとした。",
+          "en": "Afraid of the other person's reaction, I instinctively tried to hide my true feelings.",
+          "note": "隠す -> volitional 隠そう + とした shows the impulse/attempt to conceal, regardless of whether it succeeded.",
+          "audio": "lab-413-cp-02.mp3",
+          "tts_text": "相手の反応が怖くて、思わず本当の気持ちを隠そうとした。"
+        },
+        {
+          "id": "cp-413-03",
+          "boundary": "edge",
+          "label": "Same verb, opposite completion boundary",
+          "jp": "空気を変えるために窓を開けてみたが、隣の重い窓はいくら押しても開けようとするだけで開かなかった。",
+          "reading": "くうきをかえるためにまどをあけてみたが、となりのをもいまどはいくらおしてもあけようとするだけであかなかった。",
+          "en": "I opened the window to see if it would change the air, whereas no matter how hard I pushed the heavy window next to it, I only tried to open it and it wouldn't open.",
+          "note": "開けてみた means the window genuinely opened; 開けようとする captures effort against a jammed latch.",
+          "audio": "lab-413-cp-03.mp3",
+          "tts_text": "空気を変えるために窓を開けてみたが、隣の重い窓はいくら押しても開けようとするだけで開かなかった。"
+        },
+        {
+          "id": "cp-413-04",
+          "boundary": "outside",
+          "label": "Logical contradiction: 〜てみる cannot fail to occur",
+          "jp": "重い窓を開けてみたけど、少しも動かなかった。",
+          "reading": "おもいまどをあけてみたけど、すこしもうごかなかった。",
+          "en": "Intended: I tried opening the heavy window, but it didn't budge at all.",
+          "note": "Ungrammatical/contradictory: 開けてみた entails that you actually opened the window, clashing directly with 少しも動かなかった. Use 開けようとしたけど (and never mix dictionary/volitional stems like *開けようてみる).",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-413-01",
+          "jp": "行ってみる",
+          "reading": "いってみる",
+          "en": "I'll go and see / try going.",
+          "note": "Highest-lapse TK-4.13 card (3 lapses): exploratory 〜てみる on 行く means going somewhere to check things out firsthand.",
+          "lapses": 3,
+          "audio": "lab-413-jlab-01.mp3",
+          "tts_text": "行ってみる",
+          "speaker": "male"
+        },
+        {
+          "id": "jlab-413-02",
+          "jp": "私の食べてみる",
+          "reading": "わたしのたべてみる",
+          "en": "I'll try eating mine (or try some of mine).",
+          "note": "Pairs nominalized possessive 私の (TK-3.11.4) with exploratory 食べてみる.",
+          "lapses": 1,
+          "audio": "lab-413-jlab-02.mp3",
+          "tts_text": "私の食べてみる"
+        }
+      ],
+      "recycled_vocab": [
+        "直接",
+        "避ける",
+        "納得",
+        "無視",
+        "能力",
+        "悩む",
+        "合わせる",
+        "使う",
+        "受ける"
+      ]
+    },
+    "TK-4.5.4-teoku": {
+      "grammar_id": "TK-4.5.4-teoku",
+      "hook_conflict": "Out of only 6 Jlab cards for 〜ておく, every single card has produced a lapse—a 100% lapse rate—and the base verb 置く ('put, place') sits right on your Kaishi leech list too. Why does such a short phrase feel slippery? Partly because textbooks reduce 〜ておく to 'do in advance', which leaves learners puzzled when someone says 'leave the window open' (開けておく), and partly because in real speech 〜ておく collapses into 〜とく and 〜でおく collapses into 〜どく (覚えといて, 読んどく), hiding おく from your ears altogether.",
+      "mental_model_deep": "Recover the literal spatial metaphor inside V-て + おく (always written in hiragana as an auxiliary, never kanji *て置く): you perform an action deliberately right now and 'place' its completed result onto the shelf so it stays ready for what comes next. Once you hold that single image, both everyday uses emerge automatically. First, proactive preparation: you check the schedule or make dinner ahead of time so you have breathing room later (先に状況を確認しておく, 晩ご飯を作っておく). Second, leaving a state standing as-is: you leave the light on, leave a door open, or leave something untouched for the moment (しばらくそのままにしておく). Keep 〜ておく cleanly distinct from its close neighbor 〜てある (TK-4.5.3): 〜てある is a static camera shot noticing an object already resting in a prepared state (お茶が用意してある, using が/は), whereas 〜ておく is the active, intentional agent putting that preparation in place (お茶を用意しておく, using を). Finally, train your ear for the spoken contraction: ておく slides into とく (書いておく -> 書いとく) and でおく slides into どく (読んでおく -> 読んどく), conjugating just like a regular u-verb (書いといた, 覚えといて).",
+      "foreshadowing": "Because 〜ておく plants an action for a later payoff, it teams up constantly with Conditionals (TK-4.8: 確認しておけば安心だ / 買っておいたら便利だ) and Obligation (TK-4.9: 覚悟を決めておかなければならない). You will also meet the leaving-in-place half again in Unchanged States (TK-5.13: 〜ままにしておく).",
+      "diagram_key": "teoku",
+      "extra_diagrams": [
+        "te_aru"
+      ],
+      "axis_matrix": {
+        "title": "Preparation & Result Aspect: 〜ておく vs. 〜てある Across Registers",
+        "x_label": "Form / Register",
+        "y_label": "Aspect & Sound Rule",
+        "columns": [
+          "Neutral / Dictionary",
+          "Polite (〜ます)",
+          "Casual Contraction (〜とく / 〜どく)",
+          "Key Particle Pattern"
+        ],
+        "rows": [
+          {
+            "label": "〜ておく (Deliberate Prep / Leave Ready)",
+            "cells": [
+              "確認しておく",
+              "確認しておきます",
+              "確認しとく / 確認しといて",
+              "Agent が Object を V-ておく"
+            ]
+          },
+          {
+            "label": "〜でおく (ん・ぐ・ぶ・む Verbs)",
+            "cells": [
+              "読んでおく / 頼んでおく",
+              "読んでおきます",
+              "読んどく / 頼んどく",
+              "Voiced で + おく -> どく"
+            ]
+          },
+          {
+            "label": "〜てある (Result Resting Ready)",
+            "cells": [
+              "確認がしてある",
+              "確認がしてあります",
+              "(rarely contracted)",
+              "Object が/は V-てある (no を)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-454-01",
+          "boundary": "inside",
+          "label": "Proactive preparation ahead of time (〜ておく)",
+          "jp": "大事な予定があるから、先に相手の状況をしっかり確認しておきます。",
+          "reading": "だいじなよていがあるから、さきにあいてのじょうきょうをしっかりかくにんしておきます。",
+          "en": "Because there is an important schedule, I will confirm the other person's situation thoroughly ahead of time.",
+          "note": "先に ('ahead') + intentional action 確認しておきます creates readiness for the upcoming event.",
+          "audio": "lab-454-cp-01.mp3",
+          "tts_text": "大事な予定があるから、先に相手の状況をしっかり確認しておきます。"
+        },
+        {
+          "id": "cp-454-02",
+          "boundary": "inside",
+          "label": "Spoken contraction (〜ておいて -> 〜といて)",
+          "jp": "必要な記憶だから、忘れないようにメモに書いといてね。",
+          "reading": "ひつようなきおくだから、わすれないようにめもにかいといてね。",
+          "en": "Since it's something we need to remember, write it down in a note ahead of time so you don't forget, okay?",
+          "note": "書いておいて contracts smoothly in everyday conversation to 書いといて.",
+          "audio": "lab-454-cp-02.mp3",
+          "tts_text": "必要な記憶だから、忘れないようにメモに書いといてね。"
+        },
+        {
+          "id": "cp-454-03",
+          "boundary": "edge",
+          "label": "Action of preparing (〜ておく) vs. prepared state (〜てある)",
+          "jp": "余裕を持って温かいお茶を用意しておいたから、もうテーブルにお茶が用意してあるよ。",
+          "reading": "よゆうをもってあたたかいおちゃをよういしておいたから、もうてーぶるにおちゃがよういしてあるよ。",
+          "en": "I prepared hot tea in advance with time to spare, so tea is already set out on the table.",
+          "note": "を用意しておいた highlights the deliberate prep (object を); が用意してある observes the resulting state on the table (subject が).",
+          "audio": "lab-454-cp-03.mp3",
+          "tts_text": "余裕を持って温かいお茶を用意しておいたから、もうテーブルにお茶が用意してあるよ。"
+        },
+        {
+          "id": "cp-454-04",
+          "boundary": "edge",
+          "label": "Leaving a situation untouched for now (〜ておく)",
+          "jp": "今すぐ動くと危ないから、しばらくこの状態のままにしておこう。",
+          "reading": "いますぐうごくとあぶないから、しばらくこのじょうたいのままにしておこう。",
+          "en": "Moving right away is dangerous, so let's leave things in this state for a while.",
+          "note": "No frantic preparation here—〜ておく simply means deliberately leaving the current state undisturbed.",
+          "audio": "lab-454-cp-04.mp3",
+          "tts_text": "今すぐ動くと危ないから、しばらくこの状態のままにしておこう。",
+          "speaker": "male"
+        },
+        {
+          "id": "cp-454-05",
+          "boundary": "outside",
+          "label": "Requires volitional agency (uncontrolled events cannot 〜ておく)",
+          "jp": "雨が降っておくので、傘を持っていく。",
+          "reading": "あめがふっておくので、かさをもっていく。",
+          "en": "Intended: Since it's raining in advance, I'll take an umbrella.",
+          "note": "Ungrammatical: 〜ておく demands an intentional agent choosing to prepare or leave a state. Natural weather or accidental verbs like 降る or 忘れる cannot take 〜ておく.",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-454-01",
+          "jp": "晩ご飯を作っておく",
+          "reading": "ばんごはんをつくっておく",
+          "en": "I'll make dinner ahead of time.",
+          "note": "Canonical Tae Kim §4.5.4 preparation pattern (reflecting the 6 cards / 6 lapses summary in ANKI_IMPORT_REPORT.md): deliberate preparation before eating or returning.",
+          "lapses": 1,
+          "audio": "lab-454-jlab-01.mp3",
+          "tts_text": "晩ご飯を作っておく"
+        },
+        {
+          "id": "jlab-454-02",
+          "jp": "ちゃんと覚えといて",
+          "reading": "ちゃんとおぼえといて",
+          "en": "Make sure to keep this memorized (ahead of time).",
+          "note": "Canonical Tae Kim §4.5.4 spoken contraction: 覚えておいて contracts to 覚えといて.",
+          "lapses": 1,
+          "audio": "lab-454-jlab-02.mp3",
+          "tts_text": "ちゃんと覚えといて"
+        }
+      ],
+      "recycled_vocab": [
+        "置く",
+        "先に",
+        "しばらく",
+        "確認",
+        "必要",
+        "記憶",
+        "様子",
+        "状態",
+        "余裕"
+      ]
+    },
+    "TK-4.5.5-teiku-tekuru": {
+      "grammar_id": "TK-4.5.5-teiku-tekuru",
+      "hook_conflict": "Out of all 71 concepts in your grammar map, 〜ていく and 〜てくる hold the #1 spot for Anki friction: 14 lapses across just 18 Jlab cards, with 4 high-lapse trouble cards like 傘買って行くか and 今日持ってきた. Why do two tiny words like 行く ('go') and 来る ('come') cause so much chaos? Because English breaks them into five unrelated translations—'take' (持っていく), 'bring' (持ってくる), 'run away' (走っていく), 'keep increasing' (増えていく), and 'have been studying' (勉強してきた)—hiding the single camera rule that unifies all five.",
+      "mental_model_deep": "Plant a single camera right at 'Here & Now'—the speaker's current physical place and present moment in time. Every 〜てくる and 〜ていく simply traces motion relative to that camera. 〜てくる is an arrow pointing TOWARD the camera (toward me in space, or up to now in time): holding an item and coming toward me is 持ってくる ('bring'); a train rushing toward the platform in Story 03 is 走って来た; a distant star or realization emerging into view is 見えてくる or 分かってくる; and endurance stretching from the past up to this very moment is これまで我慢してきた ('I have endured up to now'). Conversely, 〜ていく is an arrow pointing AWAY from the camera (away from me in space, or onward into the future): holding an item and heading away is 持っていく ('take'); buying an umbrella before heading out is 傘を買っていく; a train climbing away into the night sky is 登っていく; fading out of sight is 消えていく; and continuing change from now onward is これからも変わっていく ('will keep changing from here on'). Watch one special idiomatic edge case on 〜てくる: in daily errands like ちょっと確認してくる ('I'll go check and be right back'), 〜てくる compresses the whole round-trip because the speaker ends back at the starting camera!",
+      "foreshadowing": "Once you feel the speaker's viewpoint—toward my circle vs. outward away from me—you have already unlocked the spatial engine behind Giving & Receiving (TK-4.14), where くれる moves a favor toward me/my in-group while あげる sends a favor outward away from me. And combining trajectory with Conditionals (TK-4.8: 続けていけば、必ず分かってくる) lets you express long-term cause and growth in one breath.",
+      "diagram_key": "teiku_tekuru",
+      "extra_diagrams": [],
+      "axis_matrix": {
+        "title": "Viewpoint Trajectory Matrix: Domain × Direction from 'Here & Now'",
+        "x_label": "Direction Relative to Speaker Camera",
+        "y_label": "Trajectory Domain",
+        "columns": [
+          "〜てくる (Toward Me / Up to Now)",
+          "〜ていく (Away from Me / From Now Onward)"
+        ],
+        "rows": [
+          {
+            "label": "1. Transport & Manner (Space)",
+            "cells": [
+              "傘を持ってくる (bring here) / 走って来た",
+              "傘を持っていく (take away) / 走っていく"
+            ]
+          },
+          {
+            "label": "2. Sequence & Round-Trip",
+            "cells": [
+              "ちょっと確認してくる (go check & return here)",
+              "傘を買っていく (buy and head onward)"
+            ]
+          },
+          {
+            "label": "3. Emerging vs. Fading State",
+            "cells": [
+              "光が見えてくる / 温まってくる (emerges into view)",
+              "光が消えていく (fades away from view)"
+            ]
+          },
+          {
+            "label": "4. Timeline (Past <-> Future)",
+            "cells": [
+              "今まで繰り返してきた (up until now)",
+              "これから変わっていく (from now into the future)"
+            ]
+          }
+        ]
+      },
+      "contrast_pairs": [
+        {
+          "id": "cp-455-01",
+          "boundary": "inside",
+          "label": "Physical transport toward vs. away from speaker",
+          "jp": "必要な物はここへ持ってきて、余計な荷物はあちらへ持っていこう。",
+          "reading": "ひつようなものはここへもってきて、よけいなにもつはあちらへもっていこう。",
+          "en": "Let's bring the necessary things over here and take the extra luggage over there.",
+          "note": "持ってくる moves toward 'here' (ここ); 持っていく moves away toward 'there' (あちら).",
+          "audio": "lab-455-cp-01.mp3",
+          "tts_text": "必要な物はここへ持ってきて、余計な荷物はあちらへ持っていこう。"
+        },
+        {
+          "id": "cp-455-02",
+          "boundary": "inside",
+          "label": "Temporal anchor: up to now (〜てきた) vs. future onward (〜ていく)",
+          "jp": "これまで何度も繰り返してきたけど、現在からは少しずつ変わっていくはずだ。",
+          "reading": "これまでなんどもくりかえしてきたけど、げんざいからはすこしずつかわっていくはずだ。",
+          "en": "We have repeated this many times up to now, yet from the present onward things should gradually change.",
+          "note": "これまで ('up to now') pairs with 〜てきた; 現在から ('from now on') pairs with 〜ていく.",
+          "audio": "lab-455-cp-02.mp3",
+          "tts_text": "これまで何度も繰り返してきたけど、現在からは少しずつ変わっていくはずだ。"
+        },
+        {
+          "id": "cp-455-03",
+          "boundary": "edge",
+          "label": "Round-trip errand (〜てくる = go do X and come back)",
+          "jp": "途中で駅の気配をちょっと見てくるから、ここで待っていて。",
+          "reading": "とちゅうでえきのきはいをちょっとみてくるから、ここでまっていて。",
+          "en": "I'll go take a quick look at what's happening at the station and come right back, so wait here.",
+          "note": "を見てくる does not mean 'come while looking'—it means go over, look, and return to 'here' where you are waiting.",
+          "audio": "lab-455-cp-03.mp3",
+          "tts_text": "途中で駅の気配をちょっと見てくるから、ここで待っていて。",
+          "speaker": "male"
+        },
+        {
+          "id": "cp-455-04",
+          "boundary": "edge",
+          "label": "Emerging perception into current awareness (〜てくる)",
+          "jp": "長い距離を歩いていくうちに、必ず向こうの灯りが見えてくる。",
+          "reading": "ながいきょりをあるいていくうちに、かならずむこうのあかりがみえてくる。",
+          "en": "As you walk along the long distance, the lights ahead will surely come into view.",
+          "note": "Walking away from the starting point uses 歩いていく, while the distant light entering your field of vision uses 見えてくる.",
+          "audio": "lab-455-cp-04.mp3",
+          "tts_text": "長い距離を歩いていくうちに、必ず向こうの灯りが見えてくる。"
+        },
+        {
+          "id": "cp-455-05",
+          "boundary": "outside",
+          "label": "Timeline clash: 今まで ('up to now') cannot take 〜ていく",
+          "jp": "今まで十年間、この街でずっと暮らしていく。",
+          "reading": "いままでじゅうねんかん、このまちでずっとくらしていく。",
+          "en": "Intended: For ten years up until now, I have been living in this town.",
+          "note": "Ungrammatical: 今まで anchors a span ending at 'now', which points toward the speaker's present and demands 暮らしてきた (never forward-looking 〜ていく).",
+          "unacceptable": true,
+          "audio": null
+        }
+      ],
+      "jlab_examples": [
+        {
+          "id": "jlab-455-01",
+          "jp": "傘買って行くか",
+          "reading": "かさかっていくか",
+          "en": "Guess I'll buy an umbrella and head out.",
+          "note": "Sequential trajectory (2 lapses): buy an umbrella first, then move onward away from the shop/home (〜ていく).",
+          "lapses": 2,
+          "audio": "lab-455-jlab-01.mp3",
+          "tts_text": "傘買って行くか",
+          "speaker": "male"
+        },
+        {
+          "id": "jlab-455-02",
+          "jp": "今日持ってきた",
+          "reading": "きょうもってきた",
+          "en": "I brought it today.",
+          "note": "Physical transport toward the speaker's current scene (2 lapses): 持つ + てくる -> 'bring'.",
+          "lapses": 2,
+          "audio": "lab-455-jlab-02.mp3",
+          "tts_text": "今日持ってきた"
+        }
+      ],
+      "recycled_vocab": [
+        "戻る",
+        "変わる",
+        "繰り返す",
+        "途中",
+        "距離",
+        "気配",
+        "必ず",
+        "現在",
+        "失う"
+      ]
+    }
+  }
+}

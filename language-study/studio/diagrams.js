@@ -1,6 +1,7 @@
 /* Inline conceptual SVG diagrams for Japanese particles and grammar patterns. */
 (function () {
   const SVG_BASE = 'viewBox="0 0 260 96" width="260" height="96" class="grammar-svg" role="img"';
+  let defUid = 0;
 
   const DIAGRAMS = {
     wa: `
@@ -348,20 +349,87 @@
         <text x="185" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">〜てある</text>
         <text x="185" y="61" text-anchor="middle" font-size="10" fill="var(--muted)">done intentionally, ready</text>
       </svg>`,
+
+    teiku_tekuru: `
+      <svg ${SVG_BASE} aria-label="Directional and temporal trajectory teiku and tekuru">
+        <rect x="6" y="20" width="68" height="48" rx="9" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+        <text x="40" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">〜てくる</text>
+        <text x="40" y="56" text-anchor="middle" font-size="9.5" fill="var(--muted)">toward / past→</text>
+        <path d="M76 44 L103 44" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arrowOk)"/>
+        <circle cx="130" cy="44" r="22" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <text x="130" y="41" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">HERE</text>
+        <text x="130" y="54" text-anchor="middle" font-size="9.5" fill="var(--muted)">&amp; NOW</text>
+        <path d="M155 44 L182 44" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+        <rect x="186" y="20" width="68" height="48" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="220" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">〜ていく</text>
+        <text x="220" y="56" text-anchor="middle" font-size="9.5" fill="var(--muted)">away / →future</text>
+        <text x="130" y="86" text-anchor="middle" font-size="10" fill="var(--muted)">speaker viewpoint trajectory in space &amp; time</text>
+      </svg>`,
+
+    teoku: `
+      <svg ${SVG_BASE} aria-label="Action done in advance teoku">
+        <line x1="14" y1="73" x2="246" y2="73" stroke="var(--border)" stroke-width="1.8"/>
+        <rect x="10" y="16" width="104" height="46" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="62" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">V ておく / とく</text>
+        <text x="62" y="52" text-anchor="middle" font-size="10" fill="var(--muted)">do &amp; leave ready</text>
+        <path d="M118 39 L154 39" stroke="var(--ok)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowOk)"/>
+        <text x="136" y="31" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ok)">set</text>
+        <rect x="160" y="16" width="90" height="46" rx="9" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="205" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">Future Need</text>
+        <text x="205" y="52" text-anchor="middle" font-size="10" fill="var(--muted)">effect stays put</text>
+        <circle cx="62" cy="73" r="4" fill="var(--accent)"/>
+        <circle cx="205" cy="73" r="4" fill="var(--ok)"/>
+        <text x="62" y="89" text-anchor="middle" font-size="9.5" fill="var(--muted)">now (prep)</text>
+        <text x="205" y="89" text-anchor="middle" font-size="9.5" fill="var(--muted)">later (ready)</text>
+      </svg>`,
+
+    temiru: `
+      <svg ${SVG_BASE} aria-label="Trying out temiru vs attempting volitional to suru">
+        <rect x="8" y="10" width="94" height="34" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+        <text x="55" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">V てみる</text>
+        <path d="M106 27 L142 27" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arrowOk)"/>
+        <rect x="148" y="10" width="104" height="34" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <text x="200" y="31" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">do &amp; see outcome</text>
+        <rect x="8" y="52" width="94" height="34" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+        <text x="55" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warn)">Vようとする</text>
+        <path d="M106 69 L142 69" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+        <rect x="148" y="52" width="104" height="34" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-dasharray="4 3"/>
+        <text x="200" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">exert effort toward</text>
+      </svg>`,
+
+    question_ka: `
+      <svg ${SVG_BASE} aria-label="Question marker ka and indeterminate grid">
+        <rect x="8" y="14" width="114" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="65" y="34" text-anchor="middle" font-size="10" fill="var(--muted)">OPEN / EMBEDDED</text>
+        <text x="65" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">[ Clause ] か</text>
+        <text x="65" y="70" text-anchor="middle" font-size="10" fill="var(--text)">〜か / かどうか</text>
+        <rect x="132" y="14" width="120" height="20" rx="5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.2"/>
+        <text x="192" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">Q+か = some- (何か)</text>
+        <rect x="132" y="38" width="120" height="20" rx="5" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.2"/>
+        <text x="192" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">Q+も = all / none</text>
+        <rect x="132" y="62" width="120" height="20" rx="5" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="192" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Q+でも = any- (何でも)</text>
+      </svg>`,
   };
 
   function wrapDefs(svgText) {
     if (!svgText) return "";
+    const uid = ++defUid;
+    const accentId = `arrowAccent_${uid}`;
+    const okId = `arrowOk_${uid}`;
     const defs = `
       <defs>
-        <marker id="arrowAccent" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <marker id="${accentId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"/>
         </marker>
-        <marker id="arrowOk" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <marker id="${okId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
           <path d="M0,0 L6,3 L0,6 Z" fill="var(--ok)"/>
         </marker>
       </defs>`;
-    return svgText.replace(/(<svg[^>]*>)/, `$1${defs}`);
+    return svgText
+      .replace(/url\(#arrowAccent\)/g, `url(#${accentId})`)
+      .replace(/url\(#arrowOk\)/g, `url(#${okId})`)
+      .replace(/(<svg[^>]*>)/, `$1${defs}`);
   }
 
   window.GrammarDiagrams = {
@@ -370,6 +438,9 @@
     },
     has(key) {
       return Boolean(DIAGRAMS[key]);
+    },
+    keys() {
+      return Object.keys(DIAGRAMS);
     },
   };
 })();
