@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-09",
   "plot_threads": {
     "thread-local-linearization": {
       "title": "Local Linearization",
@@ -854,13 +854,17 @@
         "Abstract Algebra (Quotient Structures)",
         "Point-Set Topology (Quotient Spaces)"
       ],
-      "status": "unknown",
-      "confidence": 0,
-      "last_reviewed": null,
-      "review_interval_days": null,
-      "next_review": null,
+      "status": "learning",
+      "confidence": 1,
+      "last_reviewed": "2026-12-09",
+      "review_interval_days": 2,
+      "next_review": "2026-12-11",
       "notes": "",
-      "materials": []
+      "materials": [
+        "tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md",
+        "tracks/schroder-analysis/visualizers/01-cantor-diagonal-explorer.html",
+        "tracks/schroder-analysis/exercises/01-1-equivalence-and-infinity.md"
+      ]
     },
     {
       "id": "AN-1.2",
@@ -893,13 +897,17 @@
         "Logic & Incompleteness",
         "Set Theory"
       ],
-      "status": "unknown",
-      "confidence": 0,
-      "last_reviewed": null,
-      "review_interval_days": null,
-      "next_review": null,
+      "status": "learning",
+      "confidence": 1,
+      "last_reviewed": "2026-12-09",
+      "review_interval_days": 2,
+      "next_review": "2026-12-11",
       "notes": "",
-      "materials": []
+      "materials": [
+        "tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md",
+        "tracks/schroder-analysis/visualizers/01-cantor-diagonal-explorer.html",
+        "tracks/schroder-analysis/exercises/01-1-equivalence-and-infinity.md"
+      ]
     },
     {
       "id": "AN-1.3",

@@ -1,0 +1,188 @@
+{
+  "id": "02-module-1-1-equivalence-infinity",
+  "title": "Module 1.1: Equivalence Relations & Infinity (AN-1.1, AN-1.2)",
+  "mode": "practice",
+  "visualizer_url": "/visualizers/01-cantor-diagonal-explorer.html",
+  "description": "Practice for Module 1.1 covering equivalence relation axioms, partitions, cardinality, and Cantor's diagonal argument. Open the Companion Visualizer above to test ideas live!",
+  "clusters": [
+    {
+      "id": "m11-c1",
+      "title": "Act I: Equivalence Relations & Partitions",
+      "subtitle": "Concept: AN-1.1",
+      "items": [
+        {
+          "id": "m11_1_rel_axis",
+          "title": "1. Testing the Three Equivalence Axioms",
+          "concept_ids": ["AN-1.1"],
+          "type": "bucket_sort",
+          "prompt": "Sort each binary relation into its exact axiom profile:",
+          "buckets": [
+            "Equivalence Relation",
+            "Fails Reflexivity Only",
+            "Fails Symmetry Only",
+            "Fails Transitivity Only"
+          ],
+          "items": [
+            {"id": "r1", "label": "$a \\sim b \\iff 3 \\mid (a - b)$ on $\\mathbb{Z}$", "answer": "Equivalence Relation"},
+            {"id": "r2", "label": "$x \\sim y \\iff xy > 0$ on $\\mathbb{R}$", "answer": "Fails Reflexivity Only"},
+            {"id": "r3", "label": "$x \\sim y \\iff x \\le y$ on $\\mathbb{R}$", "answer": "Fails Symmetry Only"},
+            {"id": "r4", "label": "$x \\sim y \\iff |x - y| \\le 1$ on $\\mathbb{R}$", "answer": "Fails Transitivity Only"}
+          ],
+          "hints": [
+            "Check x = 0 for xy > 0, check (2, 5) vs (5, 2) for <=, and check chaining 0 -> 0.7 -> 1.4 for |x - y| <= 1.",
+            "Remember 3 | (a - a) since 3 | 0, and if 3 divides (a - b) and (b - c) it divides their sum (a - c)."
+          ]
+        },
+        {
+          "id": "m11_2_refl_fallacy",
+          "title": "2. Spot the Bug: Does Symmetry + Transitivity Imply Reflexivity?",
+          "concept_ids": ["AN-1.1"],
+          "type": "spot_bug",
+          "prompt": "A student claims you only need Symmetry and Transitivity because Reflexivity follows automatically. **Click the flawed line:**",
+          "lines": [
+            {"num": 1, "text": "Suppose $\\sim$ is a symmetric and transitive relation on a set $X$, and let $x \\in X$."},
+            {"num": 2, "text": "Pick an element $y \\in X$ such that $x \\sim y$."},
+            {"num": 3, "text": "By symmetry, $y \\sim x$ also holds."},
+            {"num": 4, "text": "By transitivity on $x \\sim y$ and $y \\sim x$, we obtain $x \\sim x$, so $\\sim$ is reflexive."}
+          ],
+          "bug_lines": [2],
+          "why_prompt": "Briefly explain what hidden assumption line 2 sneaks in (or give a quick counterexample).",
+          "hints": [
+            "Think about an isolated element x in X that has NO partners at all.",
+            "Check what happens at x = 0 for the relation xy > 0 on R."
+          ]
+        },
+        {
+          "id": "m11_3_mod3_classes",
+          "title": "3. Quotient Buckets Modulo 3",
+          "concept_ids": ["AN-1.1"],
+          "type": "math_free",
+          "prompt": "Consider the equivalence relation $a \\sim b \\iff 3 \\mid (a - b)$ on $\\mathbb{Z}$.",
+          "fields": [
+            {"id": "num_classes", "label": "How many distinct equivalence classes are in $\\mathbb{Z}/{\\sim}$?", "placeholder": "\\text{enter number}"}
+          ],
+          "text_prompt": "List several positive and negative integers inside the equivalence class [1] (or describe [1] in words/symbols):",
+          "allow_photo": false,
+          "hints": [
+            "Equivalence classes correspond to remainders upon division by 3.",
+            "Remember negative numbers too: 1 - (-2) = 3, and 1 - (-5) = 6."
+          ]
+        },
+        {
+          "id": "m11_4_partition_parsons",
+          "title": "4. Proving Overlapping Classes Merge ($[x] \\cap [y] \\neq \\emptyset \\implies [x] \\subseteq [y]$)",
+          "concept_ids": ["AN-1.1", "PR-05"],
+          "type": "parsons",
+          "prompt": "Suppose $z \\in [x] \\cap [y]$ (so $x \\sim z$ and $y \\sim z$). Arrange the 4 valid steps proving $[x] \\subseteq [y]$ (leave out any invalid step):",
+          "blocks": [
+            {"id": "p1", "text": "Let $w \\in [x]$ be arbitrary, so $x \\sim w$.", "indent": 0},
+            {"id": "p2", "text": "Since $x \\sim z$, symmetry gives $z \\sim x$.", "indent": 1},
+            {"id": "p3", "text": "Combining $y \\sim z$, $z \\sim x$, and $x \\sim w$ via transitivity yields $y \\sim w$, so $w \\in [y]$.", "indent": 1},
+            {"id": "p4", "text": "Therefore $[x] \\subseteq [y]$ (and swapping $x, y$ gives $[x] = [y]$).", "indent": 0},
+            {"id": "px", "text": "Since $z$ lies in both $[x]$ and $[y]$, we immediately have $x = y$.", "indent": 0}
+          ],
+          "solution_order": ["p1", "p2", "p3", "p4"],
+          "hints": [
+            "Elements in the same equivalence class do not have to be equal—for example [1] = [4] mod 3 even though 1 != 4.",
+            "To prove [x] is a subset of [y], start with an arbitrary w in [x] and chain y ~ z ~ x ~ w."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-c2",
+      "title": "Act II: Cardinality & Cantor's Diagonal",
+      "subtitle": "Concept: AN-1.2",
+      "items": [
+        {
+          "id": "m11_5_card_sort",
+          "title": "5. Countable vs. Uncountable Sorting",
+          "concept_ids": ["AN-1.2"],
+          "type": "bucket_sort",
+          "prompt": "Sort each set as **Countable** or **Uncountable**:",
+          "buckets": ["Countable", "Uncountable"],
+          "items": [
+            {"id": "c1", "label": "$\\mathbb{Z}$", "answer": "Countable"},
+            {"id": "c2", "label": "$\\mathbb{Q}$", "answer": "Countable"},
+            {"id": "c3", "label": "$(0, 0.001)$", "answer": "Uncountable"},
+            {"id": "c4", "label": "$\\mathbb{N} \\times \\mathbb{N}$", "answer": "Countable"},
+            {"id": "c5", "label": "$\\mathcal{P}(\\mathbb{N})$", "answer": "Uncountable"}
+          ],
+          "hints": [
+            "Can an interval be shrunk to (0, 0.001) using a linear bijection f(x) = 0.001x?",
+            "Remember Cantor's zig-zag for N x N and Q, and Cantor's Power-Set theorem for P(N)."
+          ]
+        },
+        {
+          "id": "m11_6_interval_bijection",
+          "title": "6. Scaling Open Intervals",
+          "concept_ids": ["AN-1.2", "PR-06a"],
+          "type": "cloze",
+          "prompt": "Build a linear map $f : (0, 1) \\to (2, 7)$ proving $|(0, 1)| = |(2, 7)|$:",
+          "segments": [
+            {"kind": "text", "text": "Define $f(x) =$ "},
+            {"kind": "math", "id": "shift", "placeholder": "\\text{enter number}"},
+            {"kind": "text", "text": " $+$ "},
+            {"kind": "math", "id": "scale", "placeholder": "\\text{enter number}"},
+            {"kind": "text", "text": "$\\cdot x$. This proves $|(0, 1)| = |(2, 7)|$ because $f$ is "},
+            {"kind": "select", "id": "map_prop", "options": ["bijective", "only injective", "only surjective", "bounded"], "answer": "bijective"},
+            {"kind": "text", "text": "."}
+          ],
+          "why_prompt": "Quick check: what happens at the endpoints x -> 0 and x -> 1?",
+          "hints": [
+            "At x = 0 you want f(0) = 2; as x reaches 1 you want f(1) = 7.",
+            "The width of (2, 7) is 7 - 2 = 5."
+          ]
+        },
+        {
+          "id": "m11_7_cantor_999",
+          "title": "7. Why Does Cantor Pick Digits From {4, 5}?",
+          "concept_ids": ["AN-1.2"],
+          "type": "mcq_why",
+          "prompt": "In proving $(0, 1)$ is uncountable, why do we construct $x = 0.b_1 b_2 b_3 \\dots$ using only digits from $\\{4, 5\\}$ instead of simply shifting each diagonal digit by $+1 \\pmod{10}$?",
+          "options": [
+            {"id": "uniq", "label": "To avoid $0$s and $9$s so $x$ cannot equal a listed number with an alternate $\\overline{0}/\\overline{9}$ expansion"},
+            {"id": "rat", "label": "Because numbers using only $4$ and $5$ are guaranteed to be rational"},
+            {"id": "fast", "label": "Because $+1 \\pmod{10}$ only works for integers, not decimals"},
+            {"id": "small", "label": "To force $x$ to be smaller than every number on the list"}
+          ],
+          "correct_option": "uniq",
+          "why_prompt": "Give a concrete example of two different decimal expansions that represent the exact same real number.",
+          "hints": [
+            "Test the '.999... Trap Demo' checkbox in the Companion Visualizer!",
+            "Compare 0.4999... with 0.5000..."
+          ]
+        },
+        {
+          "id": "m11_8_diagonal_parsons",
+          "title": "8. Cantor's Diagonal Proof Structure",
+          "concept_ids": ["AN-1.2", "PR-03"],
+          "type": "parsons",
+          "prompt": "Arrange the 4 valid steps proving $(0, 1)$ is uncountable (leave out any invalid step):",
+          "blocks": [
+            {"id": "d1", "text": "Assume for contradiction that $(0, 1)$ is countable, so it can be listed as $r_1, r_2, r_3, \\dots$ with $r_k = 0.d_{k,1}d_{k,2}\\dots$", "indent": 0},
+            {"id": "d2", "text": "Define $x = 0.b_1 b_2 \\dots$ by setting $b_k = 5$ if $d_{k,k} \\neq 5$ and $b_k = 4$ if $d_{k,k} = 5$.", "indent": 1},
+            {"id": "d3", "text": "Since $b_k \\in \\{4, 5\\}$, $x \\in (0, 1)$ has a unique decimal expansion and differs from $r_k$ in the $k$-th digit for every $k$.", "indent": 1},
+            {"id": "d4", "text": "Thus $x$ is missing from the list—contradiction; hence $(0, 1)$ is uncountable.", "indent": 0},
+            {"id": "dx", "text": "Because $(0, 1)$ has infinitely many elements, no function can map $\\mathbb{N}$ into $(0, 1)$.", "indent": 0}
+          ],
+          "solution_order": ["d1", "d2", "d3", "d4"],
+          "hints": [
+            "Infinite sets CAN receive maps from N (even Z and Q are infinite yet countable!).",
+            "Follow `MOVE-03`: assume a complete listing exists, build a rebel x using the diagonal, show x is in (0, 1) yet not in the list."
+          ]
+        },
+        {
+          "id": "m11_9_tier4_proof",
+          "title": "9. Tier 4 Proof (Optional Paper Photo or Written Sketch)",
+          "concept_ids": ["AN-1.1", "AN-1.2"],
+          "type": "math_free",
+          "prompt": "Whenever you're ready for Tier 4, pick ONE of these (you can write it on paper and upload a photo, or sketch it below):<br>(A) Prove $(a, b) \\sim (c, d) \\iff ad = bc$ is an equivalence relation on $\\mathbb{Z} \\times (\\mathbb{Z} \\setminus \\{0\\})$.<br>(B) Prove Cantor's Power-Set Theorem ($|A| < |\\mathcal{P}(A)|$) using $B = \\{a \\in A : a \\notin f(a)\\}$.",
+          "fields": [],
+          "text_prompt": "Written proof sketch (or reflection on how Module 1.1 felt):",
+          "allow_photo": true
+        }
+      ]
+    }
+  ]
+}

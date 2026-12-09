@@ -1,6 +1,6 @@
 # Knowledge Map Dashboard
 
-> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-04`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
+> Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-09`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
 
 ## Phase Architecture Overview
 
@@ -25,10 +25,10 @@ Total concepts tracked: **80**
 | :--- | ---: | :--- |
 | `mastered` | 0 | Independent Tier 4+ proof mastery & cross-thread synthesis |
 | `solid` | 14 | Clean definition recall & Tier 3 execution; unlocks dependents |
-| `learning` | 4 | Currently active in lessons / scaffolded practice |
+| `learning` | 6 | Currently active in lessons / scaffolded practice |
 | `rusty` | 1 | Previously seen, needs quick bridge/warm-up |
 | `gap` | 5 | Active prerequisite gap blocking downstream concepts |
-| `unknown` | 56 | Not yet diagnosed or started |
+| `unknown` | 54 | Not yet diagnosed or started |
 
 ## Active Gaps & Blockers
 
@@ -49,8 +49,8 @@ Total concepts tracked: **80**
 | `PR-08b` | Derivative Rules & Chain Rule | 0. Prerequisites | `gap` | `PR-07a`, `PR-07b` |
 | `PR-11` | Linear Algebra — Vector Spaces, Span, Basis & Linear Maps | 0. Prerequisites | `learning` | `PR-03`, `PR-06a`, `PR-06b` |
 | `PR-11b` | Span, Linear Independence & Basis | 0. Prerequisites | `gap` | `PR-03`, `PR-06a`, `PR-06b` |
-| `AN-1.1` | Relations, Equivalence Relations & Partitions | 1. Foundations, Fields & Completeness | `unknown` | `PR-05`, `PR-06a`, `PR-06b` |
-| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | 1. Foundations, Fields & Completeness | `unknown` | `PR-04`, `PR-06a`, `PR-06b` |
+| `AN-1.1` | Relations, Equivalence Relations & Partitions | 1. Foundations, Fields & Completeness | `learning` | `PR-05`, `PR-06a`, `PR-06b` |
+| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | 1. Foundations, Fields & Completeness | `learning` | `PR-04`, `PR-06a`, `PR-06b` |
 | `AN-1.3` | Ordered Fields & the Axioms of R | 1. Foundations, Fields & Completeness | `unknown` | `PR-03`, `PR-07a`, `PR-07b` |
 
 ## Spaced Deep Review Due
@@ -107,8 +107,8 @@ Total concepts tracked: **80**
 
 | ID | Concept | Status | Conf | Prerequisites | Plot Threads | Portals Beyond Analysis |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| `AN-1.1` | Relations, Equivalence Relations & Partitions | `unknown` | 0/5 | `PR-05`, `PR-06a`, `PR-06b` | `duality-structure` | Abstract Algebra (Quotient Structures), Point-Set Topology (Quotient Spaces) |
-| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | `unknown` | 0/5 | `PR-04`, `PR-06a`, `PR-06b` | `infinity-cardinality` | Computability & Halting Problem, Logic & Incompleteness, Set Theory |
+| `AN-1.1` | Relations, Equivalence Relations & Partitions | `learning` | 1/5 | `PR-05`, `PR-06a`, `PR-06b` | `duality-structure` | Abstract Algebra (Quotient Structures), Point-Set Topology (Quotient Spaces) |
+| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | `learning` | 1/5 | `PR-04`, `PR-06a`, `PR-06b` | `infinity-cardinality` | Computability & Halting Problem, Logic & Incompleteness, Set Theory |
 | `AN-1.3` | Ordered Fields & the Axioms of R | `unknown` | 0/5 | `PR-03`, `PR-07a`, `PR-07b` | `duality-structure` | Abstract Algebra (Field Theory), Order Theory |
 | `AN-1.4` | Bounds, Supremum/Infimum & the Completeness Axiom | `unknown` | 0/5 | `PR-02`, `AN-1.3` | `completeness-holes` | Order Theory (Complete Lattices), p-adic Analysis (Non-Archimedean) |
 | `AN-1.5` | Archimedean Property, Density of Q & Nested Intervals | `unknown` | 0/5 | `PR-04`, `AN-1.2`, `AN-1.4` | `completeness-holes`, `infinity-cardinality` | Number Theory (Diophantine Approximation), Nonstandard Analysis |

@@ -57,3 +57,15 @@ A chronological record of diagnostics, breakthroughs, concept splits, completed 
   - Unlocked Phase 1 modules `AN-1.1`, `AN-1.2`, and `AN-1.3`.
   - Updated `studio/app.js` (added `∅`, `ℤ`, `ℚ` to the analysis symbol bar) and `studio/styles.css` (stretched Parsons `+ Add` button to full block height).
 - **Next Action**: Author **Module 1.1: Relations, Equivalence Relations & Infinity (`AN-1.1`, `AN-1.2`)** in flowing narrative prose (aligned with Quests A, B, and D) with its Cantor Diagonal HTML visualizer and companion zero-spoiler Studio practice set.
+
+---
+
+## Session 4 — 2026-12-09: Module 1.1 Authored
+
+- **Focus**: Created Module 1.1 (`AN-1.1`, `AN-1.2`) materials and added `/visualizers/` route support to the Math Practice Studio.
+- **Completed**:
+  - Wrote [01-1-equivalence-and-infinity.md](tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md) in flowing narrative prose tuned to Quests A, B, and D.
+  - Built standalone interactive visualizer [01-cantor-diagonal-explorer.html](tracks/schroder-analysis/visualizers/01-cantor-diagonal-explorer.html) (Cantor Diagonal Game + `.999...` Trap Demo + Countable $\mathbb{Q}^+$ Zig-Zag Grid).
+  - Created 6-rung companion exercises [01-1-equivalence-and-infinity.md](tracks/schroder-analysis/exercises/01-1-equivalence-and-infinity.md) and Studio set `02-module-1-1-equivalence-infinity` (`9` items).
+  - Updated `AN-1.1` and `AN-1.2` to `learning` in `knowledge-map/concepts.json` and synced `knowledge-map/KNOWLEDGE_MAP.md`.
+- **Next Action**: Work through Module 1.1 lesson + visualizer + Studio practice set `02-module-1-1-equivalence-infinity` at `http://127.0.0.1:8765`.

@@ -23,6 +23,7 @@ LEARNING_ROOT = MATH_ROOT.parent
 STUDIO_DIR = MATH_ROOT / "studio"
 SETS_DIR = STUDIO_DIR / "sets"
 SUBMISSIONS_DIR = MATH_ROOT / "submissions"
+VISUALIZERS_DIR = MATH_ROOT / "tracks" / "schroder-analysis" / "visualizers"
 KATEX_DIST = STUDIO_DIR / "node_modules" / "katex" / "dist"
 MATHLIVE_DIST = STUDIO_DIR / "node_modules" / "mathlive"
 
@@ -402,6 +403,15 @@ class StudioHandler(BaseHTTPRequestHandler):
         if req_path.startswith("/vendor/mathlive/"):
             rel = req_path[len("/vendor/mathlive/") :]
             target = safe_resolve(MATHLIVE_DIST, rel)
+            if target is None:
+                self.send_error(404, "Not found")
+                return
+            self.send_file(target)
+            return
+
+        if req_path.startswith("/visualizers/"):
+            rel = req_path[len("/visualizers/") :]
+            target = safe_resolve(VISUALIZERS_DIR, rel)
             if target is None:
                 self.send_error(404, "Not found")
                 return

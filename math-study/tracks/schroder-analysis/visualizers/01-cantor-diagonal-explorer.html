@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 1.1 Visualizer — Cantor Diagonal &amp; Countable Grid</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef1f8;
+      --border: #d5dce9;
+      --text: #1b2232;
+      --muted: #59657d;
+      --accent: #2f5bea;
+      --accent-soft: #e6edff;
+      --diag: #c2410c;
+      --diag-soft: #ffedd5;
+      --ok: #147a49;
+      --ok-soft: #e4f7ed;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow: 0 3px 12px rgba(20, 30, 50, 0.07);
+    }
+    html[data-theme="dark"] {
+      --bg: #111622;
+      --surface: #192030;
+      --surface-alt: #212b40;
+      --border: #2e3b57;
+      --text: #e6ebf5;
+      --muted: #9aa7c2;
+      --accent: #6c92ff;
+      --accent-soft: #223054;
+      --diag: #fb923c;
+      --diag-soft: #432211;
+      --ok: #4ade80;
+      --ok-soft: #133122;
+      --warn: #fbbf24;
+      --warn-soft: #3a2a10;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    button, select, input[type="number"] {
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.active, button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+    }
+    .grid-table th, .grid-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .grid-table th {
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .digit-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .digit-cell {
+      width: 26px;
+      height: 30px;
+      text-align: center;
+      padding: 0;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .digit-cell.is-diag {
+      background: var(--diag-soft);
+      border: 2px solid var(--diag);
+      color: var(--diag);
+      font-weight: 700;
+    }
+    .rebel-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .rebel-digits {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 1.08rem;
+      margin-top: 6px;
+    }
+    .rebel-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 28px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .trap-demo {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      font-size: 0.92rem;
+    }
+    .ok-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-family: system-ui, sans-serif;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+    .zigzag-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 380px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .zigzag-layout { grid-template-columns: 1fr; }
+    }
+    .frac-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .frac-cell {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 7px;
+      padding: 8px 4px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.88rem;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .frac-cell.visited.unique {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .frac-cell.visited.dup {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    .frac-cell.current {
+      outline: 2.5px solid var(--diag);
+      transform: scale(1.05);
+    }
+    .enum-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      font-family: ui-monospace, monospace;
+    }
+    .enum-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .step-badge {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Module 1.1 Explorer: Equivalence &amp; Infinity</h1>
+      <p class="subtitle">Test Cantor's diagonal escape live and watch how equivalence classes filter the rational grid.</p>
+    </div>
+    <button id="themeBtn" type="button">Toggle Theme</button>
+  </header>
+
+  <div class="tabs">
+    <button id="tabDiagBtn" type="button" class="active">1. Cantor Diagonal Game (AN-1.2)</button>
+    <button id="tabGridBtn" type="button">2. Countable Grid &amp; Rational Equivalence (AN-1.1 + AN-1.2)</button>
+  </div>
+
+  <!-- TAB 1: CANTOR DIAGONAL -->
+  <section id="tabDiag" class="card">
+    <div class="toolbar">
+      <button type="button" id="presetRandom">Preset: Random</button>
+      <button type="button" id="presetRat">Preset: Repeating Rationals</button>
+      <button type="button" id="presetFives">Preset: All 5s</button>
+      <label style="margin-left:auto; display:flex; align-items:center; gap:6px; font-size:0.88rem;">
+        <input type="checkbox" id="trapToggle" />
+        Show naive <code>+1 mod 10</code> .999... trap
+      </label>
+    </div>
+
+    <div class="toolbar">
+      <span>Try to trap Cantor — insert current rebel <em>x</em> into row:</span>
+      <select id="trapRowSelect"></select>
+      <button type="button" id="trapBtn" class="primary">Insert x into Row k</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="grid-table">
+        <thead>
+          <tr>
+            <th>Row k</th>
+            <th>Decimal Expansion r<sub>k</sub> ∈ (0, 1) (click digits to edit)</th>
+            <th>Diagonal d<sub>k,k</sub> → b<sub>k</sub></th>
+            <th>Why x ≠ r<sub>k</sub></th>
+          </tr>
+        </thead>
+        <tbody id="diagBody"></tbody>
+      </table>
+    </div>
+
+    <div class="rebel-box">
+      <div><strong>Constructed Rebel Number <em>x</em></strong> (guaranteed ∈ (0, 1) and missing from every row):</div>
+      <div class="rebel-digits" id="rebelDigits"></div>
+    </div>
+
+    <div id="trapDemoBox" class="trap-demo hidden">
+      <strong>Why choosing from {4, 5} matters (.999... boundary trap):</strong>
+      Suppose row 1 is <code>r₁ = 0.5000000000...</code> and you tried a naive rule like <em>"subtract 1 (or add 9) mod 10"</em>, turning <code>5→4</code> and <code>0→9</code>. You would construct <code>x = 0.4999999999...</code>—which looks different in every single decimal place yet is the <strong>exact same real number</strong> as <code>0.5000...</code>! Restricting <em>x</em> to digits <strong>4 and 5</strong> avoids 0s and 9s completely, guaranteeing <em>x</em> has a unique decimal representation.
+    </div>
+  </section>
+
+  <!-- TAB 2: COUNTABLE GRID -->
+  <section id="tabGrid" class="card hidden">
+    <div class="toolbar">
+      <label for="stepSlider" style="font-weight:600;">Zig-Zag Step: <span id="stepReadout">12</span> / 36</label>
+      <input id="stepSlider" type="range" min="1" max="36" value="12" style="flex:1; max-width:340px;" />
+      <button type="button" id="stepBack">−1</button>
+      <button type="button" id="stepFwd">+1</button>
+    </div>
+
+    <div class="zigzag-layout">
+      <div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">
+          Grid entry (p, q) represents <strong>p / q</strong>. Crossed-out cells belong to the same <code>AN-1.1</code> equivalence class as an earlier fraction and get skipped!
+        </div>
+        <div id="fracGrid" class="frac-grid"></div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px; font-size:1rem;">Enumerated Positive Rationals (ℚ⁺)</h3>
+        <div id="gridStatus" style="font-size:0.9rem; color:var(--muted); margin-bottom:8px;"></div>
+        <div id="enumList" class="enum-list"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const N = 10;
+  let rows = [];
+
+  function initTheme() {
+    const saved = localStorage.getItem("math_studio_theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("math_studio_theme", next);
+    });
+  }
+
+  function makePreset(kind) {
+    rows = [];
+    for (let i = 0; i < N; i++) {
+      const digits = [];
+      for (let j = 0; j < N; j++) {
+        if (kind === "fives") digits.push(5);
+        else if (kind === "rat") digits.push(((i + 1) * (j + 3) + i) % 10);
+        else digits.push(Math.floor(Math.random() * 10));
+      }
+      if (kind === "rat") {
+        const pat = [
+          [5,0,0,0,0,0,0,0,0,0],
+          [3,3,3,3,3,3,3,3,3,3],
+          [2,5,0,0,0,0,0,0,0,0],
+          [1,4,2,8,5,7,1,4,2,8],
+          [6,6,6,6,6,6,6,6,6,6],
+          [1,2,5,0,0,0,0,0,0,0],
+          [8,3,3,3,3,3,3,3,3,3],
+          [0,9,0,9,0,9,0,9,0,9],
+          [7,5,0,0,0,0,0,0,0,0],
+          [4,5,4,5,4,5,4,5,4,5],
+        ];
+        rows.push(pat[i]);
+      } else {
+        rows.push(digits);
+      }
+    }
+    renderDiag();
+  }
+
+  function flipDigit(d) {
+    return d === 5 ? 4 : 5;
+  }
+
+  function renderDiag() {
+    const body = document.getElementById("diagBody");
+    body.innerHTML = "";
+    const rebel = rows.map((r, k) => flipDigit(r[k]));
+
+    rows.forEach((r, k) => {
+      const tr = document.createElement("tr");
+      const tdK = document.createElement("td");
+      tdK.textContent = `r_${k + 1}`;
+
+      const tdDigits = document.createElement("td");
+      const rowWrap = document.createElement("div");
+      rowWrap.className = "digit-row";
+      const prefix = document.createElement("span");
+      prefix.textContent = "0.";
+      rowWrap.append(prefix);
+
+      r.forEach((d, j) => {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.maxLength = 1;
+        inp.value = String(d);
+        inp.className = "digit-cell" + (j === k ? " is-diag" : "");
+        inp.setAttribute("aria-label", `Row ${k + 1} digit ${j + 1}`);
+        inp.addEventListener("input", () => {
+          const val = inp.value.replace(/[^0-9]/g, "");
+          if (val.length === 1) {
+            rows[k][j] = Number(val);
+            renderDiag();
+          } else {
+            inp.value = String(rows[k][j]);
+          }
+        });
+        rowWrap.append(inp);
+      });
+      const dots = document.createElement("span");
+      dots.textContent = "...";
+      rowWrap.append(dots);
+      tdDigits.append(rowWrap);
+
+      const tdRule = document.createElement("td");
+      tdRule.textContent = `${r[k]} → ${rebel[k]}`;
+
+      const tdWhy = document.createElement("td");
+      const badge = document.createElement("span");
+      badge.className = "ok-pill";
+      badge.textContent = `Differs at digit ${k + 1}`;
+      tdWhy.append(badge);
+
+      tr.append(tdK, tdDigits, tdRule, tdWhy);
+      body.append(tr);
+    });
+
+    const rd = document.getElementById("rebelDigits");
+    rd.innerHTML = "<span>0.</span>";
+    rebel.forEach((b) => {
+      const sp = document.createElement("span");
+      sp.className = "rebel-chip";
+      sp.textContent = String(b);
+      rd.append(sp);
+    });
+    const endDots = document.createElement("span");
+    endDots.textContent = "...";
+    rd.append(endDots);
+  }
+
+  // Tab 2: Zigzag grid
+  const G = 6;
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+  const zigzagOrder = [];
+  for (let sum = 2; sum <= 2 * G; sum++) {
+    const pairs = [];
+    for (let p = 1; p <= G; p++) {
+      const q = sum - p;
+      if (q >= 1 && q <= G) pairs.push([p, q]);
+    }
+    if (sum % 2 === 1) pairs.reverse();
+    pairs.forEach(([p, q]) => zigzagOrder.push({ p, q, reduced: gcd(p, q) === 1 }));
+  }
+
+  function renderGrid() {
+    const step = Number(document.getElementById("stepSlider").value);
+    document.getElementById("stepReadout").textContent = String(step);
+    const grid = document.getElementById("fracGrid");
+    grid.innerHTML = "";
+
+    const stepMap = new Map();
+    zigzagOrder.forEach((item, idx) => {
+      stepMap.set(`${item.p},${item.q}`, idx + 1);
+    });
+
+    for (let p = 1; p <= G; p++) {
+      for (let q = 1; q <= G; q++) {
+        const orderIdx = stepMap.get(`${p},${q}`);
+        const red = gcd(p, q) === 1;
+        const cell = document.createElement("div");
+        let cls = "frac-cell";
+        if (orderIdx <= step) {
+          cls += " visited " + (red ? "unique" : "dup");
+        }
+        if (orderIdx === step) cls += " current";
+        cell.className = cls;
+        cell.innerHTML = `${p}/${q}<span class="step-badge">#${orderIdx}</span>`;
+        grid.append(cell);
+      }
+    }
+
+    const enumWrap = document.getElementById("enumList");
+    enumWrap.innerHTML = "";
+    const visited = zigzagOrder.slice(0, step);
+    const uniques = visited.filter((v) => v.reduced);
+    const cur = zigzagOrder[step - 1];
+    const status = document.getElementById("gridStatus");
+    if (cur.reduced) {
+      status.textContent = `Step ${step}: (${cur.p}, ${cur.q}) → ${cur.p}/${cur.q} is reduced, so it enters ℚ⁺ as item #${uniques.length}.`;
+    } else {
+      const g = gcd(cur.p, cur.q);
+      status.textContent = `Step ${step}: (${cur.p}, ${cur.q}) → ${cur.p}/${cur.q} is equivalent to ${cur.p / g}/${cur.q / g} (already listed), so skip it!`;
+    }
+
+    uniques.forEach((u, i) => {
+      const pill = document.createElement("span");
+      pill.className = "enum-pill";
+      pill.textContent = `q_${i + 1} = ${u.p}/${u.q}`;
+      enumWrap.append(pill);
+    });
+  }
+
+  initTheme();
+  const sel = document.getElementById("trapRowSelect");
+  for (let k = 1; k <= N; k++) {
+    const opt = document.createElement("option");
+    opt.value = String(k - 1);
+    opt.textContent = `Row ${k}`;
+    sel.append(opt);
+  }
+  document.getElementById("trapBtn").addEventListener("click", () => {
+    const idx = Number(sel.value);
+    const rebel = rows.map((r, k) => flipDigit(r[k]));
+    rows[idx] = rebel;
+    renderDiag();
+  });
+  document.getElementById("presetRandom").addEventListener("click", () => makePreset("random"));
+  document.getElementById("presetRat").addEventListener("click", () => makePreset("rat"));
+  document.getElementById("presetFives").addEventListener("click", () => makePreset("fives"));
+  document.getElementById("trapToggle").addEventListener("change", (e) => {
+    document.getElementById("trapDemoBox").classList.toggle("hidden", !e.target.checked);
+  });
+
+  document.getElementById("tabDiagBtn").addEventListener("click", () => {
+    document.getElementById("tabDiag").classList.remove("hidden");
+    document.getElementById("tabGrid").classList.add("hidden");
+    document.getElementById("tabDiagBtn").classList.add("active");
+    document.getElementById("tabGridBtn").classList.remove("active");
+  });
+  document.getElementById("tabGridBtn").addEventListener("click", () => {
+    document.getElementById("tabGrid").classList.remove("hidden");
+    document.getElementById("tabDiag").classList.add("hidden");
+    document.getElementById("tabGridBtn").classList.add("active");
+    document.getElementById("tabDiagBtn").classList.remove("active");
+  });
+
+  const slider = document.getElementById("stepSlider");
+  slider.addEventListener("input", renderGrid);
+  document.getElementById("stepBack").addEventListener("click", () => {
+    slider.value = String(Math.max(1, Number(slider.value) - 1));
+    renderGrid();
+  });
+  document.getElementById("stepFwd").addEventListener("click", () => {
+    slider.value = String(Math.min(36, Number(slider.value) + 1));
+    renderGrid();
+  });
+
+  makePreset("rat");
+  renderGrid();
+})();
+</script>
+</body>
+</html>

@@ -819,6 +819,16 @@
     badge.textContent = setObj.mode === "diagnostic" ? "Diagnostic Mode" : "Practice Mode";
     intro.classList.remove("hidden");
     intro.innerHTML = `<h2>${setObj.title}</h2><p>${setObj.description || ""}</p>`;
+    if (setObj.visualizer_url) {
+      const link = el("a", {
+        href: setObj.visualizer_url,
+        target: "_blank",
+        rel: "noopener",
+        text: "Open Companion Visualizer ↗",
+        style: "display:inline-block;margin-top:10px;padding:6px 12px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--border);",
+      });
+      intro.append(link);
+    }
 
     root.innerHTML = "";
     for (const cluster of setObj.clusters || []) {
