@@ -16,7 +16,8 @@ Learning/
 │   └── learning-workspace.md          # Always-on workspace rule applying preferences across sessions
 ├── math-study/                        # Mathematics (active: Schröder Real Analysis track + prerequisite DAG)
 ├── language-study/                    # Languages (shared strategies + Japanese [active] + Korean [planned])
-└── cooking-study/                     # Culinary arts & science (foundations + food + baking + drinks)
+├── cooking-study/                     # Culinary arts & science (foundations + food + baking + drinks)
+└── music-study/                       # Music production & sound design (FL Studio 2026 + Pigments 7)
 ```
 
 ### Root Meta-Learning Docs
@@ -28,6 +29,7 @@ Learning/
 - **[math-study/](math-study/README.md)** — Self-contained Real Analysis curriculum (Bernd Schröder), splittable JSON prerequisite DAG (`scripts/map_check.py`), `PLOT_THREADS.md`, `PROOF_TOOLBOX.md`, and Baseline Diagnostic 0.
 - **[language-study/](language-study/README.md)** — Shared [core strategies](language-study/strategies/CORE_STRATEGIES.md) & [cross-language bridges](language-study/strategies/CROSS_LANGUAGE_BRIDGES.md), plus [Japanese](language-study/japanese/README.md) (active) and [Korean](language-study/korean/README.md) (planned).
 - **[cooking-study/](cooking-study/README.md)** — Shared [flavor & sensory](cooking-study/foundations/FLAVOR_AND_SENSORY.md), [heat & extraction science](cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.md), and [technique toolbox](cooking-study/foundations/TECHNIQUE_TOOLBOX.md) feeding into [food](cooking-study/food/README.md), [baking](cooking-study/baking/README.md) (bread & pastries), and [drinks](cooking-study/drinks/README.md) (coffee & tea).
+- **[music-study/](music-study/README.md)** — Staged synthesis, sound design, and songwriting track for FL Studio 2026 + Arturia Pigments 7, anchored by [synthesis mental models](music-study/foundations/SYNTHESIS_MENTAL_MODEL.md), [sound design toolbox](music-study/foundations/SOUND_DESIGN_TOOLBOX.md), and [Stage 1 lessons](music-study/sound-design/README.md).
 
 ---
 

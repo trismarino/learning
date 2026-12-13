@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouncy Bass Lab — Pigments 7 Mental Model Visualizer</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #19202e;
+      --border: #273145;
+      --text: #e6ecf5;
+      --muted: #8b9bb4;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --magenta: #e879f9;
+      --emerald: #34d399;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162033 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .transport {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 14px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { border-color: var(--cyan); }
+    button:active { transform: translateY(1px); }
+
+    .btn-play {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      font-weight: 600;
+      min-width: 132px;
+    }
+
+    .btn-play.playing {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      border-color: var(--rose);
+    }
+
+    .bpm-box, .pattern-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    select {
+      font: inherit;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      background: var(--panel);
+    }
+
+    .preset-btn.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+
+    .preset-btn.boundary.active {
+      border-color: var(--rose);
+      background: rgba(251, 113, 133, 0.14);
+      color: #fecdd3;
+    }
+
+    .insight-banner {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .insight-banner strong { color: var(--cyan); }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 0.85fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .viz-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.74rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 175px;
+      display: block;
+      background: #080b10;
+      border-radius: 8px;
+      border: 1px solid #1d2535;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+
+    .module-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-source { color: var(--cyan); }
+    .tag-filter { color: var(--amber); }
+    .tag-mod { color: var(--magenta); }
+    .tag-vca { color: var(--emerald); }
+
+    .control-row {
+      margin-bottom: 11px;
+    }
+
+    .control-row:last-child { margin-bottom: 0; }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .control-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .mod-range { accent-color: var(--magenta) !important; }
+    .filter-range { accent-color: var(--amber) !important; }
+    .vca-range { accent-color: var(--emerald) !important; }
+
+    .wave-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .wave-pill {
+      padding: 6px 4px;
+      font-size: 0.76rem;
+      text-align: center;
+      border-radius: 6px;
+      background: var(--panel-2);
+    }
+
+    .wave-pill.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .keyboard-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .piano {
+      position: relative;
+      display: flex;
+      height: 106px;
+      user-select: none;
+    }
+
+    .key-white {
+      width: 42px;
+      height: 106px;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .key-white.active { background: #7dd3fc; }
+
+    .key-black {
+      width: 28px;
+      height: 66px;
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 0 0 5px 5px;
+      margin-left: -14px;
+      margin-right: -14px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 5px;
+      font-size: 0.65rem;
+      cursor: pointer;
+    }
+
+    .key-black.active { background: #0284c7; color: #fff; }
+
+    .step-strip {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .step-led {
+      flex: 1;
+      height: 8px;
+      border-radius: 3px;
+      background: #1e293b;
+    }
+
+    .step-led.hit { background: #334155; }
+    .step-led.now { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bouncy Bass Lab <span style="font-weight:400; color:var(--muted);">· Pigments 7 Mental Model</span></h1>
+        <p class="subtitle">Watch harmonics bloom &amp; recoil in real time. Change one slider at a time to hear why 90s basses bounce.</p>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="btn-play">▶ Play Groove</button>
+        <div class="pattern-box">
+          <label for="patternSelect">Groove</label>
+          <select id="patternSelect">
+            <option value="syncopated">90s Dance Syncopated Bounce</option>
+            <option value="popGlide">Modern Pop Octave &amp; Glide</option>
+            <option value="eighths">Straight 8th-Note Synthwave</option>
+            <option value="held">Held Whole Notes (Timbre Test)</option>
+          </select>
+        </div>
+        <div class="bpm-box">
+          <label for="bpmSlider">BPM</label>
+          <input id="bpmSlider" type="range" min="100" max="138" value="124" style="width:92px;" />
+          <span id="bpmVal" class="control-val">124</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="preset-bar" id="presetBar">
+      <button class="preset-btn" data-preset="rawSaw">1. Raw Unfiltered Saw</button>
+      <button class="preset-btn active" data-preset="classic90s">2. Classic 90s Rubbery Bounce</button>
+      <button class="preset-btn" data-preset="modernPop">3. Modern Pop Pluck + Glide</button>
+      <button class="preset-btn" data-preset="fmSlap">4. 90s FM / Organ Slap</button>
+      <button class="preset-btn boundary" data-preset="acidBoundary">Boundary: Acid Squelch</button>
+      <button class="preset-btn boundary" data-preset="droneBoundary">Boundary: Legato Drone (No Air)</button>
+    </div>
+
+    <div id="insightBanner" class="insight-banner">
+      <strong>Classic 90s Rubbery Bounce:</strong> A sawtooth supplies dense overtones, <strong>Env 2</strong> flings Cutoff open and snaps it shut in 210 ms, <strong>Resonance</strong> creates the rubbery formant bump, and short gate spacing gives each bounce air.
+    </div>
+
+    <div class="viz-grid">
+      <div class="card">
+        <div class="card-header">
+          <span>Harmonic Spectrum (FFT) + Live Filter Ceiling</span>
+          <span class="legend">
+            <span><i class="dot" style="background:var(--cyan);"></i>Harmonics</span>
+            <span><i class="dot" style="background:var(--amber);"></i>LP24 Filter Curve</span>
+          </span>
+        </div>
+        <canvas id="spectrumCanvas" width="600" height="210"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span>Oscilloscope (Time Waveform)</span>
+          <span id="cutoffReadout" class="control-val">Cutoff now: — Hz</span>
+        </div>
+        <canvas id="scopeCanvas" width="420" height="210"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span>Envelope Shapes</span>
+          <span class="legend">
+            <span><i class="dot" style="background:var(--magenta);"></i>Env 2 (Filter)</span>
+            <span><i class="dot" style="background:var(--emerald);"></i>Env VCA</span>
+          </span>
+        </div>
+        <canvas id="envCanvas" width="320" height="210"></canvas>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <!-- 1. SOURCE -->
+      <div class="card">
+        <div class="module-title"><span class="tag-source">1. Source (Harmonic Fuel)</span><span>Analog / FM</span></div>
+        <div class="control-row">
+          <div class="control-label"><span>Osc 1 Waveform</span><span id="waveVal" class="control-val">Sawtooth</span></div>
+          <div class="wave-pills" id="wavePills">
+            <button class="wave-pill active" data-wave="sawtooth">Saw</button>
+            <button class="wave-pill" data-wave="square">Square</button>
+            <button class="wave-pill" data-wave="triangle">Tri</button>
+            <button class="wave-pill" data-wave="sine">Sine</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Utility Sub (Mono Sine, Direct)</span><span id="subVal" class="control-val">42%</span></div>
+          <input id="subSlider" type="range" min="0" max="100" value="42" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>90s FM Bite (Env → FM Depth)</span><span id="fmVal" class="control-val">0%</span></div>
+          <input id="fmSlider" type="range" min="0" max="100" value="0" />
+        </div>
+      </div>
+
+      <!-- 2. SHAPER -->
+      <div class="card">
+        <div class="module-title"><span class="tag-filter">2. Shaper (Filter 1 LP24)</span><span>Ceiling</span></div>
+        <div class="control-row">
+          <div class="control-label"><span>Base Cutoff</span><span id="cutoffVal" class="control-val">160 Hz</span></div>
+          <input id="cutoffSlider" class="filter-range" type="range" min="0" max="1000" value="220" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Resonance (Rubber Peak)</span><span id="resVal" class="control-val">7.5 Q</span></div>
+          <input id="resSlider" class="filter-range" type="range" min="0" max="180" value="75" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Legato Glide Time</span><span id="glideVal" class="control-val">35 ms</span></div>
+          <input id="glideSlider" class="filter-range" type="range" min="0" max="120" value="35" />
+        </div>
+      </div>
+
+      <!-- 3. MODULATION -->
+      <div class="card">
+        <div class="module-title"><span class="tag-mod">3. Modulators (Motion)</span><span>Env 2 &amp; 3</span></div>
+        <div class="control-row">
+          <div class="control-label"><span>Env 2 → Cutoff Depth</span><span id="envDepthVal" class="control-val">+2100 Hz</span></div>
+          <input id="envDepthSlider" class="mod-range" type="range" min="0" max="4500" value="2100" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Env 2 Decay (Recoil Speed)</span><span id="envDecayVal" class="control-val">210 ms</span></div>
+          <input id="envDecaySlider" class="mod-range" type="range" min="35" max="800" value="210" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Env 3 → Pitch Snap (Knock)</span><span id="pitchSnapVal" class="control-val">+7 st</span></div>
+          <input id="pitchSnapSlider" class="mod-range" type="range" min="0" max="24" value="7" />
+        </div>
+      </div>
+
+      <!-- 4. CONTOUR -->
+      <div class="card">
+        <div class="module-title"><span class="tag-vca">4. Contour (Air &amp; Gate)</span><span>Env VCA</span></div>
+        <div class="control-row">
+          <div class="control-label"><span>Env VCA Decay</span><span id="vcaDecayVal" class="control-val">320 ms</span></div>
+          <input id="vcaDecaySlider" class="vca-range" type="range" min="80" max="1200" value="320" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Env VCA Sustain</span><span id="vcaSustainVal" class="control-val">22%</span></div>
+          <input id="vcaSustainSlider" class="vca-range" type="range" min="0" max="100" value="22" />
+        </div>
+        <div class="control-row">
+          <div class="control-label"><span>Note Gate Length (Negative Space)</span><span id="gateVal" class="control-val">68%</span></div>
+          <input id="gateSlider" class="vca-range" type="range" min="25" max="100" value="68" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="keyboard-card">
+        <div style="flex:1; min-width:260px;">
+          <div class="card-header" style="margin-bottom:4px;">
+            <span>Play Manually (Click or Keys: A W S E D F T G Y H U J K)</span>
+            <span class="control-val">Base Octave: F1</span>
+          </div>
+          <p class="subtitle" style="font-size:0.8rem;">Tap quickly vs. hold keys down to feel how finger gate length changes bounce even with identical knob settings.</p>
+          <div class="step-strip" id="stepStrip"></div>
+        </div>
+        <div class="piano" id="piano"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // --- State & Parameters ---
+      const state = {
+        waveform: 'sawtooth',
+        subLevel: 0.42,
+        fmAmount: 0,
+        baseCutoff: 160,
+        resonance: 7.5,
+        glideMs: 35,
+        envDepth: 2100,
+        envDecayMs: 210,
+        pitchSnapSt: 7,
+        vcaDecayMs: 320,
+        vcaSustain: 0.22,
+        gateRatio: 0.68,
+        bpm: 124,
+        pattern: 'syncopated',
+        isPlaying: false
+      };
+
+      const PRESETS = {
+        rawSaw: {
+          label: 'Raw Unfiltered Saw',
+          text: '<strong>Raw Unfiltered Saw:</strong> Wide-open Cutoff with zero Env 2 movement. Rich harmonics are present, yet nothing moves over time—so it sits like a flat static slab.',
+          params: { waveform: 'sawtooth', baseCutoff: 4000, resonance: 0.7, envDepth: 0, envDecayMs: 200, vcaDecayMs: 500, vcaSustain: 0.95, subLevel: 0, pitchSnapSt: 0, fmAmount: 0, gateRatio: 0.95 },
+          pattern: 'held'
+        },
+        classic90s: {
+          label: 'Classic 90s Rubbery Bounce',
+          text: '<strong>Classic 90s Rubbery Bounce:</strong> Sawtooth harmonic fuel + low Cutoff + fast <strong>Env 2</strong> spectral recoil + sweet-spot <strong>Resonance</strong> + mono <strong>Sub</strong> anchor + airy gate gaps.',
+          params: { waveform: 'sawtooth', baseCutoff: 160, resonance: 7.5, envDepth: 2100, envDecayMs: 210, vcaDecayMs: 320, vcaSustain: 0.22, subLevel: 0.42, pitchSnapSt: 7, fmAmount: 0, gateRatio: 0.68, glideMs: 35 },
+          pattern: 'syncopated'
+        },
+        modernPop: {
+          label: 'Modern Pop Pluck + Glide',
+          text: '<strong>Modern Pop Pluck + Glide:</strong> Rounder low-end pocket with heavy <strong>Utility Sub</strong>, crisp controlled resonance, and selective <strong>Legato Glide</strong> octave slides.',
+          params: { waveform: 'square', baseCutoff: 135, resonance: 5.0, envDepth: 1550, envDecayMs: 170, vcaDecayMs: 280, vcaSustain: 0.30, subLevel: 0.68, pitchSnapSt: 4, fmAmount: 0, gateRatio: 0.72, glideMs: 52 },
+          pattern: 'popGlide'
+        },
+        fmSlap: {
+          label: '90s FM / Organ Slap',
+          text: '<strong>90s FM / Organ Slap:</strong> A clean triangle core hit by a fast-decaying <strong>FM Bite</strong> burst—proving 90s TX81Z/M1 basses use the exact same fast spectral recoil via FM sidebands.',
+          params: { waveform: 'triangle', baseCutoff: 260, resonance: 1.8, envDepth: 1650, envDecayMs: 155, vcaDecayMs: 260, vcaSustain: 0.14, subLevel: 0.45, pitchSnapSt: 5, fmAmount: 0.78, gateRatio: 0.64, glideMs: 20 },
+          pattern: 'syncopated'
+        },
+        acidBoundary: {
+          label: 'Boundary: Acid Squelch',
+          text: '<strong>Boundary (Acid Edge):</strong> Push Resonance into whistling extremes (16.5 Q) and drop the Sub. Notice how the rubbery bounce crosses into sharp, thin acid chirp.',
+          params: { waveform: 'sawtooth', baseCutoff: 140, resonance: 16.5, envDepth: 2900, envDecayMs: 240, vcaDecayMs: 300, vcaSustain: 0.25, subLevel: 0.0, pitchSnapSt: 0, fmAmount: 0, gateRatio: 0.70, glideMs: 45 },
+          pattern: 'syncopated'
+        },
+        droneBoundary: {
+          label: 'Boundary: Legato Drone (No Air)',
+          text: '<strong>Boundary (Killed Negative Space):</strong> Even with snappy Env 2 and Resonance, maxing VCA Sustain + 100% Gate length removes silence between notes—flattening the groove.',
+          params: { waveform: 'sawtooth', baseCutoff: 160, resonance: 7.5, envDepth: 2100, envDecayMs: 210, vcaDecayMs: 900, vcaSustain: 1.0, subLevel: 0.42, pitchSnapSt: 0, fmAmount: 0, gateRatio: 1.0, glideMs: 35 },
+          pattern: 'held'
+        }
+      };
+
+      // 16-step patterns rooted around F1 (MIDI 29 = 43.65 Hz)
+      // each step: null or { midi, lenSteps, glide }
+      const PATTERNS = {
+        syncopated: [
+          { midi: 29, lenSteps: 2 }, null, null, { midi: 29, lenSteps: 2 },
+          null, null, { midi: 29, lenSteps: 2 }, null,
+          null, null, { midi: 29, lenSteps: 2 }, null,
+          { midi: 29, lenSteps: 1.5 }, null, { midi: 41, lenSteps: 1.5 }, null
+        ],
+        popGlide: [
+          { midi: 29, lenSteps: 2 }, null, null, { midi: 29, lenSteps: 2 },
+          null, null, { midi: 36, lenSteps: 1.6 }, null,
+          { midi: 29, lenSteps: 2 }, null, { midi: 41, lenSteps: 2.2 }, null,
+          { midi: 39, lenSteps: 1.5, glide: true }, null, { midi: 36, lenSteps: 1.5 }, null
+        ],
+        eighths: [
+          { midi: 29, lenSteps: 1.5 }, null, { midi: 29, lenSteps: 1.5 }, null,
+          { midi: 29, lenSteps: 1.5 }, null, { midi: 29, lenSteps: 1.5 }, null,
+          { midi: 32, lenSteps: 1.5 }, null, { midi: 32, lenSteps: 1.5 }, null,
+          { midi: 34, lenSteps: 1.5 }, null, { midi: 36, lenSteps: 1.5 }, null
+        ],
+        held: [
+          { midi: 29, lenSteps: 8 }, null, null, null, null, null, null, null,
+          { midi: 32, lenSteps: 8 }, null, null, null, null, null, null, null
+        ]
+      };
+
+      // --- Web Audio Engine (Monophonic Pigments-style Chain) ---
+      let ctx = null;
+      let mainOsc = null;
+      let subOsc = null;
+      let fmOsc = null;
+      let fmGain = null;
+      let mainGain = null;
+      let subGain = null;
+      let lpFilter1 = null;
+      let lpFilter2 = null;
+      let vcaGain = null;
+      let masterComp = null;
+      let analyser = null;
+      let fftData = null;
+      let timeData = null;
+
+      // Envelope tracking for visuals
+      let lastTriggerTime = -10;
+      let lastTriggerCutoffStart = 160;
+      let activeNoteCount = 0;
+      let noteOffTimer = null;
+      let seqTimer = null;
+      let currentStep = 0;
+
+      function midiToFreq(m) {
+        return 440 * Math.pow(2, (m - 69) / 12);
+      }
+
+      function initAudio() {
+        if (ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        ctx = new AudioCtx();
+
+        mainOsc = ctx.createOscillator();
+        mainOsc.type = state.waveform;
+        mainOsc.frequency.value = midiToFreq(29);
+
+        subOsc = ctx.createOscillator();
+        subOsc.type = 'sine';
+        subOsc.frequency.value = midiToFreq(29);
+
+        // FM modulator (2:1 ratio for classic 90s house woody/slap overtones)
+        fmOsc = ctx.createOscillator();
+        fmOsc.type = 'sine';
+        fmOsc.frequency.value = midiToFreq(29) * 2;
+        fmGain = ctx.createGain();
+        fmGain.gain.value = 0;
+        fmOsc.connect(fmGain);
+        fmGain.connect(mainOsc.frequency);
+
+        mainGain = ctx.createGain();
+        mainGain.gain.value = 0.72;
+
+        subGain = ctx.createGain();
+        subGain.gain.value = state.subLevel * 0.65;
+
+        // 24dB cascaded LP filter
+        lpFilter1 = ctx.createBiquadFilter();
+        lpFilter1.type = 'lowpass';
+        lpFilter1.frequency.value = state.baseCutoff;
+        lpFilter1.Q.value = 0.707;
+
+        lpFilter2 = ctx.createBiquadFilter();
+        lpFilter2.type = 'lowpass';
+        lpFilter2.frequency.value = state.baseCutoff;
+        lpFilter2.Q.value = state.resonance;
+
+        vcaGain = ctx.createGain();
+        vcaGain.gain.value = 0.0001;
+
+        masterComp = ctx.createDynamicsCompressor();
+        masterComp.threshold.value = -10;
+        masterComp.knee.value = 12;
+        masterComp.ratio.value = 4;
+        masterComp.attack.value = 0.003;
+        masterComp.release.value = 0.08;
+
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.72;
+        fftData = new Uint8Array(analyser.frequencyBinCount);
+        timeData = new Float32Array(analyser.fftSize);
+
+        // Signal Flow:
+        // mainOsc -> mainGain -> lpFilter1 -> lpFilter2 -> vcaGain
+        // subOsc -> subGain -> vcaGain (bypasses filter thinning, keeps mono core)
+        mainOsc.connect(mainGain);
+        mainGain.connect(lpFilter1);
+        lpFilter1.connect(lpFilter2);
+        lpFilter2.connect(vcaGain);
+
+        subOsc.connect(subGain);
+        subGain.connect(vcaGain);
+
+        vcaGain.connect(masterComp);
+        masterComp.connect(analyser);
+        analyser.connect(ctx.destination);
+
+        mainOsc.start();
+        subOsc.start();
+        fmOsc.start();
+      }
+
+      async function ensureAudioReady() {
+        initAudio();
+        if (ctx.state === 'suspended') {
+          await ctx.resume();
+        }
+      }
+
+      function syncLiveParams() {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        mainOsc.type = state.waveform;
+        subGain.gain.setTargetAtTime(state.subLevel * 0.68, now, 0.015);
+        lpFilter2.Q.setTargetAtTime(state.resonance, now, 0.015);
+      }
+
+      function triggerNote(midi, durationSec = null, isGlide = false) {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const targetFreq = midiToFreq(midi);
+        const glideSec = Math.max(0.005, state.glideMs / 1000);
+
+        if (noteOffTimer) {
+          clearTimeout(noteOffTimer);
+          noteOffTimer = null;
+        }
+
+        if (isGlide && activeNoteCount > 0) {
+          // Legato pitch slide without resetting envelopes
+          mainOsc.frequency.cancelScheduledValues(now);
+          mainOsc.frequency.setValueAtTime(Math.max(20, mainOsc.frequency.value), now);
+          mainOsc.frequency.exponentialRampToValueAtTime(targetFreq, now + glideSec);
+
+          subOsc.frequency.cancelScheduledValues(now);
+          subOsc.frequency.setValueAtTime(Math.max(20, subOsc.frequency.value), now);
+          subOsc.frequency.exponentialRampToValueAtTime(targetFreq, now + glideSec);
+
+          fmOsc.frequency.cancelScheduledValues(now);
+          fmOsc.frequency.setValueAtTime(Math.max(20, fmOsc.frequency.value), now);
+          fmOsc.frequency.exponentialRampToValueAtTime(targetFreq * 2, now + glideSec);
+        } else {
+          // Pitch + Micro Pitch Snap (Env 3)
+          mainOsc.frequency.cancelScheduledValues(now);
+          subOsc.frequency.cancelScheduledValues(now);
+          fmOsc.frequency.cancelScheduledValues(now);
+
+          if (state.pitchSnapSt > 0) {
+            const snapFreq = targetFreq * Math.pow(2, state.pitchSnapSt / 12);
+            mainOsc.frequency.setValueAtTime(snapFreq, now);
+            mainOsc.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.026);
+            subOsc.frequency.setValueAtTime(snapFreq, now);
+            subOsc.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.026);
+          } else {
+            mainOsc.frequency.setValueAtTime(targetFreq, now);
+            subOsc.frequency.setValueAtTime(targetFreq, now);
+          }
+          fmOsc.frequency.setValueAtTime(targetFreq * 2, now);
+
+          // Filter Env 2 (Spectral Recoil)
+          const baseCut = Math.max(30, state.baseCutoff);
+          const peakCut = Math.min(18000, baseCut + state.envDepth);
+          const decSec = Math.max(0.025, state.envDecayMs / 1000);
+
+          [lpFilter1.frequency, lpFilter2.frequency].forEach((param) => {
+            param.cancelScheduledValues(now);
+            param.setValueAtTime(baseCut, now);
+            param.linearRampToValueAtTime(peakCut, now + 0.003);
+            param.exponentialRampToValueAtTime(Math.max(30, baseCut), now + 0.003 + decSec);
+          });
+
+          // FM Bite Envelope
+          const maxFmHz = targetFreq * 4.5 * state.fmAmount;
+          fmGain.gain.cancelScheduledValues(now);
+          fmGain.gain.setValueAtTime(0.0001, now);
+          if (state.fmAmount > 0.01) {
+            fmGain.gain.linearRampToValueAtTime(maxFmHz, now + 0.002);
+            fmGain.gain.exponentialRampToValueAtTime(0.001, now + 0.002 + decSec * 0.85);
+          }
+
+          // VCA Envelope
+          const vcaDec = Math.max(0.04, state.vcaDecayMs / 1000);
+          const susLevel = Math.max(0.0001, state.vcaSustain * 0.72);
+          vcaGain.gain.cancelScheduledValues(now);
+          vcaGain.gain.setValueAtTime(0.0001, now);
+          vcaGain.gain.linearRampToValueAtTime(0.75, now + 0.003);
+          vcaGain.gain.exponentialRampToValueAtTime(susLevel, now + 0.003 + vcaDec);
+
+          lastTriggerTime = now;
+          lastTriggerCutoffStart = peakCut;
+        }
+
+        activeNoteCount = 1;
+
+        if (durationSec !== null) {
+          noteOffTimer = setTimeout(() => {
+            releaseNote();
+          }, Math.max(20, durationSec * 1000));
+        }
+      }
+
+      function releaseNote() {
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        activeNoteCount = 0;
+        vcaGain.gain.cancelScheduledValues(now);
+        vcaGain.gain.setValueAtTime(Math.max(0.0001, vcaGain.gain.value), now);
+        vcaGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+      }
+
+      // --- Step Sequencer ---
+      function renderStepStrip() {
+        const strip = document.getElementById('stepStrip');
+        const pat = PATTERNS[state.pattern];
+        strip.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+          const led = document.createElement('div');
+          led.className = 'step-led' + (pat[i] ? ' hit' : '');
+          led.id = 'led-' + i;
+          strip.appendChild(led);
+        }
+      }
+
+      function updateStepLeds(idx) {
+        for (let i = 0; i < 16; i++) {
+          const el = document.getElementById('led-' + i);
+          if (!el) continue;
+          el.classList.toggle('now', state.isPlaying && i === idx);
+        }
+      }
+
+      function tickSequencer() {
+        if (!state.isPlaying) return;
+        const stepMs = (60 / state.bpm / 4) * 1000;
+        const pat = PATTERNS[state.pattern];
+        const stepData = pat[currentStep];
+
+        updateStepLeds(currentStep);
+
+        if (stepData) {
+          const durSec = ((stepData.lenSteps * stepMs) / 1000) * state.gateRatio;
+          triggerNote(stepData.midi, durSec, Boolean(stepData.glide));
+        }
+
+        currentStep = (currentStep + 1) % 16;
+        seqTimer = setTimeout(tickSequencer, stepMs);
+      }
+
+      async function togglePlay() {
+        await ensureAudioReady();
+        const btn = document.getElementById('playBtn');
+        if (state.isPlaying) {
+          state.isPlaying = false;
+          clearTimeout(seqTimer);
+          releaseNote();
+          updateStepLeds(-1);
+          btn.textContent = '▶ Play Groove';
+          btn.classList.remove('playing');
+        } else {
+          state.isPlaying = true;
+          currentStep = 0;
+          btn.textContent = '■ Stop Groove';
+          btn.classList.add('playing');
+          tickSequencer();
+        }
+      }
+
+      // --- UI Binding & Logarithmic Cutoff Helper ---
+      function sliderToCutoff(val) {
+        // 0..1000 -> 50..4200 Hz log scale
+        const min = Math.log(50);
+        const max = Math.log(4200);
+        return Math.round(Math.exp(min + (val / 1000) * (max - min)));
+      }
+
+      function cutoffToSlider(hz) {
+        const min = Math.log(50);
+        const max = Math.log(4200);
+        return Math.round(((Math.log(Math.max(50, Math.min(4200, hz))) - min) / (max - min)) * 1000);
+      }
+
+      function refreshLabelsAndSliders() {
+        document.getElementById('cutoffSlider').value = cutoffToSlider(state.baseCutoff);
+        document.getElementById('cutoffVal').textContent = state.baseCutoff + ' Hz';
+
+        document.getElementById('resSlider').value = Math.round(state.resonance * 10);
+        document.getElementById('resVal').textContent = state.resonance.toFixed(1) + ' Q';
+
+        document.getElementById('glideSlider').value = state.glideMs;
+        document.getElementById('glideVal').textContent = state.glideMs + ' ms';
+
+        document.getElementById('envDepthSlider').value = state.envDepth;
+        document.getElementById('envDepthVal').textContent = '+' + state.envDepth + ' Hz';
+
+        document.getElementById('envDecaySlider').value = state.envDecayMs;
+        document.getElementById('envDecayVal').textContent = state.envDecayMs + ' ms';
+
+        document.getElementById('pitchSnapSlider').value = state.pitchSnapSt;
+        document.getElementById('pitchSnapVal').textContent = '+' + state.pitchSnapSt + ' st';
+
+        document.getElementById('vcaDecaySlider').value = state.vcaDecayMs;
+        document.getElementById('vcaDecayVal').textContent = state.vcaDecayMs + ' ms';
+
+        document.getElementById('vcaSustainSlider').value = Math.round(state.vcaSustain * 100);
+        document.getElementById('vcaSustainVal').textContent = Math.round(state.vcaSustain * 100) + '%';
+
+        document.getElementById('gateSlider').value = Math.round(state.gateRatio * 100);
+        document.getElementById('gateVal').textContent = Math.round(state.gateRatio * 100) + '%';
+
+        document.getElementById('subSlider').value = Math.round(state.subLevel * 100);
+        document.getElementById('subVal').textContent = Math.round(state.subLevel * 100) + '%';
+
+        document.getElementById('fmSlider').value = Math.round(state.fmAmount * 100);
+        document.getElementById('fmVal').textContent = Math.round(state.fmAmount * 100) + '%';
+
+        const waveNames = { sawtooth: 'Sawtooth', square: 'Square', triangle: 'Triangle', sine: 'Sine' };
+        document.getElementById('waveVal').textContent = waveNames[state.waveform];
+        document.querySelectorAll('.wave-pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.wave === state.waveform);
+        });
+
+        document.getElementById('patternSelect').value = state.pattern;
+        renderStepStrip();
+        syncLiveParams();
+      }
+
+      function applyPreset(key) {
+        const preset = PRESETS[key];
+        if (!preset) return;
+        Object.assign(state, preset.params);
+        if (preset.pattern) state.pattern = preset.pattern;
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === key);
+        });
+        document.getElementById('insightBanner').innerHTML = preset.text;
+        refreshLabelsAndSliders();
+      }
+
+      // Wire controls
+      document.getElementById('playBtn').addEventListener('click', togglePlay);
+      document.getElementById('bpmSlider').addEventListener('input', (e) => {
+        state.bpm = Number(e.target.value);
+        document.getElementById('bpmVal').textContent = state.bpm;
+      });
+      document.getElementById('patternSelect').addEventListener('change', (e) => {
+        state.pattern = e.target.value;
+        renderStepStrip();
+      });
+
+      document.getElementById('presetBar').addEventListener('click', async (e) => {
+        const btn = e.target.closest('.preset-btn');
+        if (!btn) return;
+        await ensureAudioReady();
+        applyPreset(btn.dataset.preset);
+      });
+
+      document.getElementById('wavePills').addEventListener('click', async (e) => {
+        const pill = e.target.closest('.wave-pill');
+        if (!pill) return;
+        await ensureAudioReady();
+        state.waveform = pill.dataset.wave;
+        refreshLabelsAndSliders();
+      });
+
+      const sliderBindings = [
+        ['cutoffSlider', (v) => { state.baseCutoff = sliderToCutoff(v); }],
+        ['resSlider', (v) => { state.resonance = v / 10; }],
+        ['glideSlider', (v) => { state.glideMs = v; }],
+        ['envDepthSlider', (v) => { state.envDepth = v; }],
+        ['envDecaySlider', (v) => { state.envDecayMs = v; }],
+        ['pitchSnapSlider', (v) => { state.pitchSnapSt = v; }],
+        ['vcaDecaySlider', (v) => { state.vcaDecayMs = v; }],
+        ['vcaSustainSlider', (v) => { state.vcaSustain = v / 100; }],
+        ['gateSlider', (v) => { state.gateRatio = v / 100; }],
+        ['subSlider', (v) => { state.subLevel = v / 100; }],
+        ['fmSlider', (v) => { state.fmAmount = v / 100; }]
+      ];
+
+      sliderBindings.forEach(([id, fn]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          fn(Number(e.target.value));
+          refreshLabelsAndSliders();
+        });
+      });
+
+      // --- Interactive Mini Keyboard ---
+      const KEYS = [
+        { midi: 29, name: 'F1', key: 'A', black: false },
+        { midi: 30, name: 'F#', key: 'W', black: true },
+        { midi: 31, name: 'G1', key: 'S', black: false },
+        { midi: 32, name: 'G#', key: 'E', black: true },
+        { midi: 33, name: 'A1', key: 'D', black: false },
+        { midi: 34, name: 'A#', key: 'F', black: true },
+        { midi: 35, name: 'B1', key: 'T', black: false },
+        { midi: 36, name: 'C2', key: 'G', black: false },
+        { midi: 37, name: 'C#', key: 'Y', black: true },
+        { midi: 38, name: 'D2', key: 'H', black: false },
+        { midi: 39, name: 'D#', key: 'U', black: true },
+        { midi: 40, name: 'E2', key: 'J', black: false },
+        { midi: 41, name: 'F2', key: 'K', black: false }
+      ];
+
+      const pianoEl = document.getElementById('piano');
+      const keyEls = {};
+      KEYS.forEach((k) => {
+        const div = document.createElement('div');
+        div.className = k.black ? 'key-black' : 'key-white';
+        div.innerHTML = `<span>${k.name}</span><span style="opacity:.6;font-size:.6rem;">${k.key}</span>`;
+        div.addEventListener('pointerdown', async (e) => {
+          e.preventDefault();
+          await ensureAudioReady();
+          div.classList.add('active');
+          triggerNote(k.midi, null, activeNoteCount > 0);
+        });
+        const up = () => {
+          div.classList.remove('active');
+          if (!state.isPlaying) releaseNote();
+        };
+        div.addEventListener('pointerup', up);
+        div.addEventListener('pointerleave', () => div.classList.remove('active'));
+        pianoEl.appendChild(div);
+        keyEls[k.key.toLowerCase()] = { el: div, midi: k.midi };
+      });
+
+      const heldKeys = new Set();
+      window.addEventListener('keydown', async (e) => {
+        if (e.repeat || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        const entry = keyEls[e.key.toLowerCase()];
+        if (!entry) return;
+        await ensureAudioReady();
+        const overlap = heldKeys.size > 0;
+        heldKeys.add(e.key.toLowerCase());
+        entry.el.classList.add('active');
+        triggerNote(entry.midi, null, overlap);
+      });
+
+      window.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        const entry = keyEls[k];
+        if (!entry) return;
+        heldKeys.delete(k);
+        entry.el.classList.remove('active');
+        if (heldKeys.size === 0 && !state.isPlaying) {
+          releaseNote();
+        }
+      });
+
+      // --- Visualizers (Spectrum + Filter Curve, Oscilloscope, Envelopes) ---
+      const specCanvas = document.getElementById('spectrumCanvas');
+      const specCtx = specCanvas.getContext('2d');
+      const scopeCanvas = document.getElementById('scopeCanvas');
+      const scopeCtx = scopeCanvas.getContext('2d');
+      const envCanvas = document.getElementById('envCanvas');
+      const envCtx = envCanvas.getContext('2d');
+
+      function drawVisuals() {
+        requestAnimationFrame(drawVisuals);
+
+        // Compute instantaneous filter cutoff for visual overlay
+        let instantCutoff = state.baseCutoff;
+        if (ctx) {
+          const dt = ctx.currentTime - lastTriggerTime;
+          const decSec = Math.max(0.025, state.envDecayMs / 1000);
+          if (dt >= 0 && dt < decSec * 1.5) {
+            const frac = Math.exp(-3.8 * (dt / decSec));
+            instantCutoff = Math.max(30, state.baseCutoff + (lastTriggerCutoffStart - state.baseCutoff) * frac);
+          }
+        }
+        document.getElementById('cutoffReadout').textContent = 'Cutoff now: ' + Math.round(instantCutoff) + ' Hz';
+
+        // 1. SPECTRUM + FILTER CURVE
+        const sw = specCanvas.width;
+        const sh = specCanvas.height;
+        specCtx.clearRect(0, 0, sw, sh);
+
+        // Frequency grid (log 35 Hz .. 10000 Hz)
+        const minF = 35;
+        const maxF = 10000;
+        const freqToX = (f) => ((Math.log(f) - Math.log(minF)) / (Math.log(maxF) - Math.log(minF))) * sw;
+
+        specCtx.strokeStyle = '#182232';
+        specCtx.fillStyle = '#64748b';
+        specCtx.font = '11px ui-monospace, monospace';
+        [50, 100, 250, 500, 1000, 2500, 5000].forEach((f) => {
+          const x = freqToX(f);
+          specCtx.beginPath();
+          specCtx.moveTo(x, 0);
+          specCtx.lineTo(x, sh - 18);
+          specCtx.stroke();
+          specCtx.fillText(f >= 1000 ? (f / 1000) + 'k' : String(f), x + 3, sh - 5);
+        });
+
+        if (analyser) {
+          analyser.getByteFrequencyData(fftData);
+          const nyquist = ctx.sampleRate / 2;
+          const binHz = nyquist / fftData.length;
+
+          specCtx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+          for (let px = 0; px < sw; px += 3) {
+            const f = minF * Math.pow(maxF / minF, px / sw);
+            const bin = Math.min(fftData.length - 1, Math.max(1, Math.round(f / binHz)));
+            const v = fftData[bin] / 255;
+            const barH = v * (sh - 26);
+            specCtx.fillRect(px, sh - 20 - barH, 2.2, barH);
+          }
+        }
+
+        // Overlay 24dB + Resonance Filter Curve
+        specCtx.beginPath();
+        specCtx.strokeStyle = '#f59e0b';
+        specCtx.lineWidth = 2.4;
+        for (let px = 0; px <= sw; px += 4) {
+          const f = minF * Math.pow(maxF / minF, px / sw);
+          const ratio = f / Math.max(30, instantCutoff);
+          // 2nd order resonant response + 2nd order smooth rolloff approximation
+          const qVal = Math.max(0.5, state.resonance);
+          const denom = Math.sqrt(Math.pow(1 - ratio * ratio, 2) + Math.pow(ratio / qVal, 2));
+          const mag1 = 1 / denom;
+          const mag2 = 1 / Math.sqrt(1 + Math.pow(ratio, 4));
+          const total = Math.min(3.5, mag1 * mag2);
+          const db = 20 * Math.log10(Math.max(0.01, total));
+          const y = sh * 0.42 - db * 2.8;
+          const clampedY = Math.max(8, Math.min(sh - 22, y));
+          if (px === 0) specCtx.moveTo(px, clampedY);
+          else specCtx.lineTo(px, clampedY);
+        }
+        specCtx.stroke();
+        specCtx.lineWidth = 1;
+
+        // 2. OSCILLOSCOPE (zero-crossing stabilized)
+        const ow = scopeCanvas.width;
+        const oh = scopeCanvas.height;
+        scopeCtx.clearRect(0, 0, ow, oh);
+        scopeCtx.strokeStyle = '#182232';
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, oh / 2);
+        scopeCtx.lineTo(ow, oh / 2);
+        scopeCtx.stroke();
+
+        if (analyser) {
+          analyser.getFloatTimeDomainData(timeData);
+          let startIdx = 0;
+          for (let i = 1; i < timeData.length / 2; i++) {
+            if (timeData[i - 1] < 0 && timeData[i] >= 0) {
+              startIdx = i;
+              break;
+            }
+          }
+          scopeCtx.beginPath();
+          scopeCtx.strokeStyle = '#38bdf8';
+          scopeCtx.lineWidth = 2;
+          const samplesToShow = Math.min(900, timeData.length - startIdx);
+          for (let x = 0; x < ow; x++) {
+            const idx = startIdx + Math.floor((x / ow) * samplesToShow);
+            const y = oh / 2 - timeData[idx] * (oh * 0.44);
+            if (x === 0) scopeCtx.moveTo(x, y);
+            else scopeCtx.lineTo(x, y);
+          }
+          scopeCtx.stroke();
+          scopeCtx.lineWidth = 1;
+        }
+
+        // 3. ENVELOPE SHAPES (Env 2 magenta vs Env VCA emerald)
+        const ew = envCanvas.width;
+        const eh = envCanvas.height;
+        envCtx.clearRect(0, 0, ew, eh);
+        const pad = 16;
+        const maxTimeMs = 950;
+
+        // Env VCA curve
+        envCtx.beginPath();
+        envCtx.strokeStyle = '#34d399';
+        envCtx.lineWidth = 2.4;
+        for (let px = pad; px <= ew - pad; px += 3) {
+          const tMs = ((px - pad) / (ew - 2 * pad)) * maxTimeMs;
+          let amp = 0;
+          if (tMs < 10) amp = tMs / 10;
+          else {
+            const frac = Math.exp(-3.2 * ((tMs - 10) / state.vcaDecayMs));
+            amp = state.vcaSustain + (1 - state.vcaSustain) * frac;
+          }
+          const y = eh - pad - amp * (eh - 2 * pad);
+          if (px === pad) envCtx.moveTo(px, y);
+          else envCtx.lineTo(px, y);
+        }
+        envCtx.stroke();
+
+        // Env 2 (Filter) curve
+        envCtx.beginPath();
+        envCtx.strokeStyle = '#e879f9';
+        envCtx.lineWidth = 2.4;
+        const depthScale = Math.min(1, state.envDepth / 3200);
+        for (let px = pad; px <= ew - pad; px += 3) {
+          const tMs = ((px - pad) / (ew - 2 * pad)) * maxTimeMs;
+          let amp = 0;
+          if (tMs < 8) amp = (tMs / 8) * depthScale;
+          else amp = depthScale * Math.exp(-3.8 * ((tMs - 8) / state.envDecayMs));
+          const y = eh - pad - amp * (eh - 2 * pad);
+          if (px === pad) envCtx.moveTo(px, y);
+          else envCtx.lineTo(px, y);
+        }
+        envCtx.stroke();
+        envCtx.lineWidth = 1;
+      }
+
+      // Boot defaults
+      applyPreset('classic90s');
+      requestAnimationFrame(drawVisuals);
+    })();
+  </script>
+</body>
+</html>
