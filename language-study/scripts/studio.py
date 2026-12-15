@@ -28,6 +28,7 @@ MEDIA_CONCEPTS_DIR = LANG_ROOT / "media" / "concepts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import feed_engine  # noqa: E402
 import sync_grammar_outline  # noqa: E402
 from sync_grammar_outline import sync_outline  # noqa: E402
 
@@ -638,6 +639,8 @@ def compute_stats(lang_dir: Path, lang: str) -> dict[str, Any]:
             day = {}
         history.append({"date": d, "sentences": _safe_int(day.get("sentences", 0))})
 
+    feed_summary = feed_engine.compute_feed_summary(lang_dir, lang)
+
     return {
         "language": lang,
         "today": today,
@@ -653,6 +656,9 @@ def compute_stats(lang_dir: Path, lang: str) -> dict[str, Any]:
         "grammar_practiced": grammar_practiced,
         "completed_steps": len(study_state.get("completed_steps", [])),
         "drills_practiced": len(study_state.get("drill_srs", {})),
+        "feed_due": feed_summary["feed_due"],
+        "feed_views_today": feed_summary["feed_views_today"],
+        "feed_views_total": feed_summary["feed_views_total"],
         "history_7d": history,
     }
 
@@ -1925,6 +1931,36 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
                     self.send_json(200, get_next_brief_payload(ldir, lang), head_only=head_only)
                     return
 
+                if resource == "feed" and len(parts) == 3 and parts[2] == "batch":
+                    filter_mode = query_params.get("filter", ["for_you"])[0]
+                    level = query_params.get("level", ["all"])[0]
+                    chapter = query_params.get("chapter", ["all"])[0]
+                    grammar_id = query_params.get("grammar_id", ["all"])[0]
+                    passage_id = query_params.get("passage_id", ["all"])[0]
+                    try:
+                        limit = int(query_params.get("limit", ["12"])[0])
+                    except ValueError:
+                        limit = 12
+                    raw_excl = query_params.get("exclude", [""])[0]
+                    exclude_ids = [x for x in raw_excl.split(",") if x]
+                    with STATE_LOCK:
+                        payload = feed_engine.get_feed_batch(
+                            ldir,
+                            lang,
+                            load_vocab_bank(ldir, lang),
+                            load_grammar_map(ldir, lang),
+                            load_concept_manifest(),
+                            filter_mode=filter_mode,
+                            level=level,
+                            chapter=chapter,
+                            grammar_id=grammar_id,
+                            passage_id=passage_id,
+                            limit=limit,
+                            exclude_ids=exclude_ids,
+                        )
+                    self.send_json(200, payload, head_only=head_only)
+                    return
+
             self.send_json(404, {"ok": False, "error": "Unknown API endpoint."}, head_only=head_only)
             return
 
@@ -1977,11 +2013,15 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
         parts = [unquote(p) for p in parsed.path.lstrip("/").split("/") if p]
-        if len(parts) != 4 or parts[0] != "api" or parts[2] != "progress":
+        if (
+            len(parts) != 4
+            or parts[0] != "api"
+            or not (parts[2] == "progress" or (parts[2] == "feed" and parts[3] == "event"))
+        ):
             self.send_json(404, {"ok": False, "error": "Unknown POST endpoint."})
             return
 
-        lang, action = parts[1], parts[3]
+        lang, resource_group, action = parts[1], parts[2], parts[3]
         ldir = get_lang_dir(lang)
         if ldir is None:
             self.send_json(404, {"ok": False, "error": f"Unknown language '{lang}'."})
@@ -2010,7 +2050,28 @@ class LanguageStudioHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            if action == "word":
+            if resource_group == "feed" and action == "event":
+                raw_card_id = body.get("card_id")
+                raw_action = body.get("action")
+                if not isinstance(raw_card_id, str) or not isinstance(raw_action, str):
+                    raise ValueError("'card_id' and 'action' must be strings.")
+                raw_av = body.get("already_viewed", False)
+                if not isinstance(raw_av, bool):
+                    raise ValueError("'already_viewed' must be a boolean.")
+                with STATE_LOCK:
+                    result = feed_engine.record_feed_event(
+                        ldir,
+                        lang,
+                        card_id=raw_card_id,
+                        action=raw_action,
+                        already_viewed=raw_av,
+                        vocab=load_vocab_bank(ldir, lang),
+                        grammar=load_grammar_map(ldir, lang),
+                        daily=load_daily_log(ldir, lang),
+                        concept_manifest=load_concept_manifest(),
+                    )
+                    result["stats"] = compute_stats(ldir, lang)
+            elif action == "word":
                 result = update_word_status(ldir, lang, body)
             elif action == "passage":
                 result = record_passage_completion(ldir, lang, body)

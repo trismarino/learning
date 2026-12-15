@@ -45,6 +45,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Generous, wordy, story-like exposition in lesson files with foreshadowing & plot threads woven smoothly into the prose | Write rich narrative lessons with embedded context and smooth transitions (while keeping chat concise) |
 | 2026-11-27 | `language-study` | Listening-First mode auto-revealing each sentence after audio finishes + direct `.apkg` FSRS/lapse sync (Kaishi + Jlab) | Craft input stories around exact high-lapse Anki words (`覚悟`, `せっかく`, `意外`, `我慢`) and high-friction grammar (`〜ていく/てくる`, `〜ておく`, `〜てみる`, `のに`, `か`-clauses) while building toward Jlab frontier (`Conditionals`) |
 | 2026-12-01 | `math-study` | Locked Math North Star: Altitude 4 broad graduate literacy + Quests A, B, D (universal abstractions, taming infinity/approximation, emergence & complex systems) | Tilt early mental models & embedded foreshadowing toward structure-preserving maps/morphisms (A), infinite-dimensional spaces/operators (B), and measure/probability/dynamics (D) |
+| 2026-12-14 | `language-study` | Social-timeline infinite-scroll micro-practice ("Timeline Anki") with 3D card-flip answers, visible repetition counts (`Seen N×`), hybrid passive + 1-tap SRS resurfacing, and left-sidebar JLPT difficulty & Tae Kim curriculum filters | Keep short bite-sized sentence, word, and grammar-contrast cards flowing endlessly with non-blocking Anki scheduling synced to long-term banks |
 
 ---
 
@@ -81,3 +82,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Added Zero-Spoiler Question Hygiene after Diagnostic 0 spotted answer/hint leaks in distractor labels, MCQ glosses, and field placeholders.
 - **2026-11-26**: Tuned math exposition style toward generous, wordy, story-driven prose with foreshadowing and plot threads woven organically into the narrative rather than separated into jarring boxes.
 - **2026-12-01**: Locked Math North Star in `math-study/STUDY_PLAN.md` and `PLOT_THREADS.md`: Altitude 4 broad literacy specializing in Quests A (Structure & Category Theory), B (Infinite-Dimensional Analysis & Dynamics), and D (Probability, Optimization & Complex Systems).
+- **2026-12-14**: Added an X/timeline-style infinite-scroll Japanese Feed ("Timeline Anki") to Language Studio featuring 3D flip-card answer reveals, left-sidebar JLPT difficulty & Tae Kim curriculum filters, passive dwell tracking, and 1-tap SM-2 resurfacing.

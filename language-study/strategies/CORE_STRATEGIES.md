@@ -42,6 +42,7 @@ When a sentence or conversation fails, don't label it "my Japanese is bad." Spli
 | :--- | :--- | :--- | :--- |
 | Grammar | Pattern examples $\to$ mental model $\to$ contrast pairs | Matches bottom-up pattern strength without fragile English glosses | Baseline |
 | Diagnosis | Splitting reading vs. vocab vs. parsing vs. speed | Prevents vague frustration and targets exact bottleneck | Baseline |
+| Daily Retention | Timeline Feed ("Infinite-Scroll Anki") in Language Studio | Lowers activation energy via mixed bite-sized sentence/word/contrast flip cards, visible `Seen N×` tracking, and passive dwell + 1-tap SM-2 resurfacing scoped by JLPT difficulty and curriculum | Active |
 
 ---
 
@@ -51,4 +52,4 @@ Track deliberate changes to your routine (e.g., switching SRS card format, tryin
 
 | Date | Language | Experiment | Outcome & Keep/Drop Decision |
 | :--- | :--- | :--- | :--- |
-| — | — | *(Ready for first experiment during Japanese kickoff)* | — |
+| 2026-12-14 | `japanese` | Added Timeline Feed view (3D flip cards, JLPT/curriculum sidebar, hybrid dwell + SM-2 scheduling, Concept Lab links, Kaishi struggled prioritization) | Testing with 1,230-card pool (60 sentences, 1,151 words, 19 contrasts) |

@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Language Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23eaf1ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='38' font-weight='700' fill='%232563eb'>語</text></svg>" />
   <link rel="stylesheet" href="/styles.css" />
   <script defer src="/diagrams.js"></script>
   <script defer src="/app.js"></script>
   <script defer src="/study-path.js"></script>
   <script defer src="/labs.js"></script>
   <script defer src="/practice.js"></script>
+  <script defer src="/feed.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -18,12 +20,13 @@
         <span class="brand-mark">語</span>
         <div>
           <h1>Language Studio</h1>
-          <div class="brand-sub">Active reading, listening &amp; structured practice</div>
+          <div class="brand-sub">Active reading, listening &amp; timeline practice</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Studio views">
         <button type="button" class="nav-tab active" data-view="study-path">Study Path</button>
+        <button type="button" class="nav-tab" data-view="feed">Feed</button>
         <button type="button" class="nav-tab" data-view="reader">Reader</button>
         <button type="button" class="nav-tab" data-view="practice">Practice</button>
         <button type="button" class="nav-tab" data-view="grammar">Grammar Map</button>
@@ -45,6 +48,112 @@
     <!-- VIEW 1: STUDY PATH -->
     <section id="viewStudyPath" class="view-panel">
       <div class="card empty-state">Loading study path...</div>
+    </section>
+
+    <!-- VIEW 1B: TIMELINE FEED -->
+    <section id="viewFeed" class="view-panel hidden">
+      <div class="feed-mobile-bar">
+        <button id="feedMobileFilterBtn" type="button" class="ghost feed-mobile-filter-btn">
+          <span>Difficulty &amp; Curriculum</span>
+          <span id="feedMobileFilterCount" class="filter-count-badge hidden">0</span>
+        </button>
+      </div>
+
+      <div class="feed-layout">
+        <aside id="feedSidebar" class="feed-sidebar" aria-label="Difficulty and curriculum filters">
+          <div class="sidebar-mobile-head">
+            <strong>Practice Scope</strong>
+            <button id="feedSidebarCloseBtn" type="button" class="ghost mini-btn">Done</button>
+          </div>
+
+          <div class="card sidebar-card sidebar-pulse">
+            <div class="pulse-item">
+              <span class="pulse-label">Session</span>
+              <strong id="feedStatSession" class="pulse-val">0</strong>
+            </div>
+            <div class="pulse-item">
+              <span class="pulse-label">Due</span>
+              <strong id="feedStatDue" class="pulse-val">0</strong>
+            </div>
+            <div class="pulse-item">
+              <span class="pulse-label">Saved</span>
+              <strong id="feedStatSaved" class="pulse-val">0</strong>
+            </div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="sidebar-section-head">
+              <h2 class="sidebar-title">Difficulty (JLPT)</h2>
+            </div>
+            <div id="feedLevelFilters" class="sidebar-list"></div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="sidebar-section-head">
+              <h2 class="sidebar-title">Curriculum (Tae Kim)</h2>
+            </div>
+            <div id="feedCurriculumFilters" class="sidebar-list"></div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="sidebar-section-head">
+              <h2 class="sidebar-title">Story / Passage</h2>
+            </div>
+            <div id="feedPassageFilters" class="sidebar-list"></div>
+          </div>
+
+          <button id="feedResetFiltersBtn" type="button" class="ghost sidebar-reset-btn hidden">
+            Reset all filters
+          </button>
+        </aside>
+
+        <div class="feed-main">
+          <div class="card feed-header">
+            <div class="feed-tabs" role="tablist" aria-label="Feed card filter">
+              <button type="button" class="feed-tab active" data-feed-filter="for_you">For You</button>
+              <button type="button" class="feed-tab" data-feed-filter="sentence">Sentences</button>
+              <button type="button" class="feed-tab" data-feed-filter="word">Words</button>
+              <button type="button" class="feed-tab" data-feed-filter="contrast">Contrasts</button>
+              <button type="button" class="feed-tab" data-feed-filter="due">
+                Due <span id="feedDueTabBadge" class="tab-badge hidden">0</span>
+              </button>
+              <button type="button" class="feed-tab" data-feed-filter="saved">
+                Saved ★ <span id="feedSavedTabBadge" class="tab-badge hidden">0</span>
+              </button>
+            </div>
+
+            <div class="feed-controls-row">
+              <div class="tool-group">
+                <button id="feedListeningBtn" type="button" class="toggle-chip" title="Blur Japanese text until tapped or audio finishes">
+                  Listening-First
+                </button>
+                <div class="segmented" role="group" aria-label="Feed furigana display">
+                  <button type="button" class="seg-btn active" data-furi="all">All</button>
+                  <button type="button" class="seg-btn" data-furi="learning">Learning</button>
+                  <button type="button" class="seg-btn" data-furi="off">Off</button>
+                </div>
+                <label for="feedSpeedSelect" class="sr-only">Playback speed</label>
+                <select id="feedSpeedSelect" title="Audio speed">
+                  <option value="0.75">0.75×</option>
+                  <option value="0.85">0.85×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.15">1.15×</option>
+                </select>
+              </div>
+              <span class="feed-kbd-hint">Space: Flip · J/K: Scroll · 1/2/3: Rate</span>
+            </div>
+
+            <div id="feedActiveFilterChips" class="active-filter-chips hidden"></div>
+          </div>
+
+          <div id="feedStream" class="feed-stream"></div>
+
+          <div id="feedSentinel" class="feed-sentinel">
+            <span id="feedSentinelStatus" class="feed-sentinel-status">Loading feed...</span>
+            <button id="feedLoadMoreBtn" type="button" class="ghost hidden">Load more cards</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- VIEW 2: READER / LISTENER -->

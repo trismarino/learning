@@ -112,11 +112,11 @@
     teiru_result: `
       <svg ${SVG_BASE} aria-label="Teiru resultant state">
         <line x1="16" y1="68" x2="244" y2="68" stroke="var(--border)" stroke-width="2"/>
-        <circle cx="62" cy="46" r="8" fill="var(--accent)"/>
-        <text x="62" y="24" text-anchor="middle" font-size="10.5" fill="var(--muted)">change occurs</text>
-        <line x1="70" y1="46" x2="232" y2="46" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/>
-        <text x="155" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">STATE STILL HOLDS (〜ている)</text>
-        <text x="155" y="86" text-anchor="middle" font-size="10.5" fill="var(--muted)">e.g. 開いている, 知っている, 来ている</text>
+        <circle cx="44" cy="50" r="7" fill="var(--accent)"/>
+        <text x="44" y="36" text-anchor="middle" font-size="10" fill="var(--muted)">change</text>
+        <line x1="51" y1="50" x2="236" y2="50" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/>
+        <text x="155" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">STATE STILL HOLDS (〜ている)</text>
+        <text x="148" y="86" text-anchor="middle" font-size="10.5" fill="var(--muted)">e.g. 開いている, 知っている, 来ている</text>
       </svg>`,
 
     relative_clause: `
