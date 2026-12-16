@@ -1,5 +1,5 @@
 /* Subpath-safe Service Worker for Learning Hub PWA */
-const CACHE_NAME = "learning-hub-v3";
+const CACHE_NAME = "learning-hub-v4";
 
 function isImmutableMediaOrVendor(pathname) {
   return (

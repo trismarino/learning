@@ -268,18 +268,35 @@
     return resp;
   }
 
+  function resolvePreferredTheme() {
+    const synced = window.LearningSync?.getState?.()?.prefs?.theme;
+    if (synced === "dark" || synced === "light") return synced;
+    try {
+      const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem("math_studio_theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
   function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || "light";
-    document.documentElement.setAttribute("data-theme", saved);
-    els.themeBtn.textContent = saved === "dark" ? "Light" : "Dark";
+    const theme = resolvePreferredTheme();
+    document.documentElement.setAttribute("data-theme", theme);
+    if (els.themeBtn) els.themeBtn.textContent = theme === "dark" ? "Light" : "Dark";
   }
 
   function toggleTheme() {
     const cur = document.documentElement.getAttribute("data-theme") || "light";
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(THEME_KEY, next);
-    els.themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    try {
+      localStorage.setItem(THEME_KEY, next);
+      localStorage.setItem("math_studio_theme", next);
+    } catch (_) {}
+    window.LearningSync?.update?.((st) => {
+      st.prefs = st.prefs || {};
+      st.prefs.theme = next;
+    });
+    if (els.themeBtn) els.themeBtn.textContent = next === "dark" ? "Light" : "Dark";
   }
 
   function updateHeaderStats(stats) {
@@ -1969,8 +1986,23 @@
       new ResizeObserver(syncTopbarHeight).observe(topbarEl);
     }
 
+    const params = new URLSearchParams(window.location.search);
+    const reqView = params.get("view");
+    const reqLab = params.get("lab");
+    const reqPassage = params.get("passage");
+    const reqDrill = params.get("drill");
+    const reqUnit = params.get("unit");
+
     const savedView = localStorage.getItem(VIEW_KEY);
-    if (["study-path", "feed", "reader", "practice", "grammar", "vocab"].includes(savedView)) {
+    if (reqView && ["study-path", "feed", "reader", "practice", "grammar", "vocab"].includes(reqView)) {
+      state.view = reqView;
+    } else if (reqPassage) {
+      state.view = "reader";
+    } else if (reqDrill) {
+      state.view = "practice";
+    } else if (reqLab || reqUnit) {
+      state.view = "study-path";
+    } else if (["study-path", "feed", "reader", "practice", "grammar", "vocab"].includes(savedView)) {
       state.view = savedView;
     }
 
@@ -1988,6 +2020,17 @@
     const defaultLang = state.languages[0]?.language || "japanese";
     els.langSelect.value = defaultLang;
     await loadLanguage(defaultLang);
+
+    if (reqPassage) {
+      await openPassageStep(reqPassage, "reading", null);
+    } else if (reqDrill) {
+      await startPractice({ set: reqDrill });
+    } else if (reqLab) {
+      openLab(reqLab);
+    } else if (reqUnit) {
+      switchView("study-path", { skipViewSave: true });
+      modules.studyPath?.selectUnit?.(reqUnit);
+    }
   }
 
   window.LanguageStudio = {

@@ -85,10 +85,10 @@ def rel_href(from_file_posix: str, to_file_posix: str) -> str:
 
 
 def build_hub_strip(from_file_posix: str, active_nav: str, *, show_theme_btn: bool = False) -> str:
-    def link_to(target_posix: str, nav_id: str, label: str) -> str:
-        href = html.escape(rel_href(from_file_posix, target_posix))
+    def link_to(target_posix: str, nav_id: str, label: str, *, query: str = "") -> str:
+        href = html.escape(rel_href(from_file_posix, target_posix) + query)
         cls = "hub-nav-link active" if active_nav == nav_id else "hub-nav-link"
-        return f'<a class="{cls}" href="{href}">{html.escape(label)}</a>'
+        return f'<a class="{cls}" data-hub-nav="{html.escape(nav_id)}" href="{href}">{html.escape(label)}</a>'
 
     home_href = html.escape(rel_href(from_file_posix, "index.html"))
     theme_btn = (
@@ -102,6 +102,7 @@ def build_hub_strip(from_file_posix: str, active_nav: str, *, show_theme_btn: bo
         f'    <a class="hub-strip-brand" href="{home_href}"><span class="hub-strip-logo">学</span><span>Learning Hub</span></a>\n'
         '    <div class="hub-strip-links">\n'
         f'      {link_to("index.html", "hub", "Hub")}\n'
+        f'      {link_to("index.html", "discover", "Discover", query="?view=feed")}\n'
         f'      {link_to("language/index.html", "language", "Languages")}\n'
         f'      {link_to("math/index.html", "math", "Math")}\n'
         f'      {link_to("music/index.html", "music", "Music")}\n'
@@ -1544,8 +1545,483 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
     return docs_records
 
 
+def build_discover_feed(
+    out_dir: Path, math_sets: list[dict[str, Any]], docs_records: list[dict[str, str]]
+) -> int:
+    """Build cross-subject Discover Feed catalog (dist/hub/discover.json) and return ready card count."""
+    docs_by_rel = {d["rel_path"]: d for d in docs_records}
+    set_ids = {s["id"] for s in math_sets}
+    cards: list[dict[str, Any]] = []
+
+    def clip_hook(text: str, max_len: int = 200) -> str:
+        clean = humanize_md_text(text)
+        if not clean:
+            return ""
+        # Pick up to first 2 sentences for calm scannability
+        sents = re.split(r"(?<=[.!?])\s+", clean)
+        picked: list[str] = []
+        for s in sents[:2]:
+            candidate = " ".join(picked + [s]).strip()
+            if len(candidate) <= max_len:
+                picked.append(s)
+            elif not picked:
+                picked.append(s)
+                break
+            else:
+                break
+        res = " ".join(picked).strip()
+        if len(res) > max_len:
+            res = res[: max_len - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        return res
+
+    # ---- 1. Languages (Concept Labs, Immersion Stories, Feed, Drills) ----
+    gm_path = REPO_ROOT / "language-study" / "japanese" / "data" / "grammar-map.json"
+    labs_path = REPO_ROOT / "language-study" / "japanese" / "data" / "concept-labs.json"
+    concepts_by_id: dict[str, dict[str, Any]] = {}
+    if gm_path.is_file():
+        gm = json.loads(gm_path.read_text(encoding="utf-8"))
+        for c in gm.get("concepts", []):
+            if isinstance(c, dict) and c.get("id"):
+                concepts_by_id[c["id"]] = c
+
+    if labs_path.is_file():
+        labs_obj = json.loads(labs_path.read_text(encoding="utf-8")).get("labs", {})
+        for gid, lab in labs_obj.items():
+            concept = concepts_by_id.get(gid, {})
+            title = concept.get("title") or gid
+            tags = [t for t in (concept.get("jlpt_band"), f"§{concept['section']}" if concept.get("section") else "") if t]
+            cards.append(
+                {
+                    "id": f"lang-lab-{gid}",
+                    "domain": "Languages",
+                    "domain_key": "language",
+                    "kind": "Concept Lab",
+                    "status": "ready",
+                    "title": title,
+                    "hook": clip_hook(lab.get("hook_conflict") or concept.get("mental_model") or ""),
+                    "time_hint": "5 min lab",
+                    "href": f"language/index.html?lab={gid}",
+                    "cta": "Open Concept Lab →",
+                    "secondary_href": "language/index.html?view=grammar",
+                    "secondary_cta": "Grammar Map",
+                    "tags": tags,
+                }
+            )
+
+    passages_dir = REPO_ROOT / "language-study" / "japanese" / "passages"
+    if passages_dir.is_dir():
+        for pfile in sorted(passages_dir.glob("*.json")):
+            pdata = json.loads(pfile.read_text(encoding="utf-8"))
+            pid = pdata.get("id") or pfile.stem
+            title_jp = pdata.get("title") or pid
+            title_en = pdata.get("title_en") or ""
+            full_title = f"{title_jp} — {title_en}" if title_en else title_jp
+            sents = pdata.get("sentences") or []
+            hook_src = pdata.get("summary") or (sents[0].get("translation") if sents else "") or ""
+            tags = [t for t in (pdata.get("level"), pdata.get("genre")) if t]
+            cards.append(
+                {
+                    "id": f"lang-story-{pid}",
+                    "domain": "Languages",
+                    "domain_key": "language",
+                    "kind": "Immersion Story",
+                    "status": "ready",
+                    "title": full_title,
+                    "hook": clip_hook(hook_src),
+                    "time_hint": f"{len(sents)} sentences · audio",
+                    "href": f"language/index.html?passage={pid}",
+                    "cta": "Read & Listen →",
+                    "secondary_href": "language/index.html?view=feed",
+                    "secondary_cta": "Timeline Feed",
+                    "tags": tags,
+                }
+            )
+
+    cards.append(
+        {
+            "id": "lang-timeline-feed",
+            "domain": "Languages",
+            "domain_key": "language",
+            "kind": "Micro-Practice",
+            "status": "ready",
+            "title": "Japanese Timeline Anki Feed",
+            "hook": "Flip through quick bite-sized sentences, struggled Kaishi words, and grammar contrasts—complete with 1-tap spaced resurfacing and JLPT filters.",
+            "time_hint": "2 min burst",
+            "href": "language/index.html?view=feed",
+            "cta": "Open Timeline Feed →",
+            "secondary_href": "language/index.html?view=study-path",
+            "secondary_cta": "Study Path",
+            "tags": ["1,230 cards", "Spaced Review"],
+        }
+    )
+    cards.append(
+        {
+            "id": "lang-unit1-drills",
+            "domain": "Languages",
+            "domain_key": "language",
+            "kind": "Active Drills",
+            "status": "ready",
+            "title": "Unit 1 Sentence Pattern Drills",
+            "hook": "Sharpen particles, te-form chaining, and nuance contrasts with native audio, cloze prompts, Parsons ordering, and spot-the-bug puzzles.",
+            "time_hint": "48 drills",
+            "href": "language/index.html?view=practice",
+            "cta": "Start Drills →",
+            "secondary_href": "language/index.html?unit=unit-1",
+            "secondary_cta": "Choose Act",
+            "tags": ["N5 / N4", "Interactive"],
+        }
+    )
+
+    # ---- 2. Math (Lessons, Visualizers, Practice Studio, Toolbox, Planned) ----
+    if "math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md" in docs_by_rel:
+        d = docs_by_rel["math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md"]
+        mod1_set = "02-module-1-1-equivalence-infinity" if "02-module-1-1-equivalence-infinity" in set_ids else None
+        cards.append(
+            {
+                "id": "math-mod-1-1",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Analysis Lesson",
+                "status": "ready",
+                "title": "Module 1.1: Equivalence Relations, Quotients & Infinity",
+                "hook": "Why 1/2 and 2/4 are 'the same' without equality—and how Cantor's diagonal mirror splinters infinity into strictly larger worlds.",
+                "time_hint": "Step-by-Step · 5 parts",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Lesson →",
+                "secondary_href": f"math/studio.html?set={mod1_set}" if mod1_set else "math/index.html",
+                "secondary_cta": "Practice Set" if mod1_set else "Math Units",
+                "tags": ["AN-1.1", "AN-1.2"],
+            }
+        )
+
+    if (out_dir / "math" / "visualizers" / "01-cantor-diagonal-explorer.html").is_file():
+        cards.append(
+            {
+                "id": "math-vis-cantor",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Interactive Visualizer",
+                "status": "ready",
+                "title": "Cantor Diagonal Explorer & Countable Grid",
+                "hook": "Try trapping Cantor's rebel decimal on any row, toggle the .999… edge-case trap, and walk the rational numbers diagonally.",
+                "time_hint": "3 min sandbox",
+                "href": "math/visualizers/01-cantor-diagonal-explorer.html",
+                "cta": "Launch Explorer ↗",
+                "secondary_href": "math/index.html",
+                "secondary_cta": "Math Units",
+                "tags": ["Visual Lab", "AN-1.2"],
+            }
+        )
+
+    if "math-study/bridges/01-pre-phase-1-bridge.md" in docs_by_rel:
+        d = docs_by_rel["math-study/bridges/01-pre-phase-1-bridge.md"]
+        b_set = "01-bridge-pre-phase-1" if "01-bridge-pre-phase-1" in set_ids else None
+        cards.append(
+            {
+                "id": "math-bridge-01",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Bridge Refresher",
+                "status": "ready",
+                "title": "Bridge 01: Why Backward Preimages & Detours Rule Analysis",
+                "hook": "Why pulling sets backward preserves intersections when pushing forward collides, plus the stepping-stone Triangle Inequality move.",
+                "time_hint": "Step-by-Step · 5 parts",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Bridge →",
+                "secondary_href": f"math/studio.html?set={b_set}" if b_set else "math/index.html",
+                "secondary_cta": "Practice Bridge" if b_set else "Math Units",
+                "tags": ["PR-06", "PR-07b"],
+            }
+        )
+
+    if "00-diagnostic-clusters-2-5" in set_ids:
+        diag_doc = docs_by_rel.get("math-study/diagnostics/00-baseline-diagnostic.md")
+        cards.append(
+            {
+                "id": "math-diag-00",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Practice Studio",
+                "status": "ready",
+                "title": "Baseline Diagnostic: Clusters 2–5",
+                "hook": "Warm up proof primitives, functions, series intuition, and multivariable readiness inside KaTeX & MathLive Practice Studio.",
+                "time_hint": "Interactive set",
+                "href": "math/studio.html?set=00-diagnostic-clusters-2-5",
+                "cta": "Open Studio →",
+                "secondary_href": f"docs/{diag_doc['html_rel']}" if diag_doc else "math/index.html",
+                "secondary_cta": "Overview" if diag_doc else "Math Units",
+                "tags": ["MathLive", "Parsons"],
+            }
+        )
+
+    if "math-study/PROOF_TOOLBOX.md" in docs_by_rel:
+        d = docs_by_rel["math-study/PROOF_TOOLBOX.md"]
+        cards.append(
+            {
+                "id": "math-toolbox",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Reference Toolbox",
+                "status": "ready",
+                "title": "Proof Toolbox (MOVE-01 to MOVE-20)",
+                "hook": "Browse the tactical triggers behind rigorous proofs—contrapositives, ε-budget splitting, adversaries, and completeness—so proofs feel learnable.",
+                "time_hint": "Quick lookup",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Open Toolbox →",
+                "secondary_href": "math/index.html",
+                "secondary_cta": "Math Units",
+                "tags": ["Heuristics"],
+            }
+        )
+
+    planned_added = 0
+    for phase in parse_math_syllabus():
+        for mod in phase["modules"]:
+            if mod["code"] == "1.1":
+                continue
+            cards.append(
+                {
+                    "id": f"math-planned-{mod['code'].replace('.', '-')}",
+                    "domain": "Math",
+                    "domain_key": "math",
+                    "kind": f"Upcoming · Phase {phase['num']}",
+                    "status": "planned",
+                    "title": f"Module {mod['code']}: {mod['title']}",
+                    "hook": clip_hook(
+                        f"Covers {mod['concepts']} in Phase {phase['num']} ({phase['title']})"
+                        + (f", paired with {mod['visualizer']}." if mod["visualizer"] else ".")
+                    ),
+                    "time_hint": "On Roadmap",
+                    "href": "math/index.html",
+                    "cta": "View Phase Map →",
+                    "tags": [c.strip() for c in mod["concepts"].split(",")[:2] if c.strip()],
+                }
+            )
+            planned_added += 1
+            if planned_added >= 4:
+                break
+        if planned_added >= 4:
+            break
+
+    # ---- 3. Music & Sound Design ----
+    if "music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.md" in docs_by_rel:
+        d = docs_by_rel["music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.md"]
+        cards.append(
+            {
+                "id": "music-lesson-01",
+                "domain": "Music",
+                "domain_key": "music",
+                "kind": "Sound Design Lesson",
+                "status": "ready",
+                "title": "Why 90s Electronic Basses Bounce (Pigments 7)",
+                "hook": "Bounce isn't a waveform—it is rapid spectral recoil, a resonant vowel formant gliding downward, and tiny air pockets between notes.",
+                "time_hint": "Step-by-Step · 7 parts",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Lesson 1 →",
+                "secondary_href": "music/visualizers/bouncy-bass-lab.html",
+                "secondary_cta": "Bouncy Bass Lab ↗",
+                "tags": ["Pigments 7", "Stage 1"],
+            }
+        )
+
+    if (out_dir / "music" / "visualizers" / "bouncy-bass-lab.html").is_file():
+        cards.append(
+            {
+                "id": "music-bass-lab",
+                "domain": "Music",
+                "domain_key": "music",
+                "kind": "Interactive Synth Lab",
+                "status": "ready",
+                "title": "Bouncy Bass Web Audio Synth & FFT Lab",
+                "hook": "Toggle Raw Saw, Rubbery 90s Bounce, and TX81Z FM Slap while moving one knob at a time against a live harmonic spectrum.",
+                "time_hint": "3 min ear lab",
+                "href": "music/visualizers/bouncy-bass-lab.html",
+                "cta": "Play Live Synth ↗",
+                "secondary_href": "music/index.html",
+                "secondary_cta": "Music Units",
+                "tags": ["Web Audio", "FFT"],
+            }
+        )
+
+    if "music-study/foundations/SYNTHESIS_MENTAL_MODEL.md" in docs_by_rel:
+        d = docs_by_rel["music-study/foundations/SYNTHESIS_MENTAL_MODEL.md"]
+        cards.append(
+            {
+                "id": "music-synthesis-model",
+                "domain": "Music",
+                "domain_key": "music",
+                "kind": "Foundations Guide",
+                "status": "ready",
+                "title": "The Synthesis Mental Model (Zero Unlearning)",
+                "hook": "Why every Pigments engine boils down to five calm roles—Source, Shaper, Contour, Modulators, and Mono Anchor + Lush Halo.",
+                "time_hint": "Step-by-Step · 4 parts",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Framework →",
+                "secondary_href": "music/index.html",
+                "secondary_cta": "Music Units",
+                "tags": ["Architecture"],
+            }
+        )
+
+    if "music-study/foundations/SOUND_DESIGN_TOOLBOX.md" in docs_by_rel:
+        d = docs_by_rel["music-study/foundations/SOUND_DESIGN_TOOLBOX.md"]
+        cards.append(
+            {
+                "id": "music-toolbox",
+                "domain": "Music",
+                "domain_key": "music",
+                "kind": "Diagnostic Toolbox",
+                "status": "ready",
+                "title": "Sound Design Diagnostic Toolbox",
+                "hook": "Match what your ear hears ('stiff wood', 'sub disappears in stereo', 'too acid') straight to one targeted knob fix in Pigments 7.",
+                "time_hint": "Quick lookup",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Open Toolbox →",
+                "secondary_href": "music/index.html",
+                "secondary_cta": "Music Units",
+                "tags": ["Troubleshooting"],
+            }
+        )
+
+    for st in parse_music_stages():
+        if st["num"] == 1:
+            continue
+        cards.append(
+            {
+                "id": f"music-stage-{st['num']}",
+                "domain": "Music",
+                "domain_key": "music",
+                "kind": f"Upcoming · Stage {st['num']}",
+                "status": "planned",
+                "title": f"Stage {st['num']}: {st['title']}",
+                "hook": clip_hook(" · ".join(it["title"] for it in st["items"][:2])),
+                "time_hint": f"{len(st['items'])} topics",
+                "href": "music/index.html",
+                "cta": "Explore Stages →",
+                "tags": ["FL Studio 2026"],
+            }
+        )
+
+    # ---- 4. Cooking & Foundations ----
+    cook_guides = [
+        (
+            "cook-flavor",
+            "cooking-study/foundations/FLAVOR_AND_SENSORY.md",
+            "0.1 Flavor & Sensory Mental Models",
+            "Break any dish or brew cleanly along Salt, Acid, Sweet, Bitter, Umami, retronasal aroma, and texture contrast instead of guessing.",
+            ["Sensory", "Food · Drinks"],
+        ),
+        (
+            "cook-heat",
+            "cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.md",
+            "0.2 Heat, Moisture & Extraction Science",
+            "See why the 100°C steam ceiling blocks browning, how hydration × fat shapes doughs from shortcrust to choux, and how coffee/tea extract in stages.",
+            ["Physics", "Baking · Coffee"],
+        ),
+        (
+            "cook-toolbox",
+            "cooking-study/foundations/TECHNIQUE_TOOLBOX.md",
+            "0.3 Culinary Technique & Diagnostic Toolbox",
+            "Instant symptom-to-fix cards covering flat soups, fool's crumb loaves, sour under-extracted coffee, and astringent green tea.",
+            ["Diagnostics"],
+        ),
+        (
+            "cook-track-food",
+            "cooking-study/food/STUDY_PLAN.md",
+            "Track 1: Savory Food Skill Arcs",
+            "Five modular skill arcs from knife ergonomics and heat control to layered seasoning, pan sauces, and repeatable dish templates.",
+            ["Savory Track"],
+        ),
+        (
+            "cook-track-baking",
+            "cooking-study/baking/STUDY_PLAN.md",
+            "Track 2: Baking (Bread & Pastries)",
+            "Parallel arcs covering hydration & fermentation reading alongside cold-fat pastry crusts, custards, choux, and laminated dough.",
+            ["Bread & Pastry"],
+        ),
+        (
+            "cook-track-drinks",
+            "cooking-study/drinks/STUDY_PLAN.md",
+            "Track 3: Craft Drinks (Coffee & Tea)",
+            "Water chemistry baselines, one-variable coffee dial-in, tea oxidation × temperature matching, and side-by-side palate tasting.",
+            ["Coffee & Tea"],
+        ),
+    ]
+    for cid, rpath, title, hook, tags in cook_guides:
+        d = docs_by_rel.get(rpath)
+        if not d:
+            continue
+        cards.append(
+            {
+                "id": cid,
+                "domain": "Cooking",
+                "domain_key": "cooking",
+                "kind": "Culinary Track" if "STUDY_PLAN" in rpath else "Foundations Guide",
+                "status": "ready",
+                "title": title,
+                "hook": hook,
+                "time_hint": "3 min read",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Open Track Plan →" if "STUDY_PLAN" in rpath else "Read Guide →",
+                "secondary_href": "cooking/index.html",
+                "secondary_cta": "All Cooking Tracks",
+                "tags": tags,
+            }
+        )
+
+    # ---- 5. Cross-Domain Connections ----
+    cc_path = REPO_ROOT / "CROSS_CONNECTIONS.md"
+    if cc_path.is_file() and "CROSS_CONNECTIONS.md" in docs_by_rel:
+        cur_heading: str | None = None
+        cur_bullets: list[str] = []
+
+        def flush_thread() -> None:
+            if not cur_heading:
+                return
+            slug = md_render.slugify(cur_heading)
+            hook = clip_hook(" ".join(cur_bullets))
+            cards.append(
+                {
+                    "id": f"cross-{slug}",
+                    "domain": "Cross-Domain",
+                    "domain_key": "cross",
+                    "kind": "Mental Bridge",
+                    "status": "ready",
+                    "title": humanize_md_text(cur_heading),
+                    "hook": hook,
+                    "time_hint": "2 min insight",
+                    "href": f"docs/CROSS_CONNECTIONS.html#{slug}",
+                    "cta": "Explore Thread →",
+                    "secondary_href": "docs/LEARNING_SYSTEM.html",
+                    "secondary_cta": "System Rules",
+                    "tags": ["All Subjects"],
+                }
+            )
+
+        for raw_line in cc_path.read_text(encoding="utf-8").splitlines():
+            sline = raw_line.strip()
+            m_th = re.match(r"^###\s+(Thread\s+.+)$", sline)
+            if m_th:
+                flush_thread()
+                cur_heading = m_th.group(1).strip()
+                cur_bullets = []
+                continue
+            if sline.startswith("## ") or sline == "---":
+                flush_thread()
+                cur_heading = None
+                cur_bullets = []
+                continue
+            if cur_heading and sline.startswith("- "):
+                cur_bullets.append(sline[2:].strip())
+        flush_thread()
+
+    write_json(out_dir / "hub" / "discover.json", {"cards": cards})
+    return sum(1 for c in cards if c.get("status") == "ready")
+
+
 def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> None:
     home_posix = "index.html"
+    discover_ready = counts.get("discover_ready", 0)
     home_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1564,103 +2040,133 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
   <section class="hub-hero">
     <h1>Learning Hub</h1>
     <p>One unified PWA for active Japanese practice, Schröder Real Analysis labs, sound design synthesis experiments, culinary foundations, and cross-domain lessons.</p>
+    <div class="hub-home-switcher">
+      <div class="doc-mode-group" role="tablist" aria-label="Home View">
+        <button type="button" class="hub-view-tab is-active" data-hub-home-tab="subjects" role="tab" aria-selected="true">Subjects</button>
+        <button type="button" class="hub-view-tab" data-hub-home-tab="feed" role="tab" aria-selected="false">Discover Feed <span class="hub-tab-count">{discover_ready}</span></button>
+      </div>
+      <button type="button" class="hub-btn" id="hubHeroSurpriseBtn">✦ Surprise Me</button>
+    </div>
     <div class="hub-search-wrap" style="margin-bottom:0;">
       <input id="hubLibrarySearch" type="search" class="hub-search-input" placeholder="Quick search across {docs_count} lessons, grammar guides, theorems &amp; toolboxes..." aria-label="Quick search" />
       <div id="hubLibrarySearchResults" class="hub-search-results hidden"></div>
     </div>
   </section>
 
-  <section class="hub-domain-grid" aria-label="Subject Studios">
-    <article class="hub-card">
+  <div id="hubSubjectsPanel">
+    <section class="hub-domain-grid" aria-label="Subject Studios">
+      <article class="hub-card">
+        <div class="hub-card-top">
+          <div>
+            <h2>Language Studio</h2>
+            <p>Japanese Study Path, Timeline Anki Feed, Interactive Reader, Concept Labs &amp; Drills.</p>
+          </div>
+          <span class="hub-card-icon">語</span>
+        </div>
+        <div class="hub-pill-row">
+          <span class="hub-pill accent">{counts["feed_cards"]} Feed cards</span>
+          <span class="hub-pill">{counts["passages"]} passages</span>
+          <span class="hub-pill" id="hubCardLangProgress">Local + Gist Sync</span>
+        </div>
+        <div class="hub-card-links">
+          <a class="hub-btn primary" href="language/index.html">Open Language Studio</a>
+          <a class="hub-btn" href="docs/language-study/japanese/STUDY_PLAN.html">Study Plan</a>
+          <a class="hub-btn" href="docs/language-study/japanese/GRAMMAR_OUTLINE.html">Grammar Outline</a>
+        </div>
+      </article>
+
+      <article class="hub-card">
+        <div class="hub-card-top">
+          <div>
+            <h2>Math Studio &amp; Analysis</h2>
+            <p>KaTeX &amp; MathLive problem studio, Cantor Diagonal Explorer &amp; Real Analysis track.</p>
+          </div>
+          <span class="hub-card-icon">∑</span>
+        </div>
+        <div class="hub-pill-row">
+          <span class="hub-pill accent">{counts["math_sets"]} problem sets</span>
+          <span class="hub-pill">{counts["math_visualizers"]} visualizer</span>
+          <span class="hub-pill" id="hubCardMathProgress">Drafts auto-saved</span>
+        </div>
+        <div class="hub-card-links">
+          <a class="hub-btn primary" href="math/index.html">Open Math Units</a>
+          <a class="hub-btn" href="math/studio.html">Practice Studio</a>
+          <a class="hub-btn" href="math/visualizers/01-cantor-diagonal-explorer.html">Cantor Explorer ↗</a>
+        </div>
+      </article>
+
+      <article class="hub-card">
+        <div class="hub-card-top">
+          <div>
+            <h2>Music &amp; Sound Design</h2>
+            <p>Pigments 7 synthesis mental models, harmonic sculpting &amp; Web Audio Bouncy Bass Lab.</p>
+          </div>
+          <span class="hub-card-icon">♫</span>
+        </div>
+        <div class="hub-pill-row">
+          <span class="hub-pill accent">Interactive Synth Lab</span>
+          <span class="hub-pill">Stage 1: 90s Bass</span>
+        </div>
+        <div class="hub-card-links">
+          <a class="hub-btn primary" href="music/index.html">Open Music Units</a>
+          <a class="hub-btn" href="music/visualizers/bouncy-bass-lab.html">Bouncy Bass Lab ↗</a>
+          <a class="hub-btn" href="docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html">Lesson 1</a>
+        </div>
+      </article>
+
+      <article class="hub-card">
+        <div class="hub-card-top">
+          <div>
+            <h2>Cooking &amp; Foundations</h2>
+            <p>Flavor &amp; sensory chemistry, heat transfer, technique toolboxes, baking &amp; craft drinks.</p>
+          </div>
+          <span class="hub-card-icon">🍳</span>
+        </div>
+        <div class="hub-pill-row">
+          <span class="hub-pill accent">Foundations</span>
+          <span class="hub-pill">Food · Baking · Drinks</span>
+        </div>
+        <div class="hub-card-links">
+          <a class="hub-btn primary" href="cooking/index.html">Open Cooking Tracks</a>
+          <a class="hub-btn" href="docs/cooking-study/foundations/FLAVOR_AND_SENSORY.html">Flavor Science</a>
+          <a class="hub-btn" href="docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">Heat Science</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="hub-card">
       <div class="hub-card-top">
         <div>
-          <h2>Language Studio</h2>
-          <p>Japanese Study Path, Timeline Anki Feed, Interactive Reader, Concept Labs &amp; Drills.</p>
+          <h2>System &amp; Cross-Domain Connections</h2>
+          <p>Explore recurring structural patterns across mathematics, languages, music, and cooking, or browse all {docs_count} rendered lessons.</p>
         </div>
-        <span class="hub-card-icon">語</span>
-      </div>
-      <div class="hub-pill-row">
-        <span class="hub-pill accent">{counts["feed_cards"]} Feed cards</span>
-        <span class="hub-pill">{counts["passages"]} passages</span>
-        <span class="hub-pill" id="hubCardLangProgress">Local + Gist Sync</span>
-      </div>
-      <div class="hub-card-links">
-        <a class="hub-btn primary" href="language/index.html">Open Language Studio</a>
-        <a class="hub-btn" href="docs/language-study/japanese/STUDY_PLAN.html">Study Plan</a>
-        <a class="hub-btn" href="docs/language-study/japanese/GRAMMAR_OUTLINE.html">Grammar Outline</a>
-      </div>
-    </article>
-
-    <article class="hub-card">
-      <div class="hub-card-top">
-        <div>
-          <h2>Math Studio &amp; Analysis</h2>
-          <p>KaTeX &amp; MathLive problem studio, Cantor Diagonal Explorer &amp; Real Analysis track.</p>
+        <div class="hub-btn-row">
+          <a class="hub-btn" href="docs/CROSS_CONNECTIONS.html">Cross Connections</a>
+          <a class="hub-btn" href="docs/LEARNING_SYSTEM.html">Learning System</a>
+          <a class="hub-btn primary" href="docs/index.html">Browse Full Library ({docs_count})</a>
         </div>
-        <span class="hub-card-icon">∑</span>
       </div>
-      <div class="hub-pill-row">
-        <span class="hub-pill accent">{counts["math_sets"]} problem sets</span>
-        <span class="hub-pill">{counts["math_visualizers"]} visualizer</span>
-        <span class="hub-pill" id="hubCardMathProgress">Drafts auto-saved</span>
-      </div>
-      <div class="hub-card-links">
-        <a class="hub-btn primary" href="math/index.html">Open Math Units</a>
-        <a class="hub-btn" href="math/studio.html">Practice Studio</a>
-        <a class="hub-btn" href="math/visualizers/01-cantor-diagonal-explorer.html">Cantor Explorer ↗</a>
-      </div>
-    </article>
+    </section>
+  </div>
 
-    <article class="hub-card">
-      <div class="hub-card-top">
-        <div>
-          <h2>Music &amp; Sound Design</h2>
-          <p>Pigments 7 synthesis mental models, harmonic sculpting &amp; Web Audio Bouncy Bass Lab.</p>
-        </div>
-        <span class="hub-card-icon">♫</span>
+  <section id="hubDiscoverPanel" class="hub-discover-panel hidden" aria-label="Discover Feed">
+    <div class="hub-discover-controls">
+      <div class="hub-filter-pills" role="group" aria-label="Filter by domain">
+        <button type="button" class="hub-filter-pill is-active" data-discover-filter="all">All</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="language">Languages</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="math">Math</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="music">Music</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="cooking">Cooking</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="cross">Cross-Domain</button>
       </div>
-      <div class="hub-pill-row">
-        <span class="hub-pill accent">Interactive Synth Lab</span>
-        <span class="hub-pill">Stage 1: 90s Bass</span>
+      <div class="hub-discover-actions">
+        <label class="hub-toggle-chip"><input type="checkbox" id="hubDiscoverUpcomingToggle" /> Include upcoming</label>
+        <button type="button" class="hub-mini-btn" id="hubDiscoverShuffleBtn">↻ Shuffle</button>
+        <button type="button" class="hub-mini-btn" id="hubDiscoverSurpriseBtn">✦ Surprise Me</button>
       </div>
-      <div class="hub-card-links">
-        <a class="hub-btn primary" href="music/index.html">Open Music Units</a>
-        <a class="hub-btn" href="music/visualizers/bouncy-bass-lab.html">Bouncy Bass Lab ↗</a>
-        <a class="hub-btn" href="docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html">Lesson 1</a>
-      </div>
-    </article>
-
-    <article class="hub-card">
-      <div class="hub-card-top">
-        <div>
-          <h2>Cooking &amp; Foundations</h2>
-          <p>Flavor &amp; sensory chemistry, heat transfer, technique toolboxes, baking &amp; craft drinks.</p>
-        </div>
-        <span class="hub-card-icon">🍳</span>
-      </div>
-      <div class="hub-pill-row">
-        <span class="hub-pill accent">Foundations</span>
-        <span class="hub-pill">Food · Baking · Drinks</span>
-      </div>
-      <div class="hub-card-links">
-        <a class="hub-btn primary" href="cooking/index.html">Open Cooking Tracks</a>
-        <a class="hub-btn" href="docs/cooking-study/foundations/FLAVOR_AND_SENSORY.html">Flavor Science</a>
-        <a class="hub-btn" href="docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">Heat Science</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="hub-card">
-    <div class="hub-card-top">
-      <div>
-        <h2>System &amp; Cross-Domain Connections</h2>
-        <p>Explore recurring structural patterns across mathematics, languages, music, and cooking, or browse all {docs_count} rendered lessons.</p>
-      </div>
-      <div class="hub-btn-row">
-        <a class="hub-btn" href="docs/CROSS_CONNECTIONS.html">Cross Connections</a>
-        <a class="hub-btn" href="docs/LEARNING_SYSTEM.html">Learning System</a>
-        <a class="hub-btn primary" href="docs/index.html">Browse Full Library ({docs_count})</a>
-      </div>
+    </div>
+    <div id="hubDiscoverStream" class="hub-discover-stream">
+      <div class="hub-card"><p>Loading discovery cards…</p></div>
     </div>
   </section>
 </main>
@@ -1689,7 +2195,8 @@ def build_site(out_dir: Path) -> dict[str, int]:
     docs_records = render_curated_docs(out_dir)
     export_math_units_hub(out_dir, math_sets, docs_records)
     export_music_and_cooking_portals(out_dir, docs_records)
-    counts = {**lang_counts, **math_counts, "docs": len(docs_records)}
+    discover_ready = build_discover_feed(out_dir, math_sets, docs_records)
+    counts = {**lang_counts, **math_counts, "docs": len(docs_records), "discover_ready": discover_ready}
     build_hub_home(out_dir, counts, len(docs_records))
     return counts
 
@@ -1708,7 +2215,7 @@ def main() -> int:
         f"Built unified Learning Hub in {out_path} -> "
         f"feed_cards={counts['feed_cards']}, passages={counts['passages']}, "
         f"math_sets={counts['math_sets']}, math_visualizers={counts['math_visualizers']}, "
-        f"docs={counts['docs']}"
+        f"docs={counts['docs']}, discover_ready={counts['discover_ready']}"
     )
     return 0
 

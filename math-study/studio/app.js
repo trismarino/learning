@@ -980,15 +980,31 @@
     }
   }
 
-  function initTheme() {
-    const saved = localStorage.getItem("math_studio_theme");
+  function resolvePreferredTheme() {
+    const synced = window.LearningSync?.getState?.()?.prefs?.theme;
+    if (synced === "dark" || synced === "light") return synced;
+    try {
+      const saved = localStorage.getItem("math_studio_theme") || localStorage.getItem("language-studio-theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {}
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved || (prefersDark ? "dark" : "light");
+    return prefersDark ? "dark" : "light";
+  }
+
+  function initTheme() {
+    const theme = resolvePreferredTheme();
     document.documentElement.setAttribute("data-theme", theme);
     document.getElementById("themeBtn").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("math_studio_theme", next);
+      try {
+        localStorage.setItem("math_studio_theme", next);
+        localStorage.setItem("language-studio-theme", next);
+      } catch (_) {}
+      window.LearningSync?.update?.((st) => {
+        st.prefs = st.prefs || {};
+        st.prefs.theme = next;
+      });
     });
   }
 

@@ -54,6 +54,7 @@ class TestBuildSite(unittest.TestCase):
             "hub/hub.css",
             "hub/hub.js",
             "hub/sync.js",
+            "hub/discover.json",
             "hub/icons/icon.svg",
             "language/index.html",
             "language/static-api.js",
@@ -210,6 +211,42 @@ class TestBuildSite(unittest.TestCase):
         self.assertIn('id="docSectionSelect"', music_lesson)
         self.assertIn("Music Units", music_lesson)
         self.assertGreaterEqual(music_lesson.count('class="doc-section'), 5)
+
+    def test_discover_feed_and_theme_parity(self) -> None:
+        import json
+        from urllib.parse import urlsplit
+
+        discover = json.loads((self.out_dir / "hub" / "discover.json").read_text(encoding="utf-8"))
+        cards = discover.get("cards", [])
+        ready_cards = [c for c in cards if c.get("status") == "ready"]
+        self.assertGreaterEqual(len(ready_cards), 15)
+
+        domains = {c.get("domain") for c in ready_cards}
+        for expected_domain in ("Languages", "Math", "Music", "Cooking", "Cross-Domain"):
+            self.assertIn(expected_domain, domains)
+
+        for card in cards:
+            for key in ("href", "secondary_href"):
+                target = card.get(key)
+                if not target:
+                    continue
+                self.assertFalse(target.startswith("/"), f"Root-relative URL in discover card: {target}")
+                target_path = urlsplit(target).path
+                self.assertTrue(
+                    (self.out_dir / target_path).exists(),
+                    f"Discover card {card.get('id')} target missing in dist/: {target}",
+                )
+
+        index_html = (self.out_dir / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="hubDiscoverPanel"', index_html)
+        self.assertIn('id="hubDiscoverStream"', index_html)
+        self.assertIn('data-hub-nav="discover"', index_html)
+        self.assertIn("index.html?view=feed", index_html)
+
+        lang_app = (self.out_dir / "language" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-color-scheme: dark", lang_app)
+        self.assertIn("LearningSync", lang_app)
+        self.assertNotIn('localStorage.getItem(THEME_KEY) || "light"', lang_app)
 
 
 if __name__ == "__main__":

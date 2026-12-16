@@ -17,9 +17,13 @@
 
   function applyStoredTheme() {
     const isMathPage = Boolean(document.querySelector('script[src*="mathlive"]')) && Boolean(document.getElementById("setSelect"));
-    const lsTheme =
-      window.LearningSync?.getState()?.prefs?.theme ||
-      localStorage.getItem(isMathPage ? "math_studio_theme" : "language-studio-theme");
+    let saved = "";
+    try {
+      saved = isMathPage
+        ? localStorage.getItem("math_studio_theme") || localStorage.getItem("language-studio-theme") || ""
+        : localStorage.getItem("language-studio-theme") || localStorage.getItem("math_studio_theme") || "";
+    } catch (_) {}
+    const lsTheme = window.LearningSync?.getState?.()?.prefs?.theme || saved;
     const theme =
       lsTheme ||
       (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -513,10 +517,264 @@
 
     hydrateHubHome(root);
     initDocReader();
+    initHubDiscover(root);
     updateSyncPill();
 
     window.addEventListener("learning-sync:status", updateSyncPill);
     window.addEventListener("learning-sync:updated", () => hydrateHubHome(root));
+  }
+
+  function initHubDiscover(root) {
+    const subjectsPanel = document.getElementById("hubSubjectsPanel");
+    const discoverPanel = document.getElementById("hubDiscoverPanel");
+    const streamEl = document.getElementById("hubDiscoverStream");
+    if (!subjectsPanel || !discoverPanel || !streamEl) return;
+
+    const homeTabs = Array.from(document.querySelectorAll("[data-hub-home-tab]"));
+    const filterBtns = Array.from(document.querySelectorAll("[data-discover-filter]"));
+    const upcomingToggle = document.getElementById("hubDiscoverUpcomingToggle");
+    const shuffleBtn = document.getElementById("hubDiscoverShuffleBtn");
+    const surpriseBtns = [
+      document.getElementById("hubHeroSurpriseBtn"),
+      document.getElementById("hubDiscoverSurpriseBtn"),
+    ].filter(Boolean);
+    const navHub = document.querySelector('.hub-strip [data-hub-nav="hub"]');
+    const navDiscover = document.querySelector('.hub-strip [data-hub-nav="discover"]');
+
+    const DOMAIN_ORDER = ["language", "math", "music", "cooking", "cross"];
+    let cardsDeck = null;
+    let activeFilter = "all";
+    let includeUpcoming = Boolean(upcomingToggle?.checked);
+    let spotlightId = null;
+
+    function interleaveByDomain(cards) {
+      const buckets = new Map();
+      for (const d of DOMAIN_ORDER) buckets.set(d, []);
+      for (const c of cards) {
+        const key = c.domain_key || "other";
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(c);
+      }
+      const out = [];
+      let added = true;
+      while (added) {
+        added = false;
+        for (const list of buckets.values()) {
+          if (list.length) {
+            out.push(list.shift());
+            added = true;
+          }
+        }
+      }
+      return out;
+    }
+
+    function fisherYates(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    async function ensureDeck() {
+      if (cardsDeck) return cardsDeck;
+      const res = await fetch(joinRel(root, "hub/discover.json"));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      const raw = Array.isArray(payload?.cards) ? payload.cards : [];
+      cardsDeck = interleaveByDomain(raw);
+      return cardsDeck;
+    }
+
+    function filteredCards() {
+      if (!cardsDeck) return [];
+      return cardsDeck.filter((card) => {
+        if (!includeUpcoming && card.status === "planned") return false;
+        if (activeFilter !== "all" && card.domain_key !== activeFilter) return false;
+        return true;
+      });
+    }
+
+    function renderDeck() {
+      const cards = filteredCards();
+      if (!cards.length) {
+        streamEl.innerHTML =
+          '<div class="hub-card"><p>No discovery cards match this filter yet. Try switching to All or enabling "Include upcoming".</p></div>';
+        return;
+      }
+
+      streamEl.innerHTML = cards
+        .map((card) => {
+          const isPlanned = card.status === "planned";
+          const isSpot = spotlightId && card.id === spotlightId;
+          const tags = Array.isArray(card.tags) && card.tags.length
+            ? `<div class="spark-card-tags">${card.tags.map((t) => `<span class="spark-tag">${escapeHtml(t)}</span>`).join("")}</div>`
+            : "";
+          const secondary = card.secondary_href
+            ? `<a class="hub-btn" href="${escapeHtml(joinRel(root, card.secondary_href))}">${escapeHtml(card.secondary_cta || "Explore")}</a>`
+            : "";
+          return `
+            <article class="spark-card${isPlanned ? " is-planned" : ""}${isSpot ? " is-spotlight" : ""}" data-domain="${escapeHtml(card.domain_key || "cross")}" data-card-id="${escapeHtml(card.id)}">
+              <div class="spark-card-meta">
+                <span class="hub-pill${isPlanned ? "" : " accent"}">${escapeHtml(card.domain || "Lesson")}</span>
+                <span class="hub-pill">${escapeHtml(card.kind || "Spark")}</span>
+                ${card.time_hint ? `<span class="spark-card-time">${escapeHtml(card.time_hint)}</span>` : ""}
+              </div>
+              <h3 class="spark-card-title">${escapeHtml(card.title)}</h3>
+              <p class="spark-card-hook">${escapeHtml(card.hook)}</p>
+              ${tags}
+              <div class="spark-card-actions">
+                <a class="hub-btn${isPlanned ? "" : " primary"}" href="${escapeHtml(joinRel(root, card.href))}">${escapeHtml(card.cta || "Jump In →")}</a>
+                ${secondary}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadAndRender() {
+      try {
+        await ensureDeck();
+        renderDeck();
+      } catch (err) {
+        streamEl.innerHTML = `<div class="hub-card"><p>Could not load Discover Feed (${escapeHtml(err.message)}).</p></div>`;
+      }
+    }
+
+    function syncNavIndicators(view) {
+      const isFeed = view === "feed";
+      subjectsPanel.classList.toggle("hidden", isFeed);
+      discoverPanel.classList.toggle("hidden", !isFeed);
+      for (const tab of homeTabs) {
+        const active = tab.dataset.hubHomeTab === view;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      if (navHub) navHub.classList.toggle("active", !isFeed);
+      if (navDiscover) navDiscover.classList.toggle("active", isFeed);
+    }
+
+    async function setView(view, updateHistory = true) {
+      const normalized = view === "feed" ? "feed" : "subjects";
+      syncNavIndicators(normalized);
+      if (updateHistory) {
+        try {
+          const url = new URL(window.location.href);
+          if (normalized === "feed") {
+            url.searchParams.set("view", "feed");
+          } else {
+            url.searchParams.delete("view");
+          }
+          if (url.hash === "#feed") url.hash = "";
+          history.replaceState(null, "", url.toString());
+        } catch {}
+      }
+      if (normalized === "feed") {
+        await loadAndRender();
+      }
+    }
+
+    function setFilter(nextFilter) {
+      activeFilter = nextFilter || "all";
+      spotlightId = null;
+      for (const btn of filterBtns) {
+        btn.classList.toggle("is-active", btn.dataset.discoverFilter === activeFilter);
+      }
+      if (cardsDeck) renderDeck();
+    }
+
+    for (const tab of homeTabs) {
+      tab.addEventListener("click", () => setView(tab.dataset.hubHomeTab, true));
+    }
+    if (navHub) {
+      navHub.addEventListener("click", (e) => {
+        e.preventDefault();
+        setView("subjects", true);
+      });
+    }
+    if (navDiscover) {
+      navDiscover.addEventListener("click", (e) => {
+        e.preventDefault();
+        setView("feed", true);
+      });
+    }
+
+    for (const btn of filterBtns) {
+      btn.addEventListener("click", () => setFilter(btn.dataset.discoverFilter));
+    }
+
+    if (upcomingToggle) {
+      upcomingToggle.addEventListener("change", () => {
+        includeUpcoming = upcomingToggle.checked;
+        spotlightId = null;
+        if (cardsDeck) renderDeck();
+      });
+    }
+
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener("click", async () => {
+        await ensureDeck();
+        spotlightId = null;
+        const beforeIds = filteredCards().map((c) => c.id).join(",");
+        for (let attempt = 0; attempt < 4; attempt += 1) {
+          const byDomain = new Map();
+          for (const d of DOMAIN_ORDER) byDomain.set(d, []);
+          for (const card of cardsDeck) {
+            const key = card.domain_key || "other";
+            if (!byDomain.has(key)) byDomain.set(key, []);
+            byDomain.get(key).push(card);
+          }
+          const shuffledBuckets = [];
+          for (const list of byDomain.values()) {
+            shuffledBuckets.push(...fisherYates(list));
+          }
+          cardsDeck = interleaveByDomain(shuffledBuckets);
+          if (filteredCards().map((c) => c.id).join(",") !== beforeIds) break;
+        }
+        renderDeck();
+      });
+    }
+
+    for (const sBtn of surpriseBtns) {
+      sBtn.addEventListener("click", async () => {
+        await ensureDeck();
+        if (discoverPanel.classList.contains("hidden")) {
+          await setView("feed", true);
+        }
+        let candidates = filteredCards().filter((c) => c.status !== "planned");
+        if (!candidates.length) {
+          setFilter("all");
+          candidates = filteredCards().filter((c) => c.status !== "planned");
+        }
+        if (!candidates.length) candidates = filteredCards();
+        if (!candidates.length) return;
+        const alt = candidates.length > 1 && spotlightId
+          ? candidates.filter((c) => c.id !== spotlightId)
+          : candidates;
+        const pick = alt[Math.floor(Math.random() * alt.length)];
+        spotlightId = pick.id;
+        renderDeck();
+        const cardEl = streamEl.querySelector(`[data-card-id="${CSS.escape(pick.id)}"]`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialView = params.get("view") === "feed" || window.location.hash === "#feed" ? "feed" : "subjects";
+    setView(initialView, false);
+
+    window.addEventListener("popstate", () => {
+      const nextParams = new URLSearchParams(window.location.search);
+      const v = nextParams.get("view") === "feed" || window.location.hash === "#feed" ? "feed" : "subjects";
+      setView(v, false);
+    });
   }
 
   window.LearningHub = {
@@ -526,6 +784,10 @@
     },
     toggleTheme: toggleHubTheme,
   };
+
+  if (document.body?.classList?.contains("hub-page")) {
+    applyStoredTheme();
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", bindUi);
