@@ -19,12 +19,13 @@ A living manual of how I think, process information, and stay motivated—update
 - **Working-Memory Chunking & Explicit Concept Moves**: Higher-level thinking stalls if lower-level basics aren't fluent enough yet (straining working memory) or if the *moves* for dividing, varying, and combining ideas are left implicit. Make those moves explicit and build fluency on core chunks before stacking heavy abstraction.
 - **Surgical Concept Splitting**: When something feels confusing, it is often *one sub-skill* inside a broader concept (e.g., negating quantifiers vs. reading them; listening speed vs. grammar parsing; grind size vs. water temperature). Splitting concepts cleanly prevents vague frustration.
 - **No Unlearning Later**: Prefers learning the **truthful, forward-compatible mental model** early—even if slightly more nuanced—rather than a simplified rule of thumb that breaks and has to be overwritten later.
+- **Low Visual Density & Paced Information Processing**: Long, unbroken walls of text quickly overwhelm information processing. Keep explanations in **short 2–3 sentence paragraphs (~40–65 words max)** with generous whitespace, clear visual breathing room around equations and lists, and **Step-by-Step** single-section pacing rather than dumping an entire multi-page lesson at once.
 
 ---
 
 ## 3. Preferred Lesson & Study Formats
 
-- **Narrative Exposition & Embedded Foreshadowing (File Style)**: Inside lessons, bridges, and guides, prefer **generous, unhurried, story-driven prose** with rich context when building up ideas. Let the narrative—conflict, mental models, foreshadowing, and plot-thread connections—flow naturally inside the exposition itself rather than chopping them into abrupt, separated callout boxes.
+- **Airy, Paced Narrative Exposition (File Style)**: Inside lessons, bridges, and guides, keep the warm, story-driven voice (conflict, mental models, foreshadowing, and plot-thread connections woven cleanly into the exposition)—but format it with **short 2–3 sentence paragraphs, generous whitespace, calm line spacing, and Step-by-Step section cards** so each idea lands lightly without a wall of text.
 - **Clean-Context Discipline (Chat Style)**: Keep long lessons, diagnostics, templates, and reference notes in repository files; keep **chat replies** concise, interactive, and focused on coaching.
 - **Variation, Boundaries & Composition**: Prefer seeing how a concept shifts across contexts (**axes of variation** / periodic-table-style charts), where its boundaries sit (**inside / edge cases / outside** via contrastive pairs and counterexamples), and how it **composes** into higher-level building blocks.
 - **Interactive & Concrete Anchors**: Standalone HTML visualizers (for math/parameter spaces), real sentence pairs (for languages), and sensory tasting/cue-based logs (for cooking) over walls of dry formalism.
@@ -42,10 +43,11 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Synthesizing prior notes (`learning.md`): story/conflict framing, early model foreshadowing, axis/composition maps, flexible variation & outward study | Embed conflict $\to$ foreshadowing $\to$ resolution in lessons; pair axis charts & composition levels with flexible boundary/context-variation moves; support both bottom-up and outward entry |
 | 2026-11-26 | `math-study` | Question-driven interactive diagnostics instead of self-rating tables | Probe directly with short concrete questions in chat and infer mastery/splits from actual answers |
 | 2026-11-26 | `math-study` | Offline Math Practice Studio (`MathLive`, Parsons blocks, cloze, sorting, spot-the-bug) + pen-and-paper photo uploads | Use interactive formats to bypass raw LaTeX/typing friction while keeping handwritten photos for longer Tier 4–5 proofs |
-| 2026-11-26 | `math-study` | Generous, wordy, story-like exposition in lesson files with foreshadowing & plot threads woven smoothly into the prose | Write rich narrative lessons with embedded context and smooth transitions (while keeping chat concise) |
+| 2026-11-26 | `math-study` | Story-like exposition weaving foreshadowing & plot threads smoothly into the explanation | Keep narrative continuity strong, paired with airy paragraph breaks and generous breathing room |
 | 2026-11-27 | `language-study` | Listening-First mode auto-revealing each sentence after audio finishes + direct `.apkg` FSRS/lapse sync (Kaishi + Jlab) | Craft input stories around exact high-lapse Anki words (`覚悟`, `せっかく`, `意外`, `我慢`) and high-friction grammar (`〜ていく/てくる`, `〜ておく`, `〜てみる`, `のに`, `か`-clauses) while building toward Jlab frontier (`Conditionals`) |
 | 2026-12-01 | `math-study` | Locked Math North Star: Altitude 4 broad graduate literacy + Quests A, B, D (universal abstractions, taming infinity/approximation, emergence & complex systems) | Tilt early mental models & embedded foreshadowing toward structure-preserving maps/morphisms (A), infinite-dimensional spaces/operators (B), and measure/probability/dynamics (D) |
 | 2026-12-14 | `language-study` | Social-timeline infinite-scroll micro-practice ("Timeline Anki") with 3D card-flip answers, visible repetition counts (`Seen N×`), hybrid passive + 1-tap SRS resurfacing, and left-sidebar JLPT difficulty & Tae Kim curriculum filters | Keep short bite-sized sentence, word, and grammar-contrast cards flowing endlessly with non-blocking Anki scheduling synced to long-term banks |
+| 2026-12-16 | `general` | Airy formatting with generous whitespace, short 2–3 sentence paragraphs, and Step-by-Step focus views | Default lesson docs to single-section Step-by-Step mode and tab dense Concept Labs so processing stays calm |
 
 ---
 
@@ -58,7 +60,8 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `general` | Treating a multi-part skill as one monolithic pass/fail block | Split the node or skill into sub-parts as soon as partial understanding appears |
 | 2026-11-26 | `math-study` | Asking for upfront self-ratings (`Confident` / `Fuzzy` / `Blank`) before trying prompts ("I don't really know what I know") | Lead with direct diagnostic questions and infer knowledge state together |
 | 2026-11-26 | `math-study` | Leaking answers/clues in questions (e.g., `"Distractor:"` label, defining `injective`/`surjective` inside MCQ options, example-style placeholder showing the answer) | **Zero-Spoiler Question Hygiene**: give only the minimal information needed to test the real intent |
-| 2026-11-26 | `math-study` | Terse, bullet-chopped math exposition that isolates foreshadowing and plot threads into jarring separate boxes | Weave foreshadowing, context, and connections naturally into flowing, generous prose |
+| 2026-11-26 | `math-study` | Terse, bullet-chopped math exposition that isolates foreshadowing and plot threads into jarring separate boxes | Weave foreshadowing, context, and connections naturally into smooth, well-spaced narrative chunks |
+| 2026-12-16 | `general` | Dense "wall of text" lessons (100+ word paragraphs and showing every section on screen at once) overwhelming information processing | Cap paragraphs at 2–3 sentences (~40–65 words), give lists/equations generous vertical whitespace, and default lessons to Step-by-Step single-section mode |
 
 ---
 
@@ -80,6 +83,7 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-11-26**: Switched diagnostics from self-rating tables to interactive question-driven calibration ("I don't really know what I know" before trying concrete prompts).
 - **2026-11-26**: Adopted local Math Practice Studio (Parsons, cloze, sorting, spot-the-bug, MathLive symbol bar) + handwritten photo uploads to eliminate math input friction.
 - **2026-11-26**: Added Zero-Spoiler Question Hygiene after Diagnostic 0 spotted answer/hint leaks in distractor labels, MCQ glosses, and field placeholders.
-- **2026-11-26**: Tuned math exposition style toward generous, wordy, story-driven prose with foreshadowing and plot threads woven organically into the narrative rather than separated into jarring boxes.
+- **2026-11-26**: Tuned math exposition style toward narrative continuity with foreshadowing and plot threads woven smoothly into prose rather than separated into jarring boxes.
 - **2026-12-01**: Locked Math North Star in `math-study/STUDY_PLAN.md` and `PLOT_THREADS.md`: Altitude 4 broad literacy specializing in Quests A (Structure & Category Theory), B (Infinite-Dimensional Analysis & Dynamics), and D (Probability, Optimization & Complex Systems).
 - **2026-12-14**: Added an X/timeline-style infinite-scroll Japanese Feed ("Timeline Anki") to Language Studio featuring 3D flip-card answer reveals, left-sidebar JLPT difficulty & Tae Kim curriculum filters, passive dwell tracking, and 1-tap SM-2 resurfacing.
+- **2026-12-16**: Added explicit Visual Calm & Anti-Wall-of-Text formatting rules (2–3 sentence paragraphs, ~40–65 word cap, generous whitespace, 65ch line measure, Step-by-Step lesson reader mode, and tabbed Concept Labs) after feedback that dense walls of text overwhelm processing.

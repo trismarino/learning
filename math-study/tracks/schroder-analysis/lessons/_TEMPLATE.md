@@ -6,7 +6,7 @@
 - **Visualizer**: `../visualizers/<filename>.html`
 - **Companion Exercises**: `../exercises/<filename>.md`
 
-> **Authoring Style Note**: Treat the section headings below as a loose structural backbone rather than rigid boxes. Write lessons in rich, unhurried, flowing narrative prose with generous context—weaving the motivating conflict, forward-compatible mental models, early foreshadowing, and plot-thread connections organically into the story rather than isolating them into abrupt bulleted callouts.
+> **Authoring Style Note**: Treat the section headings below as a clean visual rhythm rather than a wall of text. Write lessons in warm, unhurried narrative prose—keeping every paragraph short (**2–3 sentences / ~40–65 words max**, one idea per paragraph) with generous blank lines around equations, lists, and examples so processing stays calm.
 
 ---
 

@@ -87,6 +87,34 @@
     previouslyFocusedEl = null;
   }
 
+  function splitSentencesClean(block) {
+    const protectedText = block
+      .replace(/\b(e\.g|i\.e|vs|cf|approx|Mr|Ms|Dr)\./gi, "$1\u0001")
+      .replace(/(\d)\.(\d)/g, "$1\u0001$2");
+    return protectedText
+      .split(/(?<=[.!?。])\s+/)
+      .map((s) => s.replaceAll("\u0001", ".").trim())
+      .filter(Boolean);
+  }
+
+  function renderAiryParagraphs(rawText) {
+    const clean = String(rawText || "").trim();
+    if (!clean) return "";
+    const blocks = clean.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+    const paras = [];
+    for (const block of blocks) {
+      const sentences = splitSentencesClean(block);
+      if (block.length > 220 && sentences.length >= 3) {
+        for (let i = 0; i < sentences.length; i += 2) {
+          paras.push(sentences.slice(i, i + 2).join(" "));
+        }
+      } else {
+        paras.push(block);
+      }
+    }
+    return paras.map((p) => `<p>${LS.escapeHtml(p)}</p>`).join("");
+  }
+
   function collectDiagramKeys(grammarId, lab) {
     const raw = [];
     if (lab?.diagram_key) raw.push(lab.diagram_key);
@@ -148,6 +176,7 @@
     document.body.classList.add("modal-open");
     title.textContent = grammarId;
     badges.innerHTML = `<span class="meta-badge accent">Loading...</span>`;
+    body.classList.remove("is-all-tabs");
     body.innerHTML = `<div class="empty-state">Loading concept lab...</div>`;
     if (footer) {
       footer.innerHTML = "";
@@ -201,49 +230,42 @@
     }
     badges.innerHTML = badgeList.join("");
 
-    const sections = [];
+    const coreSections = [];
+    const formsSections = [];
+    const boundarySections = [];
+    const exampleSections = [];
 
-    // 1. Narrative framing (Deep Lab) & Core Mental Model
+    // Tab 1: Core Idea (Conflict, Mental Model, Diagrams)
     if (lab.hook_conflict) {
-      sections.push(`
+      coreSections.push(`
         <section class="lab-section">
           <h4>The Friction / Conflict</h4>
-          <div class="lab-narrative-card lab-conflict">${LS.escapeHtml(lab.hook_conflict)}</div>
+          <div class="lab-narrative-card lab-conflict">${renderAiryParagraphs(lab.hook_conflict)}</div>
         </section>
       `);
     }
 
     if (lab.mental_model_deep) {
-      sections.push(`
+      coreSections.push(`
         <section class="lab-section">
           <h4>Forward-Compatible Mental Model</h4>
-          <div class="lab-narrative-card">${LS.escapeHtml(lab.mental_model_deep)}</div>
+          <div class="lab-narrative-card">${renderAiryParagraphs(lab.mental_model_deep)}</div>
         </section>
       `);
     }
 
     if (concept.mental_model && concept.mental_model !== lab.mental_model_deep) {
-      sections.push(`
+      coreSections.push(`
         <section class="lab-section">
           <h4>${hasDeep ? "Grammar Map Summary" : "Mental Model"}</h4>
-          <div class="lab-narrative-card">${LS.escapeHtml(concept.mental_model)}</div>
+          <div class="lab-narrative-card">${renderAiryParagraphs(concept.mental_model)}</div>
         </section>
       `);
     }
 
-    if (lab.foreshadowing) {
-      sections.push(`
-        <section class="lab-section">
-          <h4>Where This Leads</h4>
-          <div class="lab-narrative-card lab-foreshadow">${LS.escapeHtml(lab.foreshadowing)}</div>
-        </section>
-      `);
-    }
-
-    // 2. Inline SVG Diagrams
     const diagramKeys = collectDiagramKeys(grammarId, lab);
     if (diagramKeys.length > 0) {
-      sections.push(`
+      coreSections.push(`
         <section class="lab-section">
           <h4>Visual Mental Model</h4>
           <div class="lab-diagrams">
@@ -255,14 +277,14 @@
       `);
     }
 
-    // 3. Forms, Patterns, Variation Axes, Prerequisites
+    // Tab 2: Forms, Variation Axes, Matrix & Where This Leads
     const patterns = Array.isArray(concept.patterns) ? concept.patterns : [];
     const axes = Array.isArray(concept.variation_axes) ? concept.variation_axes : [];
     const seenSet = new Set(concept.variations_seen || []);
     const prereqs = Array.isArray(concept.prerequisites) ? concept.prerequisites : [];
 
     if (concept.core_forms || patterns.length || axes.length || prereqs.length) {
-      sections.push(`
+      formsSections.push(`
         <section class="lab-section">
           <h4>Forms &amp; Variation Axes</h4>
           ${patterns.length ? `<div class="grammar-patterns">${patterns.map((p) => `<span class="pat-chip">${LS.escapeHtml(p)}</span>`).join("")}</div>` : ""}
@@ -277,15 +299,23 @@
       `);
     }
 
-    // 4. 2D Axis Matrix
     if (lab.axis_matrix) {
-      sections.push(renderMatrix(lab.axis_matrix));
+      formsSections.push(renderMatrix(lab.axis_matrix));
     }
 
-    // 5. Contrastive Boundary Pairs (Inside / Edge / Outside)
+    if (lab.foreshadowing) {
+      formsSections.push(`
+        <section class="lab-section">
+          <h4>Where This Leads</h4>
+          <div class="lab-narrative-card lab-foreshadow">${renderAiryParagraphs(lab.foreshadowing)}</div>
+        </section>
+      `);
+    }
+
+    // Tab 3: Boundary Contrast Pairs
     const pairs = Array.isArray(lab.contrast_pairs) ? lab.contrast_pairs : [];
     if (pairs.length > 0) {
-      sections.push(`
+      boundarySections.push(`
         <section class="lab-section">
           <h4>Boundary Contrast Pairs (Inside / Edge / Outside)</h4>
           <div class="contrast-list">
@@ -317,10 +347,10 @@
       `);
     }
 
-    // 6. Jlab / Immersion Examples
+    // Tab 4: Examples & Vocabulary
     const jlabExamples = Array.isArray(lab.jlab_examples) ? lab.jlab_examples : [];
     if (jlabExamples.length > 0) {
-      sections.push(`
+      exampleSections.push(`
         <section class="lab-section">
           <h4>Immersion / Jlab Examples</h4>
           <div class="lab-example-list">
@@ -346,42 +376,42 @@
       `);
     }
 
-    // 7. Auto-collected Passage Examples
-    sections.push(`
-      <section class="lab-section">
-        <h4>Passage Examples in Your Library</h4>
-        ${
-          passageExamples.length > 0
-            ? `<div class="lab-example-list">
-                ${passageExamples
-                  .map(
-                    (ex, i) => `
-                  <div class="lab-example-card">
-                    <div>
-                      <div class="step-subtitle" style="font-weight:700">
-                        ${LS.escapeHtml(ex.passage_title || ex.passage_id)} · ${LS.escapeHtml(ex.sentence_id || `Sentence ${(ex.sentence_idx ?? 0) + 1}`)}
+    if (passageExamples.length > 0 || !hasDeep) {
+      exampleSections.push(`
+        <section class="lab-section">
+          <h4>Passage Examples in Your Library</h4>
+          ${
+            passageExamples.length > 0
+              ? `<div class="lab-example-list">
+                  ${passageExamples
+                    .map(
+                      (ex, i) => `
+                    <div class="lab-example-card">
+                      <div>
+                        <div class="step-subtitle" style="font-weight:700">
+                          ${LS.escapeHtml(ex.passage_title || ex.passage_id)} · ${LS.escapeHtml(ex.sentence_id || `Sentence ${(ex.sentence_idx ?? 0) + 1}`)}
+                        </div>
+                        <div class="contrast-jp">${LS.escapeHtml(ex.text || "")}</div>
+                        ${ex.translation ? `<div class="contrast-en">${LS.escapeHtml(ex.translation)}</div>` : ""}
                       </div>
-                      <div class="contrast-jp">${LS.escapeHtml(ex.text || "")}</div>
-                      ${ex.translation ? `<div class="contrast-en">${LS.escapeHtml(ex.translation)}</div>` : ""}
-                    </div>
-                    <div class="lab-example-actions">
-                      <button type="button" class="mini-btn lab-passage-play" data-pex-idx="${i}">▶ Play</button>
-                      <button type="button" class="ghost mini-btn lab-passage-jump" data-pex-idx="${i}">Jump to Passage →</button>
-                    </div>
-                  </div>`
-                  )
-                  .join("")}
-              </div>`
-            : `<p class="contrast-note">No passages currently spotlight this concept yet.</p>`
-        }
-      </section>
-    `);
+                      <div class="lab-example-actions">
+                        <button type="button" class="mini-btn lab-passage-play" data-pex-idx="${i}">▶ Play</button>
+                        <button type="button" class="ghost mini-btn lab-passage-jump" data-pex-idx="${i}">Jump to Passage →</button>
+                      </div>
+                    </div>`
+                    )
+                    .join("")}
+                </div>`
+              : `<p class="contrast-note">No passages currently spotlight this concept yet.</p>`
+          }
+        </section>
+      `);
+    }
 
-    // 8. Recycled Vocab
     const recycled = Array.isArray(lab.recycled_vocab) ? lab.recycled_vocab : [];
     if (recycled.length > 0) {
       const wordStates = state.wordStates || {};
-      sections.push(`
+      exampleSections.push(`
         <section class="lab-section">
           <h4>Recycled Vocabulary</h4>
           <div class="lab-chip-row">
@@ -397,7 +427,78 @@
       `);
     }
 
-    body.innerHTML = sections.join("");
+    const tabs = [
+      { id: "core", label: "Core Idea", sections: coreSections },
+      { id: "forms", label: "Forms & Map", sections: formsSections },
+      { id: "boundaries", label: "Boundaries", sections: boundarySections },
+      { id: "examples", label: "Examples", sections: exampleSections },
+    ]
+      .filter((t) => t.sections.length > 0)
+      .map((t, idx) => ({ ...t, stepLabel: `${idx + 1}. ${t.label}` }));
+
+    if (tabs.length <= 1) {
+      body.innerHTML = tabs.map((t) => t.sections.join("")).join("");
+    } else {
+      const tabBarHtml = `
+        <div class="lab-tabs" role="tablist" aria-label="Concept Lab Steps">
+          ${tabs
+            .map(
+              (t, idx) =>
+                `<button type="button" class="lab-tab-btn${idx === 0 ? " is-active" : ""}" data-lab-tab="${LS.escapeHtml(t.id)}" role="tab" aria-selected="${idx === 0 ? "true" : "false"}">${LS.escapeHtml(t.stepLabel)}</button>`
+            )
+            .join("")}
+          <button type="button" class="lab-tab-btn lab-tab-all-btn" data-lab-tab="all" role="tab" aria-selected="false">All</button>
+        </div>
+      `;
+
+      const panelsHtml = tabs
+        .map((t, idx) => {
+          const prevTab = idx > 0 ? tabs[idx - 1] : null;
+          const nextTab = idx + 1 < tabs.length ? tabs[idx + 1] : null;
+          return `
+            <div class="lab-tab-panel${idx === 0 ? "" : " hidden"}" data-lab-panel="${LS.escapeHtml(t.id)}">
+              ${t.sections.join("")}
+              <div class="lab-tab-pager">
+                ${
+                  prevTab
+                    ? `<button type="button" class="ghost mini-btn lab-pager-btn" data-go-tab="${LS.escapeHtml(prevTab.id)}">← ${LS.escapeHtml(prevTab.stepLabel)}</button>`
+                    : `<span></span>`
+                }
+                ${
+                  nextTab
+                    ? `<button type="button" class="primary mini-btn lab-pager-btn" data-go-tab="${LS.escapeHtml(nextTab.id)}">Next: ${LS.escapeHtml(nextTab.stepLabel)} →</button>`
+                    : `<span class="step-subtitle">End of Concept Lab</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      body.innerHTML = tabBarHtml + panelsHtml;
+
+      const setLabTab = (tabId) => {
+        const isAll = tabId === "all";
+        body.classList.toggle("is-all-tabs", isAll);
+        for (const btn of body.querySelectorAll(".lab-tab-btn")) {
+          const active = btn.dataset.labTab === tabId;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        }
+        for (const panel of body.querySelectorAll(".lab-tab-panel")) {
+          const show = isAll || panel.dataset.labPanel === tabId;
+          panel.classList.toggle("hidden", !show);
+        }
+        body.scrollTop = 0;
+      };
+
+      for (const btn of body.querySelectorAll(".lab-tab-btn")) {
+        btn.addEventListener("click", () => setLabTab(btn.dataset.labTab));
+      }
+      for (const btn of body.querySelectorAll(".lab-pager-btn")) {
+        btn.addEventListener("click", () => setLabTab(btn.dataset.goTab));
+      }
+    }
 
     // Bind body interactive events
     for (const btn of body.querySelectorAll(".lab-prereq-btn")) {

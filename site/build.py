@@ -1216,11 +1216,94 @@ def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str,
     write_text(out_dir / cooking_posix, cooking_html)
 
 
+def chunk_rendered_doc(body_html: str) -> tuple[str, list[dict[str, Any]]]:
+    """Split top-level rendered Markdown HTML at <h2> boundaries into structured section dicts."""
+    lines = body_html.splitlines()
+    intro_lines: list[str] = []
+    sections: list[dict[str, Any]] = []
+    cur_sec: dict[str, Any] | None = None
+    in_pre = False
+    bq_depth = 0
+    h2_re = re.compile(r'^<h2 id="([^"]+)">(.*?)</h2>$')
+
+    for line in lines:
+        if not in_pre:
+            m = h2_re.match(line.strip()) if bq_depth == 0 else None
+            if m:
+                if cur_sec is not None:
+                    sections.append(cur_sec)
+                raw_slug = html.unescape(m.group(1))
+                plain_title = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+                cur_sec = {
+                    "id": raw_slug,
+                    "title": plain_title,
+                    "lines": [line],
+                }
+                continue
+
+        if "<pre" in line:
+            in_pre = True
+        if "</pre>" in line:
+            in_pre = False
+        if not in_pre:
+            bq_depth += line.count("<blockquote") - line.count("</blockquote>")
+            if bq_depth < 0:
+                bq_depth = 0
+
+        if cur_sec is None:
+            intro_lines.append(line)
+        else:
+            cur_sec["lines"].append(line)
+
+    if cur_sec is not None:
+        sections.append(cur_sec)
+
+    def strip_edge_hrs(chunk_lines: list[str]) -> str:
+        buf = list(chunk_lines)
+        while buf and (not buf[0].strip() or buf[0].strip() == "<hr />"):
+            buf.pop(0)
+        while buf and (not buf[-1].strip() or buf[-1].strip() == "<hr />"):
+            buf.pop()
+        return "\n".join(buf)
+
+    intro_html = strip_edge_hrs(intro_lines)
+    out_sections: list[dict[str, Any]] = []
+    for sec in sections:
+        sec_html = strip_edge_hrs(sec["lines"])
+        plain_body = re.sub(r"<[^>]+>", " ", sec_html)
+        words = len(plain_body.split())
+        read_min = max(1, round(words / 180))
+        out_sections.append(
+            {
+                "id": sec["id"],
+                "title": sec["title"],
+                "html": sec_html,
+                "words": words,
+                "read_min": read_min,
+            }
+        )
+    return intro_html, out_sections
+
+
 def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
-    """Render all non-excluded Markdown docs into dist/docs/ with KaTeX math support."""
+    """Render all non-excluded Markdown docs into dist/docs/ with KaTeX math support & Step-by-Step pacing."""
     md_files = discover_curated_markdown()
     included_set = {p.as_posix() for p in md_files}
     docs_records: list[dict[str, str]] = []
+
+    domain_crumb_map = {
+        "language-study": ("Language Studio", "language/index.html"),
+        "math-study": ("Math Units", "math/index.html"),
+        "music-study": ("Music Units", "music/index.html"),
+        "cooking-study": ("Cooking Tracks", "cooking/index.html"),
+    }
+    reference_index_names = {
+        "README.md",
+        "SYLLABUS.md",
+        "PROOF_TOOLBOX.md",
+        "TECHNIQUE_TOOLBOX.md",
+        "SOUND_DESIGN_TOOLBOX.md",
+    }
 
     for rel_path in md_files:
         rel_posix = rel_path.as_posix()
@@ -1287,11 +1370,71 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
         katex_auto_src = html.escape(rel_href(out_posix, "math/vendor/katex/contrib/auto-render.min.js"))
 
         # Breadcrumbs
-        crumbs = [
-            f'<a href="{html.escape(rel_href(out_posix, "index.html"))}">Hub</a>',
-            f'<a href="{html.escape(rel_href(out_posix, "docs/index.html"))}">Library</a>',
-            f'<span>{html.escape(rel_posix)}</span>',
-        ]
+        crumbs = [f'<a href="{html.escape(rel_href(out_posix, "index.html"))}">Hub</a>']
+        if top_dir in domain_crumb_map:
+            d_label, d_target = domain_crumb_map[top_dir]
+            crumbs.append(f'<a href="{html.escape(rel_href(out_posix, d_target))}">{html.escape(d_label)}</a>')
+        else:
+            crumbs.append(f'<a href="{html.escape(rel_href(out_posix, "docs/index.html"))}">Library</a>')
+        crumbs.append(f'<span>{html.escape(rel_posix)}</span>')
+
+        intro_html, sections = chunk_rendered_doc(body_html)
+        body_cls = "hub-page"
+        if len(sections) >= 2:
+            total_words = sum(s["words"] for s in sections)
+            doc_name = Path(rel_posix).name
+            is_reference_index = doc_name in reference_index_names
+            is_lesson_like = any(
+                seg in rel_posix for seg in ("/lessons/", "/bridges/", "/foundations/", "/exercises/")
+            )
+            default_mode = "step" if (not is_reference_index and (is_lesson_like or total_words >= 450)) else "full"
+            if default_mode == "step":
+                body_cls = "hub-page doc-focus-mode"
+            total_secs = len(sections)
+            opt_html = "\n".join(
+                f'      <option value="{idx}">{idx + 1}. {html.escape(sec["title"])} (~{sec["read_min"]} min)</option>'
+                for idx, sec in enumerate(sections)
+            )
+            first_min = sections[0]["read_min"]
+            reading_bar_html = (
+                f'<div class="doc-reading-bar" data-default-mode="{default_mode}" data-total-sections="{total_secs}">\n'
+                '  <div class="doc-reading-top">\n'
+                '    <div class="doc-mode-group" role="group" aria-label="Reading layout">\n'
+                '      <button type="button" class="doc-mode-btn" data-doc-mode="step">Step-by-Step</button>\n'
+                '      <button type="button" class="doc-mode-btn" data-doc-mode="full">Full Page</button>\n'
+                "    </div>\n"
+                '    <select id="docSectionSelect" class="doc-jump-select" aria-label="Jump to section">\n'
+                f"{opt_html}\n"
+                "    </select>\n"
+                f'    <span id="docProgressLabel" class="doc-progress-label">Part 1 of {total_secs} · ~{first_min} min read</span>\n'
+                "  </div>\n"
+                '  <div class="doc-progress-track" aria-hidden="true"><div id="docProgressFill" class="doc-progress-fill"></div></div>\n'
+                "</div>\n"
+            )
+            header_html = f'<header class="doc-header-card">\n{intro_html}\n</header>\n' if intro_html else ""
+            sec_blocks: list[str] = []
+            for idx, sec in enumerate(sections):
+                active_cls = " is-active-section" if idx == 0 else ""
+                kicker = f'<div class="doc-section-kicker">Part {idx + 1} of {total_secs} · ~{sec["read_min"]} min read</div>'
+                sec_blocks.append(
+                    f'<section class="doc-section{active_cls}" data-section-idx="{idx}" '
+                    f'data-section-id="{html.escape(sec["id"])}" '
+                    f'data-section-title="{html.escape(sec["title"])}" '
+                    f'data-read-min="{sec["read_min"]}">\n'
+                    f"{kicker}\n"
+                    f'{sec["html"]}\n'
+                    "</section>"
+                )
+            pager_html = (
+                '<nav class="doc-pager" id="docPager" aria-label="Section navigation">\n'
+                '  <button type="button" class="hub-btn" id="docPrevBtn">← Previous</button>\n'
+                f'  <span class="doc-pager-count" id="docPagerCount">Part 1 of {total_secs}</span>\n'
+                '  <button type="button" class="hub-btn primary" id="docNextBtn">Next →</button>\n'
+                "</nav>\n"
+            )
+            article_inner = header_html + reading_bar_html + "\n".join(sec_blocks) + "\n" + pager_html
+        else:
+            article_inner = f'<div class="doc-single-card">\n{body_html}\n</div>'
 
         page_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1323,12 +1466,12 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
     }});
   </script>
 </head>
-<body class="hub-page">
+<body class="{body_cls}">
 {build_hub_strip(out_posix, active_nav, show_theme_btn=True)}
 <main class="hub-doc-shell">
   <div class="hub-breadcrumbs">{" / ".join(crumbs)}</div>
   <article class="hub-prose">
-{body_html}
+{article_inner}
   </article>
 </main>
 </body>

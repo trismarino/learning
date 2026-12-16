@@ -367,6 +367,122 @@
     }
   }
 
+  function initDocReader() {
+    const bar = document.querySelector(".doc-reading-bar");
+    const sections = Array.from(document.querySelectorAll(".doc-section"));
+    if (!bar || !sections.length) return;
+
+    const MODE_KEY = "learning_hub_doc_mode";
+    const select = document.getElementById("docSectionSelect");
+    const progressLabel = document.getElementById("docProgressLabel");
+    const progressFill = document.getElementById("docProgressFill");
+    const prevBtn = document.getElementById("docPrevBtn");
+    const nextBtn = document.getElementById("docNextBtn");
+    const pagerCount = document.getElementById("docPagerCount");
+    const modeBtns = Array.from(bar.querySelectorAll("[data-doc-mode]"));
+
+    let savedMode = "";
+    try {
+      savedMode = localStorage.getItem(MODE_KEY) || "";
+    } catch (_) {}
+    let mode = savedMode === "step" || savedMode === "full" ? savedMode : bar.dataset.defaultMode || "step";
+    let activeIdx = 0;
+
+    function shortTitle(raw) {
+      const s = String(raw || "").trim();
+      return s.length > 34 ? `${s.slice(0, 31).trim()}…` : s;
+    }
+
+    function showSection(idx, shouldScroll = false) {
+      activeIdx = Math.max(0, Math.min(sections.length - 1, idx));
+      sections.forEach((sec, i) => {
+        sec.classList.toggle("is-active-section", i === activeIdx);
+      });
+      if (select) select.value = String(activeIdx);
+
+      const mins = sections[activeIdx].dataset.readMin || "1";
+      const pct = Math.round(((activeIdx + 1) / sections.length) * 100);
+      if (progressLabel) {
+        progressLabel.textContent = `Part ${activeIdx + 1} of ${sections.length} · ~${mins} min read`;
+      }
+      if (progressFill) {
+        progressFill.style.width = `${pct}%`;
+      }
+      if (pagerCount) {
+        pagerCount.textContent = `Part ${activeIdx + 1} of ${sections.length}`;
+      }
+      if (prevBtn) {
+        prevBtn.disabled = activeIdx === 0;
+        prevBtn.textContent =
+          activeIdx > 0 ? `← ${shortTitle(sections[activeIdx - 1].dataset.sectionTitle || "Previous")}` : "← Start";
+      }
+      if (nextBtn) {
+        if (activeIdx < sections.length - 1) {
+          nextBtn.textContent = `Next: ${shortTitle(sections[activeIdx + 1].dataset.sectionTitle || `Part ${activeIdx + 2}`)} →`;
+        } else {
+          nextBtn.textContent = "✓ Done — Back to Top";
+        }
+      }
+
+      if (shouldScroll) {
+        const target = mode === "step" ? bar : sections[activeIdx];
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function setMode(nextMode, persist = false) {
+      mode = nextMode === "full" ? "full" : "step";
+      document.body.classList.toggle("doc-focus-mode", mode === "step");
+      for (const btn of modeBtns) {
+        const isActive = btn.dataset.docMode === mode;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(MODE_KEY, mode);
+        } catch (_) {}
+      }
+    }
+
+    function syncToHash(shouldScroll) {
+      const rawHash = window.location.hash ? window.location.hash.slice(1) : "";
+      if (!rawHash) return;
+      let decoded = rawHash;
+      try {
+        decoded = decodeURIComponent(rawHash);
+      } catch (_) {}
+      const escId = typeof CSS !== "undefined" && typeof CSS.escape === "function" ? CSS.escape(decoded) : decoded;
+      const matchIdx = sections.findIndex(
+        (sec) => sec.dataset.sectionId === decoded || Boolean(sec.querySelector(`[id="${escId}"]`))
+      );
+      if (matchIdx >= 0) {
+        showSection(matchIdx, false);
+        if (shouldScroll) {
+          const target = document.getElementById(decoded) || sections[matchIdx];
+          target?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    for (const btn of modeBtns) {
+      btn.addEventListener("click", () => setMode(btn.dataset.docMode, true));
+    }
+    select?.addEventListener("change", () => showSection(Number(select.value), true));
+    prevBtn?.addEventListener("click", () => {
+      if (activeIdx > 0) showSection(activeIdx - 1, true);
+    });
+    nextBtn?.addEventListener("click", () => {
+      if (activeIdx < sections.length - 1) showSection(activeIdx + 1, true);
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    setMode(mode, false);
+    showSection(0, false);
+    syncToHash(true);
+    window.addEventListener("hashchange", () => syncToHash(true));
+  }
+
   function escapeHtml(s) {
     return String(s || "")
       .replaceAll("&", "&amp;")
@@ -396,6 +512,7 @@
     }
 
     hydrateHubHome(root);
+    initDocReader();
     updateSyncPill();
 
     window.addEventListener("learning-sync:status", updateSyncPill);

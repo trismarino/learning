@@ -39,6 +39,11 @@ Rather than forcing every topic through a rigid step-by-step recipe, weave these
 - **Compose into Richer Structures**: Show how the new building block combines with earlier ones to create more interesting results.
 - **Pattern Polish $\to$ Variation $\to$ Combination**: Build early confidence by polishing one complete whole example, then modifying parts, learning sibling patterns, and combining them—**guided from the start by early foreshadowing of the larger model** rather than waiting until the end to reveal how the pieces fit.
 
+### Visual Calm & Whitespace Rules (Anti-Wall-of-Text)
+- **Short Paragraphs (2–3 Sentences)**: Cap paragraphs around 40–65 words with **one core idea per paragraph**. Whenever shifting from setup $\to$ intuition $\to$ boundary check, start a new paragraph.
+- **Generous Breathing Room**: Leave clean blank lines before and after equations, tables, code blocks, lists, and subheadings, and break multi-sentence bullet items into shorter lines.
+- **Comfortable Measure & Step-by-Step Pacing**: Favor digestible section chunks over long unbroken scrolls so reading feels calm on working memory.
+
 ---
 
 ## 3. Two Study Navigation Modes

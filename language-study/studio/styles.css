@@ -1909,12 +1909,12 @@ body.modal-open {
 }
 
 .modal-body {
-  padding: 18px;
+  padding: 22px 26px;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .modal-footer {
@@ -1930,10 +1930,77 @@ body.modal-open {
 }
 
 /* Concept Lab content */
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-tab-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lab-tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.lab-tab-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lab-tab-btn.is-active {
+  color: #0b1220;
+}
+
+.lab-tab-all-btn {
+  margin-left: auto;
+}
+
+.lab-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lab-tab-panel.hidden {
+  display: none;
+}
+
+.modal-body.is-all-tabs .lab-tab-panel.hidden {
+  display: flex;
+}
+
+.modal-body.is-all-tabs .lab-tab-pager {
+  display: none;
+}
+
+.lab-tab-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
 .lab-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .lab-section h4 {
@@ -1945,11 +2012,21 @@ body.modal-open {
 }
 
 .lab-narrative-card {
-  padding: 12px 14px;
+  padding: 18px 22px;
   border-radius: 10px;
   background: var(--surface-alt);
   border-left: 3px solid var(--accent);
-  font-size: 0.94rem;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  max-width: 64ch;
+}
+
+.lab-narrative-card p {
+  margin: 0 0 0.95em;
+}
+
+.lab-narrative-card p:last-child {
+  margin-bottom: 0;
 }
 
 .lab-narrative-card.lab-conflict {

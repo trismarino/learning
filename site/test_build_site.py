@@ -180,6 +180,37 @@ class TestBuildSite(unittest.TestCase):
         self.assertIn("Open Music Units", home)
         self.assertIn("Open Cooking Tracks", home)
 
+    def test_airy_step_by_step_lesson_reader(self) -> None:
+        math_lesson = (
+            self.out_dir
+            / "docs"
+            / "math-study"
+            / "tracks"
+            / "schroder-analysis"
+            / "lessons"
+            / "01-1-equivalence-and-infinity.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn('class="doc-reading-bar"', math_lesson)
+        self.assertIn('data-default-mode="step"', math_lesson)
+        self.assertIn('id="docSectionSelect"', math_lesson)
+        self.assertIn('id="docPager"', math_lesson)
+        self.assertIn("Math Units", math_lesson)
+        self.assertGreaterEqual(math_lesson.count('class="doc-section'), 4)
+
+        music_lesson = (
+            self.out_dir
+            / "docs"
+            / "music-study"
+            / "sound-design"
+            / "lessons"
+            / "01-bouncy-90s-electronic-bass.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn('class="doc-reading-bar"', music_lesson)
+        self.assertIn('data-default-mode="step"', music_lesson)
+        self.assertIn('id="docSectionSelect"', music_lesson)
+        self.assertIn("Music Units", music_lesson)
+        self.assertGreaterEqual(music_lesson.count('class="doc-section'), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
