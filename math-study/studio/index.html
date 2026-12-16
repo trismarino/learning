@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Math Practice Studio</title>
-  <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script defer src="/vendor/katex/katex.min.js"></script>
-  <script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="/vendor/mathlive/mathlive.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23eaf1ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='36' font-weight='800' fill='%232563eb'>∑</text></svg>" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="vendor/mathlive/mathlive.min.js"></script>
   <script>
     window.addEventListener("DOMContentLoaded", () => {
       if (window.customElements) {
         customElements.whenDefined("math-field").then(() => {
           if (window.MathfieldElement) {
-            MathfieldElement.fontsDirectory = "/vendor/mathlive/fonts/";
+            MathfieldElement.fontsDirectory = "vendor/mathlive/fonts/";
             MathfieldElement.soundsDirectory = null;
           }
         });
       }
     });
   </script>
-  <script defer src="/app.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">

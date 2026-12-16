@@ -1,0 +1,65 @@
+name: Deploy Unified Learning Hub to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: math-study/studio/package-lock.json
+
+      - name: Install Math Studio vendor packages (KaTeX & MathLive)
+        run: npm ci --prefix math-study/studio
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build static Learning Hub bundle
+        run: python3 site/build.py --out dist
+
+      - name: Validate static build links, subpath safety, & JS logic
+        run: |
+          python3 site/test_build_site.py -v
+          node site/test_static_js.cjs
+          node --check site/hub/*.js site/adapters/*.js language-study/studio/*.js math-study/studio/app.js
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

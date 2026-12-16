@@ -45,3 +45,19 @@ Learning/
 ## Adding a New Subject (`<domain>-study/`)
 
 See [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md) for the domain blueprint. In short: create `<domain>-study/` with a `README.md`, `STUDY_PLAN.md`, shared foundations if it has sub-tracks, domain-appropriate templates/logs, and link it from this file.
+
+---
+
+## Multi-Device Learning Hub (Static PWA & GitHub Pages)
+
+All studios (`language-study`, `math-study`), standalone visualizers (`01-cantor-diagonal-explorer.html`, `bouncy-bass-lab.html`), and curated Markdown lessons can be compiled into a single subpath-safe static PWA (`dist/`) and deployed automatically via `.github/workflows/deploy-pages.yml` on every push to `main`:
+
+```bash
+# Build static hub (requires math-study/studio/node_modules via `npm ci --prefix math-study/studio`)
+python3 site/build.py --out dist
+
+# Preview locally
+python3 -m http.server -d dist 8080
+```
+
+Progress in the static app persists automatically per browser in `localStorage`, supports portable JSON Export/Import backup, and offers opt-in cross-device sync via a private **secret GitHub Gist** in the top **Sync** menu. Local live servers (`language-study/scripts/studio.py` and `math-study/scripts/studio.py`) continue working unchanged.

@@ -131,6 +131,9 @@
   }
 
   async function api(url, opts = {}) {
+    if (window.StaticStudioTransport && typeof window.StaticStudioTransport.request === "function") {
+      return window.StaticStudioTransport.request(url, opts);
+    }
     const fetchOpts = { method: opts.method || "GET", headers: { ...(opts.headers || {}) } };
     if (opts.body !== undefined) {
       if (typeof opts.body === "string") {
@@ -151,6 +154,14 @@
       throw new Error(data?.error || `HTTP ${res.status}`);
     }
     return data;
+  }
+
+  function resolveAssetUrl(url) {
+    if (!url) return url;
+    if (window.StaticStudioTransport && typeof window.StaticStudioTransport.resolveAssetUrl === "function") {
+      return window.StaticStudioTransport.resolveAssetUrl(url);
+    }
+    return url;
   }
 
   async function apiGet(url) {
@@ -289,7 +300,7 @@
 
   function conceptIconUrl(slug) {
     if (!slug || !state.conceptManifest[slug]) return "";
-    return `/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`;
+    return resolveAssetUrl(`/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`);
   }
 
   function renderRuby(tok, showFuri, sentIdx = -1, tokIdx = -1, opts = {}) {
@@ -431,7 +442,7 @@
     const diagramKey = tok.diagram;
     if (slug && state.conceptManifest[slug]) {
       const img = document.createElement("img");
-      img.src = `/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`;
+      img.src = resolveAssetUrl(`/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`);
       img.alt = tok.core_meaning || tok.gloss || slug;
       els.popMedia.appendChild(img);
       return;
@@ -876,7 +887,7 @@
     };
 
     if (p.mode === "song" && p.audio_track && typeof sent.start_sec === "number") {
-      const src = `/audio/${state.lang}/tracks/${encodeURIComponent(p.audio_track)}`;
+      const src = resolveAssetUrl(`/audio/${state.lang}/tracks/${encodeURIComponent(p.audio_track)}`);
       if (!state.audio.src.endsWith(src)) {
         state.audio.src = src;
       }
@@ -899,7 +910,7 @@
       state.audio.ontimeupdate = null;
       state.audio.onended = onSentenceDone;
       state.audio.onerror = () => onPlayFailure();
-      state.audio.src = `/audio/${state.lang}/${encodeURIComponent(p.id)}/${encodeURIComponent(sent.audio)}`;
+      state.audio.src = resolveAssetUrl(`/audio/${state.lang}/${encodeURIComponent(p.id)}/${encodeURIComponent(sent.audio)}`);
       state.audio.playbackRate = state.speed;
       state.audio.play().catch(onPlayFailure);
       return;
@@ -938,6 +949,7 @@
     const token = state.audioToken;
     const isStale = () => token !== state.audioToken;
     const rate = Number(speed || state.speed) || 1.0;
+    const resolvedUrl = resolveAssetUrl(url);
     state.activeClipStopper =
       typeof callbacks?.onStop === "function" ? () => callbacks.onStop() : null;
 
@@ -960,7 +972,7 @@
       return { playing: false, source: "none" };
     };
 
-    if (!url) {
+    if (!resolvedUrl) {
       return triggerFallback();
     }
 
@@ -986,8 +998,8 @@
         finishResolve(triggerFallback());
       };
       if (typeof callbacks?.startSec === "number") {
-        if (!state.audio.src.endsWith(url)) {
-          state.audio.src = url;
+        if (!state.audio.src.endsWith(resolvedUrl)) {
+          state.audio.src = resolvedUrl;
         }
         state.audio.currentTime = callbacks.startSec;
         state.audio.ontimeupdate = () => {
@@ -999,7 +1011,7 @@
           }
         };
       } else {
-        state.audio.src = url;
+        state.audio.src = resolvedUrl;
       }
       state.audio.playbackRate = rate;
       const playPromise = state.audio.play();
@@ -1307,7 +1319,7 @@
       const slug = w.concept_slug;
       const thumbBlock =
         slug && state.conceptManifest[slug]
-          ? `<div class="vocab-thumb"><img src="/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}" alt="${escapeHtml(w.lemma)}" loading="lazy" /></div>`
+          ? `<div class="vocab-thumb"><img src="${escapeHtml(resolveAssetUrl(`/media/concepts/${encodeURIComponent(state.conceptManifest[slug])}?v=${state.assetVersion}`))}" alt="${escapeHtml(w.lemma)}" loading="lazy" /></div>`
           : "";
       const struggledBadge = w.struggled ? `<span class="meta-badge warn">Struggled</span>` : "";
       const ankiBits = [];
@@ -1999,6 +2011,7 @@
     renderRuby,
     mergeWordStates,
     conceptIconUrl,
+    resolveAssetUrl,
     setFurigana,
     setSpeed,
     closePopover,

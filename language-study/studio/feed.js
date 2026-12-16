@@ -686,7 +686,8 @@
   }
 
   function renderWordHeroMedia(card) {
-    const iconUrl = (card.concept_slug && LS().conceptIconUrl?.(card.concept_slug)) || card.image_url;
+    const rawFallback = card.image_url ? (LS().resolveAssetUrl?.(card.image_url) || card.image_url) : "";
+    const iconUrl = (card.concept_slug && LS().conceptIconUrl?.(card.concept_slug)) || rawFallback;
     if (iconUrl) {
       return `<img src="${LS().escapeHtml(iconUrl)}" alt="${LS().escapeHtml(card.core_meaning || card.lemma)}" />`;
     }

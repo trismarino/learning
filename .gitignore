@@ -20,3 +20,6 @@ scratch/
 
 # Node dependencies (local offline studio assets)
 node_modules/
+
+# Built static site output (deployed via GitHub Actions)
+dist/

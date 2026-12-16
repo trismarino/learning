@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Automated build, link integrity, subpath-safety, privacy, & math integrity tests for site/build.py."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+SITE_DIR = Path(__file__).resolve().parent
+if str(SITE_DIR) not in sys.path:
+    sys.path.insert(0, str(SITE_DIR))
+
+import build as site_build  # noqa: E402
+
+
+class AttrCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.refs: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for k, v in attrs:
+            if k in {"href", "src"} and v is not None:
+                self.refs.append((k, v.strip()))
+
+
+class TestBuildSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out_dir = Path(cls.tmp.name) / "dist"
+        cls.counts = site_build.build_site(cls.out_dir)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.tmp.cleanup()
+
+    def test_expected_bundle_and_counts(self) -> None:
+        self.assertGreaterEqual(self.counts["feed_cards"], 1200)
+        self.assertEqual(self.counts["passages"], 3)
+        self.assertEqual(self.counts["math_sets"], 3)
+        self.assertGreaterEqual(self.counts["math_visualizers"], 1)
+        self.assertGreaterEqual(self.counts["docs"], 25)
+
+        required_files = [
+            ".nojekyll",
+            "index.html",
+            "manifest.webmanifest",
+            "sw.js",
+            "hub/hub.css",
+            "hub/hub.js",
+            "hub/sync.js",
+            "hub/icons/icon.svg",
+            "language/index.html",
+            "language/static-api.js",
+            "language/api/languages.json",
+            "language/api/japanese/feed-catalog.json",
+            "language/api/japanese/labs.json",
+            "language/api/japanese/drills.json",
+            "language/api/japanese/study-path.json",
+            "language/audio/japanese/01-rainy-bakery-cat/s01.mp3",
+            "language/media/concepts/manifest.json",
+            "language/media/concepts/rain.png",
+            "language/media/concepts/place.svg",
+            "math/index.html",
+            "math/static-math-api.js",
+            "math/api/sets.json",
+            "math/vendor/katex/katex.min.js",
+            "math/vendor/mathlive/mathlive.min.js",
+            "math/visualizers/01-cantor-diagonal-explorer.html",
+            "music/index.html",
+            "music/visualizers/bouncy-bass-lab.html",
+            "cooking/index.html",
+            "docs/index.html",
+            "docs/index.json",
+            "docs/math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.html",
+            "docs/math-study/bridges/01-pre-phase-1-bridge.html",
+        ]
+        for rel in required_files:
+            self.assertTrue((self.out_dir / rel).is_file(), f"Missing built file: {rel}")
+
+    def test_zero_broken_internal_links_and_strict_subpath_safety(self) -> None:
+        html_files = sorted(self.out_dir.rglob("*.html"))
+        self.assertGreater(len(html_files), 25)
+
+        for html_file in html_files:
+            content = html_file.read_text(encoding="utf-8")
+            parser = AttrCollector()
+            parser.feed(content)
+            for attr, val in parser.refs:
+                if not val or val.startswith(("http://", "https://", "mailto:", "data:", "blob:", "#")):
+                    continue
+                self.assertFalse(
+                    val.startswith("/"),
+                    f"Root-relative URL '{val}' found in {html_file.relative_to(self.out_dir)} ({attr})",
+                )
+                clean_target = val.split("#", 1)[0].split("?", 1)[0]
+                if not clean_target:
+                    continue
+                resolved = (html_file.parent / clean_target).resolve()
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Broken link '{val}' in {html_file.relative_to(self.out_dir)} -> {resolved}",
+                )
+
+        manifest = json.loads((self.out_dir / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertFalse(str(manifest.get("start_url", "")).startswith("/"))
+        self.assertFalse(str(manifest.get("scope", "")).startswith("/"))
+        for icon in manifest.get("icons", []):
+            src = str(icon.get("src", ""))
+            self.assertFalse(src.startswith("/"))
+            self.assertTrue((self.out_dir / src).is_file())
+
+    def test_privacy_exclusions_enforced(self) -> None:
+        docs_dir = self.out_dir / "docs"
+        all_doc_paths = [p.relative_to(docs_dir).as_posix() for p in docs_dir.rglob("*.html")]
+        for rel in all_doc_paths:
+            self.assertNotIn("LEARNER_PROFILE", rel)
+            self.assertNotIn("SESSION_LOG", rel)
+            self.assertNotIn("ANKI_IMPORT_REPORT", rel)
+            self.assertNotIn("_TEMPLATE", rel)
+            self.assertFalse(rel.startswith("math-study/submissions/"))
+            self.assertFalse(rel.startswith("math-study/diagnostics/results/"))
+
+    def test_rendered_math_preserves_latex_without_emphasis_mangling(self) -> None:
+        lesson = (
+            self.out_dir
+            / "docs"
+            / "math-study"
+            / "tracks"
+            / "schroder-analysis"
+            / "lessons"
+            / "01-1-equivalence-and-infinity.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("$$[x] = \\{ y \\in X : x \\sim y \\}.$$", lesson)
+        self.assertIn("$f : X \\to Y$", lesson)
+        self.assertIn("d_{k,k} \\neq 5", lesson)
+        self.assertNotIn("<em>", lesson.split("$$")[1])
+
+        bridge = (
+            self.out_dir / "docs" / "math-study" / "bridges" / "01-pre-phase-1-bridge.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("\\begin{aligned}", bridge)
+        self.assertIn("&lt;", bridge)  # HTML-escaped '<' inside math so KaTeX reads it intact
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -41,7 +41,24 @@
     draft: {},
     startedAt: new Date().toISOString(),
     lastRelMdPath: "",
+    lastMarkdown: "",
+    lastFilename: "",
   };
+
+  async function apiFetch(url, opts = {}) {
+    if (window.StaticMathTransport && typeof window.StaticMathTransport.request === "function") {
+      return window.StaticMathTransport.request(url, opts);
+    }
+    return fetch(url, opts);
+  }
+
+  function resolveAssetUrl(url) {
+    if (!url) return url;
+    if (window.StaticMathTransport && typeof window.StaticMathTransport.resolveAssetUrl === "function") {
+      return window.StaticMathTransport.resolveAssetUrl(url);
+    }
+    return url;
+  }
 
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
@@ -79,6 +96,10 @@
   }
 
   function loadDraft(setId) {
+    if (window.StaticMathTransport && typeof window.StaticMathTransport.loadDraft === "function") {
+      const synced = window.StaticMathTransport.loadDraft(setId);
+      if (synced && typeof synced === "object") return synced;
+    }
     try {
       const raw = localStorage.getItem(storageKey(setId));
       return raw ? JSON.parse(raw) : {};
@@ -91,6 +112,9 @@
     if (!state.currentSet) return;
     try {
       localStorage.setItem(storageKey(state.currentSet.id), JSON.stringify(state.draft));
+      if (window.StaticMathTransport && typeof window.StaticMathTransport.saveDraft === "function") {
+        window.StaticMathTransport.saveDraft(state.currentSet.id, state.draft);
+      }
       const status = document.getElementById("draftStatus");
       if (status) {
         status.textContent = `Draft auto-saved (${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
@@ -821,7 +845,7 @@
     intro.innerHTML = `<h2>${setObj.title}</h2><p>${setObj.description || ""}</p>`;
     if (setObj.visualizer_url) {
       const link = el("a", {
-        href: setObj.visualizer_url,
+        href: resolveAssetUrl(setObj.visualizer_url),
         target: "_blank",
         rel: "noopener",
         text: "Open Companion Visualizer ↗",
@@ -848,7 +872,7 @@
   }
 
   async function loadSetById(setId) {
-    const res = await fetch(`/api/sets/${encodeURIComponent(setId)}`);
+    const res = await apiFetch(`/api/sets/${encodeURIComponent(setId)}`);
     if (!res.ok) throw new Error(`Failed to load set ${setId}`);
     state.currentSet = await res.json();
     state.draft = loadDraft(state.currentSet.id);
@@ -896,7 +920,7 @@
         };
       });
 
-      const res = await fetch("/api/submit", {
+      const res = await apiFetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -911,9 +935,41 @@
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Save failed");
 
-      state.lastRelMdPath = data.rel_md_path;
+      state.lastRelMdPath = data.rel_md_path || "";
+      state.lastMarkdown = data.markdown || "";
+      state.lastFilename = data.filename || `${state.currentSet.id}-attempt.md`;
       const banner = document.getElementById("submitBanner");
-      document.getElementById("submitPath").textContent = `Saved report: ${data.rel_md_path}`;
+      const titleEl = document.getElementById("submitTitle");
+      const copyBtn = document.getElementById("copyPromptBtn");
+      let dlBtn = document.getElementById("downloadMdBtn");
+
+      if (state.lastMarkdown) {
+        if (titleEl) titleEl.textContent = "Saved attempt in browser & generated Markdown report!";
+        document.getElementById("submitPath").textContent = `Report ready: ${state.lastFilename} (download or copy below)`;
+        if (copyBtn) copyBtn.textContent = "Copy Markdown Report";
+        if (!dlBtn && banner) {
+          dlBtn = el("button", { id: "downloadMdBtn", type: "button", class: "ghost", text: "Download .md Report" });
+          dlBtn.addEventListener("click", () => {
+            if (!state.lastMarkdown) return;
+            const blob = new Blob([state.lastMarkdown], { type: "text/markdown;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = state.lastFilename || "attempt.md";
+            document.body.append(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          });
+          copyBtn?.parentNode?.insertBefore(dlBtn, copyBtn);
+        }
+        dlBtn?.classList.remove("hidden");
+      } else {
+        if (titleEl) titleEl.textContent = "Saved attempt to workspace!";
+        document.getElementById("submitPath").textContent = `Saved report: ${data.rel_md_path}`;
+        if (copyBtn) copyBtn.textContent = "Copy Chat Review Prompt";
+        dlBtn?.classList.add("hidden");
+      }
       banner.classList.remove("hidden");
       banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) {
@@ -944,16 +1000,25 @@
       if (!confirm("Clear your current browser draft for this problem set?")) return;
       localStorage.removeItem(storageKey(state.currentSet.id));
       state.draft = {};
+      if (window.StaticMathTransport && typeof window.StaticMathTransport.saveDraft === "function") {
+        window.StaticMathTransport.saveDraft(state.currentSet.id, {});
+      }
       renderCurrentSet();
     });
     document.getElementById("copyPromptBtn").addEventListener("click", async () => {
-      if (!state.lastRelMdPath) return;
-      const text = `Please review my submission at ${state.lastRelMdPath}`;
+      const copyBtn = document.getElementById("copyPromptBtn");
+      const text = state.lastMarkdown
+        ? state.lastMarkdown
+        : state.lastRelMdPath
+          ? `Please review my submission at ${state.lastRelMdPath}`
+          : "";
+      if (!text) return;
+      const restoreLabel = state.lastMarkdown ? "Copy Markdown Report" : "Copy Chat Review Prompt";
       try {
         await navigator.clipboard.writeText(text);
-        document.getElementById("copyPromptBtn").textContent = "Copied!";
+        copyBtn.textContent = "Copied!";
         setTimeout(() => {
-          document.getElementById("copyPromptBtn").textContent = "Copy Chat Review Prompt";
+          copyBtn.textContent = restoreLabel;
         }, 1800);
       } catch {
         prompt("Copy this into chat:", text);
@@ -961,7 +1026,7 @@
     });
 
     const select = document.getElementById("setSelect");
-    const res = await fetch("/api/sets");
+    const res = await apiFetch("/api/sets");
     const data = await res.json();
     state.sets = data.sets || [];
     select.innerHTML = "";
@@ -971,7 +1036,10 @@
     select.addEventListener("change", () => loadSetById(select.value));
 
     if (state.sets.length > 0) {
-      await loadSetById(state.sets[0].id);
+      const urlSet = new URLSearchParams(window.location.search).get("set");
+      const initialId = state.sets.some((s) => s.id === urlSet) ? urlSet : state.sets[0].id;
+      select.value = initialId;
+      await loadSetById(initialId);
     } else {
       document.getElementById("studioRoot").textContent = "No sets found in math-study/studio/sets/.";
     }
