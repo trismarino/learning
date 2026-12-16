@@ -657,3 +657,234 @@ body.hub-page {
     padding: 18px;
   }
 }
+
+.hub-pill.ok,
+.status-ready,
+.status-active {
+  background: var(--hub-ok-soft);
+  border-color: var(--hub-ok);
+  color: var(--hub-ok);
+}
+
+.hub-pill.warn {
+  background: var(--hub-warn-soft);
+  border-color: var(--hub-warn);
+  color: var(--hub-warn);
+}
+
+.hub-pill.hidden,
+.math-set-status.hidden {
+  display: none;
+}
+
+.status-planned {
+  background: var(--hub-surface-alt);
+  border-color: var(--hub-border);
+  color: var(--hub-muted);
+}
+
+.curriculum-section {
+  margin: 0 0 28px;
+}
+
+.curriculum-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.curriculum-section-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.curriculum-section-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--hub-muted);
+}
+
+.unit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.unit-box {
+  background: var(--hub-surface);
+  border: 1px solid var(--hub-border);
+  border-radius: var(--hub-radius);
+  overflow: hidden;
+  transition: border-color 140ms ease;
+}
+
+.unit-box[open] {
+  border-color: var(--hub-accent);
+}
+
+.unit-box > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  user-select: none;
+}
+
+.unit-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+.unit-summary-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.unit-chevron {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--hub-muted);
+  margin-top: 3px;
+  transition: transform 140ms ease;
+  flex-shrink: 0;
+}
+
+.unit-box[open] > summary .unit-chevron {
+  transform: rotate(90deg);
+  color: var(--hub-accent);
+}
+
+.unit-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--hub-accent);
+  margin-bottom: 2px;
+}
+
+.unit-summary-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--hub-text);
+}
+
+.unit-summary-sub {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: var(--hub-muted);
+  line-height: 1.4;
+}
+
+.unit-summary-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.unit-box-body {
+  padding: 12px 18px 18px;
+  border-top: 1px solid var(--hub-border);
+  background: var(--hub-bg);
+}
+
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.module-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hub-border);
+  background: var(--hub-surface);
+}
+
+.module-row.is-planned {
+  background: var(--hub-surface-alt);
+  opacity: 0.88;
+}
+
+.module-num {
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--hub-accent-soft);
+  color: var(--hub-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.module-row.is-planned .module-num {
+  background: var(--hub-surface);
+  color: var(--hub-muted);
+  border: 1px solid var(--hub-border);
+}
+
+.module-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.module-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.module-meta {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: var(--hub-muted);
+  line-height: 1.4;
+}
+
+.module-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ref-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .unit-box > summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .module-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .module-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

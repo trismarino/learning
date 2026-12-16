@@ -9,6 +9,7 @@ import importlib.util
 import json
 import os
 import posixpath
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -313,8 +314,169 @@ def export_language_studio(out_dir: Path) -> dict[str, int]:
     return {"feed_cards": total_feed_cards, "passages": total_passages}
 
 
-def export_math_studio(out_dir: Path) -> dict[str, int]:
-    """Export Math Practice Studio, bundled KaTeX + MathLive runtime, and visualizers."""
+def humanize_md_text(text: str) -> str:
+    """Convert inline markdown and common LaTeX snippets into crisp HTML-safe Unicode text."""
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(text or ""))
+    replacements = (
+        (r"\mathbb{R}^n", "ℝⁿ"),
+        (r"\mathbb{R}", "ℝ"),
+        (r"\mathbb{Q}", "ℚ"),
+        (r"\mathbb{C}", "ℂ"),
+        (r"\mathbb{N}", "ℕ"),
+        (r"\mathbb{Z}", "ℤ"),
+        (r"\epsilon", "ε"),
+        (r"\delta", "δ"),
+        (r"\sigma", "σ"),
+        (r"\limsup/\liminf", "lim sup / lim inf"),
+        (r"\limsup", "lim sup"),
+        (r"\liminf", "lim inf"),
+        (r"\to", "→"),
+        (r"L^p", "Lᵖ"),
+        (r"\*", "*"),
+    )
+    for src, dst in replacements:
+        s = s.replace(src, dst)
+    s = s.replace("$", "").replace("`", "").replace("**", "")
+    s = re.sub(r"(?<!\w)\*|\*(?!\w)", "", s)
+    return " ".join(s.split())
+
+
+def parse_math_syllabus() -> list[dict[str, Any]]:
+    """Parse math-study/tracks/schroder-analysis/SYLLABUS.md into phases and module rows."""
+    syl_path = REPO_ROOT / "math-study" / "tracks" / "schroder-analysis" / "SYLLABUS.md"
+    if not syl_path.is_file():
+        return []
+    phases: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    for raw_line in syl_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        m_phase = re.match(r"^##\s+Phase\s+(\d+):\s+(.+)$", line)
+        if m_phase:
+            cur = {
+                "num": int(m_phase.group(1)),
+                "title": humanize_md_text(m_phase.group(2)),
+                "subtitle": "",
+                "modules": [],
+            }
+            phases.append(cur)
+            continue
+        if cur is None or not line:
+            continue
+        if not cur["subtitle"] and line.startswith("*") and line.endswith("*") and not line.startswith("|"):
+            cur["subtitle"] = humanize_md_text(line.strip("*").strip())
+            continue
+        if line.startswith("|") and not line.startswith("| Module") and not line.startswith("| :---"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) < 6:
+                continue
+            mod_cell = humanize_md_text(cells[0])
+            m_mod = re.match(r"^(\d+\.\d+)\s+(.+)$", mod_cell)
+            if not m_mod:
+                continue
+            vis_match = re.search(r"([A-Za-z0-9_.-]+\.html)", cells[4])
+            cur["modules"].append(
+                {
+                    "code": m_mod.group(1),
+                    "title": m_mod.group(2),
+                    "concepts": humanize_md_text(cells[1]),
+                    "prereqs": humanize_md_text(cells[2]),
+                    "visualizer": vis_match.group(1) if vis_match else "",
+                    "moves": humanize_md_text(cells[5]),
+                }
+            )
+    return phases
+
+
+def parse_music_stages() -> list[dict[str, Any]]:
+    """Parse Stages 1–5 from music-study/STUDY_PLAN.md."""
+    plan_path = REPO_ROOT / "music-study" / "STUDY_PLAN.md"
+    if not plan_path.is_file():
+        return []
+    stages: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    for raw_line in plan_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        m_stage = re.match(r"^###\s+Stage\s+(\d+):\s+(.+)$", line)
+        if m_stage:
+            raw_title = m_stage.group(2).strip()
+            active = "*(Active)*" in raw_title or "(Active)" in raw_title
+            clean_title = humanize_md_text(re.sub(r"\*?\(Active\)\*?", "", raw_title).strip())
+            cur = {
+                "num": int(m_stage.group(1)),
+                "title": clean_title,
+                "active": active,
+                "subtitle": "",
+                "items": [],
+            }
+            stages.append(cur)
+            continue
+        if cur is None:
+            continue
+        if line.startswith("## ") or line == "---":
+            cur = None
+            continue
+        if not line:
+            continue
+        m_num = re.match(r"^(\d+)\.\s+\*\*(.+?)\*\*(.*)$", line)
+        if m_num:
+            num = int(m_num.group(1))
+            title = humanize_md_text(m_num.group(2))
+            rest = re.sub(r"^\s*\*[^*]+\*\s*[:—–-]?\s*", "", m_num.group(3)).lstrip(":—–- ").strip()
+            cur["items"].append(
+                {
+                    "code": f"{cur['num']}.{num}",
+                    "lesson_num": num,
+                    "title": title,
+                    "desc": humanize_md_text(rest),
+                }
+            )
+            continue
+        m_bul = re.match(r"^-\s+(.+)$", line)
+        if m_bul:
+            idx = len(cur["items"]) + 1
+            text = humanize_md_text(m_bul.group(1))
+            cur["items"].append(
+                {
+                    "code": f"{cur['num']}.{idx}",
+                    "lesson_num": None,
+                    "title": text,
+                    "desc": "",
+                }
+            )
+            continue
+        if not cur["subtitle"] and not cur["items"]:
+            cur["subtitle"] = humanize_md_text(line)
+    return stages
+
+
+def parse_numbered_items(md_path: Path, section_filter: str | None = None) -> list[dict[str, str]]:
+    """Extract numbered items (`1. **Title** ...`) optionally scoped to a subheading."""
+    if not md_path.is_file():
+        return []
+    items: list[dict[str, str]] = []
+    in_section = section_filter is None
+    for raw_line in md_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line.startswith("## ") or line.startswith("### "):
+            if section_filter is not None:
+                in_section = section_filter.lower() in line.lower()
+            continue
+        if not in_section:
+            continue
+        m = re.match(r"^(\d+)\.\s+\*\*(.+?)\*\*(.*)$", line)
+        if not m:
+            continue
+        num = m.group(1)
+        title = humanize_md_text(m.group(2))
+        rest = m.group(3).strip().lstrip(":—–- ").strip()
+        if rest.startswith("(") and rest.endswith(")"):
+            rest = rest[1:-1].strip()
+        items.append({"num": num, "title": title, "desc": humanize_md_text(rest)})
+    return items
+
+
+def export_math_studio(out_dir: Path) -> tuple[dict[str, int], list[dict[str, Any]]]:
+    """Export Math Practice Studio (math/studio.html), bundled KaTeX + MathLive runtime, and visualizers."""
     math_out = out_dir / "math"
     math_out.mkdir(parents=True, exist_ok=True)
 
@@ -355,9 +517,10 @@ def export_math_studio(out_dir: Path) -> dict[str, int]:
     for html_file in sorted(vis_src_dir.glob("*.html")):
         raw_v = html_file.read_text(encoding="utf-8")
         strip = (
-            '<div style="background:#111827;color:#e5e7eb;padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #374151;">'
+            '<div style="background:#111827;color:#e5e7eb;padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #374151;flex-wrap:wrap;">'
             '<a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">学 Learning Hub</a>'
-            '<a href="../index.html" style="color:#d1d5db;text-decoration:none;">← Math Practice Studio</a>'
+            '<a href="../index.html" style="color:#d1d5db;text-decoration:none;">← Math Units</a>'
+            '<a href="../studio.html" style="color:#d1d5db;text-decoration:none;">Practice Studio</a>'
             '<a href="../../docs/index.html" style="color:#d1d5db;text-decoration:none;">Docs Library</a>'
             "</div>"
         )
@@ -366,7 +529,7 @@ def export_math_studio(out_dir: Path) -> dict[str, int]:
         write_text(vis_out_dir / html_file.name, raw_v)
         vis_count += 1
 
-    # Copy Math Studio frontend + static adapter
+    # Copy Math Studio frontend + static adapter -> math/studio.html
     m_studio_src = REPO_ROOT / "math-study" / "studio"
     shutil.copy2(m_studio_src / "styles.css", math_out / "styles.css")
     shutil.copy2(m_studio_src / "app.js", math_out / "app.js")
@@ -386,24 +549,288 @@ def export_math_studio(out_dir: Path) -> dict[str, int]:
     )
     patched = raw_html.replace('  <link rel="stylesheet" href="vendor/katex/katex.min.css" />', css_inject, 1)
     patched = patched.replace('  <script defer src="app.js"></script>', js_inject, 1)
-    hub_strip = build_hub_strip("math/index.html", "math", show_theme_btn=False)
+    back_to_units_link = (
+        '      <div class="controls">\n'
+        '        <a href="index.html" style="display:inline-flex;align-items:center;padding:6px 11px;border-radius:7px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);text-decoration:none;font-size:0.9rem;font-weight:600;">← Math Units</a>'
+    )
+    patched = patched.replace('      <div class="controls">', back_to_units_link, 1)
+    hub_strip = build_hub_strip("math/studio.html", "math", show_theme_btn=False)
     patched = patched.replace("<body>", f"<body>\n{hub_strip}", 1)
-    write_text(math_out / "index.html", patched)
+    write_text(math_out / "studio.html", patched)
 
-    return {"math_sets": len(sets_list), "math_visualizers": vis_count}
+    return {"math_sets": len(sets_list), "math_visualizers": vis_count}, sets_list
+
+
+def export_math_units_hub(
+    out_dir: Path, sets_list: list[dict[str, Any]], docs_records: list[dict[str, str]]
+) -> None:
+    """Generate Unit & Module organized Math Hub at dist/math/index.html."""
+    math_posix = "math/index.html"
+    docs_by_rel = {d["rel_path"]: d for d in docs_records}
+    sets_by_id = {s["id"]: s for s in sets_list}
+    phases = parse_math_syllabus()
+
+    def doc_link(rel_path: str) -> str | None:
+        doc = docs_by_rel.get(rel_path)
+        return rel_href(math_posix, f"docs/{doc['html_rel']}") if doc else None
+
+    def find_doc_for_module(prefix_dir: str, p_num: str, m_num: str) -> dict[str, str] | None:
+        pat = re.compile(rf"^0?{re.escape(p_num)}-{re.escape(m_num)}-")
+        for d in docs_records:
+            if d["rel_path"].startswith(prefix_dir) and pat.match(Path(d["rel_path"]).stem):
+                return d
+        return None
+
+    def find_set_for_module(p_num: str, m_num: str) -> dict[str, Any] | None:
+        pat = re.compile(rf"(?:^|-)0?{re.escape(p_num)}-{re.escape(m_num)}(?:-|$)")
+        for s in sets_list:
+            if pat.search(s["id"]):
+                return s
+        return None
+
+    # Unit 0: Foundations, Diagnostics & Bridges
+    unit0_rows: list[str] = []
+    diag_set = sets_by_id.get("00-diagnostic-clusters-2-5")
+    diag_doc = doc_link("math-study/diagnostics/00-baseline-diagnostic.md")
+    diag_actions: list[str] = []
+    if diag_set:
+        diag_actions.append(
+            f'<a class="hub-btn primary" href="studio.html?set={html.escape(diag_set["id"])}">Practice Set →</a>'
+        )
+        diag_actions.append(f'<span class="hub-pill math-set-status hidden" data-math-set-id="{html.escape(diag_set["id"])}"></span>')
+    if diag_doc:
+        diag_actions.append(f'<a class="hub-btn" href="{html.escape(diag_doc)}">Overview</a>')
+    unit0_rows.append(
+        '<div class="module-row">'
+        '<span class="module-num">0.0</span>'
+        '<div class="module-main">'
+        '<div class="module-title-line">Baseline Diagnostic (Clusters 2–5) <span class="hub-pill status-ready">Ready</span></div>'
+        '<p class="module-meta">Functions, algebra, proof primitives, series intuition, and multivariable readiness checkpoint.</p>'
+        "</div>"
+        f'<div class="module-actions">{"".join(diag_actions)}</div>'
+        "</div>"
+    )
+
+    bridge_set = sets_by_id.get("01-bridge-pre-phase-1")
+    bridge_doc = doc_link("math-study/bridges/01-pre-phase-1-bridge.md")
+    bridge_actions: list[str] = []
+    if bridge_set:
+        bridge_actions.append(
+            f'<a class="hub-btn primary" href="studio.html?set={html.escape(bridge_set["id"])}">Practice Set →</a>'
+        )
+        bridge_actions.append(
+            f'<span class="hub-pill math-set-status hidden" data-math-set-id="{html.escape(bridge_set["id"])}"></span>'
+        )
+    if bridge_doc:
+        bridge_actions.append(f'<a class="hub-btn" href="{html.escape(bridge_doc)}">Bridge Notes</a>')
+    unit0_rows.append(
+        '<div class="module-row">'
+        '<span class="module-num">0.1</span>'
+        '<div class="module-main">'
+        '<div class="module-title-line">Pre-Phase 1 Bridge: Logic, Quantifiers &amp; Proof Primitives <span class="hub-pill status-ready">Ready</span></div>'
+        '<p class="module-meta">Bridge diagnostics covering implications, quantifiers, functions, and proof structure before Phase 1.</p>'
+        "</div>"
+        f'<div class="module-actions">{"".join(bridge_actions)}</div>'
+        "</div>"
+    )
+
+    unit0_html = (
+        '<details class="unit-box" open>'
+        "<summary>"
+        '<div class="unit-summary-left">'
+        '<span class="unit-chevron" aria-hidden="true">▶</span>'
+        "<div>"
+        '<div class="unit-eyebrow">Unit 0 · Diagnostics &amp; Bridges</div>'
+        '<h3 class="unit-summary-title">Foundations &amp; Pre-Phase 1 Bridge</h3>'
+        '<p class="unit-summary-sub">Calibrate proof habits, quantifiers, and pre-analysis prerequisites before launching Phase 1.</p>'
+        "</div>"
+        "</div>"
+        '<div class="unit-summary-badges">'
+        '<span class="hub-pill status-ready">2 / 2 ready</span>'
+        "</div>"
+        "</summary>"
+        f'<div class="unit-box-body"><div class="module-list">{"".join(unit0_rows)}</div></div>'
+        "</details>"
+    )
+
+    # Phases 1-8 from SYLLABUS.md
+    phase_boxes: list[str] = []
+    total_ready_modules = 0
+    for phase in phases:
+        p_num = str(phase["num"])
+        mod_rows: list[str] = []
+        ready_in_phase = 0
+        for mod in phase["modules"]:
+            code_parts = mod["code"].split(".")
+            m_num = code_parts[1] if len(code_parts) > 1 else "1"
+            lesson_doc = find_doc_for_module("math-study/tracks/schroder-analysis/lessons/", p_num, m_num)
+            ex_doc = find_doc_for_module("math-study/tracks/schroder-analysis/exercises/", p_num, m_num)
+            set_match = find_set_for_module(p_num, m_num)
+            vis_file = mod["visualizer"]
+            vis_exists = bool(
+                vis_file
+                and (REPO_ROOT / "math-study" / "tracks" / "schroder-analysis" / "visualizers" / vis_file).is_file()
+            )
+            has_content = bool(lesson_doc or ex_doc or set_match or vis_exists)
+            if has_content:
+                ready_in_phase += 1
+                total_ready_modules += 1
+
+            actions: list[str] = []
+            if lesson_doc:
+                lesson_href = rel_href(math_posix, f"docs/{lesson_doc['html_rel']}")
+                actions.append(f'<a class="hub-btn" href="{html.escape(lesson_href)}">Lesson</a>')
+            if ex_doc:
+                ex_href = rel_href(math_posix, f"docs/{ex_doc['html_rel']}")
+                actions.append(f'<a class="hub-btn" href="{html.escape(ex_href)}">Exercises</a>')
+            if vis_exists:
+                actions.append(f'<a class="hub-btn" href="visualizers/{html.escape(vis_file)}">Visualizer ↗</a>')
+            if set_match:
+                sid = html.escape(set_match["id"])
+                actions.append(f'<a class="hub-btn primary" href="studio.html?set={sid}">Practice Set →</a>')
+                actions.append(f'<span class="hub-pill math-set-status hidden" data-math-set-id="{sid}"></span>')
+            if not has_content:
+                actions.append('<span class="hub-pill status-planned">Planned</span>')
+
+            status_badge = (
+                '<span class="hub-pill status-ready">Ready</span>'
+                if has_content
+                else '<span class="hub-pill status-planned">Planned</span>'
+            )
+            meta_parts: list[str] = []
+            if mod["concepts"]:
+                meta_parts.append(f"Concepts: {mod['concepts']}")
+            if mod["visualizer"] and not vis_exists:
+                meta_parts.append(f"Visualizer: {mod['visualizer']} (planned)")
+            meta_html = html.escape(" · ".join(meta_parts)) if meta_parts else "Self-contained analysis module."
+
+            mod_rows.append(
+                f'<div class="module-row{" is-planned" if not has_content else ""}">'
+                f'<span class="module-num">{html.escape(mod["code"])}</span>'
+                '<div class="module-main">'
+                f'<div class="module-title-line">{html.escape(mod["title"])} {status_badge}</div>'
+                f'<p class="module-meta">{meta_html}</p>'
+                "</div>"
+                f'<div class="module-actions">{"".join(actions)}</div>'
+                "</div>"
+            )
+
+        open_attr = " open" if ready_in_phase > 0 else ""
+        phase_status = (
+            f'<span class="hub-pill status-ready">{ready_in_phase} / {len(phase["modules"])} ready</span>'
+            if ready_in_phase > 0
+            else f'<span class="hub-pill status-planned">{len(phase["modules"])} planned</span>'
+        )
+        phase_boxes.append(
+            f'<details class="unit-box"{open_attr}>'
+            "<summary>"
+            '<div class="unit-summary-left">'
+            '<span class="unit-chevron" aria-hidden="true">▶</span>'
+            "<div>"
+            f'<div class="unit-eyebrow">Phase {phase["num"]}</div>'
+            f'<h3 class="unit-summary-title">{html.escape(phase["title"])}</h3>'
+            + (f'<p class="unit-summary-sub">{html.escape(phase["subtitle"])}</p>' if phase["subtitle"] else "")
+            + "</div>"
+            "</div>"
+            f'<div class="unit-summary-badges"><span class="hub-pill">{len(phase["modules"])} modules</span>{phase_status}</div>'
+            "</summary>"
+            f'<div class="unit-box-body"><div class="module-list">{"".join(mod_rows)}</div></div>'
+            "</details>"
+        )
+
+    # Reference & Toolboxes Shelf
+    ref_paths = [
+        ("math-study/PROOF_TOOLBOX.md", "Proof Toolbox"),
+        ("math-study/KNOWLEDGE_MAP.md", "Knowledge Map"),
+        ("math-study/knowledge-map/KNOWLEDGE_MAP.md", "Knowledge Map & Graph"),
+        ("math-study/MATH_LANDSCAPE.md", "Math Landscape"),
+        ("math-study/PLOT_THREADS.md", "Recurring Plot Threads"),
+        ("math-study/STUDY_PLAN.md", "Schröder Study Plan"),
+        ("math-study/tracks/schroder-analysis/SYLLABUS.md", "Full 8-Phase Syllabus"),
+        ("math-study/README.md", "Math Workspace README"),
+    ]
+    seen_ref: set[str] = set()
+    ref_cards: list[str] = []
+    for rpath, label in ref_paths:
+        doc = docs_by_rel.get(rpath)
+        if not doc or rpath in seen_ref:
+            continue
+        seen_ref.add(rpath)
+        href = html.escape(rel_href(math_posix, f"docs/{doc['html_rel']}"))
+        ref_cards.append(
+            f'<a class="hub-doc-link-card" href="{href}">'
+            f'<span class="hub-doc-meta">{html.escape(doc["rel_path"])}</span>'
+            f'<span class="hub-doc-title">{html.escape(label)}</span>'
+            f'<span class="hub-doc-excerpt">{html.escape(doc["excerpt"])}</span>'
+            "</a>"
+        )
+
+    math_page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Units &amp; Analysis · Learning Hub</title>
+  <link rel="icon" href="../hub/icons/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="stylesheet" href="../hub/hub.css" />
+  <script defer src="../hub/sync.js"></script>
+  <script defer src="../hub/hub.js"></script>
+</head>
+<body class="hub-page">
+{build_hub_strip(math_posix, "math", show_theme_btn=True)}
+<main class="hub-container">
+  <section class="hub-hero">
+    <h1>Math Study &amp; Real Analysis Units</h1>
+    <p>Organized across Unit 0 diagnostics/bridges and Phases 1–8 of the self-contained Schröder Real Analysis track. Pick any unit to read the lesson, launch its visualizer, or open the Practice Studio on that set.</p>
+    <div class="hub-hero-actions">
+      <a class="hub-btn primary" href="studio.html">Open Practice Studio →</a>
+      <a class="hub-btn" href="studio.html?set=02-module-1-1-equivalence-infinity">Start Module 1.1 Practice</a>
+      <a class="hub-btn" href="visualizers/01-cantor-diagonal-explorer.html">Cantor Diagonal Explorer ↗</a>
+      <a class="hub-btn" href="../docs/math-study/PROOF_TOOLBOX.html">Proof Toolbox</a>
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Curriculum Units &amp; Phases</h2>
+      <p>Unit 0 ready + {total_ready_modules} authored module(s) across {len(phases)} phases</p>
+    </div>
+    <div class="unit-stack">
+      {unit0_html}
+      {"".join(phase_boxes)}
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Reference &amp; Toolboxes</h2>
+      <p>Proof moves, concept prerequisite map, and track philosophy</p>
+    </div>
+    <div class="ref-shelf">
+      {"".join(ref_cards)}
+    </div>
+  </section>
+</main>
+</body>
+</html>
+"""
+    write_text(out_dir / math_posix, math_page)
 
 
 def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str, str]]) -> None:
-    """Copy music visualizer and generate dedicated Music & Cooking domain portals."""
+    """Copy music visualizer and generate Unit/Track organized Music & Cooking domain portals."""
+    docs_by_rel = {d["rel_path"]: d for d in docs_records}
+
     # Copy Bouncy Bass Lab
     bass_src = REPO_ROOT / "music-study" / "sound-design" / "visualizers" / "bouncy-bass-lab.html"
     bass_dest = out_dir / "music" / "visualizers" / "bouncy-bass-lab.html"
     bass_dest.parent.mkdir(parents=True, exist_ok=True)
     raw_b = bass_src.read_text(encoding="utf-8")
     strip_b = (
-        '<div style="background:#111827;color:#e5e7eb;padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #374151;">'
+        '<div style="background:#111827;color:#e5e7eb;padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #374151;flex-wrap:wrap;">'
         '<a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">学 Learning Hub</a>'
-        '<a href="../index.html" style="color:#d1d5db;text-decoration:none;">← Music Study Portal</a>'
+        '<a href="../index.html" style="color:#d1d5db;text-decoration:none;">← Music Units</a>'
         '<a href="../../docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html" style="color:#d1d5db;text-decoration:none;">Read Lesson 1</a>'
         "</div>"
     )
@@ -411,28 +838,109 @@ def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str,
         raw_b = raw_b.replace("<body>", f"<body>\n{strip_b}", 1)
     write_text(bass_dest, raw_b)
 
-    def doc_cards_html(prefix: str, from_posix: str) -> str:
-        matching = [d for d in docs_records if d["rel_path"].startswith(prefix)]
-        out: list[str] = []
-        for d in matching:
+    def ref_cards_for(paths: list[str], from_posix: str) -> str:
+        cards: list[str] = []
+        for rpath in paths:
+            d = docs_by_rel.get(rpath)
+            if not d:
+                continue
             href = html.escape(rel_href(from_posix, f"docs/{d['html_rel']}"))
-            out.append(
+            cards.append(
                 f'<a class="hub-doc-link-card" href="{href}">'
                 f'<span class="hub-doc-meta">{html.escape(d["rel_path"])}</span>'
                 f'<span class="hub-doc-title">{html.escape(d["title"])}</span>'
                 f'<span class="hub-doc-excerpt">{html.escape(d["excerpt"])}</span>'
                 "</a>"
             )
-        return "\n".join(out)
+        return "\n".join(cards)
 
-    # Music Portal
+    # Music Portal (Stages 1–5 + Auto-discovered lessons + Foundations)
     music_posix = "music/index.html"
+    stages = parse_music_stages()
+    music_lesson_docs = [
+        d for d in docs_records if d["rel_path"].startswith("music-study/sound-design/lessons/") and Path(d["rel_path"]).name != "README.md"
+    ]
+    stage_boxes: list[str] = []
+    for st in stages:
+        rows_html: list[str] = []
+        ready_count = 0
+        for item in st["items"]:
+            lnum = item["lesson_num"]
+            lesson_doc = None
+            if lnum is not None:
+                lpat = re.compile(rf"^0?{lnum}-")
+                for ld in music_lesson_docs:
+                    if lpat.match(Path(ld["rel_path"]).stem):
+                        lesson_doc = ld
+                        break
+            has_vis = st["num"] == 1 and lnum == 1
+            is_ready = bool(lesson_doc or has_vis)
+            if is_ready:
+                ready_count += 1
+            actions: list[str] = []
+            if lesson_doc:
+                lhref = html.escape(rel_href(music_posix, f"docs/{lesson_doc['html_rel']}"))
+                actions.append(f'<a class="hub-btn primary" href="{lhref}">Read Lesson {lnum} →</a>')
+            if has_vis:
+                actions.append('<a class="hub-btn" href="visualizers/bouncy-bass-lab.html">Bouncy Bass Lab ↗</a>')
+            if not is_ready:
+                actions.append('<span class="hub-pill status-planned">Planned</span>')
+            status_pill = (
+                '<span class="hub-pill status-ready">Ready</span>'
+                if is_ready
+                else '<span class="hub-pill status-planned">Planned</span>'
+            )
+            rows_html.append(
+                f'<div class="module-row{" is-planned" if not is_ready else ""}">'
+                f'<span class="module-num">{html.escape(item["code"])}</span>'
+                '<div class="module-main">'
+                f'<div class="module-title-line">{html.escape(item["title"])} {status_pill}</div>'
+                + (f'<p class="module-meta">{html.escape(item["desc"])}</p>' if item["desc"] else "")
+                + "</div>"
+                f'<div class="module-actions">{"".join(actions)}</div>'
+                "</div>"
+            )
+        open_attr = " open" if (st["active"] or ready_count > 0) else ""
+        stage_badge = (
+            '<span class="hub-pill status-active">Active Stage</span>'
+            if st["active"]
+            else '<span class="hub-pill status-planned">Roadmap</span>'
+        )
+        stage_boxes.append(
+            f'<details class="unit-box"{open_attr}>'
+            "<summary>"
+            '<div class="unit-summary-left">'
+            '<span class="unit-chevron" aria-hidden="true">▶</span>'
+            "<div>"
+            f'<div class="unit-eyebrow">Stage {st["num"]}</div>'
+            f'<h3 class="unit-summary-title">{html.escape(st["title"])}</h3>'
+            + (f'<p class="unit-summary-sub">{html.escape(st["subtitle"])}</p>' if st["subtitle"] else "")
+            + "</div>"
+            "</div>"
+            f'<div class="unit-summary-badges">{stage_badge}<span class="hub-pill">{len(st["items"])} topics</span></div>'
+            "</summary>"
+            f'<div class="unit-box-body"><div class="module-list">{"".join(rows_html)}</div></div>'
+            "</details>"
+        )
+
+    music_ref_html = ref_cards_for(
+        [
+            "music-study/foundations/SYNTHESIS_MENTAL_MODEL.md",
+            "music-study/foundations/SOUND_DESIGN_TOOLBOX.md",
+            "music-study/STUDY_PLAN.md",
+            "music-study/sound-design/README.md",
+            "music-study/songwriting/README.md",
+            "music-study/README.md",
+        ],
+        music_posix,
+    )
+
     music_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music Study · Learning Hub</title>
+  <title>Music Units &amp; Sound Design · Learning Hub</title>
   <link rel="icon" href="../hub/icons/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="stylesheet" href="../hub/hub.css" />
@@ -443,32 +951,223 @@ def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str,
 {build_hub_strip(music_posix, "music", show_theme_btn=True)}
 <main class="hub-container">
   <section class="hub-hero">
-    <h1>Music Production &amp; Sound Design</h1>
-    <p>Interactive Web Audio synth explorer paired with synthesis mental models and Lesson 1 (Bouncy 90s Electronic Bass).</p>
+    <h1>Music Production &amp; Sound Design Units</h1>
+    <p>Five progressive stages from Arturia Pigments 7 sound families and FL Studio groove pockets through lush synthpop arrangement and mixing.</p>
     <div class="hub-hero-actions">
-      <a class="hub-btn primary" href="visualizers/bouncy-bass-lab.html">Open Bouncy Bass Interactive Lab ↗</a>
-      <a class="hub-btn" href="../docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html">Lesson 1: Bouncy 90s Bass</a>
+      <a class="hub-btn primary" href="../docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html">Start Lesson 1: Bouncy 90s Bass →</a>
+      <a class="hub-btn" href="visualizers/bouncy-bass-lab.html">Bouncy Bass Interactive Lab ↗</a>
       <a class="hub-btn" href="../docs/music-study/foundations/SYNTHESIS_MENTAL_MODEL.html">Synthesis Mental Model</a>
     </div>
   </section>
-  <h2 style="margin:0 0 12px;">Music Guides &amp; Lessons</h2>
-  <div class="hub-list-grid">
-    {doc_cards_html("music-study/", music_posix)}
-  </div>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Curriculum Stages</h2>
+      <p>Stage 1 active with Lesson 1 + interactive synth lab; Stages 2–5 roadmap below</p>
+    </div>
+    <div class="unit-stack">
+      {"".join(stage_boxes)}
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Foundations &amp; Toolboxes</h2>
+      <p>Core synthesis mental models, Pigments 7 reference moves, and study roadmap</p>
+    </div>
+    <div class="ref-shelf">
+      {music_ref_html}
+    </div>
+  </section>
 </main>
 </body>
 </html>
 """
     write_text(out_dir / music_posix, music_html)
 
-    # Cooking Portal
+    # Cooking Portal (Unit 0 Foundations + Savory Food, Baking, Drinks tracks)
     cooking_posix = "cooking/index.html"
+    foundation_docs = [
+        ("0.1", "cooking-study/foundations/FLAVOR_AND_SENSORY.md"),
+        ("0.2", "cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.md"),
+        ("0.3", "cooking-study/foundations/TECHNIQUE_TOOLBOX.md"),
+    ]
+    unit0_cook_rows: list[str] = []
+    for code, rpath in foundation_docs:
+        d = docs_by_rel.get(rpath)
+        if not d:
+            continue
+        href = html.escape(rel_href(cooking_posix, f"docs/{d['html_rel']}"))
+        unit0_cook_rows.append(
+            '<div class="module-row">'
+            f'<span class="module-num">{code}</span>'
+            '<div class="module-main">'
+            f'<div class="module-title-line">{html.escape(d["title"])} <span class="hub-pill status-ready">Ready</span></div>'
+            f'<p class="module-meta">{html.escape(d["excerpt"])}</p>'
+            "</div>"
+            f'<div class="module-actions"><a class="hub-btn primary" href="{href}">Open Guide →</a></div>'
+            "</div>"
+        )
+
+    unit0_cook_box = (
+        '<details class="unit-box" open>'
+        "<summary>"
+        '<div class="unit-summary-left">'
+        '<span class="unit-chevron" aria-hidden="true">▶</span>'
+        "<div>"
+        '<div class="unit-eyebrow">Unit 0 · Cross-Track Foundations</div>'
+        '<h3 class="unit-summary-title">Flavor, Heat &amp; Technique Principles</h3>'
+        '<p class="unit-summary-sub">Sensory flavor balancing, heat transfer and extraction physics, and modular cooking techniques shared across every track.</p>'
+        "</div>"
+        "</div>"
+        f'<div class="unit-summary-badges"><span class="hub-pill status-ready">{len(unit0_cook_rows)} guides ready</span></div>'
+        "</summary>"
+        f'<div class="unit-box-body"><div class="module-list">{"".join(unit0_cook_rows)}</div></div>'
+        "</details>"
+    )
+
+    def track_box(
+        track_num: int,
+        eyebrow: str,
+        title: str,
+        sub: str,
+        plan_rel: str,
+        readme_rel: str,
+        items: list[dict[str, str]],
+        extra_prefixes: tuple[str, ...],
+        prefix_code: str = "",
+    ) -> str:
+        rows: list[str] = []
+        plan_doc = docs_by_rel.get(plan_rel)
+        readme_doc = docs_by_rel.get(readme_rel)
+        for it in items:
+            code = f"{prefix_code}{it['num']}" if prefix_code else f"{track_num}.{it['num']}"
+            rows.append(
+                '<div class="module-row is-planned">'
+                f'<span class="module-num">{html.escape(code)}</span>'
+                '<div class="module-main">'
+                f'<div class="module-title-line">{html.escape(it["title"])} <span class="hub-pill status-planned">Skill Arc</span></div>'
+                + (f'<p class="module-meta">{html.escape(it["desc"])}</p>' if it["desc"] else "")
+                + "</div>"
+                '<div class="module-actions"><span class="hub-pill status-planned">Planned</span></div>'
+                "</div>"
+            )
+        authored_extras = [
+            d
+            for d in docs_records
+            if d["rel_path"].startswith(extra_prefixes) and Path(d["rel_path"]).name != "README.md"
+        ]
+        for idx, d in enumerate(authored_extras, start=1):
+            href = html.escape(rel_href(cooking_posix, f"docs/{d['html_rel']}"))
+            rows.append(
+                '<div class="module-row">'
+                f'<span class="module-num">R{idx}</span>'
+                '<div class="module-main">'
+                f'<div class="module-title-line">{html.escape(d["title"])} <span class="hub-pill status-ready">Authored</span></div>'
+                f'<p class="module-meta">{html.escape(d["excerpt"])}</p>'
+                "</div>"
+                f'<div class="module-actions"><a class="hub-btn primary" href="{href}">Open →</a></div>'
+                "</div>"
+            )
+        footer_links: list[str] = []
+        if plan_doc:
+            footer_links.append(
+                f'<a class="hub-btn" href="{html.escape(rel_href(cooking_posix, f"docs/{plan_doc["html_rel"]}"))}">Track Study Plan</a>'
+            )
+        if readme_doc:
+            footer_links.append(
+                f'<a class="hub-btn" href="{html.escape(rel_href(cooking_posix, f"docs/{readme_doc["html_rel"]}"))}">Track Guide</a>'
+            )
+        footer_bar = (
+            f'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">{"".join(footer_links)}</div>'
+            if footer_links
+            else ""
+        )
+        open_attr = " open" if authored_extras else ""
+        track_badge = (
+            f'<span class="hub-pill status-ready">{len(authored_extras)} authored</span>'
+            if authored_extras
+            else '<span class="hub-pill status-planned">Planned</span>'
+        )
+        return (
+            f'<details class="unit-box"{open_attr}>'
+            "<summary>"
+            '<div class="unit-summary-left">'
+            '<span class="unit-chevron" aria-hidden="true">▶</span>'
+            "<div>"
+            f'<div class="unit-eyebrow">{html.escape(eyebrow)}</div>'
+            f'<h3 class="unit-summary-title">{html.escape(title)}</h3>'
+            f'<p class="unit-summary-sub">{html.escape(sub)}</p>'
+            "</div>"
+            "</div>"
+            f'<div class="unit-summary-badges">{track_badge}<span class="hub-pill">{len(items)} skill arcs</span></div>'
+            "</summary>"
+            f'<div class="unit-box-body"><div class="module-list">{"".join(rows)}</div>{footer_bar}</div>'
+            "</details>"
+        )
+
+    food_items = parse_numbered_items(REPO_ROOT / "cooking-study" / "food" / "STUDY_PLAN.md", "Core Skill Arcs")
+    bread_items = parse_numbered_items(REPO_ROOT / "cooking-study" / "baking" / "STUDY_PLAN.md", "Bread")
+    pastry_items = parse_numbered_items(REPO_ROOT / "cooking-study" / "baking" / "STUDY_PLAN.md", "Pastries")
+    baking_items = [
+        {"num": f"B{it['num']}", "title": f"Bread — {it['title']}", "desc": it["desc"]} for it in bread_items
+    ] + [
+        {"num": f"P{it['num']}", "title": f"Pastries — {it['title']}", "desc": it["desc"]} for it in pastry_items
+    ]
+    drinks_items = parse_numbered_items(REPO_ROOT / "cooking-study" / "drinks" / "STUDY_PLAN.md", "Learning Arcs")
+
+    food_box = track_box(
+        1,
+        "Track 1 · Savory Food (food/)",
+        "Savory Food: Technique-First Cooking",
+        "Knife mechanics, heat & moisture control, seasoning architecture, sauces, and repeatable dish templates.",
+        "cooking-study/food/STUDY_PLAN.md",
+        "cooking-study/food/README.md",
+        food_items,
+        ("cooking-study/food/recipes/", "cooking-study/food/logs/"),
+    )
+    baking_box = track_box(
+        2,
+        "Track 2 · Baking (baking/)",
+        "Baking: Bread & Pastries",
+        "Parallel fermentation & gluten science alongside cold-fat pastry, custards, choux, foams, and lamination.",
+        "cooking-study/baking/STUDY_PLAN.md",
+        "cooking-study/baking/README.md",
+        [
+            {"num": it["num"], "title": it["title"], "desc": it["desc"]}
+            for it in baking_items
+        ],
+        ("cooking-study/baking/bread/", "cooking-study/baking/pastries/"),
+        prefix_code="",
+    )
+    drinks_box = track_box(
+        3,
+        "Track 3 · Drinks (drinks/)",
+        "Drinks: Coffee & Tea",
+        "Water chemistry & temperature baseline, one-variable coffee dial-in, gongfu/loose-leaf tea mastery, and cupping.",
+        "cooking-study/drinks/STUDY_PLAN.md",
+        "cooking-study/drinks/README.md",
+        drinks_items,
+        ("cooking-study/drinks/coffee/", "cooking-study/drinks/tea/"),
+    )
+
+    cooking_ref_html = ref_cards_for(
+        [
+            "cooking-study/README.md",
+            "cooking-study/foundations/README.md",
+            "cooking-study/food/README.md",
+            "cooking-study/baking/README.md",
+            "cooking-study/drinks/README.md",
+        ],
+        cooking_posix,
+    )
+
     cooking_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cooking Study · Learning Hub</title>
+  <title>Cooking Tracks &amp; Foundations · Learning Hub</title>
   <link rel="icon" href="../hub/icons/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="stylesheet" href="../hub/hub.css" />
@@ -479,18 +1178,37 @@ def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str,
 {build_hub_strip(cooking_posix, "cooking", show_theme_btn=True)}
 <main class="hub-container">
   <section class="hub-hero">
-    <h1>Culinary Science, Baking &amp; Craft</h1>
-    <p>Flavor &amp; sensory chemistry, heat &amp; extraction physics, technique toolboxes, and recipes organized across Food, Baking, and Drinks.</p>
+    <h1>Culinary Science, Baking &amp; Craft Tracks</h1>
+    <p>Start in Unit 0 Foundations for transferable flavor and heat intuition, or jump directly into Savory Food, Baking (Bread &amp; Pastries), or Drinks (Coffee &amp; Tea).</p>
     <div class="hub-hero-actions">
-      <a class="hub-btn primary" href="../docs/cooking-study/foundations/FLAVOR_AND_SENSORY.html">Flavor &amp; Sensory</a>
-      <a class="hub-btn" href="../docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">Heat &amp; Extraction Science</a>
-      <a class="hub-btn" href="../docs/cooking-study/foundations/TECHNIQUE_TOOLBOX.html">Technique Toolbox</a>
+      <a class="hub-btn primary" href="../docs/cooking-study/foundations/FLAVOR_AND_SENSORY.html">Start 0.1 Flavor &amp; Sensory →</a>
+      <a class="hub-btn" href="../docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">0.2 Heat &amp; Extraction</a>
+      <a class="hub-btn" href="../docs/cooking-study/foundations/TECHNIQUE_TOOLBOX.html">0.3 Technique Toolbox</a>
     </div>
   </section>
-  <h2 style="margin:0 0 12px;">Cooking Guides &amp; Tracks</h2>
-  <div class="hub-list-grid">
-    {doc_cards_html("cooking-study/", cooking_posix)}
-  </div>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Foundations &amp; Track Arcs</h2>
+      <p>Unit 0 ready · 3 skill-building culinary tracks</p>
+    </div>
+    <div class="unit-stack">
+      {unit0_cook_box}
+      {food_box}
+      {baking_box}
+      {drinks_box}
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Workspace &amp; Track Overviews</h2>
+      <p>Directory guides and logging conventions</p>
+    </div>
+    <div class="ref-shelf">
+      {cooking_ref_html}
+    </div>
+  </section>
 </main>
 </body>
 </html>
@@ -533,7 +1251,7 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
             if joined in ("language-study/studio", "language-study/studio/index.html"):
                 return rel_href(out_posix, "language/index.html") + frag_sfx
             if joined in ("math-study/studio", "math-study/studio/index.html"):
-                return rel_href(out_posix, "math/index.html") + frag_sfx
+                return rel_href(out_posix, "math/studio.html") + frag_sfx
             if joined in included_set:
                 target_html = f"docs/{Path(joined).with_suffix('.html').as_posix()}"
                 return rel_href(out_posix, target_html) + frag_sfx
@@ -744,9 +1462,9 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
         <span class="hub-pill" id="hubCardMathProgress">Drafts auto-saved</span>
       </div>
       <div class="hub-card-links">
-        <a class="hub-btn primary" href="math/index.html">Open Math Studio</a>
+        <a class="hub-btn primary" href="math/index.html">Open Math Units</a>
+        <a class="hub-btn" href="math/studio.html">Practice Studio</a>
         <a class="hub-btn" href="math/visualizers/01-cantor-diagonal-explorer.html">Cantor Explorer ↗</a>
-        <a class="hub-btn" href="docs/math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.html">Lesson 1.1</a>
       </div>
     </article>
 
@@ -763,7 +1481,7 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
         <span class="hub-pill">Stage 1: 90s Bass</span>
       </div>
       <div class="hub-card-links">
-        <a class="hub-btn primary" href="music/index.html">Open Music Portal</a>
+        <a class="hub-btn primary" href="music/index.html">Open Music Units</a>
         <a class="hub-btn" href="music/visualizers/bouncy-bass-lab.html">Bouncy Bass Lab ↗</a>
         <a class="hub-btn" href="docs/music-study/sound-design/lessons/01-bouncy-90s-electronic-bass.html">Lesson 1</a>
       </div>
@@ -782,7 +1500,7 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
         <span class="hub-pill">Food · Baking · Drinks</span>
       </div>
       <div class="hub-card-links">
-        <a class="hub-btn primary" href="cooking/index.html">Open Cooking Portal</a>
+        <a class="hub-btn primary" href="cooking/index.html">Open Cooking Tracks</a>
         <a class="hub-btn" href="docs/cooking-study/foundations/FLAVOR_AND_SENSORY.html">Flavor Science</a>
         <a class="hub-btn" href="docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">Heat Science</a>
       </div>
@@ -824,8 +1542,9 @@ def build_site(out_dir: Path) -> dict[str, int]:
     shutil.copy2(SITE_DIR / "hub" / "sw.js", out_dir / "sw.js")
 
     lang_counts = export_language_studio(out_dir)
-    math_counts = export_math_studio(out_dir)
+    math_counts, math_sets = export_math_studio(out_dir)
     docs_records = render_curated_docs(out_dir)
+    export_math_units_hub(out_dir, math_sets, docs_records)
     export_music_and_cooking_portals(out_dir, docs_records)
     counts = {**lang_counts, **math_counts, "docs": len(docs_records)}
     build_hub_home(out_dir, counts, len(docs_records))

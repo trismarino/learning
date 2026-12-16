@@ -4,6 +4,8 @@
   if (!LS) return;
 
   let studyPathSeq = 0;
+  let selectedUnitId = null;
+  let lastRenderedLang = null;
 
   function getContainer() {
     return document.getElementById("viewStudyPath");
@@ -96,8 +98,14 @@
     return null;
   }
 
+  function selectUnit(unitId) {
+    selectedUnitId = unitId || null;
+    render();
+  }
+
   function launchStep(entry) {
     const { unit, arc, step } = entry;
+    if (unit?.id) selectedUnitId = unit.id;
     const kind = classifyStep(step);
     const cur = LS.getState().studyState?.cursor || {};
     const cursorPatch = {
@@ -198,6 +206,10 @@
     const state = LS.getState();
     const mySeq = ++studyPathSeq;
     const reqLang = state.lang;
+    if (reqLang !== lastRenderedLang) {
+      selectedUnitId = null;
+      lastRenderedLang = reqLang;
+    }
     try {
       const resp = await LS.api(`/api/${reqLang}/study-path`);
       if (mySeq !== studyPathSeq || reqLang !== LS.getState().lang) return;
@@ -215,6 +227,10 @@
     const container = getContainer();
     if (!container) return;
     const state = LS.getState();
+    if (state.lang !== lastRenderedLang) {
+      selectedUnitId = null;
+      lastRenderedLang = state.lang;
+    }
     const sp = state.studyPathData?.study_path;
     const studyState = state.studyState || state.studyPathData?.study_state || {
       cursor: {},
@@ -224,6 +240,7 @@
     const units = sp?.units || [];
 
     if (!units.length) {
+      selectedUnitId = null;
       container.innerHTML = `
         <div class="card empty-state">
           <h2 style="margin-top:0">No Study Path Yet for ${LS.escapeHtml(state.lang)}</h2>
@@ -249,41 +266,185 @@
     const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
     const resumeEntry = resolveResumeEntry(flatSteps, studyState);
     const allDone = totalSteps > 0 && doneSteps === totalSteps;
-    const primaryUnit = units[0];
 
-    let ctaLabel = "Start Step 1 →";
-    if (resumeEntry) {
-      if (allDone) ctaLabel = `Review: ${resumeEntry.step.title} →`;
-      else if (doneSteps > 0 || studyState?.cursor?.step_id) ctaLabel = `Continue: ${resumeEntry.step.title} →`;
-      else ctaLabel = `Start Step 1: ${resumeEntry.step.title} →`;
+    const selectedUnit = selectedUnitId ? units.find((u) => u.id === selectedUnitId) || null : null;
+    if (selectedUnitId && !selectedUnit) {
+      selectedUnitId = null;
     }
 
     container.innerHTML = "";
+
+    /* -------- Level 1: Units Overview -------- */
+    if (!selectedUnit) {
+      let ctaLabel = "Start Step 1 →";
+      if (resumeEntry) {
+        if (allDone) ctaLabel = `Review: ${resumeEntry.step.title} →`;
+        else if (doneSteps > 0 || studyState?.cursor?.step_id) ctaLabel = `Continue: ${resumeEntry.step.title} →`;
+        else ctaLabel = `Start Step 1: ${resumeEntry.step.title} →`;
+      }
+
+      const hero = document.createElement("section");
+      hero.className = "card path-hero";
+      hero.innerHTML = `
+        <div class="path-hero-info">
+          <div class="path-hero-title-row">
+            <h2>Curriculum Units</h2>
+            <span class="meta-badge accent">${units.length} ${units.length === 1 ? "Unit" : "Units"} · Zero Daily Cap</span>
+          </div>
+          <p class="path-hero-desc">Choose a unit to explore its Acts and individual lessons, or resume directly from your active step cursor.</p>
+          <div class="path-progress-meta">
+            <span>${doneSteps} / ${totalSteps} steps completed (${pct}%)</span>
+            ${resumeEntry ? `<span>Cursor: ${LS.escapeHtml(resumeEntry.unit.title)} · ${LS.escapeHtml(resumeEntry.step.title)}</span>` : ""}
+          </div>
+          <div class="path-progress-track" aria-hidden="true">
+            <div class="path-progress-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="path-hero-actions">
+          ${resumeEntry ? `<button type="button" class="primary big-btn" id="spContinueBtn">${LS.escapeHtml(ctaLabel)}</button>` : ""}
+          <button type="button" class="ghost open-next-brief-btn">Next Content Brief</button>
+        </div>
+      `;
+      hero.querySelector("#spContinueBtn")?.addEventListener("click", () => {
+        if (resumeEntry) launchStep(resumeEntry);
+      });
+      hero.querySelector(".open-next-brief-btn")?.addEventListener("click", () => LS.openNextBriefModal());
+      container.appendChild(hero);
+
+      const unitGrid = document.createElement("div");
+      unitGrid.className = "unit-grid";
+      unitGrid.setAttribute("aria-label", "Study Units");
+
+      units.forEach((unit, uIdx) => {
+        const unitArcs = unit.arcs || [];
+        const unitSteps = unitArcs.flatMap((a) => a.steps || []);
+        const unitDone = unitSteps.filter((s) => completedSet.has(s.id)).length;
+        const unitTotal = unitSteps.length;
+        const unitPct = unitTotal > 0 ? Math.round((unitDone / unitTotal) * 100) : 0;
+        const unitAllDone = unitTotal > 0 && unitDone === unitTotal;
+        const isCurrentUnit = resumeEntry?.unit?.id === unit.id;
+
+        const arcChipsHtml = unitArcs
+          .map((arc) => {
+            const arcSteps = arc.steps || [];
+            const arcDoneCount = arcSteps.filter((s) => completedSet.has(s.id)).length;
+            const arcIsDone = arcSteps.length > 0 && arcDoneCount === arcSteps.length;
+            const arcIsCurrent = !arcIsDone && arcSteps.some((s) => resumeEntry?.step?.id === s.id);
+            const chipCls = arcIsDone ? "is-done" : arcIsCurrent ? "is-current" : "";
+            return `<span class="unit-arc-chip ${chipCls}">${LS.escapeHtml(arc.title || arc.id)} (${arcDoneCount}/${arcSteps.length})</span>`;
+          })
+          .join("");
+
+        const card = document.createElement("article");
+        card.className = "unit-card" + (isCurrentUnit ? " is-current" : "");
+        card.dataset.unitId = unit.id;
+        card.innerHTML = `
+          <div class="unit-card-head">
+            <div>
+              <div class="unit-card-eyebrow">Unit ${uIdx + 1} · ${unitArcs.length} ${unitArcs.length === 1 ? "Act" : "Acts"}</div>
+              <h3>${LS.escapeHtml(unit.title || unit.id)}</h3>
+            </div>
+            <span class="meta-badge ${unitAllDone ? "ok" : isCurrentUnit ? "accent" : ""}">
+              ${unitDone} / ${unitTotal} steps
+            </span>
+          </div>
+          ${unit.description ? `<p class="unit-card-desc">${LS.escapeHtml(unit.description)}</p>` : ""}
+          <div class="path-progress-track" aria-hidden="true">
+            <div class="path-progress-fill" style="width:${unitPct}%"></div>
+          </div>
+          ${arcChipsHtml ? `<div class="unit-arc-preview">${arcChipsHtml}</div>` : ""}
+          <div class="unit-card-footer">
+            <span class="meta-badge ${unitAllDone ? "ok" : isCurrentUnit ? "accent" : ""}">
+              ${unitAllDone ? "✓ Completed" : isCurrentUnit ? "Active Unit" : `${unitPct}% done`}
+            </span>
+            <button type="button" class="${isCurrentUnit ? "primary" : "ghost"} open-unit-btn">
+              Open Unit &amp; Choose Act →
+            </button>
+          </div>
+        `;
+        card.addEventListener("click", (ev) => {
+          if (window.getSelection?.()?.toString()) return;
+          if (ev.target.closest("a")) return;
+          selectUnit(unit.id);
+        });
+        unitGrid.appendChild(card);
+      });
+
+      container.appendChild(unitGrid);
+      return;
+    }
+
+    /* -------- Level 2: Unit Detail -> Acts -> Steps -------- */
+    const uIdx = units.findIndex((u) => u.id === selectedUnit.id);
+    const unitArcs = selectedUnit.arcs || [];
+    const unitFlat = [];
+    for (const arc of unitArcs) {
+      for (const step of arc.steps || []) {
+        unitFlat.push({ unit: selectedUnit, arc, step });
+      }
+    }
+    const unitDone = unitFlat.filter((x) => completedSet.has(x.step.id)).length;
+    const unitTotal = unitFlat.length;
+    const unitPct = unitTotal > 0 ? Math.round((unitDone / unitTotal) * 100) : 0;
+    const unitAllDone = unitTotal > 0 && unitDone === unitTotal;
+    const unitResume =
+      resumeEntry && resumeEntry.unit.id === selectedUnit.id
+        ? resumeEntry
+        : unitFlat.find((x) => !completedSet.has(x.step.id)) || unitFlat[0] || null;
+
+    let unitCtaLabel = "Start Act 1 →";
+    if (unitResume) {
+      if (unitAllDone) unitCtaLabel = `Review: ${unitResume.step.title} →`;
+      else if (unitDone > 0 || studyState?.cursor?.unit_id === selectedUnit.id) {
+        unitCtaLabel = `Continue: ${unitResume.step.title} →`;
+      } else {
+        unitCtaLabel = `Start Step 1: ${unitResume.step.title} →`;
+      }
+    }
+
+    const navBar = document.createElement("div");
+    navBar.className = "unit-nav-bar";
+    navBar.innerHTML = `
+      <button type="button" class="ghost" id="spBackToUnitsBtn">← All Units (${units.length})</button>
+      <div class="unit-switcher-pills">
+        ${units
+          .map(
+            (u, idx) =>
+              `<button type="button" class="unit-switcher-pill ${u.id === selectedUnit.id ? "is-active" : ""}" data-switch-unit="${LS.escapeHtml(u.id)}">Unit ${idx + 1}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+    navBar.querySelector("#spBackToUnitsBtn")?.addEventListener("click", () => selectUnit(null));
+    for (const pill of navBar.querySelectorAll("[data-switch-unit]")) {
+      pill.addEventListener("click", () => selectUnit(pill.dataset.switchUnit));
+    }
+    container.appendChild(navBar);
 
     const hero = document.createElement("section");
     hero.className = "card path-hero";
     hero.innerHTML = `
       <div class="path-hero-info">
         <div class="path-hero-title-row">
-          <h2>${LS.escapeHtml(primaryUnit.title || "Study Path")}</h2>
-          <span class="meta-badge accent">Zero Daily Cap · Continuous Flow</span>
+          <h2>${LS.escapeHtml(selectedUnit.title || selectedUnit.id)}</h2>
+          <span class="meta-badge accent">Unit ${uIdx + 1} · ${unitArcs.length} ${unitArcs.length === 1 ? "Act" : "Acts"}</span>
         </div>
-        <p class="path-hero-desc">${LS.escapeHtml(primaryUnit.description || "")}</p>
+        <p class="path-hero-desc">${LS.escapeHtml(selectedUnit.description || "")}</p>
         <div class="path-progress-meta">
-          <span>${doneSteps} / ${totalSteps} steps completed (${pct}%)</span>
-          ${resumeEntry ? `<span>Cursor: ${LS.escapeHtml(resumeEntry.step.title)}</span>` : ""}
+          <span>${unitDone} / ${unitTotal} steps completed (${unitPct}%)</span>
+          ${unitResume ? `<span>Cursor: ${LS.escapeHtml(unitResume.step.title)}</span>` : ""}
         </div>
         <div class="path-progress-track" aria-hidden="true">
-          <div class="path-progress-fill" style="width:${pct}%"></div>
+          <div class="path-progress-fill" style="width:${unitPct}%"></div>
         </div>
       </div>
       <div class="path-hero-actions">
-        ${resumeEntry ? `<button type="button" class="primary big-btn" id="spContinueBtn">${LS.escapeHtml(ctaLabel)}</button>` : ""}
+        ${unitResume ? `<button type="button" class="primary big-btn" id="spContinueBtn">${LS.escapeHtml(unitCtaLabel)}</button>` : ""}
         <button type="button" class="ghost open-next-brief-btn">Next Content Brief</button>
       </div>
     `;
     hero.querySelector("#spContinueBtn")?.addEventListener("click", () => {
-      if (resumeEntry) launchStep(resumeEntry);
+      if (unitResume) launchStep(unitResume);
     });
     hero.querySelector(".open-next-brief-btn")?.addEventListener("click", () => LS.openNextBriefModal());
     container.appendChild(hero);
@@ -291,76 +452,92 @@
     const arcList = document.createElement("div");
     arcList.className = "arc-list";
 
-    let globalStepNumber = 0;
-    for (const unit of units) {
-      for (const arc of unit.arcs || []) {
-        const arcSteps = arc.steps || [];
-        const arcDoneCount = arcSteps.filter((s) => completedSet.has(s.id)).length;
-        const arcCard = document.createElement("section");
-        arcCard.className = "card arc-card";
-        arcCard.dataset.arcId = arc.id;
-        arcCard.innerHTML = `
-          <div class="arc-header">
-            <div>
-              <h3>${LS.escapeHtml(arc.title || arc.id)}</h3>
-              ${arc.description ? `<p class="arc-desc">${LS.escapeHtml(arc.description)}</p>` : ""}
-            </div>
-            <span class="meta-badge ${arcDoneCount === arcSteps.length && arcSteps.length > 0 ? "ok" : "accent"}">
+    let unitStepNumber = 0;
+    for (const arc of unitArcs) {
+      const arcSteps = arc.steps || [];
+      const arcDoneCount = arcSteps.filter((s) => completedSet.has(s.id)).length;
+      const arcAllDone = arcSteps.length > 0 && arcDoneCount === arcSteps.length;
+      const arcResumeStep =
+        unitResume?.arc?.id === arc.id
+          ? unitResume.step
+          : arcSteps.find((s) => !completedSet.has(s.id)) || arcSteps[0] || null;
+      const arcCtaLabel = arcAllDone ? "Review Act →" : arcDoneCount > 0 ? "Continue Act →" : "Start Act →";
+
+      const arcCard = document.createElement("section");
+      arcCard.className = "card arc-card";
+      arcCard.dataset.arcId = arc.id;
+      arcCard.innerHTML = `
+        <div class="arc-header">
+          <div>
+            <h3>${LS.escapeHtml(arc.title || arc.id)}</h3>
+            ${arc.description ? `<p class="arc-desc">${LS.escapeHtml(arc.description)}</p>` : ""}
+          </div>
+          <div class="arc-header-actions">
+            <span class="meta-badge ${arcAllDone ? "ok" : "accent"}">
               ${arcDoneCount} / ${arcSteps.length} done
             </span>
+            ${
+              arcResumeStep
+                ? `<button type="button" class="${unitResume?.arc?.id === arc.id && !arcAllDone ? "primary" : "ghost"} mini-btn arc-start-btn">${LS.escapeHtml(arcCtaLabel)}</button>`
+                : ""
+            }
           </div>
-          <div class="step-list"></div>
+        </div>
+        <div class="step-list"></div>
+      `;
+
+      arcCard.querySelector(".arc-start-btn")?.addEventListener("click", () => {
+        if (arcResumeStep) launchStep({ unit: selectedUnit, arc, step: arcResumeStep });
+      });
+
+      const stepListEl = arcCard.querySelector(".step-list");
+      for (const step of arcSteps) {
+        unitStepNumber += 1;
+        const entry = { unit: selectedUnit, arc, step };
+        const isDone = completedSet.has(step.id);
+        const isCurrent = unitResume?.step?.id === step.id;
+        const badge = stepBadgeInfo(step);
+        const rawGrammarTag = step.grammar_id || step.target_grammar;
+        const grammarTag = Array.isArray(rawGrammarTag) ? rawGrammarTag.join(", ") : rawGrammarTag;
+
+        const row = document.createElement("div");
+        row.className = "step-row" + (isDone ? " completed" : "") + (isCurrent ? " current" : "");
+        row.dataset.stepId = step.id;
+
+        row.innerHTML = `
+          <div class="step-index-dot" title="${isDone ? "Completed" : `Step ${unitStepNumber}`}">
+            ${isDone ? "✓" : String(unitStepNumber)}
+          </div>
+          <div class="step-main">
+            <div class="step-meta-row">
+              <span class="meta-badge step-type-badge ${badge.cls}">${LS.escapeHtml(badge.label)}</span>
+              ${step.estimated_minutes ? `<span class="info-chip">~${Number(step.estimated_minutes)} min</span>` : ""}
+              ${grammarTag ? `<span class="info-chip">${LS.escapeHtml(grammarTag)}</span>` : ""}
+              ${isCurrent && !isDone ? `<span class="meta-badge accent">Active Cursor</span>` : ""}
+            </div>
+            <div class="step-title">${LS.escapeHtml(step.title || step.id)}</div>
+            ${step.subtitle ? `<div class="step-subtitle">${LS.escapeHtml(step.subtitle)}</div>` : ""}
+          </div>
+          <div class="step-actions">
+            <button type="button" class="${isCurrent ? "primary" : "ghost"} step-action-btn">${LS.escapeHtml(badge.action)}</button>
+            <button type="button" class="mini-btn step-done-toggle ${isDone ? "is-done" : ""}" title="Toggle step completion">
+              ${isDone ? "✓ Done" : "Mark Done"}
+            </button>
+          </div>
         `;
 
-        const stepListEl = arcCard.querySelector(".step-list");
-        for (const step of arcSteps) {
-          globalStepNumber += 1;
-          const entry = { unit, arc, step };
-          const isDone = completedSet.has(step.id);
-          const isCurrent = resumeEntry?.step?.id === step.id;
-          const badge = stepBadgeInfo(step);
-          const rawGrammarTag = step.grammar_id || step.target_grammar;
-          const grammarTag = Array.isArray(rawGrammarTag) ? rawGrammarTag.join(", ") : rawGrammarTag;
-
-          const row = document.createElement("div");
-          row.className = "step-row" + (isDone ? " completed" : "") + (isCurrent ? " current" : "");
-          row.dataset.stepId = step.id;
-
-          row.innerHTML = `
-            <div class="step-index-dot" title="${isDone ? "Completed" : `Step ${globalStepNumber}`}">
-              ${isDone ? "✓" : String(globalStepNumber)}
-            </div>
-            <div class="step-main">
-              <div class="step-meta-row">
-                <span class="meta-badge step-type-badge ${badge.cls}">${LS.escapeHtml(badge.label)}</span>
-                ${step.estimated_minutes ? `<span class="info-chip">~${Number(step.estimated_minutes)} min</span>` : ""}
-                ${grammarTag ? `<span class="info-chip">${LS.escapeHtml(grammarTag)}</span>` : ""}
-                ${isCurrent && !isDone ? `<span class="meta-badge accent">Active Cursor</span>` : ""}
-              </div>
-              <div class="step-title">${LS.escapeHtml(step.title || step.id)}</div>
-              ${step.subtitle ? `<div class="step-subtitle">${LS.escapeHtml(step.subtitle)}</div>` : ""}
-            </div>
-            <div class="step-actions">
-              <button type="button" class="${isCurrent ? "primary" : "ghost"} step-action-btn">${LS.escapeHtml(badge.action)}</button>
-              <button type="button" class="mini-btn step-done-toggle ${isDone ? "is-done" : ""}" title="Toggle step completion">
-                ${isDone ? "✓ Done" : "Mark Done"}
-              </button>
-            </div>
-          `;
-
-          row.querySelector(".step-action-btn")?.addEventListener("click", () => launchStep(entry));
-          row.querySelector(".step-done-toggle")?.addEventListener("click", () =>
-            toggleStepDone(entry, isDone, flatSteps)
-          );
-          stepListEl.appendChild(row);
-        }
-
-        arcList.appendChild(arcCard);
+        row.querySelector(".step-action-btn")?.addEventListener("click", () => launchStep(entry));
+        row.querySelector(".step-done-toggle")?.addEventListener("click", () =>
+          toggleStepDone(entry, isDone, flatSteps)
+        );
+        stepListEl.appendChild(row);
       }
+
+      arcList.appendChild(arcCard);
     }
 
     container.appendChild(arcList);
   }
 
-  LS.registerModule("studyPath", { load, render });
+  LS.registerModule("studyPath", { load, render, selectUnit });
 })();

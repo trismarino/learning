@@ -249,6 +249,54 @@
     }
   }
 
+  function hydrateMathSetBadges() {
+    const els = document.querySelectorAll("[data-math-set-id]");
+    if (!els.length) return;
+    const ms = window.LearningSync?.getMathState ? window.LearningSync.getMathState() : null;
+    const drafts = ms?.drafts || {};
+    const subs = Array.isArray(ms?.submissions) ? ms.submissions : [];
+
+    for (const el of els) {
+      const sid = el.getAttribute("data-math-set-id");
+      if (!sid) continue;
+      const draftData = drafts[sid]?.data;
+      const hasDraft = Boolean(
+        draftData &&
+          typeof draftData === "object" &&
+          Object.values(draftData).some((entry) => {
+            if (!entry || typeof entry !== "object") return false;
+            return Boolean(
+              (entry.latex && String(entry.latex).trim()) ||
+                (entry.notes && String(entry.notes).trim()) ||
+                entry.confidence ||
+                (Array.isArray(entry.fuzzy) && entry.fuzzy.length) ||
+                (Array.isArray(entry.photos) && entry.photos.length)
+            );
+          })
+      );
+      const subCount = subs.filter((x) => x && x.set_id === sid).length;
+
+      let pill = el.classList.contains("hub-pill") ? el : el.querySelector(".math-set-status");
+      if (!pill) {
+        pill = document.createElement("span");
+        pill.className = "hub-pill math-set-status hidden";
+        const host = el.querySelector(".module-actions") || el;
+        host.appendChild(pill);
+      }
+
+      if (subCount > 0) {
+        pill.textContent = subCount > 1 ? `Submitted (${subCount})` : "Submitted";
+        pill.className = "hub-pill math-set-status ok";
+      } else if (hasDraft) {
+        pill.textContent = "Draft saved";
+        pill.className = "hub-pill math-set-status accent";
+      } else {
+        pill.textContent = "";
+        pill.className = "hub-pill math-set-status hidden";
+      }
+    }
+  }
+
   function hydrateHubHome(root) {
     const s = summarizeLocalProgress();
     const langMeta = document.getElementById("hubCardLangProgress");
@@ -265,6 +313,8 @@
           ? `${s.drafts} draft(s) · ${s.submissions} saved`
           : "Drafts auto-saved";
     }
+
+    hydrateMathSetBadges();
 
     const searchInput = document.getElementById("hubLibrarySearch");
     const resultsBox = document.getElementById("hubLibrarySearchResults");

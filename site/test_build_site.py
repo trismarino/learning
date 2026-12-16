@@ -67,6 +67,7 @@ class TestBuildSite(unittest.TestCase):
             "language/media/concepts/rain.png",
             "language/media/concepts/place.svg",
             "math/index.html",
+            "math/studio.html",
             "math/static-math-api.js",
             "math/api/sets.json",
             "math/vendor/katex/katex.min.js",
@@ -146,6 +147,38 @@ class TestBuildSite(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("\\begin{aligned}", bridge)
         self.assertIn("&lt;", bridge)  # HTML-escaped '<' inside math so KaTeX reads it intact
+
+    def test_subject_portals_organized_around_units_and_tracks(self) -> None:
+        math_units = (self.out_dir / "math" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Unit 0", math_units)
+        self.assertIn("Phase 1", math_units)
+        self.assertIn("Phase 8", math_units)
+        self.assertIn("studio.html?set=02-module-1-1-equivalence-infinity", math_units)
+        self.assertIn('data-math-set-id="02-module-1-1-equivalence-infinity"', math_units)
+        self.assertIn("Proof Toolbox", math_units)
+
+        math_studio = (self.out_dir / "math" / "studio.html").read_text(encoding="utf-8")
+        self.assertIn("← Math Units", math_studio)
+        self.assertIn('href="index.html"', math_studio)
+        self.assertIn('id="setSelect"', math_studio)
+
+        music_units = (self.out_dir / "music" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Stage 1", music_units)
+        self.assertIn("Stage 5", music_units)
+        self.assertIn("01-bouncy-90s-electronic-bass.html", music_units)
+        self.assertIn("visualizers/bouncy-bass-lab.html", music_units)
+
+        cooking_units = (self.out_dir / "cooking" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Unit 0", cooking_units)
+        self.assertIn("Savory Food", cooking_units)
+        self.assertIn("Baking: Bread &amp; Pastries", cooking_units)
+        self.assertIn("Drinks: Coffee &amp; Tea", cooking_units)
+
+        home = (self.out_dir / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Open Math Units", home)
+        self.assertIn("math/studio.html", home)
+        self.assertIn("Open Music Units", home)
+        self.assertIn("Open Cooking Tracks", home)
 
 
 if __name__ == "__main__":
