@@ -539,7 +539,6 @@
       document.getElementById("hubDiscoverSurpriseBtn"),
     ].filter(Boolean);
     const navHub = document.querySelector('.hub-strip [data-hub-nav="hub"]');
-    const navDiscover = document.querySelector('.hub-strip [data-hub-nav="discover"]');
 
     const DOMAIN_ORDER = ["language", "math", "music", "cooking", "cross"];
     let cardsDeck = null;
@@ -649,28 +648,29 @@
     function syncNavIndicators(view) {
       const isFeed = view === "feed";
       subjectsPanel.classList.toggle("hidden", isFeed);
+      subjectsPanel.hidden = isFeed;
       discoverPanel.classList.toggle("hidden", !isFeed);
+      discoverPanel.hidden = !isFeed;
       for (const tab of homeTabs) {
         const active = tab.dataset.hubHomeTab === view;
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-selected", active ? "true" : "false");
       }
-      if (navHub) navHub.classList.toggle("active", !isFeed);
-      if (navDiscover) navDiscover.classList.toggle("active", isFeed);
+      if (navHub) navHub.classList.add("active");
     }
 
     async function setView(view, updateHistory = true) {
-      const normalized = view === "feed" ? "feed" : "subjects";
+      const normalized = view === "subjects" ? "subjects" : "feed";
       syncNavIndicators(normalized);
       if (updateHistory) {
         try {
           const url = new URL(window.location.href);
-          if (normalized === "feed") {
-            url.searchParams.set("view", "feed");
+          if (normalized === "subjects") {
+            url.searchParams.set("view", "subjects");
           } else {
             url.searchParams.delete("view");
           }
-          if (url.hash === "#feed") url.hash = "";
+          if (url.hash === "#feed" || url.hash === "#subjects") url.hash = "";
           history.replaceState(null, "", url.toString());
         } catch {}
       }
@@ -693,12 +693,6 @@
     }
     if (navHub) {
       navHub.addEventListener("click", (e) => {
-        e.preventDefault();
-        setView("subjects", true);
-      });
-    }
-    if (navDiscover) {
-      navDiscover.addEventListener("click", (e) => {
         e.preventDefault();
         setView("feed", true);
       });
@@ -742,9 +736,10 @@
 
     for (const sBtn of surpriseBtns) {
       sBtn.addEventListener("click", async () => {
-        await ensureDeck();
         if (discoverPanel.classList.contains("hidden")) {
           await setView("feed", true);
+        } else {
+          await ensureDeck();
         }
         let candidates = filteredCards().filter((c) => c.status !== "planned");
         if (!candidates.length) {
@@ -766,15 +761,16 @@
       });
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const initialView = params.get("view") === "feed" || window.location.hash === "#feed" ? "feed" : "subjects";
-    setView(initialView, false);
-
-    window.addEventListener("popstate", () => {
+    function resolveViewFromUrl() {
       const nextParams = new URLSearchParams(window.location.search);
-      const v = nextParams.get("view") === "feed" || window.location.hash === "#feed" ? "feed" : "subjects";
-      setView(v, false);
-    });
+      if (nextParams.get("view") === "subjects" || window.location.hash === "#subjects") {
+        return "subjects";
+      }
+      return "feed";
+    }
+
+    setView(resolveViewFromUrl(), false);
+    window.addEventListener("popstate", () => setView(resolveViewFromUrl(), false));
   }
 
   window.LearningHub = {

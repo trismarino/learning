@@ -102,7 +102,6 @@ def build_hub_strip(from_file_posix: str, active_nav: str, *, show_theme_btn: bo
         f'    <a class="hub-strip-brand" href="{home_href}"><span class="hub-strip-logo">学</span><span>Learning Hub</span></a>\n'
         '    <div class="hub-strip-links">\n'
         f'      {link_to("index.html", "hub", "Hub")}\n'
-        f'      {link_to("index.html", "discover", "Discover", query="?view=feed")}\n'
         f'      {link_to("language/index.html", "language", "Languages")}\n'
         f'      {link_to("math/index.html", "math", "Math")}\n'
         f'      {link_to("music/index.html", "music", "Music")}\n'
@@ -2042,8 +2041,8 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
     <p>One unified PWA for active Japanese practice, Schröder Real Analysis labs, sound design synthesis experiments, culinary foundations, and cross-domain lessons.</p>
     <div class="hub-home-switcher">
       <div class="doc-mode-group" role="tablist" aria-label="Home View">
-        <button type="button" class="hub-view-tab is-active" data-hub-home-tab="subjects" role="tab" aria-selected="true">Subjects</button>
-        <button type="button" class="hub-view-tab" data-hub-home-tab="feed" role="tab" aria-selected="false">Discover Feed <span class="hub-tab-count">{discover_ready}</span></button>
+        <button type="button" class="hub-view-tab is-active" data-hub-home-tab="feed" role="tab" aria-selected="true">Discover Feed <span class="hub-tab-count">{discover_ready}</span></button>
+        <button type="button" class="hub-view-tab" data-hub-home-tab="subjects" role="tab" aria-selected="false">Subjects</button>
       </div>
       <button type="button" class="hub-btn" id="hubHeroSurpriseBtn">✦ Surprise Me</button>
     </div>
@@ -2053,7 +2052,7 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
     </div>
   </section>
 
-  <div id="hubSubjectsPanel">
+  <div id="hubSubjectsPanel" class="hidden" hidden>
     <section class="hub-domain-grid" aria-label="Subject Studios">
       <article class="hub-card">
         <div class="hub-card-top">
@@ -2149,7 +2148,7 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
     </section>
   </div>
 
-  <section id="hubDiscoverPanel" class="hub-discover-panel hidden" aria-label="Discover Feed">
+  <section id="hubDiscoverPanel" class="hub-discover-panel" aria-label="Discover Feed">
     <div class="hub-discover-controls">
       <div class="hub-filter-pills" role="group" aria-label="Filter by domain">
         <button type="button" class="hub-filter-pill is-active" data-discover-filter="all">All</button>

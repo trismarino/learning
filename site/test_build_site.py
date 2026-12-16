@@ -238,10 +238,14 @@ class TestBuildSite(unittest.TestCase):
                 )
 
         index_html = (self.out_dir / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="hubDiscoverPanel"', index_html)
+        self.assertNotIn('data-hub-nav="discover"', index_html)
+        self.assertIn('<button type="button" class="hub-view-tab is-active" data-hub-home-tab="feed"', index_html)
+        self.assertIn('<section id="hubDiscoverPanel" class="hub-discover-panel"', index_html)
+        self.assertIn('<div id="hubSubjectsPanel" class="hidden" hidden>', index_html)
         self.assertIn('id="hubDiscoverStream"', index_html)
-        self.assertIn('data-hub-nav="discover"', index_html)
-        self.assertIn("index.html?view=feed", index_html)
+
+        hub_css = (self.out_dir / "hub" / "hub.css").read_text(encoding="utf-8")
+        self.assertIn(".hub-page .hidden", hub_css)
 
         lang_app = (self.out_dir / "language" / "app.js").read_text(encoding="utf-8")
         self.assertIn("prefers-color-scheme: dark", lang_app)
