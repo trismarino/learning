@@ -1,216 +1,210 @@
 # Module 1.1: Equivalence Relations, Quotient Worlds & Layered Infinities
 
-- **Concept IDs**: `AN-1.1`, `AN-1.2`
-- **Prerequisites**: `PR-04`, `PR-05`, `PR-06a`, `PR-06b`
-- **Plot Threads**: `thread-duality-structure`, `thread-infinity-cardinality`
 - **Visualizer**: [01-cantor-diagonal-explorer.html](../visualizers/01-cantor-diagonal-explorer.html) *(or `http://127.0.0.1:8765/visualizers/01-cantor-diagonal-explorer.html` when Studio is running)*
 - **Companion Exercises**: [01-1-equivalence-and-infinity.md](../exercises/01-1-equivalence-and-infinity.md)
 
 ---
 
-## Prelude: A Quick Gate Before We Open the Story
+## Quick Warm-Up
 
-All of your Pre-Phase 1 gates are cleared, so take just sixty seconds to wake up three moves we will lean on throughout this module:
-1. When proving two sets $A$ and $B$ are equal, what are the two inclusions you verify? (`PR-05`)
-2. When is a function $f : X \to Y$ called **bijective**? (`PR-06a`)
-3. If you want to prove a statement of the form *"No such list/map exists"*, which proof door from `MOVE-03` usually opens cleanest? (`PR-03`)
+Before diving in, wake up three quick tools from earlier:
 
-Hold those ready as we step into Phase 1.
+1. When proving two sets $A$ and $B$ are equal, what two inclusions do you need to verify?
+2. When is a function $f : X \to Y$ called **bijective**?
+3. If you want to prove that no list or map with a certain property exists, what proof strategy usually gives you the cleanest opening?
 
----
-
-## The Conflict: When "Equal" Isn't Enough, and "Infinite" Isn't One Thing
-
-Mathematics begins with counting and raw equality—two numbers are either identical or distinct. Yet the moment you try to build higher mathematics or model complex systems, strict equality turns out to be far too rigid.
-
-Think about fractions: as integer pairs, $(1, 2)$ and $(2, 4)$ are different pairs, yet as ratios we treat both as $\frac{1}{2}$. Think about a clock face: $14{:}00$ and $2{:}00$ are different hours in the day, yet as positions on the dial they behave identically.
-
-Even in probability and functional analysis (**Quest B** and **Quest D**), two functions that agree everywhere except on a tiny set of probability zero share the exact same integrals and expectations. We want a principled way to declare *"these different things count as equivalent for our purpose"*—without breaking logic or smearing distinct buckets together.
-
-That blueprint is an **equivalence relation**, and the new "glued-together" world it builds is a **quotient**.
-
-And right as that tool lands in our hands, it collides with a second shock about the infinite. Once you treat *"can be paired one-to-one with a bijection"* as an equivalence relation on sets, you can compare infinite sizes without counting to the end.
-
-At first, every infinite set you test—the even integers, all integers $\mathbb{Z}$, even all rationals $\mathbb{Q}$—sits in the *exact same* size class as $\mathbb{N}$. Infinity starts looking like one monolithic room.
-
-Then Georg Cantor turns a diagonal mirror onto the interval $(0, 1)$ and proves that infinity splinters into an endless tower of strictly larger worlds. These two ideas—**gluing via quotients (`AN-1.1`)** and **layered infinities (`AN-1.2`)**—launch Phase 1 and plant seeds for Topology, Category Theory, Measure Theory, and Complex Systems.
+Keep those handy as we build two foundational ideas: gluing different objects into clean buckets, and comparing the sizes of infinite sets.
 
 ---
 
-## Act I: Relations, Equivalence & The Art of Gluing (`AN-1.1`)
+## Equivalence Relations and Quotient Sets
 
-Before defining an *equivalence* relation, step back one notch: what is a **relation** at all? Given a set $X$, a binary relation $R$ on $X$ is simply a subset $R \subseteq X \times X$ of ordered pairs that "pass the rule."
+Think about fractions and clock faces. As pairs of integers, $(1, 2)$ and $(2, 4)$ are different objects, yet as ratios we treat both as $\frac{1}{2}$. On a 12-hour clock, $14{:}00$ and $2{:}00$ are different hours in the day, yet as positions on the dial they behave identically.
 
-We write $x \sim y$ (or $x \, R \, y$) as shorthand for $(x, y) \in R$. Familiar signs like $=$, $<$, $\le$, divides ($\mid$), and congruence modulo $3$ are all just different subsets of $X \times X$.
+Strict equality is often too rigid to capture that kind of "same for our purpose" grouping. What we need is a rule that lets us treat distinct elements as equivalent without smearing unrelated groups together. That rule is an **equivalence relation**, and the new set formed by treating each group as a single object is a **quotient set**.
 
-What makes an **equivalence relation** $\sim$ special is that it behaves like *"sameness from a chosen viewpoint"*—carving $X$ cleanly into non-overlapping buckets. Watch what breaks if any of its three axioms fails:
+First, step back to the broader idea: a **relation** on a set $X$ is just a rule saying which ordered pairs $(x, y)$ are connected. We write $x \sim y$ when $x$ relates to $y$. Signs like $=$, $<$, $\le$, and "leaves the same remainder modulo $3$" are all examples.
 
-1. **Reflexivity** ($\forall x \in X,\ x \sim x$): Every element must belong to its own bucket—otherwise $x$ is orphaned outside the partition.
+To act like clean sorting into non-overlapping buckets, a relation must satisfy three independent properties. Notice what breaks when each one fails:
 
-2. **Symmetry** ($\forall x, y \in X,\ x \sim y \implies y \sim x$): Gluing cannot be a one-way street; if $x$ glues to $y$, then $y$ must glue to $x$. (Notice $x \le y$ fails here: $2 \le 5$, yet $5 \not\le 2$.)
+- **Reflexivity** ($x \sim x$ for every $x$): every element must belong to its own bucket, so nothing is left orphaned outside the partition.
+- **Symmetry** (if $x \sim y$, then $y \sim x$): grouping cannot be one-way. On $\mathbb{R}$, the order $x \le y$ fails here because $2 \le 5$ while $5 \not\le 2$.
+- **Transitivity** (if $x \sim y$ and $y \sim z$, then $x \sim z$): buckets cannot bleed into each other along chains. On $\mathbb{R}$, the "within $1$ unit" rule $|x - y| \le 1$ links $0$ to $0.7$ and $0.7$ to $1.4$, yet $0$ is not within $1$ of $1.4$.
 
-3. **Transitivity** ($\forall x, y, z \in X,\ (x \sim y \text{ and } y \sim z) \implies x \sim z$): Buckets cannot bleed into one another along chains. On $\mathbb{R}$, the "within $1$ unit" relation $\lvert x - y \rvert \le 1$ connects $0 \to 0.7 \to 1.4$, yet $0$ is *not* within $1$ of $1.4$.
+A common slip is assuming reflexivity comes for free from symmetry and transitivity: "Pick any $y$ with $x \sim y$; by symmetry $y \sim x$, so transitivity gives $x \sim x$." Look closely at the assumption hidden inside *"Pick any $y$ with $x \sim y$."* What if some element $x$ connects to nothing at all?
 
-A classic trap catches almost everyone once: *"If a relation is symmetric and transitive, doesn't reflexivity follow automatically? Pick any $y$ with $x \sim y$; by symmetry $y \sim x$, so transitivity gives $x \sim x$!"*
+Test the rule $x \sim y \iff xy > 0$ on $\mathbb{R}$. It is symmetric ($xy > 0$ gives $yx > 0$) and transitive (if $xy > 0$ and $yz > 0$, then $x$ and $z$ share the sign of $y$, so $xz > 0$). What happens at $x = 0$? That single isolated point fails $0 \sim 0$, proving reflexivity genuinely pulls its own weight.
 
-Look closely at the hidden leap in *"Pick any $y$ with $x \sim y$."* What if some element $x$ is **isolated** and relates to *nothing* at all?
-
-Test the relation $x \sim y \iff xy > 0$ on $\mathbb{R}$:
-- If $xy > 0$, then $yx > 0$ (symmetric).
-- If $xy > 0$ and $yz > 0$, then $x$ and $z$ share the sign of $y$, so $xz > 0$ (transitive).
-- Yet at $x = 0$, $0 \cdot y = 0 \not> 0$ for every $y \in \mathbb{R}$, so $0 \not\sim 0$.
-
-Reflexivity is genuinely independent—it guarantees **no element gets left orphaned outside every bucket**.
-
-Here is the boundary picture across those three independent axes:
-
-| Relation on Set | Reflexive? | Symmetric? | Transitive? | Behavior |
-| :--- | :---: | :---: | :---: | :--- |
-| $a \equiv b \pmod 3$ on $\mathbb{Z}$ *(i.e. $3 \mid (a - b)$)* | Yes | Yes | Yes | **Equivalence Relation**: splits $\mathbb{Z}$ into $3$ clean remainder buckets |
-| $xy > 0$ on $\mathbb{R}$ | **No** *(fails at $0$)* | Yes | Yes | Fails Reflexivity only—orphans $0$ |
-| $x \le y$ on $\mathbb{R}$ | Yes | **No** | Yes | Fails Symmetry only—creates an *order*, not buckets |
-| $\lvert x - y \rvert \le 1$ on $\mathbb{R}$ | Yes | Yes | **No** | Fails Transitivity only—overlapping neighborhoods, not disjoint buckets |
-
-### Equivalence Classes, Partitions & Quotient Worlds
-
-Once $\sim$ satisfies all three axioms, each element $x \in X$ gathers a bucket of everything equivalent to it—its **equivalence class**:
+When a relation satisfies all three properties, every element $x \in X$ gathers everything equivalent to it into one bucket called its **equivalence class**:
 
 $$[x] = \{ y \in X : x \sim y \}.$$
 
-For congruence modulo $3$ on $\mathbb{Z}$, the buckets are $[0] = \{\dots, -3, 0, 3, 6, \dots\}$, $[1] = \{\dots, -2, 1, 4, 7, \dots\}$, and $[2] = \{\dots, -1, 2, 5, 8, \dots\}$. Notice that $[1]$ and $[4]$ are two labels for the *exact same* bucket, while $[1]$ and $[2]$ share zero integers.
+For congruence modulo $3$ on $\mathbb{Z}$, where $a \sim b$ means $3 \mid (a - b)$, every integer lands in one of three clean remainder buckets: $[0]$, $[1]$, or $[2]$. Labels like $[1]$ and $[4]$ simply point to the exact same bucket.
 
-That observation is not a quirk of modulo $3$—it is the fundamental theorem tying internal relations to external partitions. Let us prove that **every equivalence relation on $X$ partitions $X$ into non-empty, pairwise disjoint subsets covering all of $X$**.
+<svg viewBox="0 0 600 190" role="img" aria-label="Projection from set X into three disjoint equivalence buckets in the quotient set">
+  <defs>
+    <marker id="eq-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hub-accent, #60a5fa)"/>
+    </marker>
+  </defs>
+  <rect x="20" y="24" width="230" height="142" rx="14" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="135" y="46" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Set X (integers mod 3)</text>
+  <rect x="36" y="58" width="60" height="90" rx="8" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="66" y="84" text-anchor="middle" fill="currentColor" font-size="12">-3, 0</text>
+  <text x="66" y="106" text-anchor="middle" fill="currentColor" font-size="12">3, 6</text>
+  <text x="66" y="136" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11">rem 0</text>
+  <rect x="105" y="58" width="60" height="90" rx="8" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="135" y="84" text-anchor="middle" fill="currentColor" font-size="12">-2, 1</text>
+  <text x="135" y="106" text-anchor="middle" fill="currentColor" font-size="12">4, 7</text>
+  <text x="135" y="136" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11">rem 1</text>
+  <rect x="174" y="58" width="60" height="90" rx="8" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="204" y="84" text-anchor="middle" fill="currentColor" font-size="12">-1, 2</text>
+  <text x="204" y="106" text-anchor="middle" fill="currentColor" font-size="12">5, 8</text>
+  <text x="204" y="136" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11">rem 2</text>
+  <line x1="262" y1="95" x2="342" y2="95" stroke="var(--hub-accent, #60a5fa)" stroke-width="2" marker-end="url(#eq-arrow)"/>
+  <text x="302" y="84" text-anchor="middle" fill="var(--hub-accent, #60a5fa)" font-size="12" font-weight="600">π(x) = [x]</text>
+  <rect x="354" y="24" width="226" height="142" rx="14" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="467" y="46" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Quotient set X / ~</text>
+  <circle cx="404" cy="100" r="24" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8"/>
+  <text x="404" y="105" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">[0]</text>
+  <circle cx="467" cy="100" r="24" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8"/>
+  <text x="467" y="105" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">[1]</text>
+  <circle cx="530" cy="100" r="24" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8"/>
+  <text x="530" y="105" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">[2]</text>
+  <text x="467" y="148" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11">Each bucket becomes one element</text>
+</svg>
 
-#### Theorem 1 (The Partition Lemma)
+That clean split holds for every equivalence relation, not just modulo $3$. We call the collection of all buckets the **quotient set**, written $X/{\sim}$, paired with the natural map $\pi(x) = [x]$ that sends each element to its bucket.
 
-> **Statement**: Let $\sim$ be an equivalence relation on a set $X$. Then for every $x, y \in X$:
-> 1. $x \in [x]$ *(so every class is non-empty, and $\bigcup_{x \in X} [x] = X$)*.
-> 2. If $[x] \cap [y] \neq \emptyset$, then $[x] = [y]$ *(so two classes are either identical or completely disjoint)*.
+### Theorem 1 (Partition Lemma)
 
-**Human Scratchwork (`MOVE-01`, `MOVE-08`)**:
+> **In symbols:** If $\sim$ is an equivalence relation on $X$, then for all $x, y \in X$:
+> 1. $x \in [x]$, so every class is non-empty and their union is all of $X$.
+> 2. If $[x] \cap [y] \neq \emptyset$, then $[x] = [y]$ (two classes are either identical or disjoint).
 
-Part 1 is immediate from reflexivity: $x \sim x$, so $x \in [x]$.
+How do you prove Part 2? If $[x]$ and $[y]$ overlap, grab a shared element $z$ sitting in both, so $x \sim z$ and $y \sim z$. To show $[x] \subseteq [y]$, take any $w \in [x]$ (meaning $x \sim w$) and chain from $y$ to $w$: use $y \sim z$, flip $x \sim z$ by symmetry to $z \sim x$, and append $x \sim w$. Transitivity yields $y \sim w$, so $w \in [y]$.
 
-For Part 2, suppose two buckets $[x]$ and $[y]$ overlap—meaning some shared witness $z \in [x] \cap [y]$ gives us both $x \sim z$ and $y \sim z$. To prove set equality $[x] = [y]$ (`MOVE-08`), we prove $[x] \subseteq [y]$ and $[y] \subseteq [x]$.
+By the exact same chain with $x$ and $y$ swapped, what inclusion closes the equality $[x] = [y]$?
 
-To show $[x] \subseteq [y]$, take any $w \in [x]$ (so $x \sim w$) and ask how to chain from $y$ to $w$: go $y \sim z$ (given), $z \sim x$ (flip $x \sim z$ by symmetry), and $x \sim w$ (given), then link them by transitivity. Swapping $x$ and $y$ proves $[y] \subseteq [x]$.
+**Proof.** By reflexivity, $x \sim x$ for every $x \in X$, so $x \in [x]$. Thus every equivalence class is non-empty and $\bigcup_{x \in X} [x] = X$.
 
-**Polished Proof**:
+For the second claim, suppose $[x] \cap [y] \neq \emptyset$ and pick $z \in [x] \cap [y]$. Then $x \sim z$ and $y \sim z$, and symmetry gives $z \sim x$. For any $w \in [x]$, we have $x \sim w$; chaining $y \sim z$, $z \sim x$, and $x \sim w$ by transitivity gives $y \sim w$, so $w \in [y]$. Hence $[x] \subseteq [y]$. Swapping $x$ and $y$ yields $[y] \subseteq [x]$, so $[x] = [y]$. $\square$
 
-1. Since $\sim$ is reflexive, $x \sim x$ for every $x \in X$, so $x \in [x]$. Hence no equivalence class is empty, and $\bigcup_{x \in X} [x] = X$.
-
-2. Suppose $[x] \cap [y] \neq \emptyset$, and choose a witness $z \in [x] \cap [y]$. Then $x \sim z$ and $y \sim z$, and by symmetry we also have $z \sim x$.
-
-   To prove $[x] \subseteq [y]$, let $w \in [x]$ be arbitrary, so $x \sim w$. Since $y \sim z$, $z \sim x$, and $x \sim w$, transitivity yields $y \sim w$, so $w \in [y]$.
-
-   Thus $[x] \subseteq [y]$. Swapping the roles of $x$ and $y$ gives $[y] \subseteq [x]$, so $[x] = [y]$. $\square$
-
-### Why This Matters Long-Term (The Forward-Compatible Quotient Model)
-
-Do not view equivalence classes merely as tidying up subsets; view them as **a machine for building new mathematical worlds**. Whenever you gather all equivalence classes into a set, called the **quotient set**,
-
-$$X / {\sim} = \{ [x] : x \in X \},$$
-
-it comes with a canonical projection map $\pi : X \to X/{\sim}$, $\pi(x) = [x]$, collapsing each element into its glued bucket.
-
-Notice how this single machine keeps reappearing across all three of your quests:
-
-- **Building $\mathbb{Q}$ and $\mathbb{R}$**: On $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$, declaring $(a, b) \sim (c, d) \iff ad = bc$ glues equivalent fractions into $\mathbb{Q}$. Later in Phase 5, taking Cauchy sequences of rationals modulo *"difference tends to $0$"* literally builds $\mathbb{R}$ as a quotient space.
-
-- **Quest A (Topology & Category Theory)**: Gluing opposite edges of the square $[0,1]^2$ via an equivalence relation turns the quotient $[0,1]^2/{\sim}$ into a **torus**. Any map $f : X \to Z$ respecting the gluing ($x \sim y \implies f(x) = f(y)$) factors cleanly through $\pi : X \to X/{\sim}$.
-
-- **Quest B & Quest D ($L^p$ Spaces & Complex Systems)**: In Lebesgue integration (Phase 8), functions differing only on a set of measure zero share one equivalence class in $L^2$. In statistical mechanics, macrostates are quotient equivalence classes of indistinguishable microstates.
+Focus on the quotient set as a construction tool, not just a way to tidy up subsets. The same gluing pattern builds the rationals $\mathbb{Q}$ from integer pairs, constructs the real numbers $\mathbb{R}$ from converging sequences of rationals, glues opposite edges of a square into a torus, and later lets you treat two functions that agree almost everywhere as the same object.
 
 ---
 
-## Act II: Comparing Infinities & Cantor's Diagonal Breakthrough (`AN-1.2`)
+## Comparing Infinities and Cantor's Diagonal Argument
 
-Now apply that exact gluing idea to **set size**. For finite sets, you count elements; how do you decide if two *infinite* sets have the "same size" when counting never ends?
+Now apply that same equivalence mindset to the size of a set. For finite sets you count; for infinite sets counting never ends, so you use **one-to-one matching**: two sets $A$ and $B$ have the same **cardinality** (written $|A| = |B|$) if there is a bijection pairing every element of $A$ with a unique partner in $B$.
 
-Use the **matching principle**: two sets $A$ and $B$ have the **same cardinality** ($A \approx B$ or $|A| = |B|$) if there exists a **bijection** $f : A \to B$ pairing every element of $A$ with a unique partner in $B$.
+Notice that "admitting a bijection" is itself an equivalence relation. The identity map gives reflexivity, taking an inverse bijection gives symmetry, and composing two bijections gives transitivity.
 
-Notice that *"admitting a bijection"* is itself an equivalence relation! Every set pairs with itself via the identity map (reflexive), a bijection $f$ has an inverse $f^{-1}$ (symmetric), and composing bijections $g \circ f$ gives a bijection (transitive).
+Right away, infinite sets break finite habits. In 1638, Galileo paired $\mathbb{N} = \{1, 2, 3, \dots\}$ with just the positive even numbers $2\mathbb{N} = \{2, 4, 6, \dots\}$ via $f(n) = 2n$. An infinite set can match one-to-one with a proper subset of itself.
 
-Right away, infinite sets break finite habits. In 1638, Galileo paired $\mathbb{N} = \{1, 2, 3, 4, \dots\}$ bijectively with just the positive evens $2\mathbb{N} = \{2, 4, 6, 8, \dots\}$ via $f(n) = 2n$. An infinite set can match one-to-one with a *strictly smaller subset* of itself.
+We call a set **countably infinite** if it matches bijectively with $\mathbb{N}$ (meaning you can list it as $s_1, s_2, s_3, \dots$), and **countable** if it is finite or countably infinite. At first, almost every familiar infinite set stays countable:
 
-We call a set $S$ **countably infinite** if $|\mathbb{N}| = |S|$ (listable as an infinite sequence $s_1, s_2, s_3, \dots$), and **countable** if it is finite or countably infinite.
+- All integers $\mathbb{Z}$: interleave them as $0, 1, -1, 2, -2, 3, -3, \dots$ so every integer appears at a finite step.
+- Positive rationals $\mathbb{Q}^+$: arrange pairs $(p, q)$ in a grid and walk along anti-diagonals where $p + q = 2, 3, 4, \dots$, skipping duplicate ratios like $\frac{2}{4} \sim \frac{1}{2}$. Interleaving $0$ and negatives covers all of $\mathbb{Q}$.
 
-At first, nearly everything you build stays countable:
+> **Try it:** Open [01-cantor-diagonal-explorer.html](../visualizers/01-cantor-diagonal-explorer.html) and switch to **Tab 2 (Countable Grid)**. Step through the zig-zag path to watch reduced fractions light up while equivalent duplicates get skipped.
 
-- **All integers $\mathbb{Z}$**: Interleave positive and negative integers as $0, 1, -1, 2, -2, 3, -3, \dots$—every integer sits at a finite index.
+Just when it starts looking like every infinite set might be listable, Georg Cantor proves that the open interval $(0, 1)$ is **uncountable**: no list $r_1, r_2, r_3, \dots$ can ever contain every real number between $0$ and $1$.
 
-- **Grid $\mathbb{N} \times \mathbb{N}$ and rationals $\mathbb{Q}$**: Walk diagonally along anti-diagonals where $p + q = 2, 3, 4, \dots$ (the **Cantor zig-zag**), visiting every pair $(p, q)$ in finite steps. Skipping duplicates of equivalent fractions ($\frac{2}{4} \sim \frac{1}{2}$ from Act I) builds a clean bijection $\mathbb{N} \to \mathbb{Q}^+$, and interleaving $0$ and negatives covers all of $\mathbb{Q}$.
+Suppose someone hands you a claimed complete list of decimals in $(0, 1)$. To break their claim, you only need to build one rebel number $x \in (0, 1)$ that differs from every single row $r_k$. Making the $k$-th digit of $x$ differ from the $k$-th digit of $r_k$ guarantees $x$ misses row $k$, while keeping all earlier digits untouched.
 
-> **Interactive Lab**: Open [01-cantor-diagonal-explorer.html](../visualizers/01-cantor-diagonal-explorer.html) (`http://127.0.0.1:8765/visualizers/01-cantor-diagonal-explorer.html` while Studio is running) and try **Tab 2 (Countable Grid)**—step along the zig-zag to watch reduced fractions light up while duplicate ratios get skipped.
+<svg viewBox="0 0 600 185" role="img" aria-label="Cantor diagonalization grid highlighting diagonal digits d_{k,k} and flipping them to 4 or 5">
+  <rect x="24" y="18" width="330" height="148" rx="12" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="52" y="50" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">r₁ = 0.</text>
+  <rect x="122" y="34" width="26" height="22" rx="4" fill="var(--hub-accent, #60a5fa)" fill-opacity="0.24" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2"/>
+  <text x="135" y="50" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace" font-weight="700">3</text>
+  <text x="175" y="50" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">8</text>
+  <text x="215" y="50" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">1</text>
+  <text x="255" y="50" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">4</text>
+  <text x="295" y="50" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">...</text>
 
-Just when it looks like *every* infinite set might be listable with a clever enough path, Cantor asks the decisive question: **Can we list all real numbers in $(0, 1)$?**
+  <text x="52" y="84" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">r₂ = 0.</text>
+  <text x="135" y="84" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">7</text>
+  <rect x="162" y="68" width="26" height="22" rx="4" fill="var(--hub-accent, #60a5fa)" fill-opacity="0.24" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2"/>
+  <text x="175" y="84" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace" font-weight="700">5</text>
+  <text x="215" y="84" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">0</text>
+  <text x="255" y="84" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">9</text>
+  <text x="295" y="84" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">...</text>
+
+  <text x="52" y="118" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">r₃ = 0.</text>
+  <text x="135" y="118" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">4</text>
+  <text x="175" y="118" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">9</text>
+  <rect x="202" y="102" width="26" height="22" rx="4" fill="var(--hub-accent, #60a5fa)" fill-opacity="0.24" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2"/>
+  <text x="215" y="118" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace" font-weight="700">9</text>
+  <text x="255" y="118" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">2</text>
+  <text x="295" y="118" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">...</text>
+
+  <text x="52" y="150" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">r₄ = 0.</text>
+  <text x="135" y="150" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">1</text>
+  <text x="175" y="150" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">2</text>
+  <text x="215" y="150" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace">0</text>
+  <rect x="242" y="134" width="26" height="22" rx="4" fill="var(--hub-accent, #60a5fa)" fill-opacity="0.24" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.2"/>
+  <text x="255" y="150" text-anchor="middle" fill="currentColor" font-size="14" font-family="monospace" font-weight="700">5</text>
+  <text x="295" y="150" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="14" font-family="monospace">...</text>
+
+  <rect x="378" y="34" width="198" height="116" rx="12" fill="var(--hub-surface, #181c26)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.5"/>
+  <text x="477" y="62" text-anchor="middle" fill="var(--hub-accent, #60a5fa)" font-size="13" font-weight="600">Flip each diagonal digit</text>
+  <text x="477" y="90" text-anchor="middle" fill="currentColor" font-size="15" font-family="monospace" font-weight="700">x = 0. 5 4 5 4 ...</text>
+  <text x="477" y="118" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11.5">Only uses {4, 5}, so no</text>
+  <text x="477" y="134" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11.5">.4999... = .5000... loophole</text>
+</svg>
+
+There is one subtle trap to watch before writing the proof. Some real numbers have two decimal names, such as $0.4999\dots = 0.5000\dots$. If you simply added $1 \pmod{10}$ to every diagonal digit, you could accidentally build a number ending in all $9$s that actually equals a row ending in all $0$s.
+
+Which two digits must you ban from $x$ to guarantee it has a unique decimal representation inside $(0, 1)$? Choosing every digit solely from $\{4, 5\}$ closes that loophole completely:
+
+> **In symbols:** Define $x = 0.\,b_1 b_2 b_3 \dots$ by picking, for each $k \in \mathbb{N}$:
+>
+> $$b_k = \begin{cases} 5 & \text{if } d_{k,k} \neq 5, \\ 4 & \text{if } d_{k,k} = 5. \end{cases}$$
+>
+> *(Avoids digits $0$ and $9$, so $x$ has a unique decimal name and differs from row $r_k$ in position $k$.)*
+
+> **Try it:** In **Tab 1** of [01-cantor-diagonal-explorer.html](../visualizers/01-cantor-diagonal-explorer.html), click **"Try to Trap Cantor"** and toggle the **`.999...` Trap Demo** to see why $\{4, 5\}$ blocks the duplicate-decimal loophole.
 
 ### Theorem 2 (Cantor's Uncountability of $(0, 1)$ and $\mathbb{R}$)
 
-> **Statement**: The open interval $(0, 1)$ is **uncountable** (no surjection—and hence no bijection—exists from $\mathbb{N}$ onto $(0, 1)$). Consequently, $\mathbb{R}$ is also uncountable.
+**Proof.** Suppose for contradiction that $(0, 1)$ is countable, so all its elements appear in a list $(r_k)_{k=1}^\infty$ with decimal expansions $r_k = 0.\,d_{k,1} d_{k,2} d_{k,3} \dots$. Define $x = 0.\,b_1 b_2 b_3 \dots$ using the $\{4, 5\}$ rule above.
 
-**Human Scratchwork (`MOVE-03` Contradiction + `MOVE-02` Adversary Game)**:
+Because every $b_k \in \{4, 5\}$, we have $0.444\dots \le x \le 0.555\dots$, so $x \in (0, 1)$. Because $x$ contains neither $0$ nor $9$, its decimal expansion is unique. Yet for every $k \in \mathbb{N}$, $b_k \neq d_{k,k}$, so $x \neq r_k$ for every row on the list. This contradiction shows $(0, 1)$ is uncountable, and since $(0, 1) \subseteq \mathbb{R}$, $\mathbb{R}$ is uncountable too. $\square$
 
-To prove *"no list exists"*, try contradiction (`MOVE-03`): suppose an adversary hands us a claimed complete list $r_1, r_2, r_3, \dots$ in $(0, 1)$. We only need **one** rebel number $x \in (0, 1)$ guaranteed to differ from *every* $r_k$ on the list.
-
-How do you beat $r_1$? Pick a different 1st digit for $x$. How do you beat $r_2$ without ruining $r_1$? Pick a different *2nd* digit for $x$! Walking down row by row, make $x$'s $k$-th digit differ from $r_k$'s $k$-th digit—the diagonal entry $d_{k,k}$.
-
-Watch one subtle boundary trap! Some numbers have **two** decimal names—for example, $0.4999\dots = 0.5000\dots$. Merely adding $1 \pmod{10}$ to diagonal digits could build $x = 0.4999\dots$ while pretending it differs from $r_7 = 0.5000\dots$!
-
-How do we block $.999\dots$ ambiguity cleanly? **Never allow $0$ or $9$ in $x$!** Define every digit $b_k \in \{4, 5\}$:
-
-$$b_k = \begin{cases} 5 & \text{if } d_{k,k} \neq 5, \\ 4 & \text{if } d_{k,k} = 5. \end{cases}$$
-
-Because $x = 0.b_1 b_2 b_3 \dots$ uses only $4$s and $5$s, it has a **unique** decimal expansion inside $(0, 1)$ (in fact inside $[0.444\dots, 0.555\dots]$). Differing in the $k$-th decimal digit now truly forces $x \neq r_k$ as real numbers!
-
-*(Try breaking this in **Tab 1** of [01-cantor-diagonal-explorer.html](../visualizers/01-cantor-diagonal-explorer.html): click **"Try to Trap Cantor"** and toggle the **`.999...` Trap Demo** to watch $\{4, 5\}$ protect the proof.)*
-
-**Polished Proof**:
-
-Suppose for contradiction that $(0, 1)$ is countable, so its elements form a sequence $(r_k)_{k=1}^\infty$ where each $r_k \in (0, 1)$ has decimal expansion
-
-$$r_k = 0.\,d_{k,1} d_{k,2} d_{k,3} \dots, \quad d_{k,j} \in \{0, 1, \dots, 9\}.$$
-
-Define $x = 0.\,b_1 b_2 b_3 \dots$ by choosing its $k$-th digit for every $k \in \mathbb{N}$ as
-
-$$b_k = \begin{cases} 5 & \text{if } d_{k,k} \neq 5, \\ 4 & \text{if } d_{k,k} = 5. \end{cases}$$
-
-Since each $b_k \in \{4, 5\}$, we have $0.444\dots \le x \le 0.555\dots$, so $x \in (0, 1)$. Moreover, because $x$ avoids digits $0$ and $9$, its decimal expansion is unique (alternate expansions only swap $\overline{0}$ and $\overline{9}$ tails).
-
-For every $k \in \mathbb{N}$, $b_k \neq d_{k,k}$ implies $x \neq r_k$, so $x$ is missing from $(r_k)_{k=1}^\infty$—a contradiction. Therefore $(0, 1)$ is uncountable, and since $(0, 1) \subseteq \mathbb{R}$, $\mathbb{R}$ is uncountable as well (every subset of a countable set is countable). $\square$
-
-Even better, the linear bijection $f(x) = a + (b - a)x$ stretches $(0, 1)$ onto *any* open interval $(a, b)$. So even $(0, 0.001)$ has the exact same uncountable cardinality as all of $\mathbb{R}$!
-
-### Wait—Is There an Even Bigger Infinity? (`|A| < |\mathcal{P}(A)|`)
-
-Strip away decimal digits and keep only the pure structural skeleton—an unforgettable preview of **Quest A** (patterns independent of representation):
-
-> **Theorem 3 (Cantor's Power-Set Theorem)**: For *any* set $A$, there is no surjection $f : A \to \mathcal{P}(A)$ from $A$ onto its power set $\mathcal{P}(A)$. Thus $|A| < |\mathcal{P}(A)|$.
-
-Suppose $f : A \to \mathcal{P}(A)$ assigns to each $a \in A$ a subset $f(a) \subseteq A$ (think of $f(a)$ as "row $a$"). Build a rebel subset $B \subseteq A$ by flipping diagonal membership at every $a$:
-
-$$B = \{ a \in A : a \notin f(a) \}.$$
-
-Could $B = f(a_0)$ appear on some row $a_0 \in A$? Ask whether $a_0 \in B$:
-- If $a_0 \in B = f(a_0)$, then by definition of $B$, $a_0 \notin f(a_0)$—contradiction.
-- If $a_0 \notin B = f(a_0)$, then $a_0$ satisfies the membership test for $B$, so $a_0 \in B$—contradiction.
-
-Both cases crash! Thus $B \neq f(a_0)$ for every $a_0 \in A$, proving **there is no largest infinity**: $|\mathbb{N}| < |\mathcal{P}(\mathbb{N})| < |\mathcal{P}(\mathcal{P}(\mathbb{N}))| < \dots$ climbs forever.
-
-Notice where this diagonal idea echoes long-term:
-
-- **Quest A (Logic & Foundations)**: Replacing *"set membership"* with *"self-reference in formal proofs"* or *"halting programs"* turns this exact argument into **Russell's Paradox**, **Gödel's Incompleteness Theorem**, and **Turing's Halting Problem**.
-
-- **Quest B & Quest D (Measure & Probability)**: Since $\mathbb{Q}$ is countable, you can cover the $n$-th rational with a tiny interval of width $\epsilon / 2^n$ whose lengths sum to just $\epsilon$—proving dense $\mathbb{Q}$ has **total length zero**! Nearly *all* real numbers (and nearly all continuous paths) live outside neat countable formulas, which is why **almost-everywhere / probability-1** reasoning governs infinite-dimensional systems.
+Scaling the same idea, the linear bijection $f(x) = a + (b - a)x$ stretches $(0, 1)$ onto any open interval $(a, b)$. Even a tiny sliver like $(0, 0.001)$ contains just as many real numbers as the entire real line.
 
 ---
 
-## Deep Recall Checkpoint (For Future Spaced Review)
+## No Largest Infinity: Power Sets
 
-When revisiting this module later without notes, test yourself on reconstructing these three ideas:
+Now strip away decimal digits and keep only the diagonal core. Given any set $A$, its **power set** $\mathcal{P}(A)$ is the set of all subsets of $A$. Can a function $f : A \to \mathcal{P}(A)$ ever hit every single subset of $A$?
 
-1. Give one concrete relation that is **symmetric and transitive but not reflexive**, and explain why the standard proof fails.
+Imagine listing each element $a \in A$ as a row, where $f(a)$ is the subset assigned to that row. Build a rebel subset $B \subseteq A$ by flipping diagonal membership for every $a$: put $a$ into $B$ if and only if $a$ is not inside its own row $f(a)$.
 
-2. Sketch in 3 sentences why $[x] \cap [y] \neq \emptyset \implies [x] = [y]$ for any equivalence relation.
+> **In symbols:**
+> $$B = \{ a \in A : a \notin f(a) \}$$
+> *(include $a$ in $B$ exactly when $a$ misses its assigned subset $f(a)$)*
 
-3. Explain why Cantor's diagonal proof picks digits from $\{4, 5\}$ instead of adding $1 \pmod{10}$, and write down the rebel subset $B$ used to prove $|A| < |\mathcal{P}(A)|$.
+### Theorem 3 (Cantor's Power-Set Theorem)
+
+**Proof.** Suppose for contradiction that some surjection $f : A \to \mathcal{P}(A)$ exists. Then the rebel subset $B \subseteq A$ must equal $f(a_0)$ for some element $a_0 \in A$. Ask whether $a_0 \in B$:
+
+- If $a_0 \in B = f(a_0)$, then by the definition of $B$ we must have $a_0 \notin f(a_0)$, a contradiction.
+- If $a_0 \notin B = f(a_0)$, then $a_0$ satisfies the rule for joining $B$, so $a_0 \in B$, also a contradiction.
+
+Both cases fail, so no surjection $f : A \to \mathcal{P}(A)$ exists. Therefore $|A| < |\mathcal{P}(A)|$. $\square$
+
+Notice what this reveals: there is no largest infinity. Starting from $\mathbb{N}$ and repeatedly taking power sets climbs an endless tower of strictly larger sizes. Focus on the underlying diagonal move itself—constructing an object that flips every entry along its own index—because the exact same self-referential pattern drives major impossibility results in logic and computer science, and explains why countable sets like $\mathbb{Q}$ can sit densely inside $\mathbb{R}$ while taking up zero total length.
+
+---
+
+## Lesson Recall & Self-Check
+
+> **Lesson Recall:** Equivalence relation = reflexive + symmetric + transitive (disjoint buckets; quotient $X/{\sim}$ treats each bucket as one point). Symmetry + transitivity $\not\Rightarrow$ reflexivity ($xy > 0$ orphans $0$). Cardinality = bijection existence (an equivalence relation). Countable = listable ($\mathbb{N}, \mathbb{Z}, \mathbb{Q}$). Uncountable = diagonal flip beats any list: $(0,1)$ uses $\{4,5\}$ to block $.999\dots$ ambiguity; power set uses $B = \{a \in A : a \notin f(a)\}$, so $|A| < |\mathcal{P}(A)|$ climbs forever.
+
+Test yourself without looking back:
+
+1. Give one relation that is symmetric and transitive but not reflexive, and identify which step in the naive proof breaks.
+2. Explain in two or three sentences why two overlapping equivalence classes $[x]$ and $[y]$ must be identical.
+3. Why does Cantor's decimal proof restrict digits to $\{4, 5\}$, and what rebel subset proves $|A| < |\mathcal{P}(A)|$?

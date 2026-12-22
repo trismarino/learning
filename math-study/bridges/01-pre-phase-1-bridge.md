@@ -1,157 +1,172 @@
-# Bridge 01: Pre-Phase 1 Essentials (`PR-06a`, `PR-06b`, `PR-07b`, `PR-03`)
+# Bridge 01: Pre-Phase 1 Essentials
 
-Before stepping into Phase 1 of Schröder's *Analysis*, it is worth pausing for three modest-looking tools that turned out to run much of modern math.
+Before starting real analysis, three modest-looking tools carry most of the weight ahead: pulling sets backward through functions, bounding distances through stepping stones, and choosing which direction to push a proof.
 
-In Baseline Diagnostic 0, your logic, quantifiers, set intuition, and series instincts were already working smoothly. The three spots that felt fuzzy were:
-- pulling sets backwards through functions (`PR-06`)
-- bounding distances through stepping stones (`PR-07b`)
-- choosing which direction to push a proof (`PR-03`)
-
-Almost the entire machinery of higher mathematics—universal structures (**Quest A**), infinite-dimensional approximation (**Quest B**), and probability over complex systems (**Quest D**)—is built by repeatedly composing these three moves.
-
-Take your time reading through this bridge. We will trace the friction behind each idea, test it on concrete boundary cases, and preview how it scales up.
+You already have solid instincts for logic, quantifiers, sets, and series. This bridge sharpens the three spots that felt fuzzy so the next chapters build smoothly without hidden friction.
 
 ---
 
-## Act I: Why Functions Behave Better Backward Than Forward (`PR-06a`, `PR-06b`)
+## Functions Backward and Forward: Preimages
 
-Imagine studying continuous maps between curved spaces, linear operators between function spaces, or random variables mapping market outcomes to real numbers.
+Think about $f(x) = x^2$ on $\mathbb{R}$. Moving individual numbers forward is straightforward, yet the moment you move entire *sets* through a function, a striking asymmetry appears: pushing sets forward can break structure, while pulling sets backward preserves almost everything.
 
-In high school, functions feel like tidy formulas sending $x$ to $f(x)$. Once you move entire *sets* through a function, however, a striking asymmetry appears: **pushing sets forward breaks structure, while pulling sets backward preserves almost everything.**
+Before looking at sets, keep two independent properties of any function $f : X \to Y$ sharp:
 
-First, make sure our compass on maps is sharp. Given any function $f : X \to Y$, ask two independent questions:
-- **Injective** (no input collisions): whenever $f(x_1) = f(x_2)$, must $x_1 = x_2$?
-- **Surjective** (no missed targets): for every $y \in Y$, does there exist at least one $x \in X$ with $f(x) = y$?
+- **Injective** (no input collisions): whenever $f(x_1) = f(x_2)$, we must have $x_1 = x_2$.
+- **Surjective** (no missed targets): for every $y \in Y$, some $x \in X$ satisfies $f(x) = y$.
+- **Bijective**: both injective and surjective at once, pairing inputs and targets one-to-one.
 
-A map satisfying both conditions is **bijective**, pairing inputs and targets one-to-one. Because injectivity and surjectivity vary independently, they form two perpendicular axes even on maps $\mathbb{R} \to \mathbb{R}$:
+Even on functions from $\mathbb{R}$ to $\mathbb{R}$, all four combinations occur independently:
 
-| | Surjective *(Hits all of $\mathbb{R}$)* | Not Surjective *(Misses part of $\mathbb{R}$)* |
-| :--- | :--- | :--- |
-| **Injective** *(No input collisions)* | **$f(x) = 2x + 3$** *(Bijective: every height $y$ has one $x$)* | **$f(x) = e^x$** *(Strictly increasing, so no collisions, yet values $\le 0$ are never reached)* |
-| **Not Injective** *(Inputs collide)* | **$f(x) = x^3 - x$** *(Reaches every height from $-\infty$ to $+\infty$, yet $f(-1)=f(0)=f(1)=0$)* | **$f(x) = \lvert x \rvert$** *(Negative targets are missed, and $-2$ collides with $+2$)* |
+- **Injective and surjective**: $f(x) = 2x + 3$ hits every height exactly once.
+- **Injective only**: $f(x) = e^x$ never collides, yet misses every value $\le 0$.
+- **Surjective only**: $f(x) = x^3 - x$ hits every height, yet sends $-1, 0, 1$ all to $0$.
+- **Neither**: $f(x) = |x|$ misses negative targets and sends $-2$ and $2$ to the same output.
 
-Now suppose $f$ is *not* bijective—say $f(x) = x^2$ on $\mathbb{R}$, where inputs collide and negatives are missed. Beginners often assume $f^{-1}(B)$ only makes sense when $f$ has an inverse function, which breaks immediately in analysis, topology, and probability.
+Now suppose $f$ is not bijective, such as $f(x) = x^2$. It is tempting to assume $f^{-1}(B)$ only makes sense when $f$ has an inverse function. Drop that habit early. For *any* function $f : X \to Y$ and *any* target subset $B \subseteq Y$, the **preimage** $f^{-1}(B)$ is simply a **membership sieve on the domain**:
 
-Hold onto this forward-compatible mental model instead: for *any* function $f : X \to Y$ and *any* target subset $B \subseteq Y$, the **preimage** $f^{-1}(B)$ is simply a **membership filter on inputs**:
+> **In symbols:**
+> $$f^{-1}(B) = \{ x \in X : f(x) \in B \}$$
+> *(Equivalently: $x \in f^{-1}(B) \iff f(x) \in B$.)*
 
-$$f^{-1}(B) = \{ x \in X : f(x) \in B \}.$$
+Stand over the domain $X$ with a sieve labeled $B$ and test each input $x$: does its output $f(x)$ land inside $B$? On $f(x) = x^2$:
 
-You are not trying to invert $f$ algebraically. You stand over the domain $X$ with a sieve labeled $B$ and ask each input $x$: *"Does your output $f(x)$ land inside $B$?"*
+- $f^{-1}([1, 4]) = [-2, -1] \cup [1, 2]$, because both intervals square into $[1, 4]$.
+- What about $f^{-1}([-5, -1])$? Since no real square lands below $0$, the sieve catches nothing and returns $\emptyset$, which is still a completely valid preimage.
 
-That immediately turns any preimage membership test into a test about outputs:
+That sieve picture explains why pulling intersections backward always works, while pushing intersections forward can fail. Test $g(x) = x^2$ on disjoint sets $A = \{-2\}$ and $B = \{2\}$. Their intersection is empty, so $g(A \cap B) = \emptyset$. Yet pushing each set forward separately yields $g(A) = \{4\}$ and $g(B) = \{4\}$, whose intersection is $\{4\} \neq \emptyset$. Two different inputs collided at output $4$ and manufactured a fake overlap.
 
-$$x \in f^{-1}(B) \iff f(x) \in B.$$
+<svg viewBox="0 0 600 185" role="img" aria-label="Comparison showing forward image collision on g(x) = x^2 versus clean preimage filtering">
+  <defs>
+    <marker id="br-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hub-accent, #60a5fa)"/>
+    </marker>
+    <marker id="br-muted-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hub-muted, #98a2b8)"/>
+    </marker>
+  </defs>
+  <rect x="18" y="18" width="268" height="149" rx="12" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="152" y="42" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Forward image: inputs collide</text>
+  <circle cx="72" cy="80" r="19" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.5"/>
+  <text x="72" y="85" text-anchor="middle" fill="currentColor" font-size="12">-2</text>
+  <text x="72" y="109" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">set A</text>
+  <circle cx="72" cy="134" r="19" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.5"/>
+  <text x="72" y="139" text-anchor="middle" fill="currentColor" font-size="12">+2</text>
+  <text x="72" y="161" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">set B</text>
+  <line x1="94" y1="84" x2="188" y2="104" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.6" marker-end="url(#br-muted-arrow)"/>
+  <line x1="94" y1="130" x2="188" y2="112" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.6" marker-end="url(#br-muted-arrow)"/>
+  <circle cx="216" cy="107" r="22" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8"/>
+  <text x="216" y="112" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">4</text>
+  <text x="216" y="144" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">A ∩ B = ∅, yet</text>
+  <text x="216" y="157" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">g(A) ∩ g(B) = {4}</text>
 
-Try this sieve on $f(x) = x^2$:
-- For $f^{-1}([1, 4])$, solve $1 \le x^2 \le 4$: both $[-2, -1]$ and $[1, 2]$ pass, so $f^{-1}([1, 4]) = [-2, -1] \cup [1, 2]$.
-- For $f^{-1}([-5, -1])$, zero real squares land between $-5$ and $-1$, so $f^{-1}([-5, -1]) = \emptyset$—a perfectly valid preimage.
+  <rect x="314" y="18" width="268" height="149" rx="12" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="448" y="42" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Preimage: one output per x</text>
+  <circle cx="372" cy="107" r="22" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8"/>
+  <text x="372" y="112" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">x</text>
+  <text x="372" y="145" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">single point</text>
+  <line x1="398" y1="107" x2="466" y2="107" stroke="var(--hub-accent, #60a5fa)" stroke-width="2" marker-end="url(#br-arrow)"/>
+  <text x="432" y="96" text-anchor="middle" fill="var(--hub-accent, #60a5fa)" font-size="12" font-weight="600">g(x)</text>
+  <circle cx="508" cy="107" r="30" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="534" cy="107" r="30" fill="none" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="498" y="88" text-anchor="middle" fill="currentColor" font-size="11.5">U</text>
+  <text x="545" y="88" text-anchor="middle" fill="currentColor" font-size="11.5">V</text>
+  <circle cx="521" cy="107" r="5" fill="var(--hub-accent, #60a5fa)"/>
+  <text x="520" y="154" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">g(x) ∈ U ∩ V ⇔ g(x) ∈ U and V</text>
+</svg>
 
-Now solve the mystery from Diagnostic 0 Q6: why does **preimage** preserve intersections effortlessly,
+Why can a preimage never manufacture a fake overlap? Because a function sends each input $x$ to a single output $g(x)$. If $g(x)$ lands inside $U \cap V$, it simply lies inside $U$ and inside $V$. Every step is reversible:
 
-$$g^{-1}(U \cap V) = g^{-1}(U) \cap g^{-1}(V),$$
-
-while the **forward image** equation $g(A \cap B) = g(A) \cap g(B)$ can fail?
-
-Watch what happens when inputs collide under $g(x) = x^2$. Take disjoint sets $A = \{-2\}$ and $B = \{2\}$: since $A \cap B = \emptyset$, pushing the intersection forward gives $g(A \cap B) = \emptyset$.
-
-Yet pushing each set forward separately produces $g(A) = \{4\}$ and $g(B) = \{4\}$, whose intersection is $\{4\} \neq \emptyset$! Two separate inputs collided at output $4$, manufacturing a fake overlap on the target side.
-
-So $g(A \cap B) \subseteq g(A) \cap g(B)$ always holds, while the reverse inclusion can fail unless $g$ is injective.
-
-Why can a preimage *never* break like that? Because **a function cannot send one input $x$ to two different outputs!** Each $x$ has a single output $g(x)$, so landing in both $U$ and $V$ means landing in $U$ *and* landing in $V$. Nothing collides on the way back.
-
-Look how cleanly that turns into a proof (`PR-05` + `MOVE-08`)—every step is an $\iff$, handling both inclusions at once:
-
-> **Proposition**: For any map $g : X \to Y$ and subsets $U, V \subseteq Y$, $g^{-1}(U \cap V) = g^{-1}(U) \cap g^{-1}(V)$.  
-> **Proof**: Let $x \in X$ be arbitrary. Then
+> **In symbols:** For any map $g : X \to Y$ and subsets $U, V \subseteq Y$, $g^{-1}(U \cap V) = g^{-1}(U) \cap g^{-1}(V)$.
+>
+> **Proof:** Let $x \in X$ be arbitrary. Then
+>
 > $$\begin{aligned}
 > x \in g^{-1}(U \cap V) &\iff g(x) \in U \cap V \\
 > &\iff g(x) \in U \text{ and } g(x) \in V \\
 > &\iff x \in g^{-1}(U) \text{ and } x \in g^{-1}(V) \\
 > &\iff x \in g^{-1}(U) \cap g^{-1}(V).
 > \end{aligned}$$
-> Because an arbitrary element $x \in X$ lies in the left set if and only if it lies in the right set, the two sets are equal. $\square$
+>
+> Since an arbitrary $x \in X$ belongs to the left set if and only if it belongs to the right set, the two sets are equal. $\square$
 
-*(The exact same argument works for unions $g^{-1}(U \cup V) = g^{-1}(U) \cup g^{-1}(V)$ and complements $g^{-1}(Y \setminus U) = X \setminus g^{-1}(U)$.)*
-
-That small fact powers both **Quest A** and **Quest D**. In topology, continuity is defined by open preimages $f^{-1}(V)$; in probability, random variables $X : \Omega \to \mathbb{R}$ behave cleanly under *"and / or / not"* precisely because preimages commute with set operations.
-
----
-
-## Act II: Detouring Through Stepping Stones (`PR-07b`)
-
-Very often in analysis, you want to bound $|x - z|$ below some tolerance $\epsilon > 0$, yet you have no direct handle comparing $x$ and $z$.
-
-Instead, you have a stepping stone $y$: $x_n$ stays close to $y_n$, and $y_n$ stays close to $z$. To bridge across $y$, you reach for the **Triangle Inequality**:
-
-$$|a + b| \le |a| + |b| \quad \text{for all } a, b \in \mathbb{R}.$$
-
-Why does it hold? Every real number sits inside $-|a| \le a \le |a|$ and $-|b| \le b \le |b|$. Adding both bounds traps $u = a + b$ inside a symmetric sandwich with half-width $M = |a| + |b|$:
-
-$$-M \le u \le M, \quad \text{i.e.,} \quad -(|a| + |b|) \le a + b \le |a| + |b|.$$
-
-Why does $-M \le u \le M$ force $|u| \le M$? Unpack the two cases of $u$: if $u \ge 0$, the right bound gives $|u| = u \le M$; if $u < 0$, multiplying $-M \le u$ by $-1$ flips it to $|u| = -u \le M$.
-
-Either way, $|u| \le M$—giving $|a + b| \le |a| + |b|$. (That sandwich rule, $-M \le u \le M \iff |u| \le M$, is worth keeping close by.)
-
-Now plug in $a = x - y$ and $b = y - z$. The $-y$ and $+y$ cancel inside the sum, producing the distance form:
-
-$$|x - z| = |(x - y) + (y - z)| \le |x - y| + |y - z|.$$
-
-Geometrically along the number line: walking straight from $x$ to $z$ is never longer than detouring through a stepping stone $y$.
-
-Notice its exact **equality vs. strict boundary**:
-- If $a$ and $b$ point the **same way** (same sign, or one is $0$), nothing cancels, so $|a + b| = |a| + |b|$.
-- If $a$ and $b$ point in **opposite ways** (opposite nonzero signs, like $3$ and $-2$), partial cancellation makes $|a + b| < |a| + |b|$ strictly.
-
-The exact same detour trick also unlocks the **Reverse Triangle Inequality**:
-
-$$\big|\,|x| - |y|\,\big| \le |x - y|.$$
-
-Watch the sandwich again: $|x| = |(x - y) + y| \le |x - y| + |y|$ gives $|x| - |y| \le |x - y|$. Swapping $x$ and $y$ gives $|y| - |x| \le |x - y|$, or equivalently $-|x - y| \le |x| - |y|$.
-
-Combining both bounds traps $|x| - |y|$ in $-|x - y| \le |x| - |y| \le |x - y|$, which wraps straight into $\big|\,|x| - |y|\,\big| \le |x - y|$. Intuitively, magnitudes never sit farther apart than the numbers themselves—which later proves $|x_n| \to |L|$ whenever $x_n \to L$.
-
-Now pair the Triangle Inequality with **$\epsilon$-budget splitting** (`MOVE-05` + `MOVE-06`). Whenever you want $|x - z| < \epsilon$ and already control gaps to a stepping stone $y$, insert $+y - y$:
-
-$$|x - z| = |(x - y) + (y - z)| \le |x - y| + |y - z| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.$$
-
-With *two* stepping stones $y$ and $w$, split into three terms with budget $\frac{\epsilon}{3}$ each.
-
-In Phase 5 (**Quest B** and **Quest D**), $d(x, z) \le d(x, y) + d(y, z)$ becomes a defining axiom of *every metric space*—letting the exact same detour bound distances between continuous curves, $L^2$ signals, and probability distributions!
+The exact same three-line check works for unions and complements too. Keep that backward-filtering view front and center: later, both continuity on abstract spaces and random variables in probability rely directly on preimages preserving intersections, unions, and complements without needing an inverse function.
 
 ---
 
-## Act III: Choosing Which Door to Open First (`PR-03`)
+## Stepping Stones: The Triangle Inequality
 
-Our third piece closes Diagnostic 0 Q1. Facing *"If $P$, then $Q$"* ($P \implies Q$), you have three strategic doors into the proof (`MOVE-03`):
+Often you want to prove that two numbers $x$ and $z$ sit closer than some tolerance $\epsilon$, yet you have no formula comparing $x$ and $z$ directly. Instead, you know $x$ sits close to an intermediate stepping stone $y$, and $y$ sits close to $z$.
 
-| Strategy | What You Assume | What You Deduce | When to Reach for This Door |
-| :--- | :--- | :--- | :--- |
-| **Direct** | Assume $P$ | Prove $Q$ | $P$ gives you clean formulas or algebraic handles you can push forward effortlessly |
-| **Contrapositive** | Assume $\neg Q$ | Prove $\neg P$ | $P$ is awkward to unpack directly, while negating $Q$ hands you crisp structure |
-| **Contradiction** | Assume $P$ and $\neg Q$ | Reach an impossibility ($R \land \neg R$) | The claim is negative or asserts uniqueness/non-existence (*"irrational"*, *"no smallest..."*, *"unique"*) |
+The **Triangle Inequality** bridges across that stepping stone:
 
-Revisit Diagnostic 0 Q1: *"For any integer $n$, if $n^2$ is even, then $n$ is even."* Starting **directly** from *"Assume $n^2 = 2k$"* stalls because taking $\sqrt{2k}$ drags you out of the clean integers!
+> **In symbols:**
+> $$|a + b| \le |a| + |b| \quad \text{for all } a, b \in \mathbb{R}.$$
 
-Flipping to the **contrapositive** ($\neg Q \implies \neg P$) rewrites the task as *"If $n$ is odd, then $n^2$ is odd"*, handing you clean algebra immediately:
-- Assume $n$ is odd, so $n = 2k + 1$ for some $k \in \mathbb{Z}$.
-- Expand directly: $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.
-- Since $2k^2 + 2k$ is an integer, $n^2$ is odd.
-- By contrapositive equivalence, whenever $n^2$ is even, $n$ must be even. $\square$
+Why is it guaranteed? Every real number lies inside $-|a| \le a \le |a|$ and $-|b| \le b \le |b|$. Adding both pairs traps $a + b$ in a symmetric sandwich with half-width $M = |a| + |b|$:
 
-Whenever a direct proof stalls behind a square, a limit, or a negation, peek through the contrapositive door first.
+$$-(|a| + |b|) \le a + b \le |a| + |b|.$$
+
+Unpacking the two sign cases of $u = a + b$ shows that $-M \le u \le M$ is exactly the same statement as $|u| \le M$ (when $u \ge 0$, take the right side; when $u < 0$, negate the left side).
+
+Now substitute $a = x - y$ and $b = y - z$ so the middle terms cancel. Walking straight from $x$ to $z$ is never longer than detouring through $y$:
+
+<svg viewBox="0 0 600 132" role="img" aria-label="Number line showing direct distance |x - z| bounded by detour |x - y| + |y - z|">
+  <line x1="40" y1="86" x2="560" y2="86" stroke="var(--hub-border, #2a3142)" stroke-width="2"/>
+  <path d="M 130 86 Q 290 22 450 86" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="2.2"/>
+  <text x="290" y="42" text-anchor="middle" fill="var(--hub-accent, #60a5fa)" font-size="12.5" font-weight="600">direct: |x - z|</text>
+  <line x1="130" y1="98" x2="310" y2="98" stroke="var(--hub-muted, #98a2b8)" stroke-width="2"/>
+  <line x1="310" y1="106" x2="450" y2="106" stroke="var(--hub-muted, #98a2b8)" stroke-width="2"/>
+  <text x="220" y="118" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11.5">|x - y|</text>
+  <text x="380" y="124" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="11.5">|y - z|</text>
+  <circle cx="130" cy="86" r="5" fill="currentColor"/>
+  <text x="130" y="72" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">x</text>
+  <circle cx="310" cy="86" r="5" fill="currentColor"/>
+  <text x="310" y="72" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">y</text>
+  <circle cx="450" cy="86" r="5" fill="currentColor"/>
+  <text x="450" y="72" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">z</text>
+  <text x="515" y="64" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">detour can be</text>
+  <text x="515" y="77" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">even longer if</text>
+  <text x="515" y="99" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">y sits outside [x, z]</text>
+</svg>
+
+Check its exact boundary: when $a$ and $b$ share the same sign (or one is $0$), nothing cancels and $|a + b| = |a| + |b|$. What happens when $a$ and $b$ have opposite nonzero signs, like $3$ and $-2$? Partial cancellation shrinks the left side strictly below the right.
+
+Apply the same sandwich once more to get the **Reverse Triangle Inequality**: $\big|\,|x| - |y|\,\big| \le |x - y|$. Starting from $|x| = |(x - y) + y| \le |x - y| + |y|$ gives $|x| - |y| \le |x - y|$; swapping $x$ and $y$ gives the matching lower bound $-|x - y| \le |x| - |y|$. Magnitudes are never farther apart than the numbers themselves.
+
+In proofs, you pair this detour with **$\epsilon$-budget splitting**. If you want $|x - z| < \epsilon$ and control both hops to $y$ separately, keep each hop under $\frac{\epsilon}{2}$:
+
+> **In symbols:**
+> $$|x - z| = |(x - y) + (y - z)| \le |x - y| + |y - z| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.$$
+
+With two stepping stones, split the budget into thirds ($\frac{\epsilon}{3}$ each). Notice how general this pattern is: any abstract notion of "distance" later on keeps the triangle inequality as one of its defining axioms, so the exact same detour move works on curves, signals, and probability distributions.
 
 ---
 
-## Quick Note Before We Practice (`PR-12a`)
+## Choosing a Proof Direction
 
-One quick note from Diagnostic 0 Q13: your dot product $(1, 2) \cdot (3, -1) = 1(3) + 2(-1) = 1$ was exact.
+Facing a claim of the form "If $P$, then $Q$" ($P \implies Q$), you do not have to push straight forward from $P$. You have three distinct openings:
 
-For the Euclidean norm of $u = (1, 2)$, sum the squares of $u$'s own components: $\|u\| = \sqrt{1^2 + 2^2} = \sqrt{5}$ (which returns in Module 1.3 for complex numbers in $\mathbb{R}^2$).
+- **Direct** (assume $P$, prove $Q$): best when $P$ hands you clean formulas or algebraic handles right away.
+- **Contrapositive** (assume $\neg Q$, prove $\neg P$): best when $P$ is awkward to unpack directly, while negating $Q$ gives crisp algebraic structure.
+- **Contradiction** (assume $P$ and $\neg Q$, derive an impossibility): best for negative claims ("no such list exists", "is irrational") or uniqueness proofs.
+
+Test this on a familiar claim: *"For any integer $n$, if $n^2$ is even, then $n$ is even."* Starting directly from $n^2 = 2k$ stalls right away, because taking $\sqrt{2k}$ leaves the clean world of integers.
+
+Flipping to the contrapositive turns the claim into *"If $n$ is odd, then $n^2$ is odd."* Write $n = 2k + 1$ for some $k \in \mathbb{Z}$, square both sides to get $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, and conclude $n^2$ is odd. Because the contrapositive is logically identical to the original statement, the proof is complete.
 
 ---
 
-## Ready for Practice
+## Quick Note on Vector Length
 
-When you finish reading, open **Math Practice Studio** on **`01-bridge-pre-phase-1`** to run through the short **"Bridge 01: Pre-Phase 1 Essentials"** set and unlock Phase 1!
+One small clarification before practicing: for $u = (1, 2)$ and $v = (3, -1)$, the dot product $u \cdot v = 1(3) + 2(-1) = 1$ pairs matching components across two vectors.
+
+The **Euclidean norm** $\|u\|$ pairs a vector with itself: sum the squares of $u$'s own components and take the square root, giving $\|u\| = \sqrt{1^2 + 2^2} = \sqrt{5}$. That exact formula reappears soon for lengths of complex numbers in the plane.
+
+---
+
+## Lesson Recall & Practice
+
+> **Try it:** Open **Math Practice Studio** and load **`01-bridge-pre-phase-1`** to run the interactive exercises for these three tools before starting Phase 1.
+
+> **Lesson Recall:** Preimage $f^{-1}(B) = \{x \in X : f(x) \in B\}$ is a domain sieve (no inverse needed); preserves $\cap, \cup$, complements because each $x$ has one output, whereas forward images collide. Triangle inequality: $|a + b| \le |a| + |b|$ (strict when signs oppose); insert $+y - y$ and split budget $\epsilon/2$ per hop. Proof doors for $P \implies Q$: direct ($P \to Q$), contrapositive ($\neg Q \to \neg P$ when $P$ is awkward), contradiction (non-existence/uniqueness). Euclidean norm: $\|u\| = \sqrt{\sum u_i^2}$.
