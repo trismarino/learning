@@ -252,6 +252,40 @@ class TestBuildSite(unittest.TestCase):
         self.assertIn("LearningSync", lang_app)
         self.assertNotIn('localStorage.getItem(THEME_KEY) || "light"', lang_app)
 
+    def test_ruby_and_inline_svg_rendering(self) -> None:
+        import md_render
+
+        sample = (
+            "# Title\n\n"
+            "<ruby>試験<rt>しけん</rt></ruby>と<ruby>危険<script>alert(1)</script><rt>きけん</rt></ruby>\n\n"
+            "<script>bad()</script>\n\n"
+            "<svg viewBox=\"0 0 10 10\">\n"
+            "  <circle cx=\"5\" cy=\"5\" r=\"4\" />\n"
+            "</svg>\n"
+        )
+        _, rendered = md_render.render_markdown(sample)
+        self.assertIn("<ruby>試験<rt>しけん</rt></ruby>", rendered)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
+        self.assertIn("&lt;script&gt;bad()&lt;/script&gt;", rendered)
+        self.assertIn('<figure class="hub-svg-diagram">\n<svg viewBox="0 0 10 10">', rendered)
+        self.assertIn("</svg>\n</figure>", rendered)
+
+        excerpt = md_render.extract_excerpt("<svg viewBox=\"0 0 10 10\">\n<text>skip</text>\n</svg>\n\nReal intro text.")
+        self.assertEqual(excerpt, "Real intro text.")
+
+        math_lesson = (
+            self.out_dir
+            / "docs"
+            / "math-study"
+            / "tracks"
+            / "schroder-analysis"
+            / "lessons"
+            / "01-1-equivalence-and-infinity.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn('<figure class="hub-svg-diagram">', math_lesson)
+        self.assertIn("<svg", math_lesson)
+        self.assertIn("Lesson Recall", math_lesson)
+
 
 if __name__ == "__main__":
     unittest.main()

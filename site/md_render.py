@@ -15,6 +15,8 @@ OL_RE = re.compile(r"^(\s*)\d+[.)]\s+(.*)$")
 TASK_RE = re.compile(r"^\[([ xX])\]\s+(.*)$")
 ALERT_RE = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$", re.IGNORECASE)
 TABLE_SEP_RE = re.compile(r"^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*(?:\s*:?-{3,}:?\s*)?\|?\s*$")
+RUBY_RE = re.compile(r"<ruby>(.*?)</ruby>", re.DOTALL | re.IGNORECASE)
+RUBY_PART_RE = re.compile(r"<(rt|rp)>(.*?)</\1>", re.DOTALL | re.IGNORECASE)
 
 LinkRewriter = Callable[[str], str | None]
 
@@ -170,6 +172,23 @@ class _Renderer:
 
         text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
 
+        # 5. Safe <ruby>...</ruby> annotations (allowing only plain text and <rt>/<rp>)
+        def repl_ruby(m: re.Match[str]) -> str:
+            inner = m.group(1)
+            parts: list[str] = []
+            pos = 0
+            for pm in RUBY_PART_RE.finditer(inner):
+                if pm.start() > pos:
+                    parts.append(html.escape(inner[pos : pm.start()]))
+                tag = pm.group(1).lower()
+                parts.append(f"<{tag}>{html.escape(pm.group(2))}</{tag}>")
+                pos = pm.end()
+            if pos < len(inner):
+                parts.append(html.escape(inner[pos:]))
+            return hold(f"<ruby>{''.join(parts)}</ruby>")
+
+        text = RUBY_RE.sub(repl_ruby, text)
+
         escaped = html.escape(text)
         formatted = self._format_text_styles(escaped)
 
@@ -221,6 +240,23 @@ class _Renderer:
                     i += 1
                 cls = f' class="language-{html.escape(lang)}"' if lang else ""
                 out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+                continue
+
+            # Standalone inline <svg> diagram block
+            if line.lstrip().startswith("<svg"):
+                svg_lines = [line]
+                if "</svg>" not in line.lower():
+                    i += 1
+                    while i < n:
+                        cur = lines[i]
+                        svg_lines.append(cur)
+                        i += 1
+                        if "</svg>" in cur.lower():
+                            break
+                else:
+                    i += 1
+                svg_html = "\n".join(svg_lines)
+                out.append(f'<figure class="hub-svg-diagram">\n{svg_html}\n</figure>')
                 continue
 
             # Multi-line or standalone $$ display math block
@@ -323,6 +359,7 @@ class _Renderer:
                     or HEADING_RE.match(nxt)
                     or HR_RE.match(nxt)
                     or nxt.lstrip().startswith(">")
+                    or nxt.lstrip().startswith("<svg")
                     or nxt.strip().startswith("$$")
                     or UL_RE.match(nxt)
                     or OL_RE.match(nxt)
@@ -408,10 +445,19 @@ def render_markdown(md_text: str, *, link_rewriter: LinkRewriter | None = None) 
 
 
 def extract_excerpt(md_text: str, max_len: int = 160) -> str:
-    """Return clean plain-text excerpt ignoring frontmatter headings/blockquotes."""
+    """Return clean plain-text excerpt ignoring frontmatter headings/blockquotes/SVG blocks."""
+    in_svg = False
     for raw_line in md_text.splitlines():
         line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith(">") or line.startswith("---") or line.startswith("|") or line.startswith("```"):
+        if in_svg:
+            if "</svg>" in line.lower():
+                in_svg = False
+            continue
+        if line.lower().startswith("<svg"):
+            if "</svg>" not in line.lower():
+                in_svg = True
+            continue
+        if not line or line.startswith("#") or line.startswith(">") or line.startswith("---") or line.startswith("|") or line.startswith("```") or line.startswith("<"):
             continue
         plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
         plain = re.sub(r"[`*_~]", "", plain).strip()

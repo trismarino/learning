@@ -25,10 +25,23 @@ A living manual of how I think, process information, and stay motivated—update
 
 ## 3. Preferred Lesson & Study Formats
 
-- **Airy, Paced Narrative Exposition (File Style)**: Inside lessons, bridges, and guides, keep the warm, story-driven voice (conflict, mental models, foreshadowing, and plot-thread connections woven cleanly into the exposition)—but format it with **short 2–3 sentence paragraphs, generous whitespace, calm line spacing, and Step-by-Step section cards** so each idea lands lightly without a wall of text.
+- **Writing & Presentation Style Spec (Calibrated 2026-12-21, 13 Dimensions)**:
+  - **Voice & Register**: Socratic think-aloud + direct whiteboard-peer (no bland textbook distance, no theatrical or imprecise literary framing).
+  - **Figurative Restraint**: Literal mechanism + at most one exact functional analogy per concept.
+  - **Sentence Rhythm & Recall**: Natural varied cadence in prose; compact high-density phrasing reserved for end-of-lesson `> **Lesson Recall:**` summaries.
+  - **Signposting & Meta-Commentary**: Clean readability with light natural signposting—zero inline system tags (`MOVE-03`, `PR-05`, `Quest B`, `AN-1.1`) and zero opaque future name-dropping; instead, point to the *underlying principle to focus on* and how it scales.
+  - **Entry Order**: Concrete examples first → name-first in plain language → core mechanism → broader system context.
+  - **Scaffolding Granularity**: Faded-Bridge—model the core clearly and leave one small parallel step open as a quick question for the reader to close.
+  - **Terminology & Formalism Timing**: Introduce the concept name early in plain language; present formal symbolic notation afterward.
+  - **Inline Engagement**: Hands-on / widget-interleaved.
+  - **Modularity**: Flowing micro-paragraphs (2–3 sentences) by default; clean vertical bullet lists for 3+ parallel items; avoid 2D tables in prose explanations and avoid disconnected labeled blocks.
+  - **Typography**: Selective bolding for key concepts only; blockquotes for `> **Try it:**` action prompts and `> **In symbols:**` / formula blocks (avoid em-dash spam and heavy mid-sentence bolding).
+  - **Information Layering**: Flat, linear single stream (no collapsed asides or top TL;DR boxes breaking the flow).
+  - **Visual & Spatial Anchoring**: Linear explanation grounded by crisp inline SVG visual anchors (never ASCII art), followed by the interactive widget at the end of the section.
+  - **Symbol & Foreign-Script Integration**: Keep English prose clean of dense inline formulas or foreign clauses; place formulas and target-language sentences in standalone blockquote blocks with a quiet, structured breakdown underneath. For Japanese, use vertical `<ruby>漢字<rt>かんじ</rt></ruby>` readings (or studio hover) rather than inline parenthetical kana.
 - **Clean-Context Discipline (Chat Style)**: Keep long lessons, diagnostics, templates, and reference notes in repository files; keep **chat replies** concise, interactive, and focused on coaching.
-- **Variation, Boundaries & Composition**: Prefer seeing how a concept shifts across contexts (**axes of variation** / periodic-table-style charts), where its boundaries sit (**inside / edge cases / outside** via contrastive pairs and counterexamples), and how it **composes** into higher-level building blocks.
-- **Interactive & Concrete Anchors**: Standalone HTML visualizers (for math/parameter spaces), real sentence pairs (for languages), and sensory tasting/cue-based logs (for cooking) over walls of dry formalism.
+- **Variation, Boundaries & Composition**: Prefer seeing how a concept shifts across contexts (vertical contrastive sequences or interactive visualizers), where its boundaries sit (**inside / edge cases / outside** via contrastive pairs and counterexamples), and how it **composes** into higher-level building blocks.
+- **Interactive & Concrete Anchors**: Standalone HTML visualizers and crisp inline SVGs (for math/parameter spaces/music), real sentence pairs with vertical `<ruby>` readings (for languages), and sensory tasting/cue-based logs (for cooking) over walls of dry formalism or ASCII art.
 - **Spaced Deep Review**: Prefer periodic reconstruction (recalling *why*, regenerating a model, spotting traps, connecting ideas) rather than mindless rote repetition.
 
 ---
@@ -49,6 +62,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-12-14 | `language-study` | Social-timeline infinite-scroll micro-practice ("Timeline Anki") with 3D card-flip answers, visible repetition counts (`Seen N×`), hybrid passive + 1-tap SRS resurfacing, and left-sidebar JLPT difficulty & Tae Kim curriculum filters | Keep short bite-sized sentence, word, and grammar-contrast cards flowing endlessly with non-blocking Anki scheduling synced to long-term banks |
 | 2026-12-16 | `general` | Airy formatting with generous whitespace, short 2–3 sentence paragraphs, and Step-by-Step focus views | Default lesson docs to single-section Step-by-Step mode and tab dense Concept Labs so processing stays calm |
 | 2026-12-16 | `general` | Cross-subject **Hub Discover Feed** surfacing curiosity-sparking cards across Languages, Math, Music, Cooking, and Cross-Domain threads (`Surprise Me`, domain filters, direct lesson/lab jumps) plus consistent dark-theme parity | Keep a prominent Hub Discover view reminding you of available learning avenues and default every studio/page to system dark theme with cross-studio theme sync |
+| 2026-12-21 | `general` | 13-dimension writing-style calibration across Math, Japanese, and Music: Socratic whiteboard-peer voice, literal core + one exact analogy, natural varied cadence, faded-bridge checks, name-first/formula-last, inline crisp SVGs + end-of-section widgets, vertical `<ruby>` readings, blockquote separation for formulas/actions, and compact end-of-lesson `> **Lesson Recall:**` | Apply the finalized style spec in Section 3 to all lessons (starting with Math Lesson 1.1 before expanding) |
 
 ---
 
@@ -63,6 +77,7 @@ A living manual of how I think, process information, and stay motivated—update
 | 2026-11-26 | `math-study` | Leaking answers/clues in questions (e.g., `"Distractor:"` label, defining `injective`/`surjective` inside MCQ options, example-style placeholder showing the answer) | **Zero-Spoiler Question Hygiene**: give only the minimal information needed to test the real intent |
 | 2026-11-26 | `math-study` | Terse, bullet-chopped math exposition that isolates foreshadowing and plot threads into jarring separate boxes | Weave foreshadowing, context, and connections naturally into smooth, well-spaced narrative chunks |
 | 2026-12-16 | `general` | Dense "wall of text" lessons (100+ word paragraphs and showing every section on screen at once) overwhelming information processing | Cap paragraphs at 2–3 sentences (~40–65 words), give lists/equations generous vertical whitespace, and default lessons to Step-by-Step single-section mode |
+| 2026-12-21 | `general` | 2D tables in prose (eye jumps between row/column headers), inline side-by-side foreign readings, low-res ASCII art diagrams, inline system tags/opaque future name-dropping (`MOVE-03`, `PR-05`, `Quest B`), disconnected labeled blocks, and imprecise literary/theatrical phrasing | Use clean vertical bullet lists for 3+ items, vertical `<ruby>` readings (or studio hover), crisp inline `<svg>` + interactive widgets, natural scaling pointers without jargon tags, flowing micro-paragraphs, and literal whiteboard-peer precision |
 
 ---
 
@@ -89,3 +104,4 @@ Feed those observations into Sections 4–6 below so the system adapts to you ov
 - **2026-12-14**: Added an X/timeline-style infinite-scroll Japanese Feed ("Timeline Anki") to Language Studio featuring 3D flip-card answer reveals, left-sidebar JLPT difficulty & Tae Kim curriculum filters, passive dwell tracking, and 1-tap SM-2 resurfacing.
 - **2026-12-16**: Added explicit Visual Calm & Anti-Wall-of-Text formatting rules (2–3 sentence paragraphs, ~40–65 word cap, generous whitespace, 65ch line measure, Step-by-Step lesson reader mode, and tabbed Concept Labs) after feedback that dense walls of text overwhelm processing.
 - **2026-12-16**: Aligned Language Studio to default to dark theme (`prefers-color-scheme: dark`) with cross-studio theme syncing (`LearningSync.prefs.theme`), and set the Learning Hub home to open directly on the cross-subject **Discover Feed** (with inline `Discover Feed` / `Subjects` toggle, `Shuffle`, `Surprise Me`, and domain filters) linking straight into lessons, Concept Labs, visualizers, and Language Timeline cards.
+- **2026-12-21**: Completed 13-dimension writing and presentation style calibration across Math, Japanese, and Music. Replaced theatrical/tag-heavy prose with a Socratic whiteboard-peer spec: literal mechanism + one exact analogy, natural varied cadence, faded-bridge checks, name-first/formula-last, flat linear stream, vertical bullet lists over 2D tables in prose, crisp inline `<svg>` diagrams + end-of-section interactive widgets (no ASCII art), vertical `<ruby>` readings for Japanese, blockquote-isolated formulas/action prompts, and compact end-of-lesson `> **Lesson Recall:**` blocks.

@@ -28,21 +28,28 @@ Motivation comes from genuine fascination—resolving a conceptual tension, tast
 
 ## 2. Lesson & Visual Design Toolkit
 
-### Visual Organizers (Complementary to Dependency Graphs)
-- **Axis / "Periodic-Table" Charts**: Map related concepts along two or more meaningful axes (e.g., *hydration $\times$ fat %* in baking; *oxidation $\times$ roast* in tea; *register $\times$ nuance* in grammar; *convergence strength $\times$ domain* in analysis) so new ideas appear naturally as systematic shifts of familiar ones.
+### Visual Organizers & Spatial Anchoring
+- **Inline Crisp SVGs + End-of-Section Widgets**: Ground explanations with clean, theme-aware inline `<svg>` diagrams (never low-resolution ASCII art), and place the interactive HTML visualizer or widget checkpoint (`> **Try it:**`) after the explanation lands.
+- **Vertical Lists Over 2D Tables in Prose**: Present 3+ parallel concepts, axioms, or cases as clean vertical bullets so the eye scans top-to-bottom without bouncing between row and column headers. Reserve 2D grids/matrices for compact reference snapshots or interactive visualizers.
 - **Levels of Composition**: Show how lower-level elements combine into a single higher-level building block (reifying a structure as a unit so the next tier can treat it as one piece).
+
+### Prose, Scaffolding & Context-Switch Craft
+- **Socratic Whiteboard-Peer Voice**: Write with direct curiosity and literal precision—at most one exact functional analogy per concept. Avoid bland textbook distance, theatrical phrasing, em-dash spam, and inline system tags (`MOVE-03`, `PR-05`, `Quest B`) or opaque future name-dropping.
+- **Flowing Arc & Faded Bridges**: Move linearly through **concrete examples → name-first in plain language → core mechanism → open mini-deduction (faded bridge) → broader scaling principle**. Keep it a flat, single stream without collapsed asides or top TL;DR boxes.
+- **Clean Separation of Symbols & Foreign Scripts**: Keep English prose free of dense inline formulas or foreign clauses. Place equations (`> **In symbols:**`) and target-language sentences in standalone blockquotes with a quiet breakdown underneath. For Japanese, use vertical `<ruby>漢字<rt>かんじ</rt></ruby>` readings (or studio hover) rather than inline parenthetical kana.
+- **End-of-Lesson Recall Block**: Close each full lesson with a compact, high-density `> **Lesson Recall:**` summary block for fast spaced review.
 
 ### Flexible Concept-Manipulation & Pattern Techniques (Embedded, Non-Rigid)
 Rather than forcing every topic through a rigid step-by-step recipe, weave these moves organically wherever they illuminate the lesson:
 - **Map Boundaries (`Inside / Edge Case / Outside`)**: Clarify what a concept is *and* what it isn't using contrastive pairs and counterexamples.
 - **Vary Along Axes & Transfer Contexts**: Take a newly learned pattern/concept, test how it shifts along axes of variation, and separate its core structure from one context so it can be reused in new ones.
 - **Compose into Richer Structures**: Show how the new building block combines with earlier ones to create more interesting results.
-- **Pattern Polish $\to$ Variation $\to$ Combination**: Build early confidence by polishing one complete whole example, then modifying parts, learning sibling patterns, and combining them—**guided from the start by early foreshadowing of the larger model** rather than waiting until the end to reveal how the pieces fit.
+- **Pattern Polish $\to$ Variation $\to$ Combination**: Build early confidence by polishing one complete whole example, then modifying parts, learning sibling patterns, and combining them—guided by clear pointers to the underlying principle.
 
 ### Visual Calm & Whitespace Rules (Anti-Wall-of-Text)
 - **Short Paragraphs (2–3 Sentences)**: Cap paragraphs around 40–65 words with **one core idea per paragraph**. Whenever shifting from setup $\to$ intuition $\to$ boundary check, start a new paragraph.
-- **Generous Breathing Room**: Leave clean blank lines before and after equations, tables, code blocks, lists, and subheadings, and break multi-sentence bullet items into shorter lines.
-- **Comfortable Measure & Step-by-Step Pacing**: Favor digestible section chunks over long unbroken scrolls so reading feels calm on working memory.
+- **Selective Typography**: Use bold strictly for key concept anchors; reserve blockquotes for `> **Try it:**` prompts, `> **In symbols:**` formula blocks, target-language sentences, and `> **Lesson Recall:**` summaries.
+- **Generous Breathing Room**: Leave clean blank lines before and after equations, SVGs, lists, and subheadings, and default lessons to Step-by-Step single-section pacing.
 
 ---
 
