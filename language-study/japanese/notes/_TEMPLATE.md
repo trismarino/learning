@@ -4,32 +4,47 @@
 - **Status**: `learning` | `solid` | `mastered`
 - **Last Reviewed**: YYYY-MM-DD
 
+> **Authoring Style Note**: Follow `LEARNER_PROFILE.md` (13-dimension spec). Keep English prose clean of dense inline Japanese or parenthetical kana. Put example sentences in standalone blockquotes with vertical `<ruby>漢字<rt>かんじ</rt></ruby>` readings and a quiet breakdown line underneath. Close with a compact `> **Lesson Recall:**` block.
+
 ---
 
-## 1. Concrete Patterns First (3–5 Real Examples)
-List natural Japanese sentences showing the pattern in action before abstracting the rule.
-- Example 1 (plain/everyday):
-- Example 2 (contrastive context):
-- Example 3 (embedded/longer clause):
+## Concrete Examples First
 
-## 2. Forward-Compatible Mental Model
-What is this construction *really* doing in Japanese logic? State the core mental model clearly so it still holds in advanced reading and formal registers.
+Show 2–3 natural Japanese sentences in standalone blockquotes before naming or abstracting the rule:
 
-## 3. Fragile English Crutch to Avoid
-- **Bad shortcut**: *"..."*
-- **Why it breaks later**: Explain where the English gloss misleads you and what replaces it.
+> <ruby>例<rt>れい</rt></ruby>文をここに<ruby>置<rt>お</rt></ruby>く。
+> *example sentence here* → *plain gloss*
 
-## 4. Nuance, Boundaries & Context Variation
-- **Boundaries (`Inside / Edge / Outside`)**: Compare closely related forms (e.g., `は` vs. `が`, `たら` vs. `ば` vs. `と` vs. `なら`) using near-identical sentences where only the target piece changes, plus one case where it breaks.
-- **Axes of Variation & Composition**: Show how this pattern shifts across contexts/registers (casual $\leftrightarrow$ polite $\leftrightarrow$ written) and combines with other clauses or modifiers as a reusable building block.
+---
 
-## 5. Common Traps & Friction Split
-If this feels fuzzy, which sub-skill is causing trouble (meaning, conjugation/attachment, register, or clause boundary)?
+## Core Mental Model
 
-## 6. Cross-Language Bridge
-Note any structural parallel or false-friend warning for Korean (see [CROSS_LANGUAGE_BRIDGES.md](../../strategies/CROSS_LANGUAGE_BRIDGES.md)) or general linguistics.
+Name the pattern early in plain language, explain what it actually encodes (with at most one exact functional analogy), and flag any brittle English shortcut to avoid.
 
-## 7. Quick Practice & Recall Prompts
-1. *Decode*: Explain the nuance shift in a contrastive pair without translating word-for-word.
-2. *Spot the trap*: Fix or diagnose an unnatural sentence.
-3. *Produce*: Write 2–3 original sentences in a context you care about.
+Include one short faded-bridge question before revealing the edge case.
+
+---
+
+## Boundaries & Contrastive Cases
+
+Use a vertical bullet list (not a 2D table) to show inside, edge, and outside cases—plus register shifts (casual, polite, written):
+
+- **Inside**: natural core use.
+- **Edge**: subtle context shift or nearby rival form.
+- **Outside**: unnatural or ungrammatical case, and why it breaks.
+
+---
+
+## Friction Split & Scaling Connection
+
+Note which sub-skill causes trouble if fuzzy (meaning, conjugation, register, clause boundary, or listening contraction), and mention briefly how this underlying principle reappears in other Japanese forms or Korean ([CROSS_LANGUAGE_BRIDGES.md](../../strategies/CROSS_LANGUAGE_BRIDGES.md)).
+
+---
+
+## Lesson Recall & Quick Practice
+
+> **Lesson Recall:** Compact 2–3 sentence high-density summary covering core image, main contrast, and attachment rule.
+
+1. *Decode*: explain the nuance shift between two contrastive sentences without translating word-for-word.
+2. *Spot the break*: diagnose why the outside example sounds wrong.
+3. *Produce*: write 2 original sentences in a context you care about.

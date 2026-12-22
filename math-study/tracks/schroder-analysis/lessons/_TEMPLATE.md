@@ -1,90 +1,62 @@
 # Module X.Y: <Title>
 
-- **Concept IDs**: `<AN-...>`
-- **Prerequisites**: `<PR-...>`, `<AN-...>`
-- **Plot Threads**: `<thread-...>`
 - **Visualizer**: `../visualizers/<filename>.html`
 - **Companion Exercises**: `../exercises/<filename>.md`
 
-> **Authoring Style Note**: Treat the section headings below as a clean visual rhythm rather than a wall of text. Write lessons in warm, unhurried narrative prose—keeping every paragraph short (**2–3 sentences / ~40–65 words max**, one idea per paragraph) with generous blank lines around equations, lists, and examples so processing stays calm.
+> **Authoring Style Note**: Follow the 13-dimension spec in `LEARNER_PROFILE.md`. Write in a direct, Socratic whiteboard-peer voice with literal mechanisms and at most one exact functional analogy per concept. Keep paragraphs to 2–3 sentences (~40–65 words), avoid inline system tags (`MOVE-*`, `PR-*`, `Quest *`) and opaque future name-dropping, use vertical bullet lists instead of 2D prose tables, embed crisp theme-aware inline `<svg>` diagrams (never ASCII art), isolate formulas (`> **In symbols:**`) and interactive widget prompts (`> **Try it:**`) in blockquotes, and close with a compact `> **Lesson Recall:**` block.
 
 ---
 
-## 1. Prerequisite Gate (Quick Pre-Check)
-*Answer these 2–3 quick recall checks before reading further. Any miss triggers a quick bridge refresher in `bridges/`.*
+## Quick Warm-Up
+
+List 2–3 short recall prompts on earlier ideas needed right now. No ID tags or answer spoilers.
 
 1. ...
 2. ...
 
 ---
 
-## 2. The Intellectual Mystery (Conflict & Early Foreshadowing)
-*What paradox, concrete task/conflict, or failure of earlier tools forces this concept into existence right now—and what clues foreshadow the broader mental model upfront?*
+## <Core Concept 1>
 
----
+Open with 1–2 concrete examples that create a genuine distinction or tension, then introduce the concept name in plain language right away.
 
-## 3. Concrete Pattern & Visual Anchor
-*Explore concrete examples and open the companion HTML visualizer (`../visualizers/<filename>.html`) to see the pattern in action before reading formal symbols.*
+Explain the core mechanism in short 2–3 sentence paragraphs. Use a clean vertical bullet list whenever presenting 3+ parallel axioms, properties, or counterexamples.
 
----
+<svg viewBox="0 0 600 180" role="img" aria-label="Replace with a clean theme-aware inline SVG diagram">
+  <rect x="20" y="20" width="560" height="140" rx="12" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="300" y="95" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="13">Theme-aware SVG anchor diagram</text>
+</svg>
 
-## 4. Forward-Compatible Mental Model
-*Build a mental model today that scales all the way to graduate math without ever needing to be overwritten.*
+Leave one small parallel step open as a brief faded-bridge question so the reader closes the gap before seeing the formula.
 
-- **Fragile Shortcut to Avoid**: ...
-- **Forward-Compatible Model**: ...
+> **In symbols:**
+> $$...$$
+> *(Short plain-English reading of the symbols directly underneath.)*
 
----
-
-## 5. Pattern-to-Symbol Translation
-*Side-by-side dictionary turning concrete intuition into exact formal definitions.*
-
-| Intuitive Pattern / Picture | Formal Symbolic Statement | Challenger–Responder Meaning |
-| :--- | :--- | :--- |
-| | | |
-
----
-
-## 6. Proof Playbook (Scratchwork + Polished Proof)
-*Every proof is split into how a human discovers it (citing moves from `PROOF_TOOLBOX.md`) and the clean final write-up.*
+> **Try it:** Point to the specific tab, slider, or interaction in `../visualizers/<filename>.html` to test this mechanism and its boundary case.
 
 ### Theorem / Proposition 1
-> **Statement**: ...
 
-#### Human Scratchwork (Reverse-Engineering & Toolbox Moves)
-- **Moves used**: `MOVE-...`
-- ...
+Describe the reverse-engineering intuition briefly before the clean proof.
 
-#### Polished Proof
-*...*
+**Proof.** Clean, self-contained proof. $\square$
+
+Close the section with 1–2 sentences pointing to the *underlying principle* and how it generalizes later, without naming opaque future jargon.
 
 ---
 
-## 7. Concept Boundaries, Axes of Variation & Counterexamples
-*Map what lies inside, at the edge, and outside this definition—see what breaks when each hypothesis weakens or shifts along an axis of strength.*
+## <Core Concept 2>
 
-| Dropped Hypothesis | Concrete Counterexample | What Breaks? |
-| :--- | :--- | :--- |
-| | | |
+Repeat the same linear rhythm: concrete examples → name-first in plain language → inline `<svg>` anchor → faded-bridge check → `> **In symbols:**` → `> **Try it:**` → theorem/proof → scaling principle.
 
 ---
 
-## 8. Plot Threads, Composition & Portals Beyond Analysis
-- **Where this came from**: ...
-- **Lateral connections (alternative problem-solving angles)**: ...
-- **Composition & context reuse** (how this concept acts as a building block for higher-level structures or transfers across contexts): ...
-- **Foreshadowing inside Analysis**: ...
-- **Portals to other mathematical worlds**: ...
+## Lesson Recall & Self-Check
 
----
+> **Lesson Recall:** Compact, high-density summary (3–5 short clauses) capturing definitions, key boundary traps, and main theorems for fast spaced review.
 
-## 9. Newly Unlocked Proof Moves
-*Moves to add/update in `PROOF_TOOLBOX.md` after this lesson.*
+Test yourself without looking back:
 
----
-
-## 10. Deep Recall Checkpoint (Spaced Review Target)
-*When reviewing this concept weeks later, try to reconstruct these from scratch without notes:*
-1. State the core definition and decode its quantifiers in plain English.
-2. Sketch the scratchwork idea of the main theorem's proof in 3 bullet points.
-3. Produce one counterexample when a key hypothesis fails.
+1. Produce one concrete counterexample showing what breaks when a key hypothesis is dropped.
+2. Explain the core mechanism or proof chain in 2–3 sentences.
+3. Translate the main symbolic statement back into plain language.

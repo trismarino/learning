@@ -1,99 +1,82 @@
-# The Synthesis Mental Model (Mapped to Arturia Pigments 7)
+# The Synthesis Mental Model (Pigments 7)
 
-> **Part of [foundations/](README.md)** — A forward-compatible framework designed for zero unlearning as you move from your first bouncy bass to lush synthwave pads, FM bells, and full mixes.
-
----
-
-## 1. The Central Illusion: Why Static Waves Sound Dead
-
-Beginners often assume the secret to great synth sound design hides inside one magical static waveform—like a "bouncy 90s bass" shape frozen inside an oscillator.
-
-Real instruments never work that way. Strike a bass string or marimba bar and two things shift in the first quarter-second: **upper harmonics decay rapidly from bright to dark**, and **loudness peaks and fades into space**.
-
-Every synthesizer from a 1970s Minimoog to **Arturia Pigments 7** follows that same blueprint: generate raw harmonic fuel, then **sculpt how it moves over time**. Once you see synthesis as *spectrum shaped over time*, six intimidating engines become variations on one clean machine.
-
-```mermaid
-flowchart LR
-    S["1. Source (Raw Harmonics)<br/>Engine 1 & 2 + Utility Sub/Noise"] --> F["2. Shaper (Spectral Sculpture)<br/>Filter 1 & 2 (Cutoff + Resonance)"]
-    F --> A["3. Contour (Volume & Air)<br/>Env VCA + Note Gate + Voice Mode"]
-    A --> FX["4. Space & Color<br/>FX A / B / Aux (Chorus, Tape, Delay, Reverb)"]
-    M["Modulators (Motion Over Time)<br/>Env 2, Env 3, LFOs, Velocity, Macros"] -.->|"Opens & closes spectrum"| F
-    M -.->|"Micro pitch snap / vibrato / timbre"| S
-```
+> **Part of [foundations/](README.md)** — One forward-compatible signal-flow model covering bouncy basses, FM plucks, synthwave pads, and full mixes without unlearning.
 
 ---
 
-## 2. The Five Functional Roles (From Physics to Pigments 7)
+## Why Static Waves Sound Dead
 
-### Role 1: The Source — Harmonic Fuel, Not Yet a Sound
+It is tempting to look for a single magical waveform that already sounds like a finished bass or pad. Real instruments never work that way. Strike a bass string or marimba bar and two things change in the first quarter-second: **upper harmonics decay rapidly from bright to dark**, and **loudness peaks and fades into space**.
 
-Think of oscillators like uncarved marble or raw aromatics. A pure **sine wave** carries energy at only *one frequency* (your fundamental note), making it a clean sub anchor—yet leaving zero upper harmonics for a filter to carve.
+Every synthesizer from a classic Minimoog to **Arturia Pigments 7** follows that same structure: generate raw harmonic fuel, then **sculpt how it moves over time**.
 
-A **sawtooth** or **square** wave packs a dense staircase of **upper harmonics** ($2f, 3f, 4f, 5f, \dots$) that your ear perceives as buzz, brassiness, or shine:
-- **Sawtooth**: Every harmonic present—rich, warm, creamy clay for carving.
-- **Square / Pulse**: Mainly odd harmonics—woody, hollow, clarinet-like house character.
-- **Wavetable / FM**: Metallic, glassy, or evolving overtone clusters.
+<svg viewBox="0 0 600 170" role="img" aria-label="Synthesis signal flow: Source feeds Filter feeds Env VCA feeds FX, while Modulators drive Source and Filter">
+  <defs>
+    <marker id="syn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hub-accent, #60a5fa)"/>
+    </marker>
+    <marker id="syn-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--hub-muted, #98a2b8)"/>
+    </marker>
+  </defs>
+  <rect x="20" y="28" width="118" height="62" rx="10" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="79" y="53" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">1. Source</text>
+  <text x="79" y="72" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">Engines 1–2 + Sub</text>
 
-Inside **Pigments 7**, you get two main slots (**Engine 1** and **Engine 2**, each switchable across *Analog*, *Wavetable*, *Sample*, *Granular*, *Harmonic*, and *Modal*) plus a **Utility Engine** beside them.
+  <line x1="138" y1="59" x2="162" y2="59" stroke="var(--hub-accent, #60a5fa)" stroke-width="2" marker-end="url(#syn-arrow)"/>
 
-That **Utility Engine** gives you a dedicated **Sub oscillator** and noise layers that can bypass the filters directly to the output—protecting your sub weight whenever filters sweep aggressively.
+  <rect x="166" y="28" width="122" height="62" rx="10" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="227" y="53" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">2. Filter</text>
+  <text x="227" y="72" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">Cutoff + Resonance</text>
 
-### Role 2: The Shaper — Carving Brightness and Focus
+  <line x1="288" y1="59" x2="312" y2="59" stroke="var(--hub-accent, #60a5fa)" stroke-width="2" marker-end="url(#syn-arrow)"/>
 
-A **low-pass filter** acts like an adjustable ceiling over the spectrum. Everything below **`Cutoff`** passes untouched; frequencies above it roll off gently (`12 dB/oct`, bright Juno air) or steeply (`24 dB/oct`, punchy Moog focus).
+  <rect x="316" y="28" width="122" height="62" rx="10" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="377" y="53" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">3. Env VCA</text>
+  <text x="377" y="72" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">Volume + Gate Air</text>
 
-Right at that cutoff cliff sits **`Resonance`** (`Res`). Instead of dropping smoothly, resonance builds a narrow hill right before the drop-off—creating an artificial vocal formant (*"oo" $\to$ "oh" $\to$ "aw"*) at moderate settings, or an acid laser whistle when pushed high.
+  <line x1="438" y1="59" x2="462" y2="59" stroke="var(--hub-accent, #60a5fa)" stroke-width="2" marker-end="url(#syn-arrow)"/>
 
-In **Pigments 7**, **Filter 1** and **Filter 2** run in series or parallel with distinct characters: **`MultiMode`** (clean pop precision), **`Mini`** (creamy ladder that subtly thins sub weight as resonance rises), **`Jup-8`** (silky synthpop sweep), **`MS-20`** (aggressive bite), and creative filters (`Rage`, `Ripple`, `Reverb`).
+  <rect x="466" y="28" width="114" height="62" rx="10" fill="var(--hub-surface, #181c26)" stroke="var(--hub-border, #2a3142)" stroke-width="1.5"/>
+  <text x="523" y="53" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600">4. FX &amp; Space</text>
+  <text x="523" y="72" text-anchor="middle" fill="var(--hub-muted, #98a2b8)" font-size="10.5">Chorus · Delay · Rev</text>
 
-### Role 3: The Contour — Volume, Release, and Negative Space
-
-**Env VCA** (upgraded in Pigments 7 with click-free S-shaped onset curves) governs loudness across a note's life:
-
-- **Attack**: How fast volume rises from silence when a key strikes.
-- **Decay**: How fast volume settles from its peak down to the sustain plateau.
-- **Sustain**: The held level *while your finger stays down* (or a Piano Roll bar holds).
-- **Release**: How long the tail lingers *after* the note ends.
-
-Crucially, **Env VCA** pairs with **Keyboard / Voice** mode (`Poly` for chords vs. `Mono` or `Legato` + `Glide` for bass). Bounce relies just as much on tiny breaths *between* notes as on the hits themselves.
-
-### Role 4: Modulators — The Hidden Hands Turning Knobs at Millisecond Speed
-
-A human hand cannot snap `Cutoff` from 2,500 Hz down to 180 Hz inside 180 ms on every sixteenth note. That is what **Modulators** do.
-
-In **Pigments 7**, grab **`Env 2`** (or `Env 3`, an `LFO`, or `Velocity`) and drag it onto any knob like **Filter Cutoff**, or click the knob's **`+`** badge. A color-coded ring wraps around the knob to animate its motion on every hit.
-
-This single idea—*an envelope temporarily displacing a knob from its resting home*—accounts for almost everything listeners describe as "lush," "bouncy," "breathing," or "alive."
-
-### Role 5: Space & Color — Framing the Halo Around the Core
-
-Finally, **FX A**, **FX B**, and the **Aux** send add stereo sheen and saturation (**Chorus JUN-6**, **Tape Echo**, **Shimmer/Plate Reverb**, **Multiband**, **Corroder**).
-
-Carry this habit all the way to Stage 5 mixing: **Mono Anchor + Lush Halo**. Keep sub-bass dead-center and dry; save stereo chorus, detuned saws, and shimmering delays for chords and pads overhead.
+  <rect x="74" y="114" width="214" height="42" rx="9" fill="var(--hub-surface-alt, #202636)" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="181" y="139" text-anchor="middle" fill="var(--hub-accent, #60a5fa)" font-size="11.5" font-weight="600">Modulators (Env 2, Env 3, LFO, Velocity)</text>
+  <path d="M 110 114 L 79 94" fill="none" stroke="var(--hub-muted, #98a2b8)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#syn-muted)"/>
+  <path d="M 227 114 L 227 94" fill="none" stroke="var(--hub-accent, #60a5fa)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#syn-arrow)"/>
+  <text x="314" y="139" text-anchor="start" fill="var(--hub-muted, #98a2b8)" font-size="10.5">Move knobs automatically each hit</text>
+</svg>
 
 ---
 
-## 3. Pigments 7 Quick Reference Map
+## Five Functional Roles
 
-| Conceptual Role | Where to Look in Pigments 7 (**Synth View**) | Key Controls to Know First |
-| :--- | :--- | :--- |
-| **View Switch** | Top header bar: **Play** vs. **Synth** | Use **Synth** when learning/designing; **Play** gives the audio-reactive visualizers & macros once patched |
-| **Reset to Clean Slate** | Preset Menu (top left) $\to$ **New Preset** | Loads a clean `Default` init patch (Wavetable/Analog basics, clean filter, zero clutter) |
-| **Source (Harmonics)** | **Engine 1** & **Engine 2** tabs + **Utility Engine** | Select `Analog` (3 oscs), `Wavetable`, `Harmonic`, etc.; toggle `Sub` Osc in Utility |
-| **Shaper (Tone Ceiling)** | **Filter 1** & **Filter 2** center panels | Filter type (`MultiMode`, `Mini`, `Jup-8`, `MS-20`), `Cutoff`, `Resonance`, `Routing` |
-| **Contour (Volume)** | **Envelopes** strip (bottom center): **`Env VCA`** | `Attack`, `Decay`, `Sustain`, `Release` + Decay curve bend |
-| **Modulators (Motion)** | **Env 2**, **Env 3**, **LFO 1–3**, **Velocity** | Click-drag source strip onto any knob, or click the knob's `+` modulation slot |
-| **Feel & Glide** | **Keyboard / Voice** section (bottom right / toolbar) | `Poly` vs. `Mono` vs. `Legato`, `Glide` (Portamento) time |
-| **Space & Gloss** | **FX** tab (`FX A`, `FX B`, `Aux`) | `Chorus JUN-6`, `Delay`, `Reverb`, `Tape`, `Multiband` |
+- **Source (harmonic fuel)**: oscillators generate raw overtones before shaping. A **sine wave** carries only the fundamental pitch (clean sub anchor, nothing for a filter to carve). A **sawtooth** packs every harmonic ($1f, 2f, 3f, \dots$), a **square** keeps mainly odd harmonics (hollow, woody character), and **wavetable/FM** engines create glassy or metallic clusters. Pigments 7 also provides a **Utility Engine** whose Sub oscillator can route directly to output so low weight survives heavy filtering.
+- **Filter (tone ceiling)**: a low-pass filter keeps frequencies below **`Cutoff`** intact and rolls off higher ones gently (`12 dB/oct`) or steeply (`24 dB/oct`). **`Resonance`** adds a narrow energy peak right at that cutoff edge, producing a vocal-like formant shift (*"oo" → "oh" → "aw"*) as it moves. Key Pigments 7 flavors: **`MultiMode`** (transparent pop precision), **`Mini`** (warm ladder that thins sub slightly at high resonance), **`Jup-8`** (silky synthpop sweep), and **`MS-20`** (aggressive bite).
+- **Env VCA (volume and negative space)**: shapes loudness across four stages from key press to lift—**Attack** (climb time), **Decay** (drop to held level), **Sustain** (held level while pressed), and **Release** (fade after lift). Paired with Voice mode (`Poly` for chords, `Mono` or `Legato + Glide` for bass), it controls the tiny breaths between notes.
+- **Modulators (automated knob motion)**: **`Env 2`**, **`Env 3`**, **LFOs**, and **Velocity** turn knobs faster than a human hand ever could. Drag a modulator pill onto any target knob (like `Cutoff`) to animate it around its resting position on every hit.
+- **FX & Space (halo around the core)**: **`FX A`**, **`FX B`**, and **`Aux`** add chorus, tape echo, delay, and reverb. Follow **mono anchor + stereo halo**: keep sub frequencies centered and dry, and reserve width for chords and pads overhead.
 
 ---
 
-## 4. Fragile Myths to Discard on Day One (Zero Unlearning)
+## Finding Controls in Pigments 7 (Synth View)
 
-1. **"Filter Cutoff is just a volume knob."** Lowering Cutoff trims *upper harmonics first* while preserving fundamental pitch—changing brightness and distance ("close/bright" vs. "warm/muffled"), not just volume.
+- **View switch**: top bar **Synth** (editing & modulation) vs. **Play** (macros & visualizers once patched).
+- **Clean slate**: preset menu (top left) → **New Preset** loads a neutral `Default` init patch.
+- **Source**: **Engine 1** & **Engine 2** tabs + **Utility Engine** (`Sub` osc and routing dropdown).
+- **Filter**: center **Filter 1** & **Filter 2** panels (topology, `Cutoff`, `Resonance`, routing).
+- **Contour & Feel**: bottom center **`Env VCA`** (with curve handles) + **Keyboard / Voice** (`Poly` / `Mono` / `Legato` / `Glide`).
+- **Modulators**: **`Env 2`**, **`Env 3`**, **`LFO 1–3`**, **`Velocity`** dragged directly onto target knobs (or via the knob's `+` slot).
+- **FX**: **FX** tab (`FX A`, `FX B`, `Aux`) for `Chorus JUN-6`, delay, reverb, and saturation.
 
-2. **"Unison and stereo chorus make a bass sound bigger."** Detuned stereo copies on sub-bass cause left/right phase cancellation, hollowing out weight. Build stereo width **above** the sub.
+---
 
-3. **"Subtractive and FM synthesis are separate worlds."** Both classic rubbery analog basses and 90s FM basses (*TX81Z Lately Bass*, *M1 Organ*) use a **fast decaying envelope collapsing a burst of upper harmonics down to a warm fundamental**—only the overtone texture differs.
+## Four Shortcuts to Avoid Early
 
-4. **"More layers equal a fuller sound."** Fullness comes from **clear frequency zones without collisions** and **contrast against silence**—one well-shaped bass + clean sub beats five muddy presets fighting around 200 Hz.
+- **Cutoff is not a volume knob**: lowering Cutoff trims *upper harmonics first* while keeping fundamental pitch intact, changing brightness and perceived distance rather than just loudness.
+- **Stereo chorus does not make bass bigger**: detuning or widening sub frequencies causes left/right phase cancellation that hollows out weight. Build stereo width above the sub.
+- **Subtractive and FM bass share the same arc**: both classic analog basses and 90s FM basses (*TX81Z Lately Bass*, *M1 Organ*) collapse a short burst of upper harmonics down to a warm fundamental; only the overtone texture differs.
+- **More layers do not mean fuller sound**: clarity comes from distinct frequency zones and contrast against silence, not five overlapping presets crowding 200 Hz.
+
+> **Lesson Recall:** Synthesis = raw harmonic fuel (`Source`) + tone ceiling (`Filter`) + volume/air contour (`Env VCA` + voice mode) + automated knob motion (`Modulators`) + space above the sub (`FX`). Keep sub mono and dry; sculpt brightness over time rather than hunting static waveforms.

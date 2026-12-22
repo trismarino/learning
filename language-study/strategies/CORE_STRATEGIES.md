@@ -1,55 +1,43 @@
 # Core Language-Learning Strategies
 
-> **Aligned with [LEARNER_PROFILE.md](../../LEARNER_PROFILE.md)**: Built around pattern recognition, forward-compatible mental models, surgical friction-splitting, and genuine curiosity rather than rote textbook memorization.
+> **Aligned with [LEARNER_PROFILE.md](../../LEARNER_PROFILE.md)**: Built around pattern recognition, forward-compatible mental models, surgical friction-splitting, and low context-switching overhead.
 
 ---
 
-## 1. Core Acquisition Pillars
+## Core Acquisition Principles
 
-### 1.1 Forward-Compatible Grammar Mental Models
-- Learn what a particle, tense, or construction *actually encodes* in the target language's logic rather than memorizing fragile English translations (e.g., treating Japanese `ている` as resultative/continuing state rather than just English `"-ing"`).
-- Pair every rule with **contrastive pairs** (where structure A works and structure B shifts the meaning or sounds unnatural).
-
-### 1.2 Comprehensible Input & Sentence Mining
-- Build pattern intuition through rich exposure slightly above current comfort (`i + 1`)—graded reading, native audio with transcripts, and real contexts you genuinely enjoy.
-- Mine whole sentences or phrases rather than isolated words whenever possible so grammar, collocation, and nuance stick together.
-
-### 1.3 Spaced Repetition (SRS) Without Burnout
-- Use SRS to keep high-value vocabulary, kanji/readings, and sticky grammar patterns fresh—never as a substitute for real comprehension.
-- Keep cards atomic: test one unknown piece per card; retire or rewrite leeches that rely on English translation tricks.
-
-### 1.4 Listening, Phonetics & Active Output
-- Anchor sound early (pitch/prosody/rhythm, vowel/consonant contrasts) via shadowing and short focused listening loops.
-- Treat output (speaking/writing) as a diagnostic mirror: noticing what you *can't yet say cleanly* points directly to gaps to feed back into input and targeted notes.
-
-### 1.5 Dual Navigation & Embedded Pattern Variation
-- **Bottom-Up + Outward (Anchor-Drop) Study**: Alternate between structured progression and dropping straight into a compelling native sentence, scene, or song—working outwards to unpack only the grammar/vocab neighbors needed to make it click.
-- **Pattern Variation & Early Model Foreshadowing**: Polish one real, complete conversational or reading pattern for confidence, vary it across contexts and registers (*axes of variation*), and foreshadow the deeper grammatical model early so patterns unify naturally rather than feeling like isolated rules.
-
-### 1.6 Splitting Language Friction Surgically
-When a sentence or conversation fails, don't label it "my Japanese is bad." Split which sub-skill broke:
-- **Script / Recognition**: Can't read the kanji or word quickly, even if you'd know it spoken.
-- **Vocabulary**: Unknown word or unfamiliar secondary sense.
-- **Grammar / Clause Parsing**: Know every word, lost the structural thread (clause boundaries, omitted subject, particle role).
-- **Listening Speed / Segmentation**: Know it on paper, couldn't parse connected native speech at speed.
-- **Active Recall**: Recognize it passively, couldn't retrieve it in output.
+- **Forward-compatible grammar models**: learn what a particle, tense, or construction *encodes* in the target language rather than memorizing brittle English glosses (for example, treating Japanese `ている` as entering and holding a state, not just English "-ing"). Pair every model with contrastive pairs showing where it works and where it breaks.
+- **Comprehensible input & whole sentences**: spend most time with slightly challenging, audio-supported sentences in real contexts. Mine whole phrases rather than isolated words so grammar, collocation, and nuance stay glued together.
+- **Targeted SRS without burnout**: use spaced repetition to keep high-value vocabulary and sticky patterns fresh, never as a replacement for reading or listening. Keep cards atomic and rewrite leeches that rely on English translation tricks.
+- **Sound early & output as diagnosis**: anchor rhythm, prosody, and pitch contrasts early with short listening loops and shadowing. Treat speaking and writing as a mirror pointing directly to the next input gap.
+- **Bottom-up and outward entry**: alternate between structured progression and dropping straight into a real native sentence or song, pulling in only the neighboring grammar and words needed right now.
 
 ---
 
-## 2. What Works Best for Me (Living Catalog)
+## Splitting Language Friction
 
-| Area | Strategy / Tool | Why It Works (or Doesn't) | Status |
-| :--- | :--- | :--- | :--- |
-| Grammar | Pattern examples $\to$ mental model $\to$ contrast pairs | Matches bottom-up pattern strength without fragile English glosses | Baseline |
-| Diagnosis | Splitting reading vs. vocab vs. parsing vs. speed | Prevents vague frustration and targets exact bottleneck | Baseline |
-| Daily Retention | Timeline Feed ("Infinite-Scroll Anki") in Language Studio | Lowers activation energy via mixed bite-sized sentence/word/contrast flip cards, visible `Seen N×` tracking, and passive dwell + 1-tap SM-2 resurfacing scoped by JLPT difficulty and curriculum | Active |
+When a sentence feels fuzzy, avoid labeling it "my Japanese is bad." Pinpoint which single link broke:
+
+- **Script / recognition**: cannot read the kanji quickly, even though you would know the word spoken.
+- **Vocabulary**: unfamiliar word or secondary sense.
+- **Grammar / clause parsing**: know every word, lost clause boundaries, omitted subjects, or particle roles.
+- **Listening speed / segmentation**: clear on paper, blurred together in connected speech.
+- **Active recall**: clear passively, hard to retrieve when speaking or writing.
 
 ---
 
-## 3. Strategy Experiment Log
+## Active Strategy Stack
 
-Track deliberate changes to your routine (e.g., switching SRS card format, trying shadowing, changing immersion difficulty) and whether they paid off after 1–2 weeks:
+- **Grammar**: concrete examples → plain mental model → contrastive pairs with vertical `<ruby>` readings (or studio hover).
+- **Diagnostics**: isolate script vs. vocab vs. parsing vs. listening speed vs. recall before drilling.
+- **Daily retention**: Timeline Feed in Language Studio with short flip cards, visible repetition counts, and passive dwell + 1-tap SM-2 resurfacing.
 
-| Date | Language | Experiment | Outcome & Keep/Drop Decision |
-| :--- | :--- | :--- | :--- |
-| 2026-12-14 | `japanese` | Added Timeline Feed view (3D flip cards, JLPT/curriculum sidebar, hybrid dwell + SM-2 scheduling, Concept Lab links, Kaishi struggled prioritization) | Testing with 1,230-card pool (60 sentences, 1,151 words, 19 contrasts) |
+---
+
+## Strategy Experiment Log
+
+Track deliberate routine changes and check after 1–2 weeks whether they paid off:
+
+- **2026-12-14 (`japanese`)**: Added Timeline Feed view (3D flip cards, JLPT/curriculum filters, hybrid dwell + SM-2 scheduling, Concept Lab links, struggled-word prioritization). Testing with a 1,230-card pool (60 sentences, 1,151 words, 19 contrasts).
+
+> **Recall:** Encode native logic (not English glosses), pair with contrast examples, mine whole sentences, split friction into 5 sub-skills (script, vocab, parsing, speed, recall), and keep SRS lightweight and atomic.

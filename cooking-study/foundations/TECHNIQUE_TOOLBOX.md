@@ -1,35 +1,30 @@
 # Culinary Technique & Diagnostic Toolbox
 
-> **Living Lookup**: *"When you see or taste X $\to$ likely mechanism Y $\to$ try adjustment Z."*
-> Add new entries directly from your cook logs, bake logs, and brew logs.
+> **Living lookup**: **Signal → Likely mechanism → Next single-variable adjustment.** Add new entries directly from cook, bake, and brew logs.
 
 ---
 
-## 1. Savory Food Diagnostics
+## Savory Food Diagnostics
 
-| Signal (What Happened) | Likely Mechanism | Adjustment Next Time |
-| :--- | :--- | :--- |
-| Dish tastes "flat" even though it's salty enough | Missing brightness (acid) or volatile aroma | Add a small hit of acid (lemon, vinegar, wine) or fresh herbs/bloomed aromatics off heat |
-| Meat/veg steamed and gray instead of browned | Pan crowded or surface wet; energy spent boiling water | Dry surface thoroughly, cook in batches, leave space for steam to escape |
-| Emulsified pan sauce / butter sauce broke into grease | Too hot or added fat too fast without enough water/agitation | Drop heat, add a splash of water/stock, whisk vigorously to re-emulsify |
+- **Dish tastes flat despite enough salt** → missing brightness (acid) or volatile aroma. Add a small splash of lemon, vinegar, or wine, or fresh herbs/bloomed aromatics off heat.
+- **Meat or vegetables steamed gray instead of browning** → pan crowded or surface wet, pinning temperature at 100°C. Dry thoroughly, cook in batches, and leave space for steam to escape.
+- **Emulsified pan or butter sauce broke into grease** → too hot or fat added faster than water could suspend it. Drop heat, add a splash of water or stock, and whisk vigorously to re-emulsify.
 
 ---
 
-## 2. Baking Diagnostics (Bread & Pastries)
+## Baking Diagnostics (Bread & Pastries)
 
-| Signal (What Happened) | Likely Mechanism | Adjustment Next Time |
-| :--- | :--- | :--- |
-| Dense bread with huge tunnels near top ("fool's crumb") | Under-fermented bulk; yeast panicked in oven without even network | Extend bulk fermentation until dough is noticeably airy, domed, and jiggly |
-| Pale, tough, thick bread crust with low oven spring | Insufficient steam in first 15–20 min; crust set too early | Preheat vessel well and trap steam early before venting to brown |
-| Tough, shrunken pie/tart crust | Overworked gluten or melted butter instead of discrete fat pockets | Keep fat cold, minimize water/mixing, chill thoroughly before rolling & baking |
+- **Dense loaf with huge top tunnels ("fool's crumb")** → under-fermented bulk; yeast surged in the oven without an even structure. Extend bulk fermentation until the dough is airy, domed, and jiggly.
+- **Pale, thick, tough crust with low oven spring** → insufficient steam in the first 15–20 minutes set the crust too early. Preheat the vessel well and trap steam early before venting to brown.
+- **Tough, shrunken pie or tart crust** → overworked gluten or melted butter instead of distinct fat pockets. Keep fat cold, minimize water and mixing, and chill thoroughly before rolling and baking.
 
 ---
 
-## 3. Drinks Diagnostics (Coffee & Tea)
+## Drinks Diagnostics (Coffee & Tea)
 
-| Signal (What Happened) | Likely Mechanism | Adjustment Next Time |
-| :--- | :--- | :--- |
-| Coffee tastes sour, thin, salty, or hollow | Under-extracted (fast drawdown, too coarse, too cool, or channeling) | Grind finer (one variable first), check even saturation/bloom, or raise water temp |
-| Coffee tastes bitter, dry, harsh, or papery | Over-extracted (too fine, uneven channeling, too hot, or too long) | Grind coarser, shorten contact time, or use slightly cooler water for darker roasts |
-| Tea tastes overly astringent / mouth-drying | Tannins over-extracted (water too hot or steep too long for leaf type) | Lower water temp (especially green/delicate oolong) or cut steep time sharply |
-| Tea tastes watery and weak despite long steep | Insufficient leaf ratio or water too cool for tightly rolled/roasted leaf | Increase leaf-to-water ratio (try gongfu pacing) or raise temp for rolled oolongs/pu-erh |
+- **Coffee tastes sour, thin, salty, or hollow** → under-extracted (too coarse, too cool, fast drawdown, or channeling). Grind finer first, verify even saturation, or raise water temperature.
+- **Coffee tastes bitter, dry, harsh, or papery** → over-extracted (too fine, channeling, too hot, or too long). Grind coarser, shorten contact time, or lower water temperature slightly for darker roasts.
+- **Tea tastes overly astringent or mouth-drying** → tannins over-extracted from water that is too hot or too long a steep. Lower water temp (especially for green/light oolong) or cut steep time sharply.
+- **Tea tastes watery and weak despite long steep** → low leaf ratio or water too cool for tightly rolled/roasted leaves. Increase leaf-to-water ratio or raise temp for rolled oolongs and pu-erh.
+
+> **Recall:** Flat + salty → acid or aroma. Gray/steamed → dry + uncrowd pan. Broken sauce → cool + water + whisk. Sour/thin coffee → finer/hotter. Bitter/astringent → coarser/cooler/shorter.

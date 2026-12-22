@@ -1,25 +1,32 @@
 # Cross-Language Bridges
 
-Structural "plot threads" shared across target languages—turning prior language intuition into rocket fuel for later languages while flagging false friends early.
+Structural connections shared across the languages you study, so intuition from one language speeds up the next while flagging false friends early.
 
 ---
 
-## 1. Japanese $\leftrightarrow$ Korean Structural Bridges
+## Japanese and Korean Structural Parallels
 
-Because Japanese and Korean share striking typological parallels (even without a proven genetic family link), mastering Japanese builds massive transferable intuition for Korean:
+Japanese and Korean share striking structural similarities, even without a proven genetic link. Deepening one builds transferable intuition for the other:
 
-| Structural Thread | Japanese | Korean | Transfer Advantage & Watch-Out |
-| :--- | :--- | :--- | :--- |
-| **Word Order & Head-Final Clauses** | SOV; modifiers and relative clauses precede the noun | SOV; modifiers and relative clauses precede the noun | Clause-stacking intuition transfers almost 1:1; train yourself early to hold verbs until the end |
-| **Topic vs. Subject Marking** | `は` (topic/contrast) vs. `が` (subject/focus) | `은/는` (topic/contrast) vs. `이/가` (subject/focus) | Deep conceptual grasp of topic vs. subject in Japanese dramatically speeds up Korean nuance |
-| **Agglutinative Morphology** | Verb/adjective stems + stacked suffixes (tense, polarity, politeness, mood) | Verb/adjective stems + stacked endings (tense, politeness, connective endings) | Pattern-recognition over suffix chains transfers cleanly; Korean adds vowel harmony & batchim phonology |
-| **Speech Levels & Honorifics** | Plain / polite (`です・ます`) + respectful/humble (`尊敬語・謙譲語`) | Multiple speech levels (`해체`, `해요체`, `하십시오체`) + honorifics (`-시-`) | Social-register sensitivity transfers directly, though Korean encodes listener/subject axes more explicitly |
-| **Sino-Xenic Vocabulary Layer** | Kanji compounds (音読み / `kango`), e.g., 図書館 (`としょかん`) | Hanja-derived words (`hanja-eo`), e.g., 도서관 (`doseogwan`) | Recognizable sound correspondences unlock thousands of abstract/academic nouns later—watch for semantic drift ("false friends") |
-| **Writing System Contrast** | Kana (syllabic) + Kanji (morphographic, multiple readings) | Hangul (featural alphabet encoding articulatory shapes in syllable blocks) | Hangul is learnable quickly; don't let Romanization become a crutch in either language |
-| **Onomatopoeia & Mimetics** | Huge expressive set (擬音語 / 擬態語) | Huge expressive set (`의성어` / `의태어`) | Both use sound symbolism heavily for texture, motion, and feeling—learn them through imagery/sensory cues |
+- **Word order & head-final clauses**: both use SOV order, placing modifiers and relative clauses before the noun they describe. Training yourself to hold the main verb until the end transfers almost one-to-one.
+- **Topic vs. subject marking**: Japanese pairs `は` (topic/contrast) against `が` (subject/focus); Korean mirrors that split with `은/는` against `이/가`. Grasping topic vs. subject conceptually carries straight across.
+- **Stacked verb endings**: both attach chains of suffixes onto a verb or adjective stem for tense, negation, politeness, and clause links. Korean adds vowel harmony and final-consonant sound changes (`batchim`).
+- **Speech levels & honorifics**: Japanese separates plain, polite, respectful, and humble forms; Korean uses multiple speech levels (`해체`, `해요체`, `하십시오체`) plus honorific `-시-`, encoding listener and subject social axes even more explicitly.
+- **Sino-xenic vocabulary**: many Japanese kanji compounds correspond directly to Korean Hanja-derived words, unlocking thousands of abstract nouns once you spot the sound shifts (watch for semantic drift on false friends).
+
+> <ruby>図書館<rt>としょかん</rt></ruby> / 도서관 (`doseogwan`)
+> *library — shared Sino-xenic compound across Japanese and Korean*
+
+- **Writing systems**: Japanese combines syllabic kana with multi-reading kanji; Korean uses Hangul, a featural alphabet grouped into syllable blocks. Avoid using Romanization as a crutch in either language.
+- **Sound symbolism (mimetics)**: both rely heavily on expressive sound-and-texture words. Learn them through sensory imagery rather than literal English glosses.
+
+> <ruby>擬音語<rt>ぎおんご</rt></ruby>・<ruby>擬態語<rt>ぎたいご</rt></ruby> / 의성어・의태어
+> *sound and manner mimetics — anchor to physical texture, motion, or mood*
 
 ---
 
-## 2. Future Bridges
+## Future Bridges
 
-*(Add new sections here as you explore additional languages—e.g., Romance/Germanic connections or comparative phonology.)*
+Add new sections here as you explore additional languages (for example, Romance/Germanic links or shared phonetic contrasts).
+
+> **Lesson Recall:** Japanese ↔ Korean share head-final SOV order, topic-vs-subject marking (`は/が` ↔ `은/는` and `이/가`), stacked suffix chains, register/honorific axes, Sino-xenic cognates, and rich mimetics. Watch false friends and Korean vowel harmony / `batchim`.
