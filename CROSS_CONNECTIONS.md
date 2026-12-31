@@ -40,6 +40,7 @@ A living notebook of genuine structural parallels across subjects in this worksp
 - **Scannable Contrasts & Interactive Spaces**: vertical lists work best in prose for comparing 3+ parallel items without eye fatigue; interactive HTML visualizers and crisp inline SVGs handle 2D parameter spaces cleanly.
 - **Composition Levels**: treating a working piece as one unit unlocks the next layer (lemmas → theorems; clauses → stories; emulsions → composed dishes; oscillators/envelopes → patches → grooves).
 - **Context Transfer**: pulling the invariant core out of one setting and testing how it shifts in a new one drives mastery across every domain.
+- **Creativity & Idea Spaces**: formalizing creativity as exploratory axes, periodic-table analogy quads (`A : B :: C : ?`), structural lifting (constants-to-variables), and non-Euclidean axiom negation unifies math proof craft, musical variation, culinary pairing, and narrative invention inside one shared toolkit (`creativity-study/` + `.agents/skills/creative-ideation/`).
 
 ---
 
@@ -49,3 +50,4 @@ A living notebook of genuine structural parallels across subjects in this worksp
 - **2026-11-26 (`general`)**: Paired example-first framing with composition maps and outward arbitrary-entry navigation.
 - **2026-12-13 (`music` ↔ `math` ↔ `cooking`)**: Added synthesis & sound design (harmonic spectra, one-variable ear testing, mono anchor vs. stereo halo).
 - **2026-12-21 (`general`)**: Aligned all prose guides around the 13-dimension style spec (vertical lists over 2D prose tables, inline crisp SVGs, vertical `<ruby>` readings, compact end-of-lesson recall blocks).
+- **2026-12-30 (`creativity` ↔ `math` ↔ `music` ↔ `cooking`)**: Connected morphological boxes, Mendeleev 2×2 gap prediction, invariant transplant, flavor-matrix hidden bridges, and TRIZ separation principles into both `creativity-study/` and the portable `creative-ideation` skill.

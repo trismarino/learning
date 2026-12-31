@@ -53,6 +53,7 @@ DOMAIN_META = {
     "math-study": {"label": "Math", "badge": "Real Analysis & Practice Studio"},
     "music-study": {"label": "Music", "badge": "Synthesis & Sound Design"},
     "cooking-study": {"label": "Cooking", "badge": "Flavor, Heat & Baking"},
+    "creativity-study": {"label": "Creativity", "badge": "Systematic Ideation & Concept Craft"},
 }
 
 
