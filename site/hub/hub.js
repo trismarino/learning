@@ -540,7 +540,7 @@
     ].filter(Boolean);
     const navHub = document.querySelector('.hub-strip [data-hub-nav="hub"]');
 
-    const DOMAIN_ORDER = ["language", "math", "music", "cooking", "cross"];
+    const DOMAIN_ORDER = ["language", "math", "music", "cooking", "creativity", "cross"];
     let cardsDeck = null;
     let activeFilter = "all";
     let includeUpcoming = Boolean(upcomingToggle?.checked);

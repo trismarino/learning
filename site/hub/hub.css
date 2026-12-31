@@ -1297,6 +1297,10 @@ body:not(.doc-focus-mode) .doc-pager {
   --spark-accent: #fbbf24;
 }
 
+.spark-card[data-domain="creativity"] {
+  --spark-accent: #22d3ee;
+}
+
 .spark-card[data-domain="cross"] {
   --spark-accent: #34d399;
 }

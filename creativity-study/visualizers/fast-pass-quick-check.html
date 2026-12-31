@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creativity Fast-Pass Quick-Checks · Pass 1</title>
+  <style>
+    :root {
+      --bg: #0f131c;
+      --surface: #161c28;
+      --surface-alt: #1d2536;
+      --border: #2a3449;
+      --text: #e6ebf5;
+      --muted: #98a4bc;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.14);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2f9;
+      --border: #d5deec;
+      --text: #162033;
+      --muted: #52607a;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 60ch;
+    }
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #0b1020;
+      border-color: var(--accent);
+    }
+    html[data-theme="light"] .btn.primary { color: #ffffff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .set-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 8px;
+    }
+    .set-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .set-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .set-pill.done {
+      border-color: var(--ok);
+    }
+    .set-pill-code {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+    .set-pill.done .set-pill-code { color: var(--ok); }
+    .set-pill-score {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+    .set-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .set-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .set-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .set-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .q-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .q-prompt {
+      font-size: 1.02rem;
+      margin: 0 0 14px;
+      max-width: 65ch;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 20px;
+    }
+    .opt-btn.is-correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .opt-btn.is-correct .opt-key { color: var(--ok); }
+    .opt-btn.is-wrong {
+      border-color: var(--err);
+      background: var(--err-soft);
+    }
+    .opt-btn.is-wrong .opt-key { color: var(--err); }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .feedback.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .feedback.err { border-color: var(--err); background: var(--err-soft); }
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .status-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>Creativity Fast-Pass Quick-Checks</h1>
+        <p class="subtitle">Five rapid recognition &amp; trap-spotting checks per Pass 1 briefing. Progress saves automatically in your browser.</p>
+      </div>
+      <button id="themeToggleBtn" type="button" class="btn">Light / Dark</button>
+    </header>
+
+    <section class="progress-bar-card" aria-label="Pass 1 sets">
+      <div class="progress-head">
+        <span id="overallSummary">0 of 7 briefings surveyed</span>
+        <span id="overallScore">Total: 0 / 35</span>
+      </div>
+      <div id="setPills" class="set-pills"></div>
+    </section>
+
+    <section id="setHeader" class="set-header"></section>
+    <div id="questionsContainer"></div>
+
+    <footer class="footer-actions">
+      <button id="retryBtn" type="button" class="btn">Retry Current Set</button>
+      <span id="setStatus" class="status-note"></span>
+      <button id="nextSetBtn" type="button" class="btn primary">Next Set →</button>
+    </footer>
+  </main>
+
+  <script>
+    const SETS = [
+      {
+        id: "fp-01",
+        code: "Briefing 1",
+        title: "Conceptual Spaces, Gravity Wells & Boden's Three Tiers",
+        desc: "Spot the difference between surface reskinning, exploratory search, combinational fusion, transformational rule-breaking, and Geneplore separation.",
+        items: [
+          {
+            q: "A writer takes a standard detective whodunit and moves the setting to a neon space station without altering how clues, suspects, or reveals work. Which best describes this move?",
+            options: [
+              "Transformational creativity",
+              "Surface variation near the genre's existing centroid",
+              "Double-Scope conceptual blending",
+              "Geneplore preinventive exploration"
+            ],
+            answer: 1,
+            explain: "Changing surface scenery while leaving every structural rule untouched stays close to the genre's gravity well rather than expanding or rewriting the conceptual space."
+          },
+          {
+            q: "A producer keeps every rule of 90s house intact—same drum kit, same chord vocabulary—but pushes silence gaps and sub-bass decay to an unoccupied extreme corner of the grid. Which of Boden's tiers is operating?",
+            options: [
+              "Exploratory creativity",
+              "Combinational creativity",
+              "Transformational creativity",
+              "Random noise generation"
+            ],
+            answer: 0,
+            explain: "Exploratory creativity searches further inside an existing rulebook to uncover unoccupied valid coordinates or extreme parameter regions."
+          },
+          {
+            q: "A game designer removes the rule that a board stays fixed while pieces move, making every piece stationary while players slide and rotate the board itself. Which tier is this?",
+            options: [
+              "Exploratory creativity",
+              "Combinational creativity",
+              "Transformational creativity",
+              "Attribute listing"
+            ],
+            answer: 2,
+            explain: "Flipping a load-bearing axiom of the space itself unlocks mechanics that were impossible under the old rulebook—classic transformational creativity."
+          },
+          {
+            q: "In the Geneplore model, what happens when you judge marketability and feasibility during the initial Generate phase?",
+            options: [
+              "Preinventive structures become more concrete faster",
+              "Unusual seeds get pruned prematurely back toward familiar clichés",
+              "Exploratory options automatically double",
+              "The conceptual space expands to a higher tier"
+            ],
+            answer: 1,
+            explain: "Running evaluation inside generation kills fragile, weird preinventive forms before you ever explore what surprising affordances they unlock."
+          },
+          {
+            q: "Why do raw human brainstorming and unguided LLM prompts often converge on the exact same narrow set of ideas?",
+            options: [
+              "Both lack access to cross-domain vocabulary",
+              "Both optimize for high-probability completions that pull toward familiar prototypes",
+              "Neither can operate inside a conceptual space",
+              "Both naturally default to transformational moves"
+            ],
+            answer: 1,
+            explain: "Human associative prediction and aligned LLM typicality bias both roll downhill into familiar high-probability gravity wells unless deliberate friction redirects them."
+          }
+        ]
+      },
+      {
+        id: "fp-02",
+        code: "Briefing 2",
+        title: "Dimensional Axes, Zwicky Boxes & Periodic-Table Gaps",
+        desc: "Distinguish valid Cross-Consistency pruning, predictive periodic ordering, Voronoi seams, and MAP-Elites illumination.",
+        items: [
+          {
+            q: "During Cross-Consistency Assessment on a Zwicky morphological box, when should you cross out a pair of states?",
+            options: [
+              "Whenever the pairing sounds awkward or commercially risky",
+              "Whenever the pairing has never been tried in existing works",
+              "Only when the pairing creates a genuine logical or physical impossibility",
+              "Whenever both states sit at extreme ends of their axes"
+            ],
+            answer: 2,
+            explain: "Cross-Consistency Assessment eliminates strict contradictions only; crossing out unfamiliar pairings sneaks cliché taste back in disguised as logic."
+          },
+          {
+            q: "What structural upgrade turns a flat 2D morphological matrix into a predictive Periodic Table?",
+            options: [
+              "Adding at least ten rows and ten columns",
+              "Ordering rows and columns along real progressions or functional invariants",
+              "Color-coding cells by personal preference",
+              "Leaving at least half the cells permanently locked"
+            ],
+            answer: 1,
+            explain: "When rows and columns encode real progressions, neighboring cells constrain empty squares so 2×2 analogy quads predict missing elements before you invent them."
+          },
+          {
+            q: "In a time-mechanic grid: (Looping, Reversible) is Rehearsal Scrubbing, (Looping, Cumulative-Patina) is Tape Disintegration, and (Player-Steered, Reversible) is a Time-Rewind Puzzle. What does the 2×2 quad predict for (Player-Steered, Cumulative-Patina)?",
+            options: [
+              "A linear radio broadcast that vanishes instantly",
+              "A rewindable scene whose clarity degrades every time you scrub across it",
+              "A fixed ambient loop with zero player input",
+              "A puzzle that resets cleanly after every mistake"
+            ],
+            answer: 1,
+            explain: "The horizontal move swaps clean undo for irreversible patina/wear; applying that same shift to a player-steered rewind puzzle yields a scene that wears down with each revisit."
+          },
+          {
+            q: "In Gärdenfors' conceptual spaces, where does an idea sit if it is equidistant between two established genre prototypes?",
+            options: [
+              "At the centroid of the dominant genre",
+              "On a Voronoi seam between categories",
+              "Outside logical consistency",
+              "Inside a dead state"
+            ],
+            answer: 1,
+            explain: "Probing Voronoi seams—the boundary regions equidistant between established prototypes—yields works recognizable enough to read yet impossible to file under one cliché label."
+          },
+          {
+            q: "Why does MAP-Elites maintain the best idea inside each separate behavioral cell instead of keeping the top 5 overall?",
+            options: [
+              "It prevents the top 5 from collapsing into minor rewordings of one winning niche",
+              "It removes the need to evaluate idea quality",
+              "It guarantees every cell has the same number of words",
+              "It replaces all axes with random stimuli"
+            ],
+            answer: 0,
+            explain: "Quality-Diversity archives protect behavioral breadth by only letting candidates compete inside their own niche, illuminating the full creative landscape."
+          }
+        ]
+      },
+      {
+        id: "fp-03",
+        code: "Briefing 3",
+        title: "Modifying One Idea Without Bloat (SIT, TRIZ & Variation)",
+        desc: "Identify SIT closed-world moves, TRIZ physical separations, formal variation operators, and Janusian thinking.",
+        items: [
+          {
+            q: "A sound designer routes a synth pad's faint reverb decay tail back into a sample-and-hold filter gate so the tail itself creates rhythmic sparkle. Which SIT template is this?",
+            options: [
+              "Subtraction",
+              "Division",
+              "Task Unification",
+              "Multiplication"
+            ],
+            answer: 2,
+            explain: "Task Unification assigns a second, unexpected active job to an element or byproduct already sitting inside the closed world."
+          },
+          {
+            q: "Which of the following is genuine SIT Subtraction rather than ordinary cleanup?",
+            options: [
+              "Removing banner ads from a music app",
+              "Deleting the sustained pitch body of a pad so only its room decay carries the chord",
+              "Shortening a typo-filled paragraph by two words",
+              "Removing an unused menu tab nobody clicks"
+            ],
+            answer: 1,
+            explain: "True SIT Subtraction deletes a load-bearing, essential component—forcing a surprising new structure or aesthetic to emerge around the gap."
+          },
+          {
+            q: "A mix needs tight mono low-end punch AND lush wide stereo sheen at the exact same moment. Keeping sub-bass dead-center mono while spreading upper harmonics wide applies which TRIZ principle?",
+            options: [
+              "Separation in Time",
+              "Separation in Space (or Frequency Zone)",
+              "Compromise Averaging",
+              "Anti-Problem Inversion"
+            ],
+            answer: 1,
+            explain: "Instead of averaging into muddy half-stereo bass, TRIZ Space/Zone separation delivers 100% mono punch in the low band and 100% stereo width in the highs."
+          },
+          {
+            q: "A novelist tells a breakup backward scene by scene while one mundane kitchen kettle performs the exact same ritual in every chapter. Which two musical variation operators are combined here?",
+            options: [
+              "Inversion and Counterpoint",
+              "Retrograde and Ostinato",
+              "Augmentation and Fragmentation",
+              "Diminution and Transposition"
+            ],
+            answer: 1,
+            explain: "Running the sequence end-to-start is Retrograde, and locking one stubborn repeating anchor underneath changing scenes is Ostinato."
+          },
+          {
+            q: "Which best captures Albert Rothenberg's Janusian thinking?",
+            options: [
+              "Averaging two competing goals to find a polite midpoint",
+              "Holding two antithetical truths as simultaneously active at full force",
+              "Deleting every contradictory element from a sketch",
+              "Rotating through six stakeholder hats one by one"
+            ],
+            answer: 1,
+            explain: "Janusian thinking refuses lukewarm compromise, keeping two opposing principles operating simultaneously inside one coherent mechanism."
+          }
+        ]
+      },
+      {
+        id: "fp-04",
+        code: "Briefing 4",
+        title: "Fusing Ideas Without Mush (Blending, Bisociation & Bridges)",
+        desc: "Spot Double-Scope vs. Single-Scope blends, Bisociation pivots, Concept Slippage, Hidden Bridges, and mechanistic Oblique links.",
+        items: [
+          {
+            q: "You test a blended concept by deleting Parent B's organizing rules and discover the core mechanic still works identically—only the visual costume changed. What kind of blend was it?",
+            options: [
+              "Double-Scope Blend",
+              "Single-Scope cosmetic skin",
+              "Dialectical Synthesis",
+              "Bisociation Pivot"
+            ],
+            answer: 1,
+            explain: "A genuine Double-Scope Blend keeps active causal logic from both parents so removing either parent breaks the emergent behavior."
+          },
+          {
+            q: "A text editor never deletes lines; instead, deleted edits sink underneath new text as fragile layers you must carefully excavate. Which synthesis engine does this illustrate?",
+            options: [
+              "Bisociation of two incompatible matrices around one pivot",
+              "SIT Multiplication",
+              "Constant-to-Variable k = infinity",
+              "Oulipo lipogram"
+            ],
+            answer: 0,
+            explain: "One concrete action (deletion) obeys both software editing and archaeological stratigraphy simultaneously—Koestler's Bisociation pivot."
+          },
+          {
+            q: "How does Hidden-Bridge Pairing (generalized from culinary molecular pairing) connect two distant concepts?",
+            options: [
+              "Through a broad shared emotional theme like 'nostalgia'",
+              "Through a clever rhyming pun between their names",
+              "Through a concrete, low-level shared micro-property such as a decay curve or failure mode",
+              "By placing both inside the same fantasy setting"
+            ],
+            answer: 2,
+            explain: "Just as white chocolate and caviar share volatile compounds, Hidden-Bridge Pairing locks distant domains together along a measurable or structural micro-property."
+          },
+          {
+            q: "Taking 'a museum preserves fragile artifacts from visitors' and replacing only 'artifacts' with 'unverified rumors' while keeping curators, climate vaults, and catalog labels intact uses which technique?",
+            options: [
+              "Hofstadter's Concept Slippage",
+              "TRIZ Separation in Time",
+              "Anti-Problem Inversion",
+              "Verbalized Tail Sampling"
+            ],
+            answer: 0,
+            explain: "Concept Slippage freezes ~80% of a relational symmetry and slips one inner slot to a conceptual neighbor so the rest of the structure snaps around it."
+          },
+          {
+            q: "When drawing a random Oblique card or distant stimulus domain, what is the main failure mode to forbid?",
+            options: [
+              "Using an external script to draw the card",
+              "Connecting the card via cute wordplay or puns instead of an operational mechanism",
+              "Listing three structural verbs from the stimulus domain",
+              "Applying the stimulus to your tightest bottleneck"
+            ],
+            answer: 1,
+            explain: "Pun-level bridges produce gimmicks; forced connections only pay off when an actual mechanism from the stimulus reshapes your design."
+          }
+        ]
+      },
+      {
+        id: "fp-05",
+        code: "Briefing 5",
+        title: "Turning One Idea Into a Whole Family (Lifting & Algebra)",
+        desc: "Apply Abstraction Laddering, Pólya parameterization probes, Invariant Transplant, Vector Extrapolation, and Reification.",
+        items: [
+          {
+            q: "While climbing an Abstraction Ladder from 'spaced-repetition flashcards,' which rung stops at the right altitude before evaporating into a platitude?",
+            options: [
+              "'Help humans feel fulfilled and grow'",
+              "'Make flashcards with rounded corners and nicer fonts'",
+              "'Re-encounter a fading pattern just before collapse inside a context that requires reconstruction'",
+              "'Build a better educational software business'"
+            ],
+            answer: 2,
+            explain: "A good abstraction strips the flashcard skin while preserving a sharp, testable structural tension that can instantiate in totally new carriers."
+          },
+          {
+            q: "In a classic murder mystery (1 fixed culprit), making the culprit role migrate every hour to whoever gained the most leverage from the detective's last deduction applies which Pólya probe?",
+            options: [
+              "k = 0",
+              "k = f(t) — turning a static constant into a dynamic function",
+              "Concept Quotient",
+              "SIT Subtraction"
+            ],
+            answer: 1,
+            explain: "Promoting a frozen constant (fixed identity) into a time- or state-dependent variable f(t) unlocks a completely new family of plots."
+          },
+          {
+            q: "Reference A has equipment giving numeric stat boosts. Reference B has equipment granting new movement verbs. What is a true Vector Extrapolation B + (B - A)?",
+            options: [
+              "Equipment gives twice as many movement verbs as B",
+              "Equipment rewrites the game's win condition or genre while carried",
+              "Equipment gives +50% larger numeric stat boosts than A",
+              "Removing equipment entirely"
+            ],
+            answer: 1,
+            explain: "The structural delta (B - A) lifts equipment from numbers -> verbs; pushing one full step further lifts it from verbs -> overarching rules/genre."
+          },
+          {
+            q: "Redacting every baking noun from sourdough maintenance until only 'living balance decays without periodic feeding and shifts character with temperature' remains, then rebuilding it as a collaborative audio loop bank is called:",
+            options: [
+              "Invariant Transplant",
+              "Cliché Quarantine",
+              "TRIZ Nesting",
+              "Single-Scope Blending"
+            ],
+            answer: 0,
+            explain: "Invariant Transplant peels away accidental domain skin to carry the bare causal graph into an unrelated medium."
+          },
+          {
+            q: "Turning a user's invisible pause before hitting 'send' into a visible, tradeable harmonic weight inside a messaging instrument is an example of:",
+            options: [
+              "Cross-Consistency Pruning",
+              "Reification (promoting an invisible verb/transition into a first-class object)",
+              "Anti-Problem Inversion",
+              "Powers-of-Ten Scale Zoom"
+            ],
+            answer: 1,
+            explain: "Reification turns a fleeting process, pause, error, or relationship into a tangible object people can manipulate directly."
+          }
+        ]
+      },
+      {
+        id: "fp-06",
+        code: "Briefing 6",
+        title: "Rewriting the Space (C-K Theory, Axioms & Constraints)",
+        desc: "Separate C-K restrictive vs. expansive partitions, trace 2nd/3rd-order axiom ripples, and deploy Oulipo constraints and lens shifts.",
+        items: [
+          {
+            q: "In C-K Theory, why is 'a lighter, quieter electric kettle' a restrictive partition rather than an expansive one?",
+            options: [
+              "Because electric kettles cannot be redesigned",
+              "Because lighter and quieter are already known properties of kettles inside existing Knowledge K",
+              "Because it violates physical laws",
+              "Because it uses two adjectives instead of one"
+            ],
+            answer: 1,
+            explain: "Restrictive partitions refine inside existing Knowledge K; expansive partitions attach an attribute currently undecidable for that object, forcing K itself to grow."
+          },
+          {
+            q: "An expansive C-K partition fails if you stop at a poetic tagline. What must happen next for it to become real design?",
+            options: [
+              "Convert it back into a restrictive partition",
+              "Co-expand Knowledge K by finding or inventing a concrete mechanism that makes it buildable",
+              "Delete all constraints",
+              "Add three more unrelated sci-fi concepts"
+            ],
+            answer: 1,
+            explain: "C-K creativity lives in dual expansion: a bold concept in C forces you to uncover or engineer new knowledge in K."
+          },
+          {
+            q: "You negate the silent axiom 'city buildings stay in fixed coordinates.' What separates a rich world from a one-note gimmick?",
+            options: [
+              "Explaining the physics in a ten-page prologue",
+              "Tracing 2nd-order institutions (e.g., docking easements, fake disputes) and 3rd-order human hooks",
+              "Negating five more axioms at the exact same time",
+              "Keeping everyday life completely unchanged despite moving streets"
+            ],
+            answer: 1,
+            explain: "Negating one load-bearing axiom while holding everything else strict yields unforgettable worlds inside the 2nd- and 3rd-order consequence ripples."
+          },
+          {
+            q: "What makes an Oulipo enabling constraint genuinely productive for creative breakthroughs?",
+            options: [
+              "It makes the task take twice as long",
+              "It specifically blocks your easiest habitual crutch so autopilot cannot survive",
+              "It forbids using any references",
+              "It guarantees universal mainstream appeal"
+            ],
+            answer: 1,
+            explain: "A well-aimed formal constraint shuts down your default shortcut (like relying on reverb wash for energy), forcing novel structural solutions."
+          },
+          {
+            q: "When using Anti-Problem Inversion to fix a flat lesson or prototype, what is the critical second step after listing how to make it maximally dull?",
+            options: [
+              "Ship the dull version as satire",
+              "Dissect the exact structural causes of dullness and install the active opposite of each",
+              "Ask users whether they like dull versions",
+              "Ignore the list and start a fresh brainstorm"
+            ],
+            answer: 1,
+            explain: "Anti-Problem Inversion works because diagnosing exact failure mechanisms gives concrete levers you can invert into active design rules."
+          }
+        ]
+      },
+      {
+        id: "fp-07",
+        code: "Briefing 7",
+        title: "Beating Mode Collapse (Human + AI Ideation Craft)",
+        desc: "Diagnose RLHF typicality bias, use Verbalized Tail Sampling and externalized entropy, and apply the 4-axis Fertility rubric.",
+        items: [
+          {
+            q: "Why does directly asking an aligned LLM for 'one brilliantly original idea' frequently return a familiar cliché?",
+            options: [
+              "Pre-training data contained no unusual concepts",
+              "Alignment typicality bias compresses probability mass onto safe, high-frequency modes",
+              "LLMs cannot read multi-sentence prompts",
+              "Direct prompts always trigger random noise"
+            ],
+            answer: 1,
+            explain: "Post-training preference alignment introduces typicality bias (mode collapse), burying pre-trained tail diversity unless prompting explicitly accesses the tails."
+          },
+          {
+            q: "How does Verbalized Tail Sampling (Zhang et al., 2025) restore diversity without retraining a model?",
+            options: [
+              "By asking the model to sample across explicit probability bands (including low-probability coherent tails)",
+              "By forbidding all adjectives",
+              "By running the exact same single prompt ten times identically",
+              "By shortening the prompt to three words"
+            ],
+            answer: 0,
+            explain: "Requesting candidates across explicit likelihood tiers unlocks suppressed tail regions while maintaining coherence and safety."
+          },
+          {
+            q: "Why offload operator draws, Zwicky selection, and diversity checks to an external script like ideation_engine.py?",
+            options: [
+              "Python writes better prose than an LLM",
+              "LLMs fake uniform randomness poorly and silently collapse onto favorite tropes and axes",
+              "Scripts eliminate the need for human taste",
+              "LLMs cannot read Markdown tables"
+            ],
+            answer: 1,
+            explain: "External code provides true OS entropy, exact CSP pruning, farthest-point dispersion, and mathematical Shannon-entropy collapse detection that LLMs cannot execute reliably in-context."
+          },
+          {
+            q: "Suppose an entropy audit reports H_norm = 0.36 on the 'Scale' axis because 4 of 5 ideas sit in 'Room' scale. What does that signal?",
+            options: [
+              "The ideas are mathematically guaranteed to be original",
+              "Silent mode collapse on the Scale axis; replace near-duplicates targeting unused scales",
+              "Room-scale ideas must be permanently banned",
+              "The audit requires at least 100 ideas before working"
+            ],
+            answer: 1,
+            explain: "Low normalized Shannon entropy and high dominant share expose hidden clustering so you can deliberately target under-represented coordinates."
+          },
+          {
+            q: "In the 4-Axis Fertility Rubric, what distinguishes high 'Generative Fertility' from a clever one-liner?",
+            options: [
+              "It uses rare academic vocabulary",
+              "It naturally spawns many compelling scenes, variations, puzzles, or follow-up ideas from its own rules",
+              "It averages two popular genres evenly",
+              "It sounds immediately familiar to every audience"
+            ],
+            answer: 1,
+            explain: "Fertile ideas act as generative engines rather than dead-end jokes—once you accept their premise, rich secondary ideas pour out effortlessly."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "creativity_fp_progress_v1";
+    const THEME_KEY = "creativity_fp_theme_v1";
+    let state = loadState();
+    let currentSetId = resolveInitialSet();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { answers: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function resolveInitialSet() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("set");
+      const fromHash = (window.location.hash || "").replace(/^#/, "");
+      const candidate = fromQuery || fromHash;
+      if (SETS.some((s) => s.id === candidate)) return candidate;
+      return SETS[0].id;
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+        if (window.LearningSync && window.LearningSync.prefs) {
+          window.LearningSync.prefs.theme = mode;
+        }
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      let pref = null;
+      try {
+        if (window.LearningSync && window.LearningSync.prefs && window.LearningSync.prefs.theme) {
+          pref = window.LearningSync.prefs.theme;
+        } else {
+          pref = localStorage.getItem(THEME_KEY);
+        }
+      } catch (_) {}
+      if (!pref) {
+        pref = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      applyTheme(pref);
+    }
+
+    function getSetStats(setObj) {
+      const ans = state.answers[setObj.id] || {};
+      let answered = 0;
+      let correct = 0;
+      setObj.items.forEach((item, idx) => {
+        if (typeof ans[idx] === "number") {
+          answered += 1;
+          if (ans[idx] === item.answer) correct += 1;
+        }
+      });
+      return { answered, correct, total: setObj.items.length, done: answered === setObj.items.length };
+    }
+
+    function render() {
+      const setIdx = SETS.findIndex((s) => s.id === currentSetId);
+      const setObj = SETS[setIdx >= 0 ? setIdx : 0];
+      const pillsEl = document.getElementById("setPills");
+      pillsEl.innerHTML = "";
+
+      let setsDone = 0;
+      let totalCorrect = 0;
+      let totalQuestions = 0;
+
+      SETS.forEach((s) => {
+        const st = getSetStats(s);
+        totalCorrect += st.correct;
+        totalQuestions += st.total;
+        if (st.done) setsDone += 1;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "set-pill" + (s.id === setObj.id ? " active" : "") + (st.done ? " done" : "");
+        btn.innerHTML = `<span class="set-pill-code">${s.code}</span><span class="set-pill-score">${st.done ? "✓ " : ""}${st.correct}/${st.total}</span>`;
+        btn.addEventListener("click", () => {
+          currentSetId = s.id;
+          window.history.replaceState(null, "", "#" + s.id);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        pillsEl.appendChild(btn);
+      });
+
+      document.getElementById("overallSummary").textContent = `${setsDone} of ${SETS.length} briefings surveyed`;
+      document.getElementById("overallScore").textContent = `Total: ${totalCorrect} / ${totalQuestions}`;
+
+      const headerEl = document.getElementById("setHeader");
+      headerEl.innerHTML = `
+        <div class="set-eyebrow">Pass 1 Quick-Check · ${setObj.code} (${setObj.id})</div>
+        <h2>${setObj.title}</h2>
+        <p>${setObj.desc}</p>
+      `;
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      const ans = state.answers[setObj.id] || {};
+      const keys = ["A", "B", "C", "D"];
+
+      setObj.items.forEach((item, idx) => {
+        const chosen = typeof ans[idx] === "number" ? ans[idx] : null;
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.textContent = `Item ${idx + 1} of ${setObj.items.length}`;
+        card.appendChild(meta);
+
+        const prompt = document.createElement("p");
+        prompt.className = "q-prompt";
+        prompt.textContent = item.q;
+        card.appendChild(prompt);
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+        item.options.forEach((optText, oIdx) => {
+          const ob = document.createElement("button");
+          ob.type = "button";
+          ob.className = "opt-btn";
+          if (chosen !== null) {
+            ob.disabled = true;
+            if (oIdx === item.answer) ob.classList.add("is-correct");
+            else if (oIdx === chosen) ob.classList.add("is-wrong");
+          }
+          ob.innerHTML = `<span class="opt-key">${keys[oIdx]}.</span><span>${optText}</span>`;
+          ob.addEventListener("click", () => {
+            if (!state.answers[setObj.id]) state.answers[setObj.id] = {};
+            state.answers[setObj.id][idx] = oIdx;
+            saveState();
+            render();
+          });
+          opts.appendChild(ob);
+        });
+        card.appendChild(opts);
+
+        if (chosen !== null) {
+          const isOk = chosen === item.answer;
+          const fb = document.createElement("div");
+          fb.className = "feedback " + (isOk ? "ok" : "err");
+          fb.textContent = (isOk ? "Correct — " : "Not quite — ") + item.explain;
+          card.appendChild(fb);
+        }
+        container.appendChild(card);
+      });
+
+      const st = getSetStats(setObj);
+      document.getElementById("setStatus").textContent = st.done
+        ? `Set complete: ${st.correct}/${st.total} correct.`
+        : `Answered ${st.answered}/${st.total} items in ${setObj.code}.`;
+
+      const nextBtn = document.getElementById("nextSetBtn");
+      if (setIdx < SETS.length - 1) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = `Next: ${SETS[setIdx + 1].code} →`;
+        nextBtn.onclick = () => {
+          currentSetId = SETS[setIdx + 1].id;
+          window.history.replaceState(null, "", "#" + currentSetId);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "Back to Briefing 1";
+        nextBtn.onclick = () => {
+          currentSetId = SETS[0].id;
+          window.history.replaceState(null, "", "#" + currentSetId);
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      delete state.answers[currentSetId];
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    window.addEventListener("hashchange", () => {
+      currentSetId = resolveInitialSet();
+      render();
+    });
+
+    initTheme();
+    render();
+  </script>
+</body>
+</html>

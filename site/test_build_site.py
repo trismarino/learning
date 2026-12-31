@@ -77,6 +77,8 @@ class TestBuildSite(unittest.TestCase):
             "music/index.html",
             "music/visualizers/bouncy-bass-lab.html",
             "cooking/index.html",
+            "creativity/index.html",
+            "creativity/visualizers/fast-pass-quick-check.html",
             "docs/index.html",
             "docs/index.json",
             "docs/math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.html",
@@ -187,11 +189,18 @@ class TestBuildSite(unittest.TestCase):
         self.assertIn("Baking: Bread &amp; Pastries", cooking_units)
         self.assertIn("Drinks: Coffee &amp; Tea", cooking_units)
 
+        creativity_portal = (self.out_dir / "creativity" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Pass 1 · Fast-Pass Overview Arc", creativity_portal)
+        for fp_id in ("fp-01", "fp-02", "fp-03", "fp-04", "fp-05", "fp-06", "fp-07"):
+            self.assertIn(f"visualizers/fast-pass-quick-check.html#{fp_id}", creativity_portal)
+        self.assertIn("01-axes-and-periodic-tables.html", creativity_portal)
+
         home = (self.out_dir / "index.html").read_text(encoding="utf-8")
         self.assertIn("Open Math Units", home)
         self.assertIn("math/studio.html", home)
         self.assertIn("Open Music Units", home)
         self.assertIn("Open Cooking Tracks", home)
+        self.assertIn("Open Creativity", home)
 
     def test_airy_step_by_step_lesson_reader(self) -> None:
         math_lesson = (
@@ -234,7 +243,7 @@ class TestBuildSite(unittest.TestCase):
         self.assertGreaterEqual(len(ready_cards), 15)
 
         domains = {c.get("domain") for c in ready_cards}
-        for expected_domain in ("Languages", "Math", "Music", "Cooking", "Cross-Domain"):
+        for expected_domain in ("Languages", "Math", "Music", "Cooking", "Creativity", "Cross-Domain"):
             self.assertIn(expected_domain, domains)
 
         for card in cards:
@@ -312,6 +321,26 @@ class TestBuildSite(unittest.TestCase):
             "09-quests-abd-bridge.html",
         ]
         fp_dir = self.out_dir / "docs" / "math-study" / "tracks" / "schroder-analysis" / "fast-pass"
+        for name in expected_docs:
+            page = (fp_dir / name).read_text(encoding="utf-8")
+            self.assertIn('data-default-mode="step"', page, f"{name} missing step mode default")
+            self.assertIn('<figure class="hub-svg-diagram">', page, f"{name} missing inline SVG figure")
+            self.assertIn("<svg", page, f"{name} missing <svg>")
+            self.assertIn("Lesson Recall", page, f"{name} missing Lesson Recall block")
+
+    def test_creativity_fast_pass_briefings_step_mode_and_svgs(self) -> None:
+        expected_docs = [
+            "00-full-arc-map.html",
+            "01-foundations-conceptual-spaces.html",
+            "02-space-mapping-and-periodic-gaps.html",
+            "03-atomic-modification-operators.html",
+            "04-synthesis-blending-and-analogy.html",
+            "05-generalization-lifting-and-algebra.html",
+            "06-rule-breaking-and-perspective-shifts.html",
+            "07-human-ai-co-creation-and-anti-collapse.html",
+            "08-pass-2-studio-bridge.html",
+        ]
+        fp_dir = self.out_dir / "docs" / "creativity-study" / "fast-pass"
         for name in expected_docs:
             page = (fp_dir / name).read_text(encoding="utf-8")
             self.assertIn('data-default-mode="step"', page, f"{name} missing step mode default")

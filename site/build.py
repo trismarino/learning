@@ -46,6 +46,7 @@ EXCLUDED_REL_PREFIXES = (
 VISUALIZER_DEST_MAP = {
     "math-study/tracks/schroder-analysis/visualizers/01-cantor-diagonal-explorer.html": "math/visualizers/01-cantor-diagonal-explorer.html",
     "music-study/sound-design/visualizers/bouncy-bass-lab.html": "music/visualizers/bouncy-bass-lab.html",
+    "creativity-study/visualizers/fast-pass-quick-check.html": "creativity/visualizers/fast-pass-quick-check.html",
 }
 
 DOMAIN_META = {
@@ -107,6 +108,7 @@ def build_hub_strip(from_file_posix: str, active_nav: str, *, show_theme_btn: bo
         f'      {link_to("math/index.html", "math", "Math")}\n'
         f'      {link_to("music/index.html", "music", "Music")}\n'
         f'      {link_to("cooking/index.html", "cooking", "Cooking")}\n'
+        f'      {link_to("creativity/index.html", "creativity", "Creativity")}\n'
         f'      {link_to("docs/index.html", "library", "Library")}\n'
         "    </div>\n"
         '    <div class="hub-strip-actions">\n'
@@ -1293,6 +1295,202 @@ def export_music_and_cooking_portals(out_dir: Path, docs_records: list[dict[str,
     write_text(out_dir / cooking_posix, cooking_html)
 
 
+def export_creativity_portal(out_dir: Path, docs_records: list[dict[str, str]]) -> None:
+    """Copy Creativity Fast-Pass Quick-Check app and generate Two-Pass Spiral Creativity portal."""
+    docs_by_rel = {d["rel_path"]: d for d in docs_records}
+
+    # Copy Fast-Pass Quick-Check app
+    qc_src = REPO_ROOT / "creativity-study" / "visualizers" / "fast-pass-quick-check.html"
+    qc_dest = out_dir / "creativity" / "visualizers" / "fast-pass-quick-check.html"
+    qc_dest.parent.mkdir(parents=True, exist_ok=True)
+    raw_qc = qc_src.read_text(encoding="utf-8")
+    strip_qc = (
+        '<div style="background:#111827;color:#e5e7eb;padding:7px 14px;font-family:system-ui,sans-serif;font-size:13px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #374151;flex-wrap:wrap;">'
+        '<a href="../../index.html" style="color:#93c5fd;text-decoration:none;font-weight:700;">学 Learning Hub</a>'
+        '<a href="../index.html" style="color:#d1d5db;text-decoration:none;">← Creativity Portal</a>'
+        '<a href="../../docs/creativity-study/fast-pass/00-full-arc-map.html" style="color:#d1d5db;text-decoration:none;">Pass 1 Full-Arc Map</a>'
+        "</div>"
+    )
+    if "<body>" in raw_qc:
+        raw_qc = raw_qc.replace("<body>", f"<body>\n{strip_qc}", 1)
+    write_text(qc_dest, raw_qc)
+
+    creativity_posix = "creativity/index.html"
+
+    def doc_link(rel_path: str) -> str | None:
+        d = docs_by_rel.get(rel_path)
+        return rel_href(creativity_posix, f"docs/{d['html_rel']}") if d else None
+
+    def ref_cards_for(paths: list[str]) -> str:
+        cards: list[str] = []
+        for rpath in paths:
+            d = docs_by_rel.get(rpath)
+            if not d:
+                continue
+            href = html.escape(rel_href(creativity_posix, f"docs/{d['html_rel']}"))
+            cards.append(
+                f'<a class="hub-doc-link-card" href="{href}">'
+                f'<span class="hub-doc-meta">{html.escape(d["rel_path"])}</span>'
+                f'<span class="hub-doc-title">{html.escape(d["title"])}</span>'
+                f'<span class="hub-doc-excerpt">{html.escape(d["excerpt"])}</span>'
+                "</a>"
+            )
+        return "\n".join(cards)
+
+    # Pass 1 · Fast-Pass Overview Arc (00–08)
+    pass1_specs = [
+        ("00", "Full-Arc Map: How Ideas Are Mapped, Fused, Lifted & Broken", "Two-Pass Spiral overview, optional Pass 1b valve, and all 7 families at a glance.", "creativity-study/fast-pass/00-full-arc-map.md", None),
+        ("01", "Conceptual Spaces, Gravity Wells & Boden's Three Tiers", "Why brains and AIs collapse into clichés, Exploratory/Combinational/Transformational tiers, and Geneplore gears.", "creativity-study/fast-pass/01-foundations-conceptual-spaces.md", "fp-01"),
+        ("02", "Dimensional Axes, Zwicky Boxes & Periodic-Table Gaps", "Orthogonal axes, Cross-Consistency Assessment, Mendeleev 2×2 analogy quads, seams, and MAP-Elites.", "creativity-study/fast-pass/02-space-mapping-and-periodic-gaps.md", "fp-02"),
+        ("03", "Modifying One Idea Without Bloat (SIT, TRIZ & Variation)", "Closed-World SIT templates, TRIZ 4 Physical Separations, Design Heuristics, formal variation, and Janusian thinking.", "creativity-study/fast-pass/03-atomic-modification-operators.md", "fp-03"),
+        ("04", "Fusing Ideas Without Mush (Blending, Bisociation & Bridges)", "Double-Scope blending, Koestler's Bisociation pivot, Synectics, Concept Slippage, and Hidden Bridges.", "creativity-study/fast-pass/04-synthesis-blending-and-analogy.md", "fp-04"),
+        ("05", "Turning One Idea Into a Whole Family (Lifting & Algebra)", "Abstraction Laddering, Pólya Constants-to-Variables, Invariant Transplant, Concept Algebra, and Reification.", "creativity-study/fast-pass/05-generalization-lifting-and-algebra.md", "fp-05"),
+        ("06", "Rewriting the Space (C-K Theory, Axioms & Constraints)", "C-K expansive partitions, Non-Euclidean Axiom Negation ripples, Oulipo constraints, and perspective lenses.", "creativity-study/fast-pass/06-rule-breaking-and-perspective-shifts.md", "fp-06"),
+        ("07", "Beating Mode Collapse (Human + AI Ideation Craft)", "Typicality bias, Cliché Quarantine, Verbalized Tail Sampling, entropy audits, and the 4-Axis Fertility Rubric.", "creativity-study/fast-pass/07-human-ai-co-creation-and-anti-collapse.md", "fp-07"),
+        ("08", "Bridge: From Pass 1 Overview to Active Creative Mastery", "Chaining 2–3 orthogonal operators, domain entry points, and choosing selective Pass 2 deep-dives.", "creativity-study/fast-pass/08-pass-2-studio-bridge.md", None),
+    ]
+
+    p1_rows: list[str] = []
+    for code, title, desc, rel_path, qc_id in pass1_specs:
+        dhref = doc_link(rel_path)
+        actions: list[str] = []
+        if dhref:
+            actions.append(f'<a class="hub-btn primary" href="{html.escape(dhref)}">Read Briefing →</a>')
+        if qc_id:
+            actions.append(f'<a class="hub-btn" href="visualizers/fast-pass-quick-check.html#{html.escape(qc_id)}">Quick-Check ↗</a>')
+        p1_rows.append(
+            '<div class="module-row">'
+            f'<span class="module-num">{html.escape(code)}</span>'
+            '<div class="module-main">'
+            f'<div class="module-title-line">{html.escape(title)} <span class="hub-pill status-ready">Ready</span></div>'
+            f'<p class="module-meta">{html.escape(desc)}</p>'
+            "</div>"
+            f'<div class="module-actions">{"".join(actions)}</div>'
+            "</div>"
+        )
+
+    pass1_box = (
+        '<details class="unit-box" open>'
+        "<summary>"
+        '<div class="unit-summary-left">'
+        '<span class="unit-chevron" aria-hidden="true">▶</span>'
+        "<div>"
+        '<div class="unit-eyebrow">Pass 1 · Fast-Pass Overview Arc</div>'
+        '<h3 class="unit-summary-title">Seven-Family Landscape &amp; Operator Literacy (Zero Blocking Gates)</h3>'
+        '<p class="unit-summary-sub">Sweep all 7 creativity families in ~10–15 min Step-by-Step briefings + 5-item Quick-Checks before diving deep</p>'
+        "</div>"
+        "</div>"
+        '<div class="unit-summary-badges"><span class="hub-pill status-active">Start Here</span><span class="hub-pill">9 docs · 7 quick-checks</span></div>'
+        "</summary>"
+        f'<div class="unit-box-body"><div class="module-list">{"".join(p1_rows)}</div></div>'
+        "</details>"
+    )
+
+    # Pass 2 · Selective Active Creative Mastery
+    lesson1_href = doc_link("creativity-study/lessons/01-axes-and-periodic-tables.md")
+    pass2_specs = [
+        ("2.1", "Space Mapping, Zwicky Boxes & Periodic-Table Quads", "Full Pass 2 deep lesson with inline 2×2 Mendeleev quad diagrams and hands-on synthesis prompt.", lesson1_href, True),
+        ("2.2", "Closed-World Modifications (SIT, TRIZ & Formal Variation)", "On-demand deep lesson + live sprint when you target atomic modifications.", None, False),
+        ("2.3", "Double-Scope Blending, Bisociation & Hidden Bridges", "On-demand deep lesson + live sprint for non-mush cross-domain synthesis.", None, False),
+        ("2.4", "Generalization, Parameterization & Concept Algebra", "On-demand deep lesson + live sprint for turning one idea into a whole family.", None, False),
+        ("2.5", "C-K Expansive Partitions, Axiom Negation & Enabling Constraints", "On-demand deep lesson + live sprint for rewriting the rules of a space.", None, False),
+    ]
+    p2_rows: list[str] = []
+    for code, title, desc, lhref, ready in pass2_specs:
+        badge = '<span class="hub-pill status-ready">Ready</span>' if ready else '<span class="hub-pill status-planned">On Demand</span>'
+        act = f'<a class="hub-btn primary" href="{html.escape(lhref)}">Read Lesson 1 →</a>' if lhref else '<span class="hub-pill status-planned">Unlock in Pass 2</span>'
+        p2_rows.append(
+            f'<div class="module-row{" is-planned" if not ready else ""}">'
+            f'<span class="module-num">{html.escape(code)}</span>'
+            '<div class="module-main">'
+            f'<div class="module-title-line">{html.escape(title)} {badge}</div>'
+            f'<p class="module-meta">{html.escape(desc)}</p>'
+            "</div>"
+            f'<div class="module-actions">{act}</div>'
+            "</div>"
+        )
+
+    pass2_box = (
+        '<details class="unit-box" open>'
+        "<summary>"
+        '<div class="unit-summary-left">'
+        '<span class="unit-chevron" aria-hidden="true">▶</span>'
+        "<div>"
+        '<div class="unit-eyebrow">Pass 2 · Selective Active Mastery</div>'
+        '<h3 class="unit-summary-title">Deep Lessons &amp; Live Creative Sprints</h3>'
+        '<p class="unit-summary-sub">Enter any family pulled by your music, writing, games, UI, or cooking work (or use Pass 1b deep-reads first)</p>'
+        "</div>"
+        "</div>"
+        '<div class="unit-summary-badges"><span class="hub-pill">Lesson 1 Ready</span><span class="hub-pill">5 tracks</span></div>'
+        "</summary>"
+        f'<div class="unit-box-body"><div class="module-list">{"".join(p2_rows)}</div></div>'
+        "</details>"
+    )
+
+    creativity_ref_html = ref_cards_for(
+        [
+            "creativity-study/foundations/HOW_IDEAS_EMERGE.md",
+            "creativity-study/foundations/IDEA_OPERATORS_TOOLBOX.md",
+            "creativity-study/STUDY_PLAN.md",
+            "creativity-study/README.md",
+        ]
+    )
+
+    arc_href = html.escape(doc_link("creativity-study/fast-pass/00-full-arc-map.md") or "../docs/index.html")
+    l1_btn_href = html.escape(lesson1_href or "../docs/index.html")
+
+    creativity_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creativity &amp; Systematic Ideation · Learning Hub</title>
+  <link rel="icon" href="../hub/icons/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="stylesheet" href="../hub/hub.css" />
+  <script defer src="../hub/sync.js"></script>
+  <script defer src="../hub/hub.js"></script>
+</head>
+<body class="hub-page">
+{build_hub_strip(creativity_posix, "creativity", show_theme_btn=True)}
+<main class="hub-container">
+  <section class="hub-hero">
+    <h1>Creativity &amp; Systematic Ideation</h1>
+    <p>A Two-Pass Spiral for understanding how new ideas emerge—sweeping all seven ideation families fast in Pass 1 before diving deep on the techniques you want to master in Pass 2.</p>
+    <div class="hub-hero-actions">
+      <a class="hub-btn primary" href="{arc_href}">Start Pass 1: Full-Arc Map →</a>
+      <a class="hub-btn" href="visualizers/fast-pass-quick-check.html#fp-01">Fast-Pass Quick-Checks ↗</a>
+      <a class="hub-btn" href="{l1_btn_href}">Pass 2 Lesson 1: Axes &amp; Periodic Tables</a>
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Two-Pass Spiral Curriculum</h2>
+      <p>Pass 1 builds landscape literacy across all seven families; Pass 2 builds active creative reflex selectively</p>
+    </div>
+    <div class="unit-stack">
+      {pass1_box}
+      {pass2_box}
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Foundations &amp; Operator Toolbox</h2>
+      <p>Mental models, symptom-based operator lookups, and Two-Pass study roadmap</p>
+    </div>
+    <div class="ref-shelf">
+      {creativity_ref_html}
+    </div>
+  </section>
+</main>
+</body>
+</html>
+"""
+    write_text(out_dir / creativity_posix, creativity_html)
+
+
 def chunk_rendered_doc(body_html: str) -> tuple[str, list[dict[str, Any]]]:
     """Split top-level rendered Markdown HTML at <h2> boundaries into structured section dicts."""
     lines = body_html.splitlines()
@@ -1373,6 +1571,7 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
         "math-study": ("Math Units", "math/index.html"),
         "music-study": ("Music Units", "music/index.html"),
         "cooking-study": ("Cooking Tracks", "cooking/index.html"),
+        "creativity-study": ("Creativity", "creativity/index.html"),
     }
     reference_index_names = {
         "README.md",
@@ -1380,6 +1579,7 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
         "PROOF_TOOLBOX.md",
         "TECHNIQUE_TOOLBOX.md",
         "SOUND_DESIGN_TOOLBOX.md",
+        "IDEA_OPERATORS_TOOLBOX.md",
     }
 
     for rel_path in md_files:
@@ -1436,6 +1636,8 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
             active_nav = "music"
         elif top_dir == "cooking-study":
             active_nav = "cooking"
+        elif top_dir == "creativity-study":
+            active_nav = "creativity"
 
         hub_css_href = html.escape(rel_href(out_posix, "hub/hub.css"))
         hub_js_src = html.escape(rel_href(out_posix, "hub/hub.js"))
@@ -2085,7 +2287,64 @@ def build_discover_feed(
             }
         )
 
-    # ---- 5. Cross-Domain Connections ----
+    # ---- 5. Creativity & Systematic Ideation ----
+    if "creativity-study/fast-pass/00-full-arc-map.md" in docs_by_rel:
+        d = docs_by_rel["creativity-study/fast-pass/00-full-arc-map.md"]
+        cards.append(
+            {
+                "id": "creativity-fast-pass-arc",
+                "domain": "Creativity",
+                "domain_key": "creativity",
+                "kind": "Pass 1 · Fast-Pass",
+                "status": "ready",
+                "title": "Two-Pass Creativity Arc: Seven Families in One Sweep",
+                "hook": "Map conceptual spaces, Mendeleev periodic quads, SIT/TRIZ operators, double-scope blends, lifting, axiom breaks, and AI anti-collapse in 10–15 min briefings.",
+                "time_hint": "10–15 min / briefing",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Open Full-Arc Map →",
+                "secondary_href": "creativity/index.html",
+                "secondary_cta": "Creativity Portal",
+                "tags": ["Pass 1", "7 Briefings"],
+            }
+        )
+    cards.append(
+        {
+            "id": "creativity-fast-pass-checks",
+            "domain": "Creativity",
+            "domain_key": "creativity",
+            "kind": "Interactive Quick-Check",
+            "status": "ready",
+            "title": "Creativity Fast-Pass Quick-Checks (35 Items)",
+            "hook": "Spot cliché gravity wells, complete 2×2 Mendeleev quads, separate Double-Scope blends from skins, and diagnose LLM mode collapse across 7 sets.",
+            "time_hint": "3 min / set",
+            "href": "creativity/visualizers/fast-pass-quick-check.html#fp-01",
+            "cta": "Launch Quick-Checks ↗",
+            "secondary_href": "creativity/index.html",
+            "secondary_cta": "Creativity Portal",
+            "tags": ["Zero-Spoiler", "Offline App"],
+        }
+    )
+    if "creativity-study/lessons/01-axes-and-periodic-tables.md" in docs_by_rel:
+        d = docs_by_rel["creativity-study/lessons/01-axes-and-periodic-tables.md"]
+        cards.append(
+            {
+                "id": "creativity-lesson-01",
+                "domain": "Creativity",
+                "domain_key": "creativity",
+                "kind": "Pass 2 · Deep Lesson",
+                "status": "ready",
+                "title": "Lesson 1: Dimensional Axes & Periodic-Table Gaps",
+                "hook": "Decompose crowded genres into orthogonal axes, prune only real impossibilities, and use 2×2 analogy quads to predict unbuilt ideas.",
+                "time_hint": "8 min read",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Lesson 1 →",
+                "secondary_href": "creativity/index.html",
+                "secondary_cta": "Creativity Portal",
+                "tags": ["Zwicky Box", "Periodic Table"],
+            }
+        )
+
+    # ---- 6. Cross-Domain Connections ----
     cc_path = REPO_ROOT / "CROSS_CONNECTIONS.md"
     if cc_path.is_file() and "CROSS_CONNECTIONS.md" in docs_by_rel:
         cur_heading: str | None = None
@@ -2248,13 +2507,32 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
           <a class="hub-btn" href="docs/cooking-study/foundations/HEAT_EXTRACTION_SCIENCE.html">Heat Science</a>
         </div>
       </article>
+
+      <article class="hub-card">
+        <div class="hub-card-top">
+          <div>
+            <h2>Creativity &amp; Ideation</h2>
+            <p>Two-Pass Spiral across 7 ideation families: axes, periodic quads, SIT/TRIZ, blending, lifting &amp; anti-collapse.</p>
+          </div>
+          <span class="hub-card-icon">✦</span>
+        </div>
+        <div class="hub-pill-row">
+          <span class="hub-pill accent">Pass 1: 7 Briefings</span>
+          <span class="hub-pill">35 Quick-Checks</span>
+        </div>
+        <div class="hub-card-links">
+          <a class="hub-btn primary" href="creativity/index.html">Open Creativity</a>
+          <a class="hub-btn" href="docs/creativity-study/fast-pass/00-full-arc-map.html">Full-Arc Map</a>
+          <a class="hub-btn" href="creativity/visualizers/fast-pass-quick-check.html#fp-01">Quick-Checks ↗</a>
+        </div>
+      </article>
     </section>
 
     <section class="hub-card">
       <div class="hub-card-top">
         <div>
           <h2>System &amp; Cross-Domain Connections</h2>
-          <p>Explore recurring structural patterns across mathematics, languages, music, and cooking, or browse all {docs_count} rendered lessons.</p>
+          <p>Explore recurring structural patterns across mathematics, languages, music, cooking, and creativity, or browse all {docs_count} rendered lessons.</p>
         </div>
         <div class="hub-btn-row">
           <a class="hub-btn" href="docs/CROSS_CONNECTIONS.html">Cross Connections</a>
@@ -2273,6 +2551,7 @@ def build_hub_home(out_dir: Path, counts: dict[str, int], docs_count: int) -> No
         <button type="button" class="hub-filter-pill" data-discover-filter="math">Math</button>
         <button type="button" class="hub-filter-pill" data-discover-filter="music">Music</button>
         <button type="button" class="hub-filter-pill" data-discover-filter="cooking">Cooking</button>
+        <button type="button" class="hub-filter-pill" data-discover-filter="creativity">Creativity</button>
         <button type="button" class="hub-filter-pill" data-discover-filter="cross">Cross-Domain</button>
       </div>
       <div class="hub-discover-actions">
@@ -2311,6 +2590,7 @@ def build_site(out_dir: Path) -> dict[str, int]:
     docs_records = render_curated_docs(out_dir)
     export_math_units_hub(out_dir, math_sets, docs_records)
     export_music_and_cooking_portals(out_dir, docs_records)
+    export_creativity_portal(out_dir, docs_records)
     discover_ready = build_discover_feed(out_dir, math_sets, docs_records)
     counts = {**lang_counts, **math_counts, "docs": len(docs_records), "discover_ready": discover_ready}
     build_hub_home(out_dir, counts, len(docs_records))
