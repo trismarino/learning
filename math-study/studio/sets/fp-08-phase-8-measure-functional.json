@@ -1,0 +1,108 @@
+{
+  "id": "fp-08-phase-8-measure-functional",
+  "title": "Fast-Pass 8: Measure, Lebesgue Slicing & Function Spaces",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 8. Test Cantor null sets, Lebesgue slicing, MCT/Fatou/DCT, and Hilbert-space geometry.",
+  "clusters": [
+    {
+      "id": "fp8-c1",
+      "title": "Phase 8 Reading Checks",
+      "subtitle": "Concepts: AN-8.1 – AN-8.7",
+      "items": [
+        {
+          "id": "fp8_1_cantor_size",
+          "title": "1. Separating Cardinality from Measure",
+          "concept_ids": ["AN-8.2"],
+          "type": "mcq_why",
+          "prompt": "Which statement accurately describes the middle-thirds Cantor set inside $[0, 1]$?",
+          "options": [
+            {"id": "both", "label": "Uncountable cardinality, yet Lebesgue measure zero"},
+            {"id": "cnt", "label": "Countable cardinality, and Lebesgue measure zero"},
+            {"id": "pos", "label": "Uncountable cardinality, and Lebesgue measure $1/2$"},
+            {"id": "empty", "label": "Eventually becomes the empty set"}
+          ],
+          "correct_option": "both",
+          "why_prompt": "What phrase do authors write when a statement holds everywhere except on a set of measure zero?",
+          "hints": [
+            "Removed lengths sum to 1/3 + 2/9 + 4/27 + ... = 1."
+          ]
+        },
+        {
+          "id": "fp8_2_slicing_cloze",
+          "title": "2. Riemann vs. Lebesgue Slicing",
+          "concept_ids": ["AN-8.4"],
+          "type": "cloze",
+          "prompt": "Compare how the two integrals partition space:",
+          "segments": [
+            {"kind": "text", "text": "Riemann partitions the "},
+            {"kind": "select", "id": "r_axis", "options": ["horizontal domain (x-axis)", "vertical range (y-axis)"], "answer": "horizontal domain (x-axis)"},
+            {"kind": "text", "text": ", whereas Lebesgue partitions the "},
+            {"kind": "select", "id": "l_axis", "options": ["vertical range (y-axis)", "horizontal domain (x-axis)"], "answer": "vertical range (y-axis)"},
+            {"kind": "text", "text": " and multiplies each height by the measure of its "},
+            {"kind": "select", "id": "set_type", "options": ["preimage set", "derivative"], "answer": "preimage set"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Think about how Lebesgue computes Dirichlet's function in one line: 1 * mu(Q) + 0 * mu(irrationals) = 0."
+          ]
+        },
+        {
+          "id": "fp8_3_dct_bug",
+          "title": "3. Spot the Bug: Dominated Convergence Theorem",
+          "concept_ids": ["AN-8.5"],
+          "type": "spot_bug",
+          "prompt": "Click the flawed line in this Dominated Convergence argument for the shrinking spike $f_n$ (height $n$, width $2/n$, area $1$):",
+          "lines": [
+            {"num": 1, "text": "For every fixed $x \\in [0, 1]$, the spike passes to the left of $x$, so $f_n(x) \\to 0$ pointwise."},
+            {"num": 2, "text": "For every $n$, we bound the spike height by $g(x) = \\sup_k f_k(x)$."},
+            {"num": 3, "text": "By the Dominated Convergence Theorem, $\\lim_{n \\to \\infty} \\int_0^1 f_n(x)\\,dx = \\int_0^1 0\\,dx = 0$."},
+            {"num": 4, "text": "Yet each triangle has area $\\frac{1}{2} \\cdot \\frac{2}{n} \\cdot n = 1$, giving a contradiction."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "What extra requirement on the dominating function g was never checked?",
+          "hints": [
+            "DCT requires an INTEGRABLE ceiling: integral of g < infinity."
+          ]
+        },
+        {
+          "id": "fp8_4_limit_sort",
+          "title": "4. Matching the Big Three Limit Theorems",
+          "concept_ids": ["AN-8.4", "AN-8.5"],
+          "type": "bucket_sort",
+          "prompt": "Match each hypothesis-and-conclusion signature to its theorem:",
+          "buckets": [
+            "Monotone Convergence Theorem",
+            "Fatou's Lemma",
+            "Dominated Convergence Theorem"
+          ],
+          "items": [
+            {"id": "l1", "label": "$0 \\le f_n \\uparrow f \\implies \\lim \\int f_n = \\int f$", "answer": "Monotone Convergence Theorem"},
+            {"id": "l2", "label": "$f_n \\ge 0 \\implies \\int \\liminf f_n \\le \\liminf \\int f_n$", "answer": "Fatou's Lemma"},
+            {"id": "l3", "label": "$f_n \\to f$ a.e. and $|f_n| \\le g$ with $\\int g < \\infty \\implies \\lim \\int f_n = \\int f$", "answer": "Dominated Convergence Theorem"}
+          ],
+          "hints": [
+            "Notice which theorem allows an inequality (mass loss), which uses monotonicity, and which uses an integrable roof g."
+          ]
+        },
+        {
+          "id": "fp8_5_hilbert",
+          "title": "5. What Makes L^2 Special Among L^p Spaces?",
+          "concept_ids": ["AN-8.6", "AN-8.7"],
+          "type": "mcq_why",
+          "prompt": "All $L^p$ spaces ($1 \\le p \\le \\infty$) are complete Banach spaces. What extra geometric structure makes $L^2$ a Hilbert space?",
+          "options": [
+            {"id": "inner", "label": "An inner product giving angles, orthogonality, and closest-point projections"},
+            {"id": "finite", "label": "It is finite-dimensional"},
+            {"id": "cont", "label": "Every function in $L^2$ is everywhere continuous"},
+            {"id": "bdd", "label": "Every function in $L^2$ is bounded"}
+          ],
+          "correct_option": "inner",
+          "why_prompt": "How does that inner product connect Phase 8 directly back to Phase 4's Fourier series and conditional expectation in probability?",
+          "hints": [
+            "<f, g> = integral of f * conj(g) d(mu)."
+          ]
+        }
+      ]
+    }
+  ]
+}

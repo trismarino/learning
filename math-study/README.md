@@ -28,11 +28,12 @@ math-study/
 ├── tracks/
 │   └── schroder-analysis/
 │       ├── SYLLABUS.md                # Full 8-phase self-contained syllabus & planned visualizers
-│       ├── lessons/                   # Self-contained lessons (10-part Concrete-to-Abstract Ladder)
-│       ├── exercises/                 # 6-rung scaffolded practice sets & reflection logs
+│       ├── fast-pass/                 # Pass 1 Reading-Literacy Arc (00 map, Phases 1-8, 09 Quests bridge)
+│       ├── lessons/                   # Pass 2 Self-contained deep-dive lessons & proofs
+│       ├── exercises/                 # Pass 2 6-rung scaffolded practice sets & reflection logs
 │       └── visualizers/               # Zero-dependency standalone HTML/CSS/JS interactive visualizers
 └── scripts/
-    └── map_check.py                   # Dependency validator, dashboard syncer, spaced-review & split CLI
+    └── map_check.py                   # Dependency validator, dashboard syncer, survey-phase & split CLI
 ```
 
 ---
@@ -50,7 +51,7 @@ To keep interactive study sessions sharp and avoid cluttering chat context:
 Requires Python 3 (standard library only; zero external dependencies).
 
 ```bash
-# 1. Validate schema, check for broken references or cycles, and print progress + active gaps + ready-next topics
+# 1. Validate schema, check for broken references or cycles, and print Two-Pass progress + active gaps + ready-next topics
 python3 scripts/map_check.py --check
 
 # 2. Regenerate knowledge-map/KNOWLEDGE_MAP.md from knowledge-map/concepts.json
@@ -59,7 +60,10 @@ python3 scripts/map_check.py --sync-md
 # 3. Check which concepts are due for spaced deep review (including implicit review notes)
 python3 scripts/map_check.py --review-due
 
-# 4. Split a coarse concept into fine-grained sub-concepts (add --dry-run to preview safely)
+# 4. Promote unknown concepts in Phase N (1..8) to 'surveyed' after completing its Pass 1 briefing + quick-check
+python3 scripts/map_check.py --survey-phase 1 --dry-run
+
+# 5. Split a coarse concept into fine-grained sub-concepts (add --dry-run to preview safely)
 python3 scripts/map_check.py --split PR-02 "PR-02a:Reading Quantifiers" "PR-02b:Negating Nested Quantifiers" --rewire-downstream --dry-run
 ```
 
@@ -74,7 +78,7 @@ Visualizers under `tracks/schroder-analysis/visualizers/` are standalone `.html`
 
 ## Math Practice Studio (`studio/` & `scripts/studio.py`)
 
-An offline-first local web app for interactive diagnostics and problem sets (KaTeX, MathLive WYSIWYG input + symbol bar, Parsons proof blocks, cloze, sorting, spot-the-bug, MCQ+Why, and paper/whiteboard photo uploads).
+An offline-first local web app for interactive diagnostics, Pass 1 Fast-Pass quick-checks (`fp-01`–`fp-08`), and Pass 2 problem sets (KaTeX, MathLive WYSIWYG input + symbol bar, Parsons proof blocks, cloze, sorting, spot-the-bug, MCQ+Why, and paper/whiteboard photo uploads).
 
 ```bash
 # One-time setup (already run if node_modules/ exists)
@@ -94,5 +98,6 @@ Saved attempts and attached photos are written to [submissions/](submissions/REA
 ## How to Start a Session
 
 1. Read `SESSION_LOG.md` to see where you left off.
-2. Run `python3 scripts/map_check.py --check` and `--review-due` to see active gaps, unlocked modules, and any concepts ready for deep review.
-3. If starting fresh: work through `diagnostics/00-baseline-diagnostic.md` (15–20 minutes, zero pressure) so we can seed `knowledge-map/concepts.json` accurately and generate only the bridge refreshers you actually need.
+2. Run `python3 scripts/map_check.py --check` to see Pass 1 Reading-Arc coverage, Pass 2 mastery, active gaps, and unlocked modules.
+3. **Pass 1 (Recommended first sweep)**: Open `tracks/schroder-analysis/fast-pass/00-full-arc-map.md`, read each Phase Briefing in Step-by-Step mode (~15–20 min), and clear its 5-item `fp-XX` Studio quick-check before running `python3 scripts/map_check.py --survey-phase N`.
+4. **Pass 2 (Deep-Dive Proofs)**: Use `tracks/schroder-analysis/fast-pass/09-quests-abd-bridge.md` (or linear order) to pick target modules in `tracks/schroder-analysis/lessons/`, clearing deferred prerequisite bridges just-in-time.

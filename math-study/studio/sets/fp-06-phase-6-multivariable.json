@@ -1,0 +1,106 @@
+{
+  "id": "fp-06-phase-6-multivariable",
+  "title": "Fast-Pass 6: Multivariable Linearization & Implicit Unfolding",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 6. Check norm equivalence, partial vs. Frechet traps, Lagrange multipliers, and local unfolding.",
+  "clusters": [
+    {
+      "id": "fp6-c1",
+      "title": "Phase 6 Reading Checks",
+      "subtitle": "Concepts: AN-6.1 – AN-6.6",
+      "items": [
+        {
+          "id": "fp6_1_norms",
+          "title": "1. Reading Norms in Finite vs. Infinite Dimensions",
+          "concept_ids": ["AN-6.1"],
+          "type": "cloze",
+          "prompt": "Check when switching norms changes which sequences converge:",
+          "segments": [
+            {"kind": "text", "text": "In finite-dimensional $\\mathbb{R}^n$, all norms are equivalent, so changing norms "},
+            {"kind": "select", "id": "rn_change", "options": ["never changes", "completely changes"], "answer": "never changes"},
+            {"kind": "text", "text": " which sets are open or compact. In "},
+            {"kind": "select", "id": "inf_dim", "options": ["infinite-dimensional", "1-dimensional"], "answer": "infinite-dimensional"},
+            {"kind": "text", "text": " spaces, different norms genuinely define different notions of convergence."}
+          ],
+          "hints": [
+            "Compare l1, l2, l-infinity in R^2 versus L^2 and sup-norm on C([0,1])."
+          ]
+        },
+        {
+          "id": "fp6_2_frechet",
+          "title": "2. Why Partial Derivatives Alone Are Not Enough",
+          "concept_ids": ["AN-6.2"],
+          "type": "mcq_why",
+          "prompt": "A student computes $\\frac{\\partial f}{\\partial x}(0, 0) = 0$ and $\\frac{\\partial f}{\\partial y}(0, 0) = 0$ and concludes $f$ is Frechet differentiable at $(0, 0)$. What is wrong?",
+          "options": [
+            {"id": "dirs", "label": "Partials only inspect coordinate axes and can miss jumps along diagonal paths"},
+            {"id": "eq", "label": "Both partials must be non-zero for a derivative to exist"},
+            {"id": "dim", "label": "Partial derivatives are not defined in 2D"},
+            {"id": "sec", "label": "Frechet differentiability requires all third derivatives to exist"}
+          ],
+          "correct_option": "dirs",
+          "why_prompt": "What extra condition on the partial derivatives near (0, 0) guarantees Frechet differentiability?",
+          "hints": [
+            "Think about whether the partial derivatives are continuous."
+          ]
+        },
+        {
+          "id": "fp6_3_chain_sort",
+          "title": "3. Mapping Multivariable Objects to Their Role",
+          "concept_ids": ["AN-6.3", "AN-6.4", "AN-6.5"],
+          "type": "bucket_sort",
+          "prompt": "Match each multivariable derivative object to the job it performs:",
+          "buckets": [
+            "First-order linear approximation",
+            "Second-order curvature & saddle test",
+            "Constrained extreme condition"
+          ],
+          "items": [
+            {"id": "m1", "label": "Jacobian matrix $J_f(x_0)$", "answer": "First-order linear approximation"},
+            {"id": "m2", "label": "Hessian matrix $H_f(x_0)$", "answer": "Second-order curvature & saddle test"},
+            {"id": "m3", "label": "$\\nabla f(x^*) = \\lambda \\nabla g(x^*)$", "answer": "Constrained extreme condition"}
+          ],
+          "hints": [
+            "Chain rule multiplies Jacobians; eigenvalues of Hessians classify minima/maxima/saddles."
+          ]
+        },
+        {
+          "id": "fp6_4_ift_bug",
+          "title": "4. Spot the Bug: Inverse Function Theorem Scope",
+          "concept_ids": ["AN-6.6"],
+          "type": "spot_bug",
+          "prompt": "Click the overclaimed step in this argument:",
+          "lines": [
+            {"num": 1, "text": "Let $T(r, \\theta) = (r\\cos\\theta, r\\sin\\theta)$ on the domain $r > 0, \\theta \\in \\mathbb{R}$."},
+            {"num": 2, "text": "Its Jacobian determinant is $\\det DT(r, \\theta) = r > 0$, which never vanishes on the domain."},
+            {"num": 3, "text": "By the Inverse Function Theorem, $T$ has a global inverse $T^{-1}$ defined on the whole domain."},
+            {"num": 4, "text": "Actually, $T(1, 0) = T(1, 2\\pi) = (1, 0)$, so $T$ is not globally injective."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "How does the conclusion of the Inverse Function Theorem actually qualify the inverse?",
+          "hints": [
+            "Notice the word 'global' versus 'local' neighborhood."
+          ]
+        },
+        {
+          "id": "fp6_5_implicit_circle",
+          "title": "5. Reading the Implicit Function Test on a Circle",
+          "concept_ids": ["AN-6.6"],
+          "type": "mcq_why",
+          "prompt": "For $F(x, y) = x^2 + y^2 - 1 = 0$, at which points does the Implicit Function Theorem fail to express $y$ locally as a smooth function of $x$?",
+          "options": [
+            {"id": "sides", "label": "$(1, 0)$ and $(-1, 0)$, where $\\partial F / \\partial y = 2y = 0$"},
+            {"id": "poles", "label": "$(0, 1)$ and $(0, -1)$, where $\\partial F / \\partial x = 2x = 0$"},
+            {"id": "all", "label": "Every point on the unit circle"},
+            {"id": "none", "label": "No point fails because $F$ is a polynomial"}
+          ],
+          "correct_option": "sides",
+          "why_prompt": "Geometrically, what happens to the circle's tangent line at those points?",
+          "hints": [
+            "Compute dF/dy = 2y and check where it vanishes on the circle."
+          ]
+        }
+      ]
+    }
+  ]
+}

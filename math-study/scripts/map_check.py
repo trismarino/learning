@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CONCEPTS_PATH = REPO_ROOT / "knowledge-map" / "concepts.json"
 DASHBOARD_PATH = REPO_ROOT / "knowledge-map" / "KNOWLEDGE_MAP.md"
 
-VALID_STATUSES = {"unknown", "gap", "rusty", "learning", "solid", "mastered"}
+VALID_STATUSES = {"unknown", "gap", "rusty", "surveyed", "learning", "solid", "mastered"}
 READY_PREREQ_STATUSES = {"solid", "mastered"}
 BLOCKING_STATUSES = {"gap", "rusty"}
 VALID_CONNECTION_TYPES = {
@@ -150,12 +150,16 @@ def validate_graph(data: dict[str, Any]) -> tuple[list[str], dict[str, dict[str,
 def compute_summary(
     by_id: dict[str, dict[str, Any]], today: dt.date
 ) -> dict[str, Any]:
-    counts = {s: 0 for s in ["mastered", "solid", "learning", "rusty", "gap", "unknown"]}
+    counts = {s: 0 for s in ["mastered", "solid", "learning", "surveyed", "rusty", "gap", "unknown"]}
     dependents: dict[str, list[str]] = defaultdict(list)
     for cid, node in by_id.items():
         counts[node["status"]] += 1
         for prereq in node["prerequisites"]:
             dependents[prereq].append(cid)
+
+    analysis_nodes = [n for n in by_id.values() if n["domain"] == "schroder-analysis"]
+    pass1_covered = sum(1 for n in analysis_nodes if n["status"] in {"surveyed", "learning", "solid", "mastered"})
+    pass2_solid = sum(1 for n in analysis_nodes if n["status"] in {"solid", "mastered"})
 
     active_gaps = [
         node
@@ -165,7 +169,7 @@ def compute_summary(
     ready_next = [
         node
         for node in by_id.values()
-        if node["status"] in {"unknown", "rusty", "gap", "learning"}
+        if node["status"] in {"unknown", "rusty", "gap", "learning", "surveyed"}
         and all(by_id[p]["status"] in READY_PREREQ_STATUSES for p in node["prerequisites"])
     ]
     due_reviews = []
@@ -186,6 +190,9 @@ def compute_summary(
     return {
         "total": len(by_id),
         "counts": counts,
+        "analysis_total": len(analysis_nodes),
+        "pass1_covered": pass1_covered,
+        "pass2_solid": pass2_solid,
         "active_gaps": active_gaps,
         "ready_next": ready_next,
         "due_reviews": due_reviews,
@@ -202,6 +209,11 @@ def render_markdown(data: dict[str, Any], by_id: dict[str, dict[str, Any]], toda
         "# Knowledge Map Dashboard",
         "",
         f"> Auto-generated from `knowledge-map/concepts.json` (last updated: `{data.get('updated_at', today.isoformat())}`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.",
+        "",
+        "## Two-Pass Spiral Progress",
+        "",
+        f"- **Pass 1 — Reading-Arc Coverage (`surveyed+`)**: **{summary['pass1_covered']} / {summary['analysis_total']}** Schröder concepts",
+        f"- **Pass 2 — Active Proof Mastery (`solid+`)**: **{summary['pass2_solid']} / {summary['analysis_total']}** Schröder concepts",
         "",
         "## Phase Architecture Overview",
         "",
@@ -225,10 +237,11 @@ def render_markdown(data: dict[str, Any], by_id: dict[str, dict[str, Any]], toda
         "| Status | Count | Meaning |",
         "| :--- | ---: | :--- |",
         f"| `mastered` | {counts['mastered']} | Independent Tier 4+ proof mastery & cross-thread synthesis |",
-        f"| `solid` | {counts['solid']} | Clean definition recall & Tier 3 execution; unlocks dependents |",
-        f"| `learning` | {counts['learning']} | Currently active in lessons / scaffolded practice |",
+        f"| `solid` | {counts['solid']} | Clean definition recall & Tier 3 execution; unlocks Pass 2 dependents |",
+        f"| `learning` | {counts['learning']} | Currently active in Pass 2 lessons / scaffolded proof practice |",
+        f"| `surveyed` | {counts['surveyed']} | Pass 1 reading briefing & quick-check complete (follows arguments) |",
         f"| `rusty` | {counts['rusty']} | Previously seen, needs quick bridge/warm-up |",
-        f"| `gap` | {counts['gap']} | Active prerequisite gap blocking downstream concepts |",
+        f"| `gap` | {counts['gap']} | Active prerequisite gap blocking Pass 2 downstream concepts |",
         f"| `unknown` | {counts['unknown']} | Not yet diagnosed or started |",
         "",
         "## Active Gaps & Blockers",
@@ -393,13 +406,74 @@ def split_concept(
     return 0
 
 
+def survey_phase(
+    data: dict[str, Any],
+    phase_num: int,
+    today: dt.date,
+    dry_run: bool,
+) -> int:
+    """Promote 'unknown' concepts in a Schröder phase (1..8) to 'surveyed' without downgrading existing progress."""
+    new_data = copy.deepcopy(data)
+    prefix = f"{phase_num}."
+    matched = [
+        n
+        for n in new_data["concepts"]
+        if n.get("domain") == "schroder-analysis" and str(n.get("phase", "")).startswith(prefix)
+    ]
+    if not matched:
+        print(f"ERROR: No schroder-analysis concepts found for phase {phase_num}.", file=sys.stderr)
+        return 1
+
+    promoted: list[str] = []
+    skipped: list[str] = []
+    next_rev = (today + dt.timedelta(days=14)).isoformat()
+    for node in matched:
+        if node["status"] == "unknown":
+            node["status"] = "surveyed"
+            node["confidence"] = max(int(node.get("confidence", 0)), 2)
+            node["last_reviewed"] = today.isoformat()
+            node["review_interval_days"] = 14
+            node["next_review"] = next_rev
+            if not str(node.get("notes", "")).strip():
+                node["notes"] = "Pass 1 Fast-Pass briefing & quick-check completed."
+            promoted.append(node["id"])
+        else:
+            skipped.append(f"{node['id']} ({node['status']})")
+
+    errors, _, _ = validate_graph(new_data)
+    if errors:
+        print("ERROR: survey_phase produced invalid graph:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    mode_tag = "[DRY RUN] " if dry_run else ""
+    print(f"{mode_tag}Phase {phase_num} survey promotion: {len(promoted)} promoted to 'surveyed', {len(skipped)} preserved.")
+    if promoted:
+        print(f"  + Promoted: {', '.join(promoted)}")
+    if skipped:
+        print(f"  = Preserved: {', '.join(skipped)}")
+
+    if not dry_run:
+        save_data(new_data)
+        print(f"Updated {CONCEPTS_PATH}. Run --sync-md to refresh KNOWLEDGE_MAP.md.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate, sync, review, and split the math-study knowledge graph."
+        description="Validate, sync, review, survey, and split the math-study knowledge graph."
     )
     parser.add_argument("--check", action="store_true", help="Validate DAG and print status summary.")
     parser.add_argument("--sync-md", action="store_true", help="Regenerate KNOWLEDGE_MAP.md from concepts.json.")
     parser.add_argument("--review-due", action="store_true", help="List concepts due for spaced deep review.")
+    parser.add_argument(
+        "--survey-phase",
+        type=int,
+        choices=range(1, 9),
+        metavar="PHASE",
+        help="Promote 'unknown' concepts in Schröder Phase N (1..8) to 'surveyed'.",
+    )
     parser.add_argument(
         "--split",
         nargs="+",
@@ -414,11 +488,11 @@ def main() -> int:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Preview --split without modifying concepts.json.",
+        help="Preview --split or --survey-phase without modifying concepts.json.",
     )
     args = parser.parse_args()
 
-    if not any([args.check, args.sync_md, args.review_due, args.split]):
+    if not any([args.check, args.sync_md, args.review_due, args.split, args.survey_phase is not None]):
         args.check = True
 
     data = load_data()
@@ -442,6 +516,9 @@ def main() -> int:
             dry_run=args.dry_run,
         )
 
+    if args.survey_phase is not None:
+        return survey_phase(data, args.survey_phase, today, dry_run=args.dry_run)
+
     summary = compute_summary(by_id, today)
 
     if args.check:
@@ -450,6 +527,10 @@ def main() -> int:
         print(
             f"OK: {summary['total']} concepts ({prereq_count} prerequisites, {track_count} Schroder analysis), "
             f"0 broken references, 0 cycles (topological sort length={len(topo_order)})."
+        )
+        print(
+            f"Pass 1 arc (surveyed+): {summary['pass1_covered']}/{summary['analysis_total']} | "
+            f"Pass 2 mastery (solid+): {summary['pass2_solid']}/{summary['analysis_total']}"
         )
         print("Status counts:", ", ".join(f"{k}={v}" for k, v in summary["counts"].items()))
         if summary["active_gaps"]:

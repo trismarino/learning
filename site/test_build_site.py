@@ -42,7 +42,7 @@ class TestBuildSite(unittest.TestCase):
     def test_expected_bundle_and_counts(self) -> None:
         self.assertGreaterEqual(self.counts["feed_cards"], 1200)
         self.assertEqual(self.counts["passages"], 3)
-        self.assertEqual(self.counts["math_sets"], 3)
+        self.assertGreaterEqual(self.counts["math_sets"], 11)
         self.assertGreaterEqual(self.counts["math_visualizers"], 1)
         self.assertGreaterEqual(self.counts["docs"], 25)
 
@@ -151,6 +151,18 @@ class TestBuildSite(unittest.TestCase):
 
     def test_subject_portals_organized_around_units_and_tracks(self) -> None:
         math_units = (self.out_dir / "math" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Pass 1 · Fast-Pass Reading Arc", math_units)
+        for fp_id in (
+            "fp-01-phase-1-foundations",
+            "fp-02-phase-2-sequences-series",
+            "fp-03-phase-3-continuity-calculus",
+            "fp-04-phase-4-integration-series",
+            "fp-05-phase-5-metric-topology",
+            "fp-06-phase-6-multivariable",
+            "fp-07-phase-7-forms-stokes",
+            "fp-08-phase-8-measure-functional",
+        ):
+            self.assertIn(f"studio.html?set={fp_id}", math_units)
         self.assertIn("Unit 0", math_units)
         self.assertIn("Phase 1", math_units)
         self.assertIn("Phase 8", math_units)
@@ -285,6 +297,27 @@ class TestBuildSite(unittest.TestCase):
         self.assertIn('<figure class="hub-svg-diagram">', math_lesson)
         self.assertIn("<svg", math_lesson)
         self.assertIn("Lesson Recall", math_lesson)
+
+    def test_fast_pass_briefings_step_mode_and_svgs(self) -> None:
+        expected_docs = [
+            "00-full-arc-map.html",
+            "01-phase-1-foundations-and-completeness.html",
+            "02-phase-2-sequences-and-series.html",
+            "03-phase-3-continuity-and-1d-calculus.html",
+            "04-phase-4-integration-and-function-series.html",
+            "05-phase-5-metric-and-topological-spaces.html",
+            "06-phase-6-multivariable-calculus.html",
+            "07-phase-7-multivariable-integration-and-forms.html",
+            "08-phase-8-measure-lebesgue-and-functional-analysis.html",
+            "09-quests-abd-bridge.html",
+        ]
+        fp_dir = self.out_dir / "docs" / "math-study" / "tracks" / "schroder-analysis" / "fast-pass"
+        for name in expected_docs:
+            page = (fp_dir / name).read_text(encoding="utf-8")
+            self.assertIn('data-default-mode="step"', page, f"{name} missing step mode default")
+            self.assertIn('<figure class="hub-svg-diagram">', page, f"{name} missing inline SVG figure")
+            self.assertIn("<svg", page, f"{name} missing <svg>")
+            self.assertIn("Lesson Recall", page, f"{name} missing Lesson Recall block")
 
 
 if __name__ == "__main__":

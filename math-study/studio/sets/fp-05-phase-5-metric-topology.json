@@ -1,0 +1,106 @@
+{
+  "id": "fp-05-phase-5-metric-topology",
+  "title": "Fast-Pass 5: Metric Spaces, Contractions & Compactness",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 5. Test metric norms, Banach Fixed Point traps, infinite-dimensional compactness, and flagship theorems.",
+  "clusters": [
+    {
+      "id": "fp5-c1",
+      "title": "Phase 5 Reading Checks",
+      "subtitle": "Concepts: AN-5.1 – AN-5.8",
+      "items": [
+        {
+          "id": "fp5_1_sup_norm",
+          "title": "1. Translating Uniform Convergence into Metric Distance",
+          "concept_ids": ["AN-5.1"],
+          "type": "mcq_why",
+          "prompt": "On the space $C([a, b])$, what does convergence $d(f_n, f) \\to 0$ under the supremum norm $\\|f - g\\|_\\infty = \\sup_x |f(x) - g(x)|$ mean?",
+          "options": [
+            {"id": "unif", "label": "$f_n \\to f$ uniformly on $[a, b]$"},
+            {"id": "pt", "label": "$f_n \\to f$ only pointwise on $[a, b]$"},
+            {"id": "int", "label": "Only the integrals $\\int f_n \\to \\int f$"},
+            {"id": "der", "label": "The derivatives $f_n' \\to f'$ everywhere"}
+          ],
+          "correct_option": "unif",
+          "why_prompt": "In one sentence, explain why a single norm lets us treat a whole curve as one point.",
+          "hints": [
+            "sup_x |f_n(x) - f(x)| < epsilon traps the entire graph inside an epsilon-ribbon at once."
+          ]
+        },
+        {
+          "id": "fp5_2_banach_bug",
+          "title": "2. Spot the Bug: Banach Fixed Point Theorem",
+          "concept_ids": ["AN-5.5"],
+          "type": "spot_bug",
+          "prompt": "Click the flawed line in this fixed-point argument:",
+          "lines": [
+            {"num": 1, "text": "Let $X = (0, 1]$ with standard distance $d(x, y) = |x - y|$."},
+            {"num": 2, "text": "Define $T(x) = x / 2$, so $d(T(x), T(y)) = \\frac{1}{2} d(x, y)$ (a contraction with $c = 1/2$)."},
+            {"num": 3, "text": "By the Banach Fixed Point Theorem, $T$ has a unique fixed point $x^* \\in (0, 1]$."},
+            {"num": 4, "text": "Iterating $T$ from $x_0 = 1$ yields $1, 1/2, 1/4, \\dots$ converging to $x^*$."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "Where do the iterates try to go, and which hypothesis on X is missing?",
+          "hints": [
+            "Check whether (0, 1] is complete."
+          ]
+        },
+        {
+          "id": "fp5_3_compact_inf",
+          "title": "3. Why Closed + Bounded Fails in Infinite Dimensions",
+          "concept_ids": ["AN-5.6"],
+          "type": "mcq_why",
+          "prompt": "Consider the standard unit basis vectors $e_1, e_2, e_3, \\dots$ inside the closed unit ball of $\\ell^2$. Why do they disprove 'closed and bounded implies compact'?",
+          "options": [
+            {"id": "dist", "label": "Every pair satisfies $\\|e_j - e_k\\|_2 = \\sqrt{2}$, so no subsequence can converge"},
+            {"id": "unbdd", "label": "Their lengths grow to infinity as $k \\to \\infty$"},
+            {"id": "open", "label": "The closed unit ball in $\\ell^2$ is not closed"},
+            {"id": "cnt", "label": "The sequence has only finitely many distinct vectors"}
+          ],
+          "correct_option": "dist",
+          "why_prompt": "In metric spaces, what property defines compactness reliably across all dimensions?",
+          "hints": [
+            "A convergent sequence must be Cauchy—can terms separated by sqrt(2) ever bunch together?"
+          ]
+        },
+        {
+          "id": "fp5_4_three_thms",
+          "title": "4. Recognizing the Big Three Theorems in Papers",
+          "concept_ids": ["AN-5.8"],
+          "type": "bucket_sort",
+          "prompt": "Match each proof task to the theorem that performs it:",
+          "buckets": [
+            "Baire Category Theorem",
+            "Arzela-Ascoli Theorem",
+            "Stone-Weierstrass Theorem"
+          ],
+          "items": [
+            {"id": "t1", "label": "Extract a uniformly convergent subsequence from bounded equicontinuous functions", "answer": "Arzela-Ascoli Theorem"},
+            {"id": "t2", "label": "Approximate any continuous function on a compact set by a nice subalgebra", "answer": "Stone-Weierstrass Theorem"},
+            {"id": "t3", "label": "Prove a complete space cannot be a countable union of nowhere-dense sets", "answer": "Baire Category Theorem"}
+          ],
+          "hints": [
+            "Match 'equicontinuous' -> subsequence, 'algebra' -> approximation, 'nowhere dense' -> category."
+          ]
+        },
+        {
+          "id": "fp5_5_contraction_cloze",
+          "title": "5. Strict Contraction Factor",
+          "concept_ids": ["AN-5.5"],
+          "type": "cloze",
+          "prompt": "Check the exact inequality defining a contraction on a metric space:",
+          "segments": [
+            {"kind": "text", "text": "A map $T$ is a contraction if $d(T(x), T(y)) \\le c\\,d(x, y)$ with "},
+            {"kind": "select", "id": "c_range", "options": ["0 <= c < 1", "0 < c <= 1", "c < 2"], "answer": "0 <= c < 1"},
+            {"kind": "text", "text": ". Replacing that with $d(T(x), T(y)) < d(x, y)$ alone is "},
+            {"kind": "select", "id": "strict_ok", "options": ["not enough", "always enough"], "answer": "not enough"},
+            {"kind": "text", "text": " to guarantee a fixed point."}
+          ],
+          "hints": [
+            "Test T(x) = x + 1/x on [1, infinity)."
+          ]
+        }
+      ]
+    }
+  ]
+}

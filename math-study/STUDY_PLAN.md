@@ -50,29 +50,38 @@ Mathematical ideas are presented around the *intellectual mystery* they solve—
 
 ---
 
-## 4. The 6-Step Study Loop
+## 4. The Two-Pass Spiral Study Loop
 
-For every module in `tracks/schroder-analysis/SYLLABUS.md` (and future tracks):
+Rather than forcing every single one of the 26 deep-dive modules to finish before you see higher-altitude concepts, `math-study/` runs as a **Two-Pass Spiral** separating *reading fluency* from *active proof production*:
 
-1. **Prerequisite Gate**: Run `python3 scripts/map_check.py --check`. Confirm every prerequisite for the target concept(s) is `solid` or `mastered`, and answer 2–3 quick recall checks.
-2. **Just-in-Time Bridge (if needed)**: If any prerequisite is `gap` or `rusty` (or a sub-skill breaks during the gate), split if necessary and write a focused 1–2 page refresher in `bridges/` with targeted drills until the gate clears.
-3. **Learn & Visualize**: Work through the self-contained lesson in `tracks/schroder-analysis/lessons/` alongside its interactive HTML visualizer (`visualizers/`), moving from concrete patterns $\to$ forward-compatible mental model $\to$ formal symbols $\to$ proof scratchwork $\to$ counterexamples.
-4. **6-Rung Scaffolded Practice**: Progress through the companion file in `tracks/schroder-analysis/exercises/` at your own pace:
-   - *Tier 0*: Concept & Counterexample Check
-   - *Tier 1*: Pattern & Mechanics Drill
+### Pass 1: Fast-Pass Reading Arc (Zero Blocking Gates)
+Goal: build **reading ability**—enough fluency with mental models, notation, theorem moves, and boundary counterexamples to follow mathematical arguments across Phases 1–8 and the bridge into Quests A, B, and D.
+
+1. **Read the Phase Briefing**: Open the phase briefing in `tracks/schroder-analysis/fast-pass/` in Step-by-Step mode (~15–20 min). Focus on decoding `> **In symbols:**` blocks, tracking what each flagship theorem requires and produces as an argument step, and spotting why counterexamples break when a hypothesis drops.
+2. **Complete the Studio Quick-Check**: Open the companion `fast-pass` set (`fp-01`–`fp-08`, 5 auto-checkable Tier 0–1 items) in the Math Practice Studio. No prerequisite gates block Pass 1—deferred Calculus/Linear Algebra proof bridges wait until Pass 2 needs them.
+3. **Mark Phase Surveyed**: Run `python3 scripts/map_check.py --survey-phase N` (with `--dry-run` first if desired) and `--sync-md` to record Pass 1 coverage without downgrading any deeper mastery.
+
+### Optional 3-Pass Escalation Valve (Pass 1b: Reading Fluency)
+If a dense phase (for example, Metric & Topological Spaces, Differential Forms, or Measure Theory & Functional Analysis) feels too compressed to follow real arguments from a single briefing, split it cleanly into three passes:
+- **Pass 1a (Baseline Map)**: Read the Phase Briefing + complete `fp-XX` to anchor the big picture.
+- **Pass 1b (Reading Fluency)**: Read the individual module lessons and worked proofs in `tracks/schroder-analysis/lessons/` without forcing Tier 3–5 proof writing yet.
+- **Pass 2 (Active Mastery)**: Return later to solve problems, write symbols precisely, and build proofs independently.
+
+### Pass 2: Targeted Deep-Dive (Active Problem Solving & Precise Proofs)
+Goal: **active mastery**—using mathematical symbols precisely, solving unfamiliar problems, and writing rigorous proofs.
+
+1. **Select Target Module**: Follow [09-quests-abd-bridge.md](tracks/schroder-analysis/fast-pass/09-quests-abd-bridge.md) (or linear order) to pick the next high-leverage module.
+2. **Prerequisite Gate & Just-in-Time Bridge**: Run `python3 scripts/map_check.py --check`. Confirm prerequisites for the target module are `solid` or `mastered`; clear deferred bridges (`PR-08b`, `PR-09`, `PR-10b`, `PR-11b`, `PR-12a/b`) strictly when the chosen module needs them.
+3. **Deep Lesson & Visualizer**: Work through `tracks/schroder-analysis/lessons/` alongside its interactive HTML visualizer (`visualizers/`), paying close attention to proof scratchwork and reverse-engineering cues.
+4. **Targeted Practice (Skip Redundant Drills)**: Progress through `tracks/schroder-analysis/exercises/`—skipping Tier 0–1 checks already cleared in Pass 1 and focusing directly on:
    - *Tier 2*: Faded Worked Examples (complete missing steps in partial proofs)
    - *Tier 3*: Guided Proof (hints cite `PROOF_TOOLBOX.md` moves)
    - *Tier 4*: Independent & Interleaved Proof (strategy unassisted)
    - *Tier 5*: Deep Synthesis, Generalization & Portal Preview
-5. **Update Knowledge State**:
-   - Add newly learned proof moves to `PROOF_TOOLBOX.md`.
-   - Update statuses, `confidence`, `last_reviewed`, `review_interval_days`, `next_review`, and `notes` in `knowledge-map/concepts.json`.
-   - Run `python3 scripts/map_check.py --check` and `python3 scripts/map_check.py --sync-md`.
-   - Append a concise entry to `SESSION_LOG.md`.
-6. **Git Commit**: Record the state transition in git at `/home/fuzzypumpking/Learning/`.
+5. **Update Knowledge State & Commit**: Add new proof moves to `PROOF_TOOLBOX.md`, update `knowledge-map/concepts.json`, run `python3 scripts/map_check.py --check && python3 scripts/map_check.py --sync-md`, append to `SESSION_LOG.md`, and commit at `/home/fuzzypumpking/Learning/`.
 
 ### Outward / Anchor-Drop Mode (Optional)
-Whenever curiosity pulls toward a later theorem or concept (e.g., Banach Fixed Point, Generalized Stokes, or Cantor sets), you don't have to wait for the linear syllabus. We can drop directly onto that target node in `knowledge-map/concepts.json`, inspect its immediate upstream prerequisites, and pull in just the neighboring concepts needed to make sense of it.
+Whenever curiosity pulls toward a later theorem or concept (e.g., Banach Fixed Point, Generalized Stokes, or Cantor sets), you don't have to wait for the linear syllabus. Drop directly onto that target node in `knowledge-map/concepts.json`, inspect its immediate upstream prerequisites, and pull in just the neighboring concepts needed to make sense of it.
 
 ---
 
@@ -81,10 +90,11 @@ Whenever curiosity pulls toward a later theorem or concept (e.g., Banach Fixed P
 | Status | Meaning | Promotion Criteria | Default Review Interval |
 | :--- | :--- | :--- | :--- |
 | `unknown` | Not yet assessed or started | — | `null` |
-| `gap` | Missing foundation or major misconception; blocks downstream work | Needs targeted bridge note before advancing | `null` (active blocker) |
+| `gap` | Missing foundation or major misconception; blocks Pass 2 downstream work | Needs targeted bridge note before Pass 2 proof modules | `null` (active blocker) |
 | `rusty` | Previously learned, details/mechanics faded | Needs quick refresher & Tier 0–1 warm-up | `1 day` |
-| `learning` | Actively studying; understands intuition with support | Completed lesson + Tier 0–2 | `2 days` |
-| `solid` | Can decode definitions, run standard arguments, and solve Tier 3 problems without notes | Completed Tier 0–3 cleanly; ready to unlock dependents | `7 -> 14 -> 30 days` |
+| `surveyed` | Completed Pass 1 reading briefing & Studio quick-check; understands mental models, notation, and main theorem moves to follow arguments | Completed Phase Briefing + `fp-XX` Quick-Check | `14 days` |
+| `learning` | Actively studying Pass 2 lesson & scaffolded proof practice | Active in module lesson + Tier 0–2 | `2 days` |
+| `solid` | Can decode definitions, run standard arguments, and solve Tier 3 problems without notes | Completed Tier 0–3 cleanly; ready to unlock Pass 2 dependents | `7 -> 14 -> 30 days` |
 | `mastered` | Can prove core theorems independently (Tier 4), explain why each hypothesis matters via counterexamples, and connect to plot threads | Completed Tier 4 (+ Tier 5 or synthesis explanation); retained across at least one spaced review | `60+ days` |
 
 **Implicit Review Rule**: Successfully using a prerequisite inside a higher-level proof counts as a review pulse for that prerequisite when logging updates, extending its `next_review` date naturally while flagging explicit deep reviews when a foundation hasn't been touched directly in a long time.

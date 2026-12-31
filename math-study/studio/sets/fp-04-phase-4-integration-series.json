@@ -1,0 +1,106 @@
+{
+  "id": "fp-04-phase-4-integration-series",
+  "title": "Fast-Pass 4: Integration, Uniform Swaps & Fourier Waves",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 4. Spot broken pointwise limit swaps, M-test bounds, and Fourier projections.",
+  "clusters": [
+    {
+      "id": "fp4-c1",
+      "title": "Phase 4 Reading Checks",
+      "subtitle": "Concepts: AN-4.1 – AN-4.8",
+      "items": [
+        {
+          "id": "fp4_1_darboux",
+          "title": "1. Reading Why Riemann Fails on Dirichlet's Function",
+          "concept_ids": ["AN-4.1", "AN-4.2"],
+          "type": "mcq_why",
+          "prompt": "Let $f(x) = 1$ on $\\mathbb{Q}$ and $0$ on $\\mathbb{R} \\setminus \\mathbb{Q}$ over $[0, 1]$. Why does Darboux/Riemann integration fail?",
+          "options": [
+            {"id": "gap1", "label": "Every partition gives $U(f, P) = 1$ and $L(f, P) = 0$, so the gap never shrinks"},
+            {"id": "unbdd", "label": "Because $f$ is unbounded on $[0, 1]$"},
+            {"id": "neg", "label": "Because $f$ takes negative values on irrationals"},
+            {"id": "part", "label": "Because $[0, 1]$ cannot be partitioned into finitely many intervals"}
+          ],
+          "correct_option": "gap1",
+          "why_prompt": "How does Phase 1's density property explain why every subinterval hits both 0 and 1?",
+          "hints": [
+            "Inside any non-empty open interval, can you find both a rational and an irrational?"
+          ]
+        },
+        {
+          "id": "fp4_2_swap_sort",
+          "title": "2. Which Limit Swaps Are Safe?",
+          "concept_ids": ["AN-4.4", "AN-4.5"],
+          "type": "bucket_sort",
+          "prompt": "Sort each limit conclusion by whether it is guaranteed on a bounded interval $[a, b]$:",
+          "buckets": [
+            "Guaranteed",
+            "Can Fail (Needs Stronger Hypothesis)"
+          ],
+          "items": [
+            {"id": "l1", "label": "$f_n$ continuous, $f_n \\to f$ pointwise $\\implies f$ continuous", "answer": "Can Fail (Needs Stronger Hypothesis)"},
+            {"id": "l2", "label": "$f_n$ continuous, $f_n \\to f$ uniformly $\\implies f$ continuous", "answer": "Guaranteed"},
+            {"id": "l3", "label": "$f_n$ integrable, $f_n \\to f$ pointwise $\\implies \\lim \\int f_n = \\int f$", "answer": "Can Fail (Needs Stronger Hypothesis)"},
+            {"id": "l4", "label": "$f_n$ integrable, $f_n \\to f$ uniformly $\\implies \\lim \\int f_n = \\int f$", "answer": "Guaranteed"}
+          ],
+          "hints": [
+            "Remember f_n(x) = x^n on [0, 1] and the narrow spike of height n and width 2/n."
+          ]
+        },
+        {
+          "id": "fp4_3_deriv_bug",
+          "title": "3. Spot the Bug: Differentiating Under a Limit",
+          "concept_ids": ["AN-4.5"],
+          "type": "spot_bug",
+          "prompt": "Click the unjustified line in this function-limit argument:",
+          "lines": [
+            {"num": 1, "text": "Suppose each $f_n$ is continuously differentiable on $[0, 1]$."},
+            {"num": 2, "text": "Assume $f_n \\to f$ uniformly on $[0, 1]$."},
+            {"num": 3, "text": "Therefore $f$ is differentiable and $f'(x) = \\lim_{n \\to \\infty} f_n'(x)$ for every $x \\in [0, 1]$."},
+            {"num": 4, "text": "We plug $x = 1/2$ into the limit formula to evaluate $f'(1/2)$."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "What sequence actually needs uniform convergence to justify differentiating term by term?",
+          "hints": [
+            "Uniform convergence of f_n preserves continuity and integrals—not automatically slopes."
+          ]
+        },
+        {
+          "id": "fp4_4_mtest_cloze",
+          "title": "4. Reading the Weierstrass M-Test",
+          "concept_ids": ["AN-4.6"],
+          "type": "cloze",
+          "prompt": "Complete the hypothesis-to-conclusion statement of the Weierstrass M-test:",
+          "segments": [
+            {"kind": "text", "text": "If $|f_k(x)| \\le M_k$ for all $x$ and "},
+            {"kind": "select", "id": "sum_m", "options": ["sum M_k < infinity", "M_k -> 0", "each M_k < 1"], "answer": "sum M_k < infinity"},
+            {"kind": "text", "text": ", then $\\sum f_k(x)$ converges "},
+            {"kind": "select", "id": "conv_type", "options": ["uniformly", "only pointwise", "conditionally"], "answer": "uniformly"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Bound the whole series by a convergent series of plain positive constants."
+          ]
+        },
+        {
+          "id": "fp4_5_fourier",
+          "title": "5. Geometric Meaning of Fourier Coefficients",
+          "concept_ids": ["AN-4.8"],
+          "type": "mcq_why",
+          "prompt": "In $\\langle f, g \\rangle = \\frac{1}{2\\pi} \\int_{-\\pi}^{\\pi} f(x)\\overline{g(x)}\\,dx$, what does $\\langle f, e^{inx} \\rangle = 0$ tell a reader?",
+          "options": [
+            {"id": "orth", "label": "$f$ is orthogonal to the $n$-th frequency wave (zero component in that direction)"},
+            {"id": "zero", "label": "$f(x) = 0$ at every point $x$"},
+            {"id": "div", "label": "The Fourier series of $f$ diverges at $x = n$"},
+            {"id": "even", "label": "$f$ must be a constant function"}
+          ],
+          "correct_option": "orth",
+          "why_prompt": "Compare this inner product with the dot product of two perpendicular arrows in R^3.",
+          "hints": [
+            "Think of functions as vectors and complex exponentials as perpendicular basis axes."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "fp-07-phase-7-forms-stokes",
+  "title": "Fast-Pass 7: Volume Distortion, Manifolds & Generalized Stokes",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 7. Decode Jacobian volume scaling, differential forms, d^2 = 0, and Stokes' special cases.",
+  "clusters": [
+    {
+      "id": "fp7-c1",
+      "title": "Phase 7 Reading Checks",
+      "subtitle": "Concepts: AN-7.1 – AN-7.5",
+      "items": [
+        {
+          "id": "fp7_1_jacobian_det",
+          "title": "1. Reading Change of Variables",
+          "concept_ids": ["AN-7.3"],
+          "type": "mcq_why",
+          "prompt": "In $\\int_{T(U)} f(x)\\,dx = \\int_U f(T(u))\\,|\\det DT(u)|\\,du$, what geometric quantity does $|\\det DT(u)|$ measure?",
+          "options": [
+            {"id": "vol", "label": "The local area or volume stretch factor of the linear approximation $DT(u)$"},
+            {"id": "angle", "label": "The rotation angle between coordinate axes"},
+            {"id": "avg", "label": "The average value of $f$ over the region $U$"},
+            {"id": "slope", "label": "The directional derivative of $f$ along the boundary"}
+          ],
+          "correct_option": "vol",
+          "why_prompt": "Why are absolute value bars placed around det DT(u) in ordinary volume integration?",
+          "hints": [
+            "Think about a coordinate square mapped into a skewed parallelogram."
+          ]
+        },
+        {
+          "id": "fp7_2_wedge_cloze",
+          "title": "2. Decoding Antisymmetric Differential Forms",
+          "concept_ids": ["AN-7.5"],
+          "type": "cloze",
+          "prompt": "Complete the core algebraic rule of exterior calculus:",
+          "segments": [
+            {"kind": "text", "text": "Swapping two 1-forms gives $dy \\wedge dx =$ "},
+            {"kind": "select", "id": "swap", "options": ["- dx ^ dy", "+ dx ^ dy", "0"], "answer": "- dx ^ dy"},
+            {"kind": "text", "text": ", and applying the exterior derivative twice always yields $d(d\\omega) =$ "},
+            {"kind": "select", "id": "dd", "options": ["0", "omega", "2 d(omega)"], "answer": "0"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Wedge products track orientation, and the boundary of a boundary is empty."
+          ]
+        },
+        {
+          "id": "fp7_3_stokes_sort",
+          "title": "3. Recognizing Special Cases of Generalized Stokes",
+          "concept_ids": ["AN-7.5", "AN-4.3"],
+          "type": "bucket_sort",
+          "prompt": "Sort each classical theorem by the dimension of the region $M$ in $\\int_M d\\omega = \\int_{\\partial M} \\omega$:",
+          "buckets": [
+            "1D interval [a, b]",
+            "2D region / surface",
+            "3D solid volume"
+          ],
+          "items": [
+            {"id": "s1", "label": "Fundamental Theorem of Calculus", "answer": "1D interval [a, b]"},
+            {"id": "s2", "label": "Green's Theorem", "answer": "2D region / surface"},
+            {"id": "s3", "label": "Classical Curl-Flux Stokes Theorem", "answer": "2D region / surface"},
+            {"id": "s4", "label": "Divergence Theorem", "answer": "3D solid volume"}
+          ],
+          "hints": [
+            "Count whether the left-hand integral integrates over a curve, a surface, or a solid."
+          ]
+        },
+        {
+          "id": "fp7_4_stokes_hyp",
+          "title": "4. Reading a Stokes Failure Case",
+          "concept_ids": ["AN-7.4", "AN-7.5"],
+          "type": "mcq_why",
+          "prompt": "Why can you not directly apply Generalized Stokes with a single consistent 'outward' normal across a Mobius strip?",
+          "options": [
+            {"id": "orient", "label": "The Mobius strip is non-orientable"},
+            {"id": "flat", "label": "The Mobius strip has zero surface area"},
+            {"id": "bdd", "label": "The Mobius strip is unbounded"},
+            {"id": "edge", "label": "The Mobius strip has no points on its interior"}
+          ],
+          "correct_option": "orient",
+          "why_prompt": "In Stokes' proof sketch, what happens to shared interior edges when orientation is consistent?",
+          "hints": [
+            "Opposite traversals must cancel (+ then -)."
+          ]
+        },
+        {
+          "id": "fp7_5_subman_tool",
+          "title": "5. Connecting Phase 6 to Phase 7 Manifolds",
+          "concept_ids": ["AN-7.4", "AN-6.6"],
+          "type": "mcq_why",
+          "prompt": "When an author proves that a level set $F(x, y, z) = 0$ is a smooth 2D submanifold near a point where $\\nabla F \\neq 0$, which Phase 6 theorem justifies treating it locally like a flat patch?",
+          "options": [
+            {"id": "ift", "label": "Implicit Function Theorem"},
+            {"id": "mvt", "label": "Mean Value Theorem"},
+            {"id": "bw", "label": "Bolzano-Weierstrass Theorem"},
+            {"id": "ftc", "label": "Fundamental Theorem of Calculus"}
+          ],
+          "correct_option": "ift",
+          "why_prompt": "What does non-zero gradient let you solve for locally?",
+          "hints": [
+            "At least one partial derivative of F is non-zero, letting you express one coordinate smoothly in terms of the others."
+          ]
+        }
+      ]
+    }
+  ]
+}

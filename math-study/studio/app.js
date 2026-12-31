@@ -791,7 +791,7 @@
     diagBar.append(fuzzyGroup);
     card.append(diagBar);
 
-    if (mode === "practice") {
+    if (mode === "practice" || mode === "fast-pass") {
       const pracWrap = el("div", { style: "margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;" });
       const fb = el("div", { class: "feedback-box hidden" });
       if (Array.isArray(item.hints) && item.hints.length > 0) {
@@ -840,7 +840,12 @@
       return;
     }
 
-    badge.textContent = setObj.mode === "diagnostic" ? "Diagnostic Mode" : "Practice Mode";
+    badge.textContent =
+      setObj.mode === "diagnostic"
+        ? "Diagnostic Mode"
+        : setObj.mode === "fast-pass"
+          ? "Fast-Pass Mode"
+          : "Practice Mode";
     intro.classList.remove("hidden");
     intro.innerHTML = `<h2>${setObj.title}</h2><p>${setObj.description || ""}</p>`;
     if (setObj.visualizer_url) {

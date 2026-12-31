@@ -1,0 +1,108 @@
+{
+  "id": "fp-02-phase-2-sequences-series",
+  "title": "Fast-Pass 2: Sequences, Envelopes & Infinite Series",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 2. Decode epsilon-N tubes, Cauchy pitfalls, limsup/liminf, and series rearrangements.",
+  "clusters": [
+    {
+      "id": "fp2-c1",
+      "title": "Phase 2 Reading Checks",
+      "subtitle": "Concepts: AN-2.1 – AN-2.8",
+      "items": [
+        {
+          "id": "fp2_1_tail_sort",
+          "title": "1. Reading Sequence Behavior",
+          "concept_ids": ["AN-2.1", "AN-2.4", "AN-2.6"],
+          "type": "bucket_sort",
+          "prompt": "Sort each sequence by what happens to its long-run tail:",
+          "buckets": [
+            "Convergent & Cauchy",
+            "Bounded, Oscillating (Has Convergent Subseq)",
+            "Unbounded (No Convergent Subseq)"
+          ],
+          "items": [
+            {"id": "s1", "label": "$a_n = 1 + \\frac{(-1)^n}{n}$", "answer": "Convergent & Cauchy"},
+            {"id": "s2", "label": "$a_n = (-1)^n$", "answer": "Bounded, Oscillating (Has Convergent Subseq)"},
+            {"id": "s3", "label": "$a_n = 1 + \\frac{1}{2} + \\dots + \\frac{1}{n}$", "answer": "Unbounded (No Convergent Subseq)"},
+            {"id": "s4", "label": "$a_n = \\sin(n)$", "answer": "Bounded, Oscillating (Has Convergent Subseq)"}
+          ],
+          "hints": [
+            "Harmonic partial sums grow without bound even though adjacent jumps shrink to 0.",
+            "Every bounded sequence triggers Bolzano-Weierstrass."
+          ]
+        },
+        {
+          "id": "fp2_2_cauchy_bug",
+          "title": "2. Spot the Bug: Adjacent Steps Shrinking",
+          "concept_ids": ["AN-2.6"],
+          "type": "spot_bug",
+          "prompt": "Click the flawed claim inside this argument that a sequence converges:",
+          "lines": [
+            {"num": 1, "text": "Let $H_n = \\sum_{k=1}^n \\frac{1}{k}$ be the harmonic partial sums."},
+            {"num": 2, "text": "Notice that consecutive differences satisfy $|H_{n+1} - H_n| = \\frac{1}{n+1} \\to 0$."},
+            {"num": 3, "text": "Therefore $(H_n)$ is a Cauchy sequence."},
+            {"num": 4, "text": "Since $\\mathbb{R}$ is complete, $(H_n)$ converges to a finite real limit."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "How does the true Cauchy condition differ from checking only consecutive terms?",
+          "hints": [
+            "Compare |a_{n+1} - a_n| with |a_m - a_n| for ALL m, n >= N."
+          ]
+        },
+        {
+          "id": "fp2_3_limsup_cloze",
+          "title": "3. Decoding limsup and liminf",
+          "concept_ids": ["AN-2.5"],
+          "type": "cloze",
+          "prompt": "Complete the reading rule for tail envelopes of a sequence $(a_n)$:",
+          "segments": [
+            {"kind": "text", "text": "The upper envelope $\\sup_{k \\ge n} a_k$ "},
+            {"kind": "select", "id": "dir_sup", "options": ["decreases (weakly)", "increases (weakly)", "stays constant"], "answer": "decreases (weakly)"},
+            {"kind": "text", "text": " as $n$ grows. The sequence $(a_n)$ converges to a finite number $L$ exactly when "},
+            {"kind": "select", "id": "eq_cond", "options": ["limsup = liminf = L", "limsup > liminf", "liminf >= 0"], "answer": "limsup = liminf = L"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Dropping earlier terms from a tail can only remove extremes, never add new ones."
+          ]
+        },
+        {
+          "id": "fp2_4_mct_hyp",
+          "title": "4. Reading a Monotone Convergence Step",
+          "concept_ids": ["AN-2.3"],
+          "type": "mcq_why",
+          "prompt": "An author proves $a_{n+1} \\ge a_n$ for all $n$, then cites the Monotone Convergence Theorem to write $\\lim_{n \\to \\infty} a_n$ exists in $\\mathbb{R}$. What other fact must the author have verified?",
+          "options": [
+            {"id": "bdd", "label": "The sequence is bounded above"},
+            {"id": "alt", "label": "The terms alternate in sign"},
+            {"id": "pos", "label": "Every term is strictly positive"},
+            {"id": "rat", "label": "Every term is rational"}
+          ],
+          "correct_option": "bdd",
+          "why_prompt": "Give a one-term example of a monotone sequence failing that extra condition.",
+          "hints": [
+            "Test a_n = n."
+          ]
+        },
+        {
+          "id": "fp2_5_rearrange",
+          "title": "5. Justifying a Series Rearrangement",
+          "concept_ids": ["AN-2.7", "AN-2.8"],
+          "type": "mcq_why",
+          "prompt": "A paper reorders the terms of $\\sum_{k=1}^{\\infty} a_k$ and treats the new sum as equal to the original. Which condition makes that step unconditionally valid?",
+          "options": [
+            {"id": "abs", "label": "$\\sum |a_k| < \\infty$"},
+            {"id": "zero", "label": "$a_k \\to 0$"},
+            {"id": "cond", "label": "$\\sum a_k$ converges conditionally"},
+            {"id": "alt", "label": "The signs of $a_k$ alternate"}
+          ],
+          "correct_option": "abs",
+          "why_prompt": "What does Riemann's Rearrangement Theorem allow if only conditional convergence holds?",
+          "hints": [
+            "Recall the alternating harmonic series 1 - 1/2 + 1/3 - 1/4 + ..."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 
 > Auto-generated from `knowledge-map/concepts.json` (last updated: `2026-12-09`). Do not hand-edit tables; run `python3 scripts/map_check.py --sync-md` after updating `concepts.json`.
 
+## Two-Pass Spiral Progress
+
+- **Pass 1 — Reading-Arc Coverage (`surveyed+`)**: **2 / 56** Schröder concepts
+- **Pass 2 — Active Proof Mastery (`solid+`)**: **0 / 56** Schröder concepts
+
 ## Phase Architecture Overview
 
 ```mermaid
@@ -24,10 +29,11 @@ Total concepts tracked: **80**
 | Status | Count | Meaning |
 | :--- | ---: | :--- |
 | `mastered` | 0 | Independent Tier 4+ proof mastery & cross-thread synthesis |
-| `solid` | 14 | Clean definition recall & Tier 3 execution; unlocks dependents |
-| `learning` | 6 | Currently active in lessons / scaffolded practice |
+| `solid` | 14 | Clean definition recall & Tier 3 execution; unlocks Pass 2 dependents |
+| `learning` | 6 | Currently active in Pass 2 lessons / scaffolded proof practice |
+| `surveyed` | 0 | Pass 1 reading briefing & quick-check complete (follows arguments) |
 | `rusty` | 1 | Previously seen, needs quick bridge/warm-up |
-| `gap` | 5 | Active prerequisite gap blocking downstream concepts |
+| `gap` | 5 | Active prerequisite gap blocking Pass 2 downstream concepts |
 | `unknown` | 54 | Not yet diagnosed or started |
 
 ## Active Gaps & Blockers
@@ -57,7 +63,23 @@ Total concepts tracked: **80**
 
 | ID | Concept | Due Date | Implicit Pulses (Solid/Mastered Dependents) |
 | :--- | :--- | :--- | :--- |
+| `PR-01` | Propositional Logic, Implications & Contrapositive | `2026-12-10` | `PR-02`, `PR-03` |
+| `PR-02` | Quantifiers (ForAll / Exists) & Negation | `2026-12-10` | `PR-03`, `PR-05` |
+| `PR-03` | Core Proof Structures (Direct, Contrapositive, Contradiction) | `2026-12-11` | `PR-04`, `PR-06`, `PR-06a`, `PR-06b`, `PR-07`, `PR-07a`, `PR-07b`, `PR-11a` |
+| `PR-04` | Mathematical Induction & Well-Ordering | `2026-12-10` | `PR-10a` |
+| `PR-05` | Sets, Subsets, Set Operations & Double Inclusion | `2026-12-18` | `PR-06`, `PR-06a`, `PR-06b` |
+| `PR-06` | Functions, Injectivity, Surjectivity, Images & Preimages | `2026-12-11` | None |
+| `PR-06a` | Injectivity & Surjectivity | `2026-12-11` | `PR-11a` |
+| `PR-06b` | Preimages & Set-Map Identities | `2026-12-11` | `PR-11a` |
+| `PR-07` | Real Inequalities, Absolute Value & Triangle Inequality | `2026-12-11` | None |
+| `PR-07a` | Absolute-Value Intervals | `2026-12-10` | `PR-08a` |
+| `PR-07b` | Triangle Inequality & Epsilon-Splitting | `2026-12-11` | `PR-08a` |
+| `PR-08a` | Limit Intuition & Point Behavior | `2026-12-10` | `PR-10a` |
+| `PR-10a` | Basic Infinite Series Intuition | `2026-12-10` | None |
+| `PR-11a` | Linear Map Axioms | `2026-12-10` | None |
 | `PR-12a` | Dot Product & Euclidean Norm | `2026-11-27` | None |
+| `AN-1.1` | Relations, Equivalence Relations & Partitions | `2026-12-11` | None |
+| `AN-1.2` | Cardinality, Countability & Cantor's Diagonal Argument | `2026-12-11` | None |
 
 ## Master Plot Threads
 

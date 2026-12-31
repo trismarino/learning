@@ -1,0 +1,111 @@
+{
+  "id": "fp-01-phase-1-foundations",
+  "title": "Fast-Pass 1: Foundations, Completeness & Complex Numbers",
+  "mode": "fast-pass",
+  "visualizer_url": "/visualizers/01-cantor-diagonal-explorer.html",
+  "description": "5-item reading-literacy quick-check for Phase 1. Test your ability to spot missing hypotheses, decode supremum statements, and track complex multiplication.",
+  "clusters": [
+    {
+      "id": "fp1-c1",
+      "title": "Phase 1 Reading Checks",
+      "subtitle": "Concepts: AN-1.1 – AN-1.6",
+      "items": [
+        {
+          "id": "fp1_1_axiom_sort",
+          "title": "1. Reading Equivalence Relations",
+          "concept_ids": ["AN-1.1"],
+          "type": "bucket_sort",
+          "prompt": "Classify each relation according to which axiom profile holds:",
+          "buckets": [
+            "Equivalence Relation",
+            "Fails Reflexivity Only",
+            "Fails Symmetry Only",
+            "Fails Transitivity Only"
+          ],
+          "items": [
+            {"id": "a", "label": "$x \\sim y \\iff xy > 0$ on $\\mathbb{R}$", "answer": "Fails Reflexivity Only"},
+            {"id": "b", "label": "$x \\sim y \\iff x \\le y$ on $\\mathbb{R}$", "answer": "Fails Symmetry Only"},
+            {"id": "c", "label": "$x \\sim y \\iff |x - y| \\le 1$ on $\\mathbb{R}$", "answer": "Fails Transitivity Only"},
+            {"id": "d", "label": "$a \\sim b \\iff 5 \\mid (a - b)$ on $\\mathbb{Z}$", "answer": "Equivalence Relation"}
+          ],
+          "hints": [
+            "Check x = 0 for xy > 0, check (1, 2) vs (2, 1) for <=, and chain 0 -> 0.8 -> 1.6 for |x - y| <= 1."
+          ]
+        },
+        {
+          "id": "fp1_2_cantor_bug",
+          "title": "2. Spot the Bug: Cantor's Decimal Rule",
+          "concept_ids": ["AN-1.2"],
+          "type": "spot_bug",
+          "prompt": "Click the step that leaves a duplicate-decimal loophole in Cantor's proof for $(0, 1)$:",
+          "lines": [
+            {"num": 1, "text": "Assume for contradiction that $(0, 1)$ can be listed completely as $r_1, r_2, r_3, \\dots$"},
+            {"num": 2, "text": "Write each listed number as an infinite decimal $r_k = 0.d_{k,1}d_{k,2}d_{k,3}\\dots$"},
+            {"num": 3, "text": "Build $x = 0.b_1 b_2 b_3 \\dots$ by setting $b_k = (d_{k,k} + 1) \\bmod 10$ for every $k$."},
+            {"num": 4, "text": "Conclude that $x$ cannot match any row $r_k$ on the list."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "Name two distinct decimal strings that represent the same real number.",
+          "hints": [
+            "Adding 1 mod 10 can produce digits 0 and 9—think about trailing 9s vs. trailing 0s."
+          ]
+        },
+        {
+          "id": "fp1_3_sup_vs_max",
+          "title": "3. Decoding Supremum Statements",
+          "concept_ids": ["AN-1.4"],
+          "type": "mcq_why",
+          "prompt": "Consider the set $S = \\{ q \\in \\mathbb{Q} : q^2 < 2 \\}$. Which statement holds inside $\\mathbb{R}$?",
+          "options": [
+            {"id": "sup_only", "label": "$S$ has a supremum in $\\mathbb{R}$, and no maximum in $\\mathbb{R}$"},
+            {"id": "both", "label": "$S$ has both a supremum and a maximum in $\\mathbb{R}$"},
+            {"id": "neither", "label": "$S$ has neither a supremum nor a maximum in $\\mathbb{R}$"},
+            {"id": "q_sup", "label": "$S$ has a supremum in $\\mathbb{Q}$"}
+          ],
+          "correct_option": "sup_only",
+          "why_prompt": "In one sentence, state the two conditions on a set required to guarantee a supremum in R.",
+          "hints": [
+            "Look at sqrt(2): is it rational, and does it belong to S?"
+          ]
+        },
+        {
+          "id": "fp1_4_nested_gap",
+          "title": "4. Nested Intervals Hypothesis Check",
+          "concept_ids": ["AN-1.5"],
+          "type": "mcq_why",
+          "prompt": "The shrinking intervals $I_n = (0, 1/n)$ are all non-empty and satisfy $I_{n+1} \\subseteq I_n$, yet $\\bigcap_{n=1}^{\\infty} I_n = \\emptyset$. Which hypothesis of the Nested Interval Theorem was dropped?",
+          "options": [
+            {"id": "closed", "label": "Closedness of each interval"},
+            {"id": "countable", "label": "Countability of the index set"},
+            {"id": "bounded", "label": "Boundedness of each interval"},
+            {"id": "disjoint", "label": "Disjointness of consecutive intervals"}
+          ],
+          "correct_option": "closed",
+          "why_prompt": "Could any positive real x survive inside (0, 1/n) for every n?",
+          "hints": [
+            "Compare (0, 1/n) with [0, 1/n] using the Archimedean property."
+          ]
+        },
+        {
+          "id": "fp1_5_polar_cloze",
+          "title": "5. Reading Polar Complex Multiplication",
+          "concept_ids": ["AN-1.6"],
+          "type": "cloze",
+          "prompt": "Read the product of two polar complex numbers $z_1 = r_1 e^{i\\theta_1}$ and $z_2 = r_2 e^{i\\theta_2}$:",
+          "segments": [
+            {"kind": "text", "text": "Multiplying $z_1 z_2$ "},
+            {"kind": "select", "id": "rad_op", "options": ["multiplies", "adds", "divides"], "answer": "multiplies"},
+            {"kind": "text", "text": " their radii and "},
+            {"kind": "select", "id": "ang_op", "options": ["adds", "multiplies", "cancels"], "answer": "adds"},
+            {"kind": "text", "text": " their angles, while giving up the real-line "},
+            {"kind": "select", "id": "lost_prop", "options": ["ordering (<)", "distance (|z1-z2|)", "addition"], "answer": "ordering (<)"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Use exponent laws: (r1 e^{i theta1})(r2 e^{i theta2}) = (r1 r2) e^{i(theta1 + theta2)}."
+          ]
+        }
+      ]
+    }
+  ]
+}

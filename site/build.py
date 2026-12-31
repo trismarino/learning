@@ -584,9 +584,74 @@ def export_math_units_hub(
     def find_set_for_module(p_num: str, m_num: str) -> dict[str, Any] | None:
         pat = re.compile(rf"(?:^|-)0?{re.escape(p_num)}-{re.escape(m_num)}(?:-|$)")
         for s in sets_list:
+            if s.get("mode") == "fast-pass" or s["id"].startswith("fp-"):
+                continue
             if pat.search(s["id"]):
                 return s
         return None
+
+    # Pass 1: Fast-Pass Full Arc (Reading Literacy)
+    fast_pass_specs = [
+        ("0.0", "00-full-arc-map.md", None, "Full-Arc Map: From Counting to Graduate Analysis", "10-minute roadmap of all 8 phases and how Pass 1 reading fluency feeds Pass 2 active proofs.", None),
+        ("P1", "01-phase-1-foundations-and-completeness.md", "fp-01-phase-1-foundations", "Phase 1: Foundations, Completeness & Complex Numbers", "Equivalence buckets, Cantor's diagonal, supremum closing holes in Q, nested intervals, and polar C.", "01-cantor-diagonal-explorer.html"),
+        ("P2", "02-phase-2-sequences-and-series.md", "fp-02-phase-2-sequences-series", "Phase 2: Sequences, Envelopes & Infinite Series", "Epsilon-N tubes, Monotone Convergence, Bolzano-Weierstrass, limsup/liminf, Cauchy traps, and rearrangements.", None),
+        ("P3", "03-phase-3-continuity-and-1d-calculus.md", "fp-03-phase-3-continuity-calculus", "Phase 3: Continuity & Single-Variable Calculus", "Open-preimage continuity, IVT/EVT, uniform continuity (Heine-Cantor), and derivatives as local linear maps.", None),
+        ("P4", "04-phase-4-integration-and-function-series.md", "fp-04-phase-4-integration-series", "Phase 4: Integration, Uniform Swaps & Fourier Waves", "Darboux traps, pointwise vs. uniform convergence, M-test, power series, and Fourier orthogonality.", None),
+        ("P5", "05-phase-5-metric-and-topological-spaces.md", "fp-05-phase-5-metric-topology", "Phase 5: Metric Spaces, Contractions & Compactness", "Norms on function spaces, Banach Fixed Point, infinite-dimensional compactness, Baire, Arzela-Ascoli & Stone-Weierstrass.", None),
+        ("P6", "06-phase-6-multivariable-calculus.md", "fp-06-phase-6-multivariable", "Phase 6: Multivariable Linearization & Implicit Unfolding", "Norm equivalence, Frechet derivative & Jacobians, Lagrange multipliers, and Inverse/Implicit Function Theorems.", None),
+        ("P7", "07-phase-7-multivariable-integration-and-forms.md", "fp-07-phase-7-forms-stokes", "Phase 7: Volume Distortion, Manifolds & Generalized Stokes", "Fubini, Change of Variables |det DT|, differential forms, d^2 = 0, and Generalized Stokes unifying calculus.", None),
+        ("P8", "08-phase-8-measure-lebesgue-and-functional-analysis.md", "fp-08-phase-8-measure-functional", "Phase 8: Measure, Lebesgue Slicing & Function Spaces", "Sigma-algebras, Cantor null sets, horizontal range slicing, MCT/Fatou/DCT, Lp completeness & Hilbert projections.", None),
+        ("Q+", "09-quests-abd-bridge.md", None, "Capstone Bridge: Entering Graduate Worlds", "How Phases 1–8 launch Topology/Manifolds, Functional Analysis/PDEs, and Probability/Optimization, plus Pass 2 routing.", None),
+    ]
+    fp_rows: list[str] = []
+    fp_ready_count = 0
+    for code, fname, set_id, title, meta, vis_file in fast_pass_specs:
+        doc_href = doc_link(f"math-study/tracks/schroder-analysis/fast-pass/{fname}")
+        set_obj = sets_by_id.get(set_id) if set_id else None
+        vis_exists = bool(
+            vis_file
+            and (REPO_ROOT / "math-study" / "tracks" / "schroder-analysis" / "visualizers" / vis_file).is_file()
+        )
+        if doc_href or set_obj:
+            fp_ready_count += 1
+        actions: list[str] = []
+        if doc_href:
+            actions.append(f'<a class="hub-btn" href="{html.escape(doc_href)}">Briefing</a>')
+        if vis_exists:
+            actions.append(f'<a class="hub-btn" href="visualizers/{html.escape(vis_file)}">Visualizer ↗</a>')
+        if set_obj:
+            sid = html.escape(set_obj["id"])
+            actions.append(f'<a class="hub-btn primary" href="studio.html?set={sid}">Quick-Check →</a>')
+            actions.append(f'<span class="hub-pill math-set-status hidden" data-math-set-id="{sid}"></span>')
+        fp_rows.append(
+            '<div class="module-row">'
+            f'<span class="module-num">{html.escape(code)}</span>'
+            '<div class="module-main">'
+            f'<div class="module-title-line">{html.escape(title)} <span class="hub-pill status-ready">Ready</span></div>'
+            f'<p class="module-meta">{html.escape(meta)}</p>'
+            "</div>"
+            f'<div class="module-actions">{"".join(actions)}</div>'
+            "</div>"
+        )
+
+    fast_pass_html = (
+        '<details class="unit-box" open>'
+        "<summary>"
+        '<div class="unit-summary-left">'
+        '<span class="unit-chevron" aria-hidden="true">▶</span>'
+        "<div>"
+        '<div class="unit-eyebrow">Pass 1 · Reading Literacy Arc</div>'
+        '<h3 class="unit-summary-title">Fast-Pass Full Arc (Reading Literacy · Phases 1–8 + Quests Bridge)</h3>'
+        '<p class="unit-summary-sub">Zero blocking prerequisites. Sweep the whole mathematical arc (~15–20 min per briefing + 5-item quick-check) to follow arguments before diving into heavy proof writing.</p>'
+        "</div>"
+        "</div>"
+        '<div class="unit-summary-badges">'
+        f'<span class="hub-pill status-ready">{fp_ready_count} / {len(fast_pass_specs)} ready</span>'
+        "</div>"
+        "</summary>"
+        f'<div class="unit-box-body"><div class="module-list">{"".join(fp_rows)}</div></div>'
+        "</details>"
+    )
 
     # Unit 0: Foundations, Diagnostics & Bridges
     unit0_rows: list[str] = []
@@ -642,7 +707,7 @@ def export_math_units_hub(
         "<div>"
         '<div class="unit-eyebrow">Unit 0 · Diagnostics &amp; Bridges</div>'
         '<h3 class="unit-summary-title">Foundations &amp; Pre-Phase 1 Bridge</h3>'
-        '<p class="unit-summary-sub">Calibrate proof habits, quantifiers, and pre-analysis prerequisites before launching Phase 1.</p>'
+        '<p class="unit-summary-sub">Calibrate proof habits, quantifiers, and pre-analysis prerequisites before launching Pass 2 proof modules.</p>'
         "</div>"
         "</div>"
         '<div class="unit-summary-badges">'
@@ -765,6 +830,7 @@ def export_math_units_hub(
             "</a>"
         )
 
+    full_arc_href = doc_link("math-study/tracks/schroder-analysis/fast-pass/00-full-arc-map.md") or "studio.html"
     math_page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -782,10 +848,10 @@ def export_math_units_hub(
 <main class="hub-container">
   <section class="hub-hero">
     <h1>Math Study &amp; Real Analysis Units</h1>
-    <p>Organized across Unit 0 diagnostics/bridges and Phases 1–8 of the self-contained Schröder Real Analysis track. Pick any unit to read the lesson, launch its visualizer, or open the Practice Studio on that set.</p>
+    <p>Organized as a Two-Pass Spiral: start with <strong>Pass 1 (Fast-Pass Reading Arc)</strong> to follow mathematical arguments across all 8 phases and graduate destinations, then drop into <strong>Pass 2</strong> deep-dive lessons and proofs selectively.</p>
     <div class="hub-hero-actions">
-      <a class="hub-btn primary" href="studio.html">Open Practice Studio →</a>
-      <a class="hub-btn" href="studio.html?set=02-module-1-1-equivalence-infinity">Start Module 1.1 Practice</a>
+      <a class="hub-btn primary" href="{html.escape(full_arc_href)}">Start Pass 1: Full-Arc Overview →</a>
+      <a class="hub-btn" href="studio.html">Open Practice Studio →</a>
       <a class="hub-btn" href="visualizers/01-cantor-diagonal-explorer.html">Cantor Diagonal Explorer ↗</a>
       <a class="hub-btn" href="../docs/math-study/PROOF_TOOLBOX.html">Proof Toolbox</a>
     </div>
@@ -793,7 +859,17 @@ def export_math_units_hub(
 
   <section class="curriculum-section">
     <div class="curriculum-section-head">
-      <h2>Curriculum Units &amp; Phases</h2>
+      <h2>Pass 1 · Fast-Pass Reading Arc</h2>
+      <p>{fp_ready_count} visual briefings + 8 companion quick-checks across Phases 1–8 and graduate bridges</p>
+    </div>
+    <div class="unit-stack">
+      {fast_pass_html}
+    </div>
+  </section>
+
+  <section class="curriculum-section">
+    <div class="curriculum-section-head">
+      <h2>Pass 2 · Active Problem-Solving &amp; Proof Modules</h2>
       <p>Unit 0 ready + {total_ready_modules} authored module(s) across {len(phases)} phases</p>
     </div>
     <div class="unit-stack">
@@ -1385,7 +1461,7 @@ def render_curated_docs(out_dir: Path) -> list[dict[str, str]]:
             doc_name = Path(rel_posix).name
             is_reference_index = doc_name in reference_index_names
             is_lesson_like = any(
-                seg in rel_posix for seg in ("/lessons/", "/bridges/", "/foundations/", "/exercises/")
+                seg in rel_posix for seg in ("/lessons/", "/bridges/", "/foundations/", "/exercises/", "/fast-pass/")
             )
             default_mode = "step" if (not is_reference_index and (is_lesson_like or total_words >= 450)) else "full"
             if default_mode == "step":
@@ -1671,7 +1747,47 @@ def build_discover_feed(
         }
     )
 
-    # ---- 2. Math (Lessons, Visualizers, Practice Studio, Toolbox, Planned) ----
+    # ---- 2. Math (Pass 1 Fast-Pass Arc, Lessons, Visualizers, Practice Studio, Toolbox, Planned) ----
+    if "math-study/tracks/schroder-analysis/fast-pass/00-full-arc-map.md" in docs_by_rel:
+        d = docs_by_rel["math-study/tracks/schroder-analysis/fast-pass/00-full-arc-map.md"]
+        cards.append(
+            {
+                "id": "math-fast-pass-arc",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Pass 1 Reading Arc",
+                "status": "ready",
+                "title": "Fast-Pass Full Arc: Counting to Graduate Analysis",
+                "hook": "Sweep all 8 phases for reading fluency first—zero prerequisite deadlocks—before tackling active proof writing.",
+                "time_hint": "10 min map · 8 briefings",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Open Full-Arc Map →",
+                "secondary_href": "math/index.html",
+                "secondary_cta": "Math Units",
+                "tags": ["Fast-Pass", "Phases 1–8"],
+            }
+        )
+
+    if "math-study/tracks/schroder-analysis/fast-pass/09-quests-abd-bridge.md" in docs_by_rel:
+        d = docs_by_rel["math-study/tracks/schroder-analysis/fast-pass/09-quests-abd-bridge.md"]
+        cards.append(
+            {
+                "id": "math-fast-pass-bridge",
+                "domain": "Math",
+                "domain_key": "math",
+                "kind": "Capstone Bridge",
+                "status": "ready",
+                "title": "From Analysis into Topology, Functional Analysis & Probability",
+                "hook": "See how quotients, preimages, Banach contractions, Stokes, and Lebesgue slicing open graduate worlds—and route Pass 2.",
+                "time_hint": "10 min read",
+                "href": f"docs/{d['html_rel']}",
+                "cta": "Read Bridge →",
+                "secondary_href": "math/index.html",
+                "secondary_cta": "Math Units",
+                "tags": ["Quests A/B/D", "Routing"],
+            }
+        )
+
     if "math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md" in docs_by_rel:
         d = docs_by_rel["math-study/tracks/schroder-analysis/lessons/01-1-equivalence-and-infinity.md"]
         mod1_set = "02-module-1-1-equivalence-infinity" if "02-module-1-1-equivalence-infinity" in set_ids else None

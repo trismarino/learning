@@ -69,3 +69,17 @@ A chronological record of diagnostics, breakthroughs, concept splits, completed 
   - Created 6-rung companion exercises [01-1-equivalence-and-infinity.md](tracks/schroder-analysis/exercises/01-1-equivalence-and-infinity.md) and Studio set `02-module-1-1-equivalence-infinity` (`9` items).
   - Updated `AN-1.1` and `AN-1.2` to `learning` in `knowledge-map/concepts.json` and synced `knowledge-map/KNOWLEDGE_MAP.md`.
 - **Next Action**: Work through Module 1.1 lesson + visualizer + Studio practice set `02-module-1-1-equivalence-infinity` at `http://127.0.0.1:8765`.
+
+---
+
+## Session 5 — 2026-12-30: Two-Pass Spiral & Pass 1 Fast-Pass Arc Built
+
+- **Focus**: Re-architected `math-study/` into a **Two-Pass Spiral** separating *reading literacy / following mathematical arguments* (Pass 1) from *active problem solving & precise proof writing* (Pass 2), with an optional 3-pass escalation valve (Pass 1a baseline briefing → Pass 1b reading individual module lessons → Pass 2 active proof writing).
+- **Completed**:
+  - Updated [STUDY_PLAN.md](STUDY_PLAN.md), [README.md](README.md), and [../LEARNER_PROFILE.md](../LEARNER_PROFILE.md) with the Two-Pass Spiral workflow and `surveyed` status rubric.
+  - Upgraded [scripts/map_check.py](scripts/map_check.py) with `surveyed` status, Pass 1/Pass 2 progress summary, and `--survey-phase <1..8>` (`--dry-run` verified cleanly; `concepts.json` statuses untouched).
+  - Enabled `"fast-pass"` mode (`Check` + `Hint` + `"Fast-Pass Mode"` badge) in [studio/app.js](studio/app.js).
+  - Authored all 10 Pass 1 visual briefings under [tracks/schroder-analysis/fast-pass/](tracks/schroder-analysis/fast-pass/00-full-arc-map.md) (`00-full-arc-map.md`, Phases `01`–`08`, and `09-quests-abd-bridge.md`) with theme-aware inline SVGs, symbol-decoding callouts, counterexamples, and `> **Lesson Recall:**` blocks.
+  - Created 8 zero-spoiler Studio quick-check sets (`fp-01`–`fp-08`, 40 interactive Tier 0–1 items total) under `studio/sets/`.
+  - Integrated Pass 1 Fast-Pass Full Arc into `site/build.py` (Step-by-Step default, Math Units Hub top section, `find_set_for_module` guard, Discover Feed cards) and added verification tests in `site/test_build_site.py`.
+- **Next Action**: Start Pass 1 by reading [00-full-arc-map.md](tracks/schroder-analysis/fast-pass/00-full-arc-map.md) and Phase 1 Briefing, then run `fp-01-phase-1-foundations` in Math Practice Studio and promote Phase 1 via `python3 math-study/scripts/map_check.py --survey-phase 1 && python3 math-study/scripts/map_check.py --sync-md`.

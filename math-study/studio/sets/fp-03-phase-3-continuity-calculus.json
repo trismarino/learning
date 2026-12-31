@@ -1,0 +1,108 @@
+{
+  "id": "fp-03-phase-3-continuity-calculus",
+  "title": "Fast-Pass 3: Continuity, Compactness & 1D Linearization",
+  "mode": "fast-pass",
+  "description": "5-item reading-literacy quick-check for Phase 3. Test open-preimage continuity, IVT/EVT traps, quantifier swaps, and linear approximation.",
+  "clusters": [
+    {
+      "id": "fp3-c1",
+      "title": "Phase 3 Reading Checks",
+      "subtitle": "Concepts: AN-3.1 – AN-3.8",
+      "items": [
+        {
+          "id": "fp3_1_preimage",
+          "title": "1. Reading Topological Continuity",
+          "concept_ids": ["AN-3.3"],
+          "type": "cloze",
+          "prompt": "Complete the forward-compatible continuity rule that transfers straight to metric and topological spaces:",
+          "segments": [
+            {"kind": "text", "text": "A map $f$ is continuous globally exactly when the "},
+            {"kind": "select", "id": "dir", "options": ["preimage", "forward image"], "answer": "preimage"},
+            {"kind": "text", "text": " of every "},
+            {"kind": "select", "id": "kind", "options": ["open set", "bounded set", "finite set"], "answer": "open set"},
+            {"kind": "text", "text": " is "},
+            {"kind": "select", "id": "res", "options": ["open", "closed", "compact"], "answer": "open"},
+            {"kind": "text", "text": "."}
+          ],
+          "hints": [
+            "Match target neighborhoods V with source neighborhoods U <= f^{-1}(V)."
+          ]
+        },
+        {
+          "id": "fp3_2_ivt_evt_sort",
+          "title": "2. Matching Broken Guarantees to Missing Hypotheses",
+          "concept_ids": ["AN-3.4", "AN-3.5"],
+          "type": "bucket_sort",
+          "prompt": "Match each counterexample to the exact theorem guarantee it breaks:",
+          "buckets": [
+            "IVT fails (disconnected domain)",
+            "EVT fails (not closed)",
+            "EVT fails (not bounded)"
+          ],
+          "items": [
+            {"id": "e1", "label": "$f(x) = x$ on $(0, 1)$", "answer": "EVT fails (not closed)"},
+            {"id": "e2", "label": "$f(x) = x$ on $[0, \\infty)$", "answer": "EVT fails (not bounded)"},
+            {"id": "e3", "label": "$f(x) = -1$ on $[0,1]$ and $+1$ on $[2,3]$", "answer": "IVT fails (disconnected domain)"}
+          ],
+          "hints": [
+            "Ask whether the domain has a gap, misses an endpoint, or stretches to infinity."
+          ]
+        },
+        {
+          "id": "fp3_3_unif_quant",
+          "title": "3. Pointwise vs. Uniform Continuity",
+          "concept_ids": ["AN-3.6"],
+          "type": "mcq_why",
+          "prompt": "Why does $f(x) = 1/x$ fail to be uniformly continuous on $(0, 1)$ even though it is continuous at every point inside $(0, 1)$?",
+          "options": [
+            {"id": "shrink", "label": "No single $\\delta(\\epsilon)$ works everywhere as points approach $0$"},
+            {"id": "jump", "label": "The graph has a jump discontinuity at $x = 1/2$"},
+            {"id": "unbdd", "label": "Because $(0, 1)$ is unbounded"},
+            {"id": "deriv", "label": "Because $f$ is not differentiable on $(0, 1)$"}
+          ],
+          "correct_option": "shrink",
+          "why_prompt": "Which theorem automatically upgrades continuity to uniform continuity on [a, b]?",
+          "hints": [
+            "Notice how steep 1/x gets near 0, shrinking the allowable horizontal delta."
+          ]
+        },
+        {
+          "id": "fp3_4_heine_bug",
+          "title": "4. Spot the Bug: Invoking Heine-Cantor",
+          "concept_ids": ["AN-3.6"],
+          "type": "spot_bug",
+          "prompt": "Click the flawed line in this claim of uniform continuity:",
+          "lines": [
+            {"num": 1, "text": "Consider $f(x) = x^2$ on the domain $D = [0, \\infty)$."},
+            {"num": 2, "text": "Since $f$ is a polynomial, $f$ is continuous everywhere on $D$."},
+            {"num": 3, "text": "Because $D$ is closed, Heine-Cantor guarantees $f$ is uniformly continuous on $D$."},
+            {"num": 4, "text": "Therefore one single $\\delta(\\epsilon)$ works for all $x, y \\in [0, \\infty)$."}
+          ],
+          "bug_lines": [3],
+          "why_prompt": "Which second property of the domain does Heine-Cantor require alongside closedness?",
+          "hints": [
+            "Think about how steeply x^2 climbs as x -> infinity."
+          ]
+        },
+        {
+          "id": "fp3_5_linear_map",
+          "title": "5. Forward-Compatible Derivative Reading",
+          "concept_ids": ["AN-3.7"],
+          "type": "mcq_why",
+          "prompt": "Read $f(x_0 + h) - f(x_0) = L(h) + o(|h|)$. What must hold for the remainder term $o(|h|)$?",
+          "options": [
+            {"id": "lim0", "label": "$\\lim_{h \\to 0} \\frac{o(|h|)}{|h|} = 0$"},
+            {"id": "exact", "label": "$o(|h|) = 0$ identically for all $h$"},
+            {"id": "const", "label": "$o(|h|)$ approaches a non-zero constant"},
+            {"id": "lin", "label": "$o(|h|)$ grows linearly with $|h|$"}
+          ],
+          "correct_option": "lim0",
+          "why_prompt": "In 1D, what concrete linear map is L(h)?",
+          "hints": [
+            "The error must shrink strictly faster than step size |h|."
+          ]
+        }
+      ]
+    }
+  ]
+}
